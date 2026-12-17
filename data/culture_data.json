@@ -1,0 +1,244 @@
+[
+  {
+    "_id": "daily_001",
+    "kind": "sitat",
+    "text": "«Məndə sığar iki cahan, mən bu cahana sığmazam.» — İmadəddin Nəsimi, «Sığmazam».",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_002",
+    "kind": "sitat",
+    "text": "«Məni candan usandırdı, cəfadan yar usanmazmı?» — Məhəmməd Füzuli, qəzəl.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_003",
+    "kind": "sitat",
+    "text": "«Millət necə tarac olur olsun, nə işim var?!» — Mirzə Ələkbər Sabir, «Nə işim var?!». Şair laqeydliyi satira ilə tənqid edir.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_004",
+    "kind": "sitat",
+    "text": "«Bütün dünya bir səhnədir.» — Uilyam Şekspir, «İstədiyiniz kimi», II pərdə, VII səhnə. İngiliscədən sərbəst tərcümə.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_005",
+    "kind": "sitat",
+    "text": "«Xoşbəxt ailələrin hamısı bir-birinə bənzəyir.» — Lev Tolstoy, «Anna Karenina», ilk cümlədən. Rus dilindən sərbəst tərcümə.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_006",
+    "kind": "sitat",
+    "text": "«Mənə İsmayıl deyin.» — Herman Melvill, «Mobi Dik», ilk cümlə. İngiliscədən sərbəst tərcümə.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_007",
+    "kind": "fakt",
+    "text": "Azərbaycanın ilk milli qəzeti «Əkinçi» 22 iyul 1875-ci ildə Bakıda nəşrə başlayıb.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_008",
+    "kind": "fakt",
+    "text": "Üzeyir Hacıbəylinin «Leyli və Məcnun» operası ilk dəfə 1908-ci ildə Bakıda səhnəyə qoyulub.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_009",
+    "kind": "fakt",
+    "text": "İçərişəhər Şirvanşahlar sarayı və Qız qalası ilə birlikdə 2000-ci ildə UNESCO-nun Dünya İrs Siyahısına daxil edilib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az",
+    "source_url": "https://whc.unesco.org/en/list/958/"
+  },
+  {
+    "_id": "daily_010",
+    "kind": "fakt",
+    "text": "Azərbaycan xalçaçılıq sənəti 2010-cu ildə UNESCO-nun qeyri-maddi mədəni irs siyahısına daxil edilib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_011",
+    "kind": "fakt",
+    "text": "Nizami Gəncəvinin «Xəmsə»si beş məsnəvidən ibarətdir. «Sirlər xəzinəsi» bu silsilənin ilk əsəridir.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_012",
+    "kind": "fakt",
+    "text": "Mirzə Cəlilin redaktoru olduğu «Molla Nəsrəddin» jurnalının ilk sayı 1906-cı ildə Tiflisdə çıxıb.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_013",
+    "kind": "fakt",
+    "text": "Vinsent van Qoq «Ulduzlu gecə»ni 1889-cu ildə çəkib. Burulğanlı səma ilə sakit kənd arasındakı təzada diqqət yetir.",
+    "answer": "",
+    "enabled": true,
+    "language": "az",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+  },
+  {
+    "_id": "daily_014",
+    "kind": "fakt",
+    "text": "Klod Monenin Havr limanını göstərən «Təəssürat. Günəşin doğması» əsəri impressionizm adının yaranması ilə bağlıdır.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_015",
+    "kind": "fakt",
+    "text": "Sidney Opera Teatrı 1973-cü ildə açılıb. Damının mürəkkəb həndəsəsi sfera hissələrindən qurulub.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_016",
+    "kind": "fakt",
+    "text": "Yapon şeir forması olan ənənəvi haikuda səs vahidləri adətən 5, 7 və 5 şəklində qruplaşır.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_017",
+    "kind": "fakt",
+    "text": "Dantenin «İlahi komediya»sı üç hissəyə bölünür. Səfər Cəhənnəmdən başlayır, Ərafdan keçib Cənnətdə tamamlanır.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_018",
+    "kind": "fakt",
+    "text": "Bethovenin doqquzuncu simfoniyasının finalında orkestrə xor və solistlər qoşulur. Mətn Şillerin odasına əsaslanır.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_019",
+    "kind": "tovsiye",
+    "text": "Bu axşam «Şərikli çörək» filminə bax. Vaqifin gözləri ilə görünən Bakı küçələrində səslərin necə dəyişdiyini izlə.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_020",
+    "kind": "tovsiye",
+    "text": "Mirzə Cəlilin «Poçt qutusu» hekayəsini oxu. Novruzəlinin davranışını əvvəl onun, sonra poçt işçisinin gözü ilə düşün.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_021",
+    "kind": "tovsiye",
+    "text": "Qara Qarayevin «Yeddi gözəl» baletindən süitanı dinlə. Hər rəqsin xarakterini dəyişdirən alətləri seçməyə çalış.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_022",
+    "kind": "tovsiye",
+    "text": "Bakıda İstiqlaliyyət küçəsi ilə gəzəndə İsmailiyyə sarayının daş naxışlarına bax. Sivri tağların ritminə diqqət et.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_023",
+    "kind": "tovsiye",
+    "text": "«Balaca şahzadə»ni yenidən oxu. Bu dəfə hadisələrə pilotun xatirələri kimi yanaş.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_024",
+    "kind": "tovsiye",
+    "text": "Çarli Çaplinin «Şəhər işıqları» filmində son səhnəyə diqqət et. Söz olmadan tanıma anı necə göstərilir?",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_025",
+    "kind": "tovsiye",
+    "text": "Vivaldinin «Dörd fəsil» silsiləsindən «Yay»ı dinlə. Son hissədə skripkaların tufanı necə canlandırdığını eşidə bilərsən.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_026",
+    "kind": "tovsiye",
+    "text": "Vermeerin «Mirvari sırğalı qız» əsərinə yaxından bax. Rəssamın bir neçə işıqlı toxunuşla parıltı yaratmasına diqqət et.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_027",
+    "kind": "tapmaca",
+    "text": "Oğuz igidlərinə ad verirəm, qopuz çalıram, boyun sonunda xeyir-dua söyləyirəm. Mən kiməm?",
+    "answer": "Dədə Qorqud",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_028",
+    "kind": "tapmaca",
+    "text": "Adımda beş mərtəbə var, amma qəhrəmanlarım altıncı mərtəbəni axtarır. Hansı romanam?",
+    "answer": "Anarın «Beşmərtəbəli evin altıncı mərtəbəsi»",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_029",
+    "kind": "tapmaca",
+    "text": "Hər gecə bir hekayə danışır, sübh çağı ən maraqlı yerdə dayanıram. Mən kiməm?",
+    "answer": "Şəhrizad",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_030",
+    "kind": "tapmaca",
+    "text": "Qanadlarım var, amma quş deyiləm. Günəşə çox yaxınlaşanda uçmaq qabiliyyətimi itirdim. Mən kiməm?",
+    "answer": "İkar",
+    "enabled": true,
+    "language": "az"
+  }
+]

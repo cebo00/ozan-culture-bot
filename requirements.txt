@@ -1,0 +1,6 @@
+pyTelegramBotAPI==4.38.0
+pymongo==4.20.3
+Pillow==13.0.0
+RapidFuzz==4.0.0
+requests==2.34.2
+tzdata==2026.6

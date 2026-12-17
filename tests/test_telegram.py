@@ -1,0 +1,188 @@
+import os
+from datetime import datetime
+from threading import Event
+from time import time
+from types import SimpleNamespace as NS
+from unittest.mock import Mock
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+import pytest
+from telebot import types
+
+from bot import poll
+from config import USERNAME
+from culture.profile import COMMANDS, sync_profile
+from games.cultural_game.handlers import menu
+from games.cultural_game.models import CATEGORIES, primary
+from health import serve
+from scheduler import Dispatcher, Scheduler
+
+
+def update(text="", cb=None, uid=1, chat=-1, mid=1):
+    user = {"id": uid, "first_name": "Şəbnəm", "is_bot": False}
+    m = {
+        "from": user,
+        "chat": {"id": chat, "type": "supergroup" if chat < 0 else "private"},
+        "date": int(time()),
+        "message_id": mid,
+        "text": text or "Menyu",
+    }
+    obj = (
+        {
+            "callback_query": {
+                "data": cb,
+                "id": "test",
+                "from": user,
+                "chat_instance": "q",
+                "message": m,
+            }
+        }
+        if cb
+        else {"message": m}
+    )
+    return types.Update.de_json(dict(obj, update_id=mid))
+
+
+def test_commands_and_mixed(app):
+    h = app.handlers.handle
+    h(update("/start"))
+    assert "Ozanlar Derneyi" in app.bot.messages[-1][1]
+    h(update("/medeniyyet@another_bot"))
+    assert len(app.bot.messages) == 1
+    h(update("/medeniyyet@ozanculture_bot"))
+    opts = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
+    assert {b["callback_data"].split(":")[-1] for row in opts for b in row} == set(
+        CATEGORIES
+    ) | {"all", "custom"}
+    h(update(cb="go:1:all", uid=2))
+    assert not app.state()
+    h(update(cb="go:1:all"))
+    assert len(app.state()["categories"]) == 9
+    h(update(primary(app.state()["questions"][0]), mid=201))
+    assert app.state()["awards"]["main"]["name"] == "Şəbnəm"
+    h(update("/medeniyyetdayan", uid=2))
+    assert app.state()["phase"] == "bonus"
+    h(update("/medeniyyetdayan", uid=10))
+    assert app.state()["phase"] == "stopped"
+    h(update(cb="go:1:all"))
+    assert app.state()["phase"] == "stopped"
+
+
+def test_custom_and_settings(app):
+    h = app.handlers.handle
+    h(update("/ayarlar", uid=2))
+    h(update(cb="set:5", uid=2))
+    assert not app.db.group_settings.find_one({})
+    h(update(cb="set:5", uid=10))
+    h(update(cb="set:hints", uid=10))
+    h(update(cb="go:1:custom"))
+    h(update(cb="go:1:selected"))
+    assert not app.state()
+    h(update(cb="pick:1:film"))
+    h(update(cb="pick:1:book"))
+    h(update(cb="go:1:selected"))
+    g = app.state()
+    assert g["categories"] == ["book", "film"] and len(g["questions"]) == 5
+    assert not g["schedule"]
+
+
+def test_private_and_help(app):
+    h = app.handlers.handle
+    for cmd in COMMANDS:
+        h(update("/" + cmd, chat=43))
+    assert not app.state(43)
+    assert app.bot.pictures
+    assert app.bot.messages[-1][1].startswith("Bu əmr qrup")
+    assert len(menu(app.db, 1).keyboard) >= 5
+
+
+def test_daily_scheduler(app):
+    app.handlers.handle(update(cb="set:daily", uid=10))
+    d = Dispatcher()
+    try:
+        app.clock.now = datetime(
+            2026, 1, 1, 8, 59, tzinfo=ZoneInfo("Asia/Baku")
+        ).timestamp()
+        sched = Scheduler(app.game, app.culture, d, "test")
+        sched.once()
+        assert not sched.pending
+        app.clock.advance(60)
+        sched.daily_at = 0
+        sched.once()
+        for future in sched.pending.values():
+            assert future.result()
+        app.culture.send(-1, automatic=True)
+        assert len(app.bot.pictures) == 1
+        app.culture.send(-1)
+        assert app.bot.pictures[-1][2] == app.bot.pictures[0][2]
+        ids = []
+        for i in range(30):
+            item = app.culture.choose(-1, None)
+            ids.append(item["_id"])
+            app.clock.advance(86400)
+        assert len(set(ids)) == 30
+        assert app.culture.choose(-1, None)["_id"] != ids[-1]
+    finally:
+        d.close()
+
+
+def test_bot_lifecycle(app):
+    bot = Mock()
+    bot.get_me.return_value = NS(username=USERNAME)
+    stop = Event()
+
+    def updates(**kwargs):
+        stop.set()
+        return [update("/start", mid=41)]
+
+    bot.get_updates.side_effect = updates
+    poll(bot, app.db, app.cfg, stop)
+    bot.remove_webhook.assert_called_once()
+    bot.send_message.assert_called_once()
+    assert app.db.bot_runtime.find_one({"_id": "offset"})["next"] == 42
+    sync_profile(bot, app.db)
+    bot.set_my_profile_photo.assert_called_once()
+    bot.set_my_commands.assert_called_once()
+    assert not app.db.bot_runtime.find_one({"_id": "poll"})
+
+
+def test_actual_telegram_serialization(app, monkeypatch):
+    import telebot
+
+    calls = []
+
+    def request(token, method_name, **kw):
+        calls.append((method_name, kw))
+        if method_name == "setMyProfilePhoto":
+            assert "attach://" in kw["params"]["photo"]
+            assert next(iter(kw["files"].values())).read(2) == b"\xff\xd8"
+        return True
+
+    monkeypatch.setattr(telebot.apihelper, "_make_request", request)
+    sync_profile(telebot.TeleBot("1:dummy", threaded=False), app.db)
+    assert [k for k, _ in calls] == [
+        "setMyName",
+        "setMyDescription",
+        "setMyShortDescription",
+        "setMyCommands",
+        "setMyProfilePhoto",
+    ]
+
+
+@pytest.mark.skipif(
+    not os.getenv("TEST_MONGO_URI"), reason="integration tests need local sockets"
+)
+def test_health():
+    server = serve(0)
+    try:
+        for method in ("GET", "HEAD"):
+            with urlopen(
+                Request(f"http://127.0.0.1:{server.server_port}/health", method=method),
+                timeout=2,
+            ) as resp:
+                assert resp.status == 200
+                assert resp.read() == (b"OK" if method == "GET" else b"")
+    finally:
+        server.shutdown()
+        server.server_close()
