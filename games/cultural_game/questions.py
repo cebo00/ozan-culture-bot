@@ -1,13 +1,14 @@
 import json
 import random
 import re
+from functools import lru_cache
 from pathlib import Path
 
 from config import ROOT
 from database import insert_missing
 
 from .answer_validator import normalize
-from .models import CATEGORIES, LABELS
+from .models import CATEGORIES, PROMPTS, answer_key
 
 FILES = {
     "cultural_questions": "cultural_questions.json",
@@ -42,22 +43,16 @@ def validate(rows, questions=True):
             or not all(q["hints"])
         ):
             raise ValueError(key)
-        a, b = q["answers"], q["bonus"]
-        expected = {
-            "film": {"title"},
-            "history": {"title"},
-            "architecture": {"title", "creator", "style"},
-        }.get(q["category"], {"title", "creator"})
+        a, b = q["answers"], q.get("bonus", {})
         if (
-            set(a) != expected
+            q["category"] not in PROMPTS
+            or answer_key(q["category"]) not in a
             or set(a) & set(b)
-            or not set(q.get("bonus_labels", {})) <= set(b)
         ):
             raise ValueError(key)
-        for k, v in (a | b).items():
+        for v in (a | b).values():
             if (
-                k not in LABELS
-                or not isinstance(v, list)
+                not isinstance(v, list)
                 or not v
                 or not all(isinstance(x, str) and normalize(x) for x in v)
             ):
@@ -105,6 +100,23 @@ def load(directory=ROOT / "data"):
     }
 
 
+@lru_cache(maxsize=1)
+def clue_changes():
+    # Only replace exact copies of the original prompts, never local edits.
+    data = ROOT / "data"
+    old = json.loads((data / "legacy_clues.json").read_text(encoding="utf8"))
+    current = json.loads(
+        (data / FILES["cultural_questions"]).read_text(encoding="utf8")
+    )
+    return {q["_id"]: (old[q["_id"]], q["text"]) for q in current if q["_id"] in old}
+
+
+def refresh_clue(q):
+    change = clue_changes().get(q["_id"])
+    if change and q["text"] == change[0]:
+        q["text"] = change[1]
+
+
 def seed(db, directory=ROOT / "data", replace=False):
     for name, rows in load(directory).items():
         if replace:
@@ -117,6 +129,12 @@ def seed(db, directory=ROOT / "data", replace=False):
             insert_missing(
                 db[name], [row for row in rows if row["_id"] not in existing]
             )
+            if name == "cultural_questions":
+                for key, (previous, current) in clue_changes().items():
+                    if key in existing:
+                        db[name].update_one(
+                            {"_id": key, "text": previous}, {"$set": {"text": current}}
+                        )
 
 
 def choose(db, chat, categories, count):

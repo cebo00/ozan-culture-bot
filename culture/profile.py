@@ -23,16 +23,16 @@ Səyahətinə başlamaq üçün bir mövzu seç."""
 COMMANDS = {
     "start": "Botu başlat",
     "help": "İstifadə qaydaları",
-    "gunun_medeniyyeti": "Günün mədəniyyət paylaşımı",
+    "cultureday": "Günün mədəniyyət paylaşımı",
     "sitat": "Təsadüfi sitat",
     "fakt": "Maraqlı mədəniyyət faktı",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
-    "medeniyyet": "Mədəniyyət Ovçusunu başlat",
-    "medeniyyetdayan": "Oyunu dayandır",
-    "medeniyyetxal": "Qrupun liderlər cədvəli",
-    "medeniyyetqlobal": "Ümumi liderlər cədvəli",
-    "medeniyyetmen": "Şəxsi statistikam",
-    "medeniyyetyardim": "Oyunun qaydaları",
+    "culture": "Mədəniyyət Ovçusunu başlat",
+    "culturestop": "Oyunu dayandır",
+    "culturetop": "Qrupun liderlər cədvəli",
+    "cultureglobal": "Ümumi liderlər cədvəli",
+    "cultureme": "Şəxsi statistikam",
+    "culturehelp": "Oyunun qaydaları",
     "ayarlar": "Qrup və paylaşım ayarları",
 }
 HELP = (
@@ -43,15 +43,15 @@ HELP = (
 
 
 def rules(cfg):
-    return f"""🎭 <b>Mədəniyyət Ovçusu — Müəllifi və Əsəri Tap</b>
+    return f"""🎭 <b>Mədəniyyət Ovçusu</b>
 
-Qrupda /medeniyyet yaz, bir mövzu, qarışıq rejim və ya bir neçə mövzu seç. Hər tur {cfg.duration} saniyədir. İstənilən hissələri bir mesajda yaz. Məsələn, «Səfillər — Viktor Hüqo».
+Qrupda /culture yaz və mövzu seç. Hər tur {cfg.duration} saniyədir.
 
-İlk düzgün cavab 10 xal gətirir. İpuclarından sonra xal 7, 5 və 3-ə düşür. Müəllif, bəstəkar, memar və ya rejissor üçün 2, il və digər bonuslar üçün 1 xal verilir. Məcburi müəllif xalı avtomatik əlavə olunur.
+Bir cavab kifayətdir. Film, kitab, rəsm, şeir, pyes, musiqi və tikili üçün yalnız adı yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə isə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 
-Bonus üçün hamıya 15 saniyə verilir. Hər əlavə cavabı ayrıca göndər. Yalnız ilk düzgün cavab xal gətirir.
+İlk düzgün cavab turu bitirir. İpucundan əvvəl 10 xal, ipuclarından sonra 7, 5 və ya 3 xal qazanırsan.
 
-Oyunu başladan şəxs və ya inzibatçı /medeniyyetdayan ilə oyunu dayandıra bilər."""
+Oyunu başladan şəxs və ya inzibatçı /culturestop ilə oyunu dayandıra bilər."""
 
 
 def sync_profile(bot, db):

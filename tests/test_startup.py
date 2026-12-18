@@ -73,3 +73,20 @@ def test_render_log_redacts_secrets():
     assert run.returncode == 1
     assert "BOT_TOKEN" in run.stderr and "MONGO_URI" not in run.stderr
     assert "private" not in run.stdout + run.stderr
+
+
+@pytest.mark.parametrize(
+    "duration,schedule",
+    [(None, None), ("60", None), ("60", "20,35,50"), ("30", "20,35,50")],
+)
+def test_short_defaults(monkeypatch, duration, schedule):
+    monkeypatch.setenv("BOT_TOKEN", "1:test")
+    monkeypatch.setenv("MONGO_URI", "mongodb://localhost")
+    for k, v in (("ROUND_SECONDS", duration), ("HINT_SECONDS", schedule)):
+        if v is None:
+            monkeypatch.delenv(k, raising=False)
+        else:
+            monkeypatch.setenv(k, v)
+    cfg = Settings.read()
+    assert cfg.duration == 30
+    assert cfg.hints == (10, 18, 25)

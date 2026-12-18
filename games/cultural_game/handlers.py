@@ -15,6 +15,22 @@ from .models import CATEGORIES, Player
 
 log = logging.getLogger(__name__)
 GROUPS = {"group", "supergroup"}
+# Keep saved commands and the buttons on older Telegram messages working.
+COMMAND_ALIASES = {
+    "medeniyyetyardim": "culturehelp",
+    "medeniyyetdayan": "culturestop",
+    "medeniyyetxal": "culturetop",
+    "medeniyyetqlobal": "cultureglobal",
+    "medeniyyetmen": "cultureme",
+    "gunun_medeniyyeti": "cultureday",
+    "gunun_medaniyyeti": "cultureday",
+    "medeniyyet": "culture",
+    "culturedayan": "culturestop",
+    "culturexal": "culturetop",
+    "cultureqlobal": "cultureglobal",
+    "culturemen": "cultureme",
+    "cultureyardim": "culturehelp",
+}
 
 
 def buttons(rows):
@@ -27,16 +43,16 @@ def buttons(rows):
 def home():
     return buttons(
         [
-            [("🎭 Mədəniyyət Ovçusu", "cmd:medeniyyet")],
+            [("🎭 Mədəniyyət Ovçusu", "cmd:culture")],
             [
-                ("📚 Günün mədəniyyəti", "cmd:gunun_medeniyyeti"),
+                ("📚 Günün mədəniyyəti", "cmd:cultureday"),
                 ("🎨 Sənət dünyası", "cmd:world"),
             ],
             [
-                ("🏆 Liderlər cədvəli", "cmd:medeniyyetxal"),
-                ("👤 Statistikam", "cmd:medeniyyetmen"),
+                ("🏆 Liderlər cədvəli", "cmd:culturetop"),
+                ("👤 Statistikam", "cmd:cultureme"),
             ],
-            [("📖 Qaydalar", "cmd:medeniyyetyardim")],
+            [("📖 Qaydalar", "cmd:culturehelp")],
         ]
     )
 
@@ -146,6 +162,8 @@ class Handlers:
             self.game.answer(chat, Player(uid, name), text, m.message_id, m.date)
 
     def command(self, chat, uid, group, cmd):
+        cmd = COMMAND_ALIASES.get(cmd, cmd)
+
         def send(text, markup=None):
             return self.io.text(chat, text, markup)
 
@@ -153,7 +171,7 @@ class Handlers:
             return send(profile.START, home())
         if cmd == "help":
             return send(profile.HELP, home())
-        if cmd == "medeniyyetyardim":
+        if cmd == "culturehelp":
             return send(profile.rules(self.game.cfg), home())
         if cmd == "world":
             return send(
@@ -168,23 +186,23 @@ class Handlers:
                     ]
                 ),
             )
-        if cmd in ("gunun_medeniyyeti", "gunun_medaniyyeti"):
+        if cmd == "cultureday":
             return self.culture.send(chat)
         if cmd in ("sitat", "fakt", "tovsiye"):
             return self.culture.send(chat, cmd)
-        if cmd == "medeniyyetqlobal":
+        if cmd == "cultureglobal":
             return send(scoring.board(self.db))
-        if cmd == "medeniyyetmen":
+        if cmd == "cultureme":
             return send(scoring.stats(self.db, uid))
-        if cmd not in ("medeniyyet", "medeniyyetdayan", "medeniyyetxal", "ayarlar"):
+        if cmd not in ("culture", "culturestop", "culturetop", "ayarlar"):
             return
         if not group:
             return send(
                 "Bu əmr qrup üçündür. Məni qrupa əlavə edin və orada yenidən yoxlayın."
             )
-        if cmd == "medeniyyetxal":
+        if cmd == "culturetop":
             return send(scoring.board(self.db, chat=chat))
-        if cmd == "medeniyyetdayan":
+        if cmd == "culturestop":
             return send(self.game.stop(chat, uid, self.admin(chat, uid)))
         if cmd == "ayarlar":
             if not self.admin(chat, uid):
@@ -200,7 +218,7 @@ class Handlers:
         if not self.db.cultural_questions.find_one({"enabled": True}):
             return send("Hazırda oynamaq üçün sual yoxdur.")
         return send(
-            "🎭 <b>Mədəniyyət Ovçusu — Müəllifi və Əsəri Tap</b>\n\nHansı mövzuda oynamaq istəyirsiniz?",
+            "🎭 <b>Mədəniyyət Ovçusu</b>\n\nHansı mövzuda oynamaq istəyirsiniz?",
             menu(self.db, uid),
         )
 
@@ -233,7 +251,7 @@ class Handlers:
         if str(uid) != owner:
             return "Mövzunu oyunu başladan şəxs seçir."
         if cb.message.date and time() - cb.message.date > 600:
-            return "Menyunun vaxtı bitib. /medeniyyet yazın."
+            return "Menyunun vaxtı bitib. /culture yazın."
         menu_id = f"menu:{chat}:{mid}"
         record = self.db.bot_runtime.find_one({"_id": menu_id}) or {}
         if record.get("used"):

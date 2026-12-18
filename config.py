@@ -39,8 +39,8 @@ class Settings:
     database: str = "ozan_culture"
     zone: str = "Asia/Baku"
     port: int = 10000
-    duration: int = 60
-    hints: tuple[int, ...] = (20, 35, 50)
+    duration: int = 30
+    hints: tuple[int, ...] = (10, 18, 25)
     threshold: int = 90
 
     @classmethod
@@ -71,8 +71,8 @@ class Settings:
             ZoneInfo(zone)
         except (ZoneInfoNotFoundError, ValueError):
             raise StartupError("TIMEZONE yanlışdır. Asia/Baku istifadə edin.") from None
-        duration = integer("ROUND_SECONDS", 60, 10, 600)
-        raw_hints = env("HINT_SECONDS", "20,35,50")
+        duration = integer("ROUND_SECONDS", cls.duration, 10, 600)
+        raw_hints = env("HINT_SECONDS", ",".join(map(str, cls.hints)))
         try:
             hints = (
                 tuple(int(s.strip()) for s in raw_hints.split(",")) if raw_hints else ()
@@ -81,6 +81,11 @@ class Settings:
             raise StartupError(
                 "HINT_SECONDS vergüllə ayrılmış saniyələr olmalıdır."
             ) from None
+        # Older Render services may still have the previous example values.
+        if (duration in (cls.duration, 60) and hints == (20, 35, 50)) or (
+            duration == 60 and "HINT_SECONDS" not in os.environ
+        ):
+            duration, hints = cls.duration, cls.hints
         if (
             len(hints) > 3
             or tuple(sorted(set(hints))) != hints

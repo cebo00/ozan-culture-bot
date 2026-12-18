@@ -1,6 +1,6 @@
 # Ozanlar Derneyi
 
-[**@ozanculture_bot**](https://t.me/ozanculture_bot) · Mədəniyyət Ovçusu — Müəllifi və Əsəri Tap
+[**@ozanculture_bot**](https://t.me/ozanculture_bot) · Mədəniyyət Ovçusu
 
 Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 90 soru, 30 günlük içerik ve [kaynakları belirtilen 20 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
@@ -18,28 +18,30 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 4. İlk kurulumda `BOT_TOKEN` ve `MONGO_URI` değerlerini Render'a girin. Diğer ayarlar aşağıdadır. GitHub Actions açık olmalıdır. Sonraki dağıtımlar, bağlı dalın CI kontrolleri başarılı olduğunda otomatik başlar.
 5. Bot bir kez MongoDB'ye bağlanır, içeriği yükler, Telegram kullanıcı adının `ozanculture_bot` olduğunu kontrol eder ve profil, avatar, komut menüsünü uygular. Loglarda `Polling ready` arayın. Profil hatası oyunları durdurmaz. Güncelleme başarısızsa ağ veya yetki sorununu düzeltip yeniden başlatın.
 6. Grup üyelerinin sıradan cevaplarını almak için botu grupta yönetici yapın veya BotFather'da `/setprivacy` ile grup gizliliğini kapatıp botu gruba yeniden ekleyin. Yönetici denetiminde Telegram'ın diğer üyeler hakkında güvenilir durum döndürmesi için botun grupta yönetici olması önerilir. Kimlik doğrulanamazsa ayar değişikliği reddedilir.
-7. Özel sohbette `/start`, grupta `/medeniyyet` ile deneyin. Her grup için yönetici `/ayarlar` üzerinden günlük paylaşımı açabilir. Canlı oyunda yönetici değişiklikleri sonraki oturuma uygulanır.
+7. Özel sohbette `/start`, grupta `/culture` ile deneyin. Her grup için yönetici `/ayarlar` üzerinden günlük paylaşımı açabilir. Canlı oyunda yönetici değişiklikleri sonraki oturuma uygulanır.
 
 ## Komutlar
 
 | Komut | Açıklama |
 | --- | --- |
 | /start, /help | Ana menyu və əmrlər |
-| /gunun_medeniyyeti, /gunun_medaniyyeti | Günün mədəniyyəti |
+| /cultureday | Günün mədəniyyəti |
 | /sitat, /fakt, /tovsiye | Sitat, fakt və tövsiyə |
-| /medeniyyet, /medeniyyetyardim | Oyun menyusu və qaydalar |
-| /medeniyyetdayan | Oyunu başladan şəxs və ya inzibatçı üçün dayandırma |
-| /medeniyyetxal, /medeniyyetqlobal | Qrup və ümumi liderlər |
-| /medeniyyetmen | Şəxsi statistika |
+| /culture, /culturehelp | Oyun menyusu və qaydalar |
+| /culturestop | Oyunu başladan şəxs və ya inzibatçı üçün dayandırma |
+| /culturetop, /cultureglobal | Qrup və ümumi liderlər |
+| /cultureme | Şəxsi statistika |
 | /ayarlar | İnzibatçılar üçün gündəlik paylaşım, ipucları və tur sayı |
+
+Eski `/medeniyyet` komutları, günlük paylaşım komutları ve önceki mesajlardaki düğmeler de çalışmaya devam eder.
 
 ### Oyun
 
 Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun olur. Farklı grupların oyunları ve ayarları ayrıdır. Varsayılan 10 turdur. Yönetici 5, 10, 15, 20 veya 30 tur seçebilir. Yeterli içerik yoksa oturum tekrarsız soru sayısında biter.
 
-- Kitap, resim, şiir, tiyatro, müzik ve felsefede iki alanı tek mesajda yazın. Örnek cevap **Səfillər — Viktor Hüqo**. Sıra serbesttir. Mimaride yapı, mimar ve üslup gerekir. Filmde başlık, tarihte istenen tek cevap yeterlidir.
-- İlk doğru cevap 10 puan getirir. 20, 35 ve 50. saniyedeki ipuçları puanı 7, 5 ve 3'e düşürür. Zorunlu yaratıcı için +2 otomatik verilir. Doğru cevap gelmezse 60. saniyede çözüm açıklanır.
-- Herkes 15 saniye içinde kalan bonusları ayrı mesajlarla yanıtlayabilir. Film yönetmeni +2, her bir diğer bonus +1 puandır. Her ödülü yalnızca ilk bilen alır. Tüm bonuslar bulununca bekleme sona erer. Tam çözüm ve varsa kazanan kartı ardından 5 saniye sonra yeni tur gelir.
+- Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
+- İlk doğru cevap turu bitirir. İpucu gelmeden 10 puan kazanılır. 10, 18 ve 25. saniyedeki ipuçları puanı sırasıyla 7, 5 ve 3'e düşürür. Ek soru sorulmaz.
+- Cevap gelmezse 30. saniyede çözüm açıklanır. Sonuçtan 5 saniye sonra sıradaki tur başlar.
 - Kişisel oyuna katılım, açık turda en az bir normal cevap mesajı gönderen benzersiz kullanıcı ve oturum sayısına göre hesaplanır. Oyun sırasında yazılan sıradan sohbet mesajları da katılım sayılabilir. Metinler veritabanına kaydedilmez. Kullanıcı ve sohbet kimliği, görünen ad, zaman, tur ve puan saklanır. Global tabloda görünen adlar gruplar arasında görünür.
 
 ## Yerel çalıştırma
@@ -64,18 +66,20 @@ python bot.py
 | MONGO_DB | ozan_culture |
 | TIMEZONE | Asia/Baku |
 | PORT | 10000 veya Render'ın sağladığı port |
-| ROUND_SECONDS | 60 |
-| HINT_SECONDS | 20,35,50 (artan sırada, boşsa kapalı) |
+| ROUND_SECONDS | 30 |
+| HINT_SECONDS | 10,18,25 (artan sırada, boşsa kapalı) |
 | FUZZY_THRESHOLD | 90 (80–100) |
+
+Önceki kurulumda 60 saniye ve varsayılan ipuçları kullanıldıysa otomatik olarak yeni sürelere geçilir. Gönderilmiş bir sorunun süresi değişmez.
 
 `GET /health` ve `HEAD /health` işlemin ayakta olduğunu bildirir. Telegram veya MongoDB bağlantısını garanti etmez. MongoDB kesintisinde puanlı oyun duraklar, yeniden bağlantıda UTC zaman damgalarına göre devam edilir. Geçmiş ipuçları topluca gönderilmez. Günlük paylaşım Bakü saatiyle 09.00'dan itibaren aynı günün ilk uygun taramasında gönderilir. Bot kapalıysa o gün içinde yeniden başlatıldığında telafi edilir.
 
 ## İçerik ekleme ve yedekleme
 
-- `data/cultural_questions.json` içinde benzer kategorideki bir nesneyi kopyalayıp benzersiz bir `_id` verin. `answers` zorunlu alanları, `bonus` isteğe bağlı alanları belirtir. Her dizinin ilk cevabı ekranda görünür, diğerleri kabul edilen alternatiflerdir. `bonus_labels` alanında bonus istemini netleştirebilirsiniz. Üç ipucu ve kısa açıklama yazın. `enabled: false` ile devre dışı bırakın.
+- `data/cultural_questions.json` içinde benzer kategorideki bir nesneyi kopyalayıp benzersiz bir `_id` verin. Felsefede `answers.creator`, diğer kategorilerde `answers.title` zorunludur. Dizinin ilk cevabı ekranda görünür, diğerleri kabul edilen alternatiflerdir. Diğer alanlar ve eski `bonus` bilgileri puanlamaya katılmaz. Üç ipucu ve kısa açıklama yazın. `enabled: false` ile devre dışı bırakın.
 - `data/culture_data.json` içinde `sitat`, `fakt`, `tovsiye` veya `tapmaca` türünde yeni bir kayıt ekleyin. Telif hakkı olan uzun metinler veya izinsiz müzik eklemeyin. Bilgi ve lisans doğrulaması editör sorumluluğundadır.
 - Görseli kullanım hakkını doğruladıktan sonra `assets/media` altında JPEG olarak saklayın. Orijinal başlık, yaratıcı, kaynak, lisans ve atıf bilgilerini `media` nesnesinde belirtin. `clue: false` görselin çözümde gösterilmesini sağlar. Çalışırken dış siteden dosya indirilmez.
-- Başlangıç eksik kimlikleri ekler, yönetici düzenlemelerini korur. Var olan kayıtları değiştirmek için aşağıdaki komutları yetkili bir terminalde çalıştırın. Dışa aktarma yalnızca soru ve içerik JSON'larını kapsar. İçe aktarma eşleşen kayıtları günceller, listeden çıkarılmış kayıtları silmez. O anda oynanan turlar kendi soru kopyalarını kullanır.
+- Başlangıçta eksik kayıtlar eklenir. Tek cevaplı oyuna geçerken yalnızca `data/legacy_clues.json` içindeki eski metinle birebir eşleşen altı soru metni güncellenir. Yönetici düzenlemeleri korunur. Var olan kayıtları değiştirmek için aşağıdaki komutları yetkili bir terminalde çalıştırın. Dışa aktarma yalnızca soru ve içerik JSON'larını kapsar. İçe aktarma eşleşen kayıtları günceller, listeden çıkarılmış kayıtları silmez. O anda oynanan turlar kendi soru kopyalarını kullanır.
 
 ```bash
 python -m scripts.manage_content export ./backup
@@ -97,4 +101,4 @@ Varsayılan testler Telegram taklidi ve mongomock ile çalışır. Gerçek Mongo
 TEST_MONGO_URI=mongodb://127.0.0.1:27017/ python -m pytest -q
 ```
 
-Yayın sonrası iki test grubunda oyun başlatın. Bir grupta tur ortasında servisi yeniden başlatıp kalan süreyi, diğerinde tam cevap ve bonusları kontrol edin. Fotoğrafların tekrarında `media_cache` kaydını, yönetici olmayan kullanıcının ayarlara erişemediğini ve günlük gönderimin yalnızca açılan gruba gittiğini doğrulayın.
+Yayın sonrası iki test grubunda oyun başlatın. Bir grupta tur ortasında servisi yeniden başlatıp kalan süreyi, diğerinde tek doğru cevapla turun kapandığını kontrol edin. Fotoğrafların tekrarında `media_cache` kaydını, yönetici olmayan kullanıcının ayarlara erişemediğini ve günlük gönderimin yalnızca açılan gruba gittiğini doğrulayın.

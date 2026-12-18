@@ -10,11 +10,11 @@ from pymongo.errors import DuplicateKeyError
 
 from . import hints, scoring
 from .answer_validator import match
-from .models import CATEGORIES, Match, fields, label, primary
-from .questions import choose
+from .models import CATEGORIES, PROMPTS, Match, aliases
+from .questions import choose, refresh_clue
 
 log = logging.getLogger(__name__)
-ACTIVE = ("sending", "question", "bonus", "reveal", "pause")
+ACTIVE = ("sending", "question", "reveal", "pause")
 
 
 class Engine:
@@ -112,9 +112,7 @@ class Engine:
 
     def answer(self, chat, player, text, message_id=None, sent=None):
         with self.lock(chat):
-            g = self.games.find_one(
-                {"_id": chat, "phase": {"$in": ["question", "bonus"]}}
-            )
+            g = self.games.find_one({"_id": chat, "phase": "question"})
             if not g:
                 return
             now = self.clock()
@@ -126,75 +124,30 @@ class Engine:
                 self.tick(chat)
                 return
             q = g["questions"][g["index"]]
-            main = g["phase"] == "question"
-            which = None
-            partial = False
-            if main:
-                result = match(text, q["answers"], self.cfg.threshold)
-                if result == Match.CORRECT:
-                    which = "main"
-                partial = result == Match.PARTIAL
-            else:
-                hits = [
-                    k
-                    for k, v in q["bonus"].items()
-                    if k not in g["awards"]
-                    and match(text, {k: v}, self.cfg.threshold) == Match.CORRECT
-                ]
-                if len(hits) == 1:
-                    which = hits[0]
-                partial = len(hits) > 1
+            result = match(text, aliases(q), self.cfg.threshold)
             key = str(player.uid)
             # Store participation once, never ordinary group message bodies.
             if key not in g["players"]:
                 g["players"][key] = {"name": player.name, "at": now}
-            elif not which and not partial:
+            elif result == Match.WRONG:
                 return
             if message_id is not None:
                 g["last_id"] = message_id
-            if not which:
-                notify = partial and now - g.get("clarified", -100) > 6
+            if result != Match.CORRECT:
+                notify = result == Match.PARTIAL and now - g.get("clarified", -100) > 6
                 if notify:
                     g["clarified"] = now
                 if self.save(g) and notify:
-                    self.io.text(
-                        chat,
-                        "Daha dəqiq yazın. Tələb olunan bütün hissələri bir mesajda göndərin.",
-                    )
+                    self.io.text(chat, "Bir az daha dəqiq yazın.")
                 return
-            points = (
-                scoring.main_points(q, g["hint"])
-                if main
-                else scoring.bonus_points(which)
-            )
-            g["awards"][which] = {
+            g["awards"]["main"] = {
                 "user": player.uid,
                 "name": player.name,
-                "points": points,
+                "points": scoring.main_points(g["hint"]),
                 "at": now,
             }
-            remaining = [k for k in q["bonus"] if k not in g["awards"]]
-            if main:
-                g.update(deadline=now + 15, started=now)
-            g.update(
-                phase="bonus" if remaining else "reveal",
-                due=g["deadline"] if remaining else now,
-            )
-            if not self.save(g):
-                return
-            scoring.sync(self.db, g)
-            reply = f"✅ {escape(player.name)} · +{points} xal"
-            if main:
-                reply += f"\n<b>{escape(primary(q))}</b>"
-                if remaining:
-                    reply += (
-                        "\n⏳ Bonus üçün 15 saniyə! Hər cavabı ayrıca yazın.\n"
-                        + " · ".join(escape(label(q, k)) for k in remaining)
-                    )
-            else:
-                reply += f" · {escape(label(q, which))}"
-            self.io.text(chat, reply)
-            if not remaining:
+            # Claim the round before any Telegram I/O. Recovery can replay the ledger.
+            if self.save(g, phase="reveal", due=now):
                 self.tick(chat)
 
     def tick(self, chat):
@@ -233,8 +186,12 @@ class Engine:
                 self.tick(chat)
             return
         if phase == "sending":
+            # Existing groups keep the timing already announced for the current turn.
+            g["duration"] = self.cfg.duration
+            g["schedule"] = list(self.cfg.hints) if g["schedule"] else []
+            refresh_clue(q)
             title = f"{CATEGORIES[q['category']]} · {g['index'] + 1}/{len(g['questions'])} · {g['duration']} san."
-            ask = " + ".join(label(q, x) for x in fields(q))
+            ask = PROMPTS[q["category"]]
             prompt = f"<b>{title}</b>\n\n{escape(q['text'])}\n\n✍️ {ask}"
             if not self.save(g, due=now + 15):
                 return
@@ -273,7 +230,9 @@ class Engine:
     def recover(self):
         for g in self.games.find({"phase": {"$nin": ["stopped", "done", "invalid"]}}):
             try:
-                if g["phase"] not in ACTIVE or not isinstance(g["due"], (float, int)):
+                if g["phase"] not in (*ACTIVE, "bonus") or not isinstance(
+                    g["due"], (float, int)
+                ):
                     raise ValueError
                 q = g["questions"][g["index"]]
                 if (
@@ -292,7 +251,13 @@ class Engine:
                     and 0 <= g["hint"] <= len(g["schedule"]) <= 3
                 ):
                     raise ValueError
-                if g["phase"] in ("bonus", "question", "reveal", "pause"):
+                # A previous release could leave a bonus window open. Keep any
+                # existing awards and finish it without asking for another answer.
+                if g["phase"] == "bonus" and not self.save(
+                    g, phase="reveal", due=self.clock()
+                ):
+                    continue
+                if g["phase"] in ("question", "reveal", "pause"):
                     scoring.sync(self.db, g)
                 if g["phase"] == "sending":
                     self.save(g, due=self.clock())

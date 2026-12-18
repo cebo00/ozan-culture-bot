@@ -7,12 +7,8 @@ from database import insert_missing
 from .models import CATEGORIES
 
 
-def main_points(q, hint):
-    return (10, 7, 5, 3)[hint] + 2 * ("creator" in q["answers"])
-
-
-def bonus_points(key):
-    return 2 if key == "creator" else 1
+def main_points(hint: int) -> int:
+    return (10, 7, 5, 3)[hint]
 
 
 def sync(db, g):

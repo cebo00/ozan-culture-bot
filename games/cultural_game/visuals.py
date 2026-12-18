@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from config import BRAND, ROOT
 
-from .models import CATEGORIES
+from .models import CATEGORIES, context, primary
 
 ASSETS = ROOT / "assets"
 INK = "#702638"
@@ -73,10 +73,10 @@ def winner_card(q, winner, points):
     except OSError:
         logging.getLogger(__name__).warning("Missing card image")
         center(draw, 660, "Mədəniyyət Ovçusu", 64)
-    center(draw, 984, q["answers"]["title"][0], 58)
-    creator = (q["answers"] | q["bonus"]).get("creator")
-    if creator:
-        center(draw, 1066, creator[0], 42, "Serif-Regular")
+    center(draw, 984, primary(q), 58)
+    detail = context(q)
+    if detail:
+        center(draw, 1066, detail, 42, "Serif-Regular")
     draw.line((266, 1130, 814, 1130), fill=GOLD, width=2)
     center(draw, 1210, f"+{points} xal", 66)
     return encoded(im)

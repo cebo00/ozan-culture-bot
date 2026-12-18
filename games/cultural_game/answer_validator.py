@@ -1,7 +1,6 @@
 import re
 import unicodedata
 from functools import lru_cache
-from itertools import permutations
 
 from rapidfuzz.distance import DamerauLevenshtein
 
@@ -47,38 +46,17 @@ def one(value, aliases, threshold):
     return False
 
 
-def match(text: str, answers: dict, threshold: int = 90) -> Match:
-    """Partition every word once. No substring scoring or dropped extra words."""
+def match(text: str, aliases: list[str], threshold: int = 90) -> Match:
+    """Only the requested field is scored. Never accept extra words or substrings."""
     if not text or len(text) > 300:
         return Match.WRONG
     value = normalize(text)
     if not value:
         return Match.WRONG
-    words = value.split()
-    groups = list(answers.values())
-    if len(words) > 45:
-        return Match.WRONG
-
-    def fit(order, idx, limit):
-        if not order:
-            return idx == len(words)
-        for n in {len(normalize(x).split()) for x in order[0]}:
-            if (
-                idx + n <= len(words)
-                and one(" ".join(words[idx : idx + n]), order[0], limit)
-                and fit(order[1:], idx + n, limit)
-            ):
-                return True
-        return False
-
-    for limit in (100, threshold):
-        if any(fit(order, 0, limit) for order in permutations(groups)):
-            return Match.CORRECT
-    if len(groups) > 1 and any(one(value, aliases, threshold) for aliases in groups):
-        return Match.PARTIAL
+    if one(value, aliases, threshold):
+        return Match.CORRECT
     if len(value) >= 4 and any(
         normalize(a).startswith(value + " ") or normalize(a).endswith(" " + value)
-        for aliases in groups
         for a in aliases
     ):
         return Match.PARTIAL

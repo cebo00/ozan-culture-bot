@@ -6,7 +6,7 @@ from threading import RLock
 from pymongo.errors import PyMongoError
 from telebot.apihelper import ApiException, ApiTelegramException
 
-from games.cultural_game.models import label, primary
+from games.cultural_game.models import primary
 from games.cultural_game.visuals import daily_card, media_path, winner_card
 
 log = logging.getLogger(__name__)
@@ -67,14 +67,16 @@ class Telegram:
 
     def reveal(self, chat, q, awards):
         main = awards.get("main")
-        heading = "📜 Düzgün cavab" if main else "⏳ Vaxt bitdi! Düzgün cavab"
-        parts = [f"<b>{heading}</b>", escape(primary(q))]
-        for k, v in q["bonus"].items():
-            who = awards.get(k)
-            parts.append(
-                f"{escape(label(q, k))} · {escape(v[0])}"
-                + (f" — {escape(who['name'])} (+{who['points']})" if who else "")
+        if main:
+            points = sum(
+                event["points"]
+                for event in awards.values()
+                if event["user"] == main["user"]
             )
+            heading = f"🏆 {escape(main['name'])} · +{points} xal"
+        else:
+            heading = "⏳ Vaxt bitdi!"
+        parts = [heading, f"<b>{escape(primary(q))}</b>"]
         parts.append("\n" + escape(q["explanation"]))
         media = q.get("media")
         if media:
@@ -87,21 +89,17 @@ class Telegram:
                 )
         if q.get("source_url"):
             parts.append(f'<a href="{escape(q["source_url"])}">Mənbə</a>')
-        self.text(chat, "\n".join(parts))
+        caption = "\n".join(parts)
         try:
-            if media and not media.get("clue", True):
-                self.photo(chat, media, escape(media["title"]))
             if main:
-                points = sum(
-                    v["points"] for v in awards.values() if v["user"] == main["user"]
+                return self.bot.send_photo(
+                    chat, winner_card(q, main["name"], points), caption=caption
                 )
-                self.bot.send_photo(
-                    chat,
-                    winner_card(q, main["name"], points),
-                    caption=f"🏆 {escape(main['name'])} · +{points} xal",
-                )
+            if media and not media.get("clue", True):
+                return self.photo(chat, media, caption)
         except (ApiException, OSError, ValueError, PyMongoError) as e:
             log.warning("Optional visual %s", type(e).__name__)
+        return self.text(chat, caption)
 
     def daily(self, chat, item, caption):
         try:

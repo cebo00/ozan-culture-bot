@@ -432,7 +432,7 @@
     "enabled": true,
     "difficulty": "medium",
     "question_type": "clue",
-    "text": "Müsəlman azərbaycanlı gənclə xristian gürcü qızının sevgisi imperiyanın süqutu dövründə sınağa çəkilir. Kitabın üzərindəki təxəllüsü də yazın.",
+    "text": "Müsəlman azərbaycanlı gənclə xristian gürcü qızının sevgisi imperiyanın süqutu dövründə sınağa çəkilir.",
     "answers": {
       "title": [
         "Əli və Nino",
@@ -1379,7 +1379,7 @@
     "enabled": true,
     "difficulty": "hard",
     "question_type": "image",
-    "text": "Hündür qülləli bazilikanın fasadlarında dini səhnələr daş üzərində canlanır. Layihəni 1883-cü ildə təhvil alan memarı yazın.",
+    "text": "Hündür qülləli bazilikanın fasadlarında dini səhnələr daş üzərində canlanır.",
     "answers": {
       "title": [
         "Saqrada Familiya",
@@ -1836,7 +1836,7 @@
     "enabled": true,
     "difficulty": "medium",
     "question_type": "clue",
-    "text": "1813-cü ildə bağlanan müqaviləni iki sahildə qalan insanların faciəsi kimi təsvir edən, 1950-ci illərin sonunda yazılmış poemanı və müəllifini tapın.",
+    "text": "Bu poemada 1813-cü ildə bağlanan müqavilə iki sahildə qalan insanların faciəsi kimi təsvir olunur.",
     "answers": {
       "title": [
         "Gülüstan",
@@ -3006,7 +3006,7 @@
     "enabled": true,
     "difficulty": "medium",
     "question_type": "clue",
-    "text": "Hərəkətin nəticələrini gətirdiyi həzz və ağrı əsasında qiymətləndirən klassik nəzəriyyəni və həzz hesabını işləyən mütəfəkkiri tapın.",
+    "text": "Hansı mütəfəkkir hərəkətlərin nəticəsini gətirdiyi həzz və ağrı ilə ölçmək üçün hesablama üsulu təklif edib?",
     "answers": {
       "title": [
         "Utilitarizm",
@@ -3121,7 +3121,7 @@
     "enabled": true,
     "difficulty": "medium",
     "question_type": "clue",
-    "text": "İngilis empiristinin doğuşdan hazır ideyalara qarşı irəli sürdüyü, təcrübənin üzərinə yazdığı təmiz səth bənzətməsini tapın.",
+    "text": "Hansı ingilis filosofu insan zehnini təcrübənin üzərinə yazdığı ağ kağıza bənzədib?",
     "answers": {
       "title": [
         "Tabula rasa",
@@ -3158,7 +3158,7 @@
     "enabled": true,
     "difficulty": "medium",
     "question_type": "clue",
-    "text": "İnsan əvvəlcə dünyaya gəlir, sonra seçimləri ilə kim olduğunu müəyyənləşdirir. Fransız filosofunu və bu fikirlə əlaqəli cərəyanı yazın.",
+    "text": "İnsan əvvəlcə dünyaya gəlir, sonra seçimləri ilə kim olduğunu müəyyənləşdirir. Bu fikri hansı fransız filosofu müdafiə edib?",
     "answers": {
       "title": [
         "Varlıq mahiyyətdən əvvəl gəlir",

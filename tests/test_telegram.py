@@ -48,9 +48,9 @@ def test_commands_and_mixed(app):
     h = app.handlers.handle
     h(update("/start"))
     assert "Ozanlar Derneyi" in app.bot.messages[-1][1]
-    h(update("/medeniyyet@another_bot"))
+    h(update("/culture@another_bot"))
     assert len(app.bot.messages) == 1
-    h(update("/medeniyyet@ozanculture_bot"))
+    h(update("/culture@ozanculture_bot"))
     opts = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     assert {b["callback_data"].split(":")[-1] for row in opts for b in row} == set(
         CATEGORIES
@@ -61,9 +61,9 @@ def test_commands_and_mixed(app):
     assert len(app.state()["categories"]) == 9
     h(update(primary(app.state()["questions"][0]), mid=201))
     assert app.state()["awards"]["main"]["name"] == "Şəbnəm"
-    h(update("/medeniyyetdayan", uid=2))
-    assert app.state()["phase"] == "bonus"
-    h(update("/medeniyyetdayan", uid=10))
+    h(update("/culturestop", uid=2))
+    assert app.state()["phase"] == "pause"
+    h(update("/culturestop", uid=10))
     assert app.state()["phase"] == "stopped"
     h(update(cb="go:1:all"))
     assert app.state()["phase"] == "stopped"
@@ -186,3 +186,29 @@ def test_health():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_new_commands_and_old_buttons(app):
+    assert {
+        "culture",
+        "cultureday",
+        "cultureme",
+        "culturetop",
+        "culturestop",
+        "culturehelp",
+        "cultureglobal",
+    } <= set(COMMANDS)
+    assert all("medeniyyet" not in c for c in COMMANDS)
+    h = app.handlers.handle
+    h(update("/culturehelp"))
+    assert "30 saniyə" in app.bot.messages[-1][1]
+    assert "/culture" in app.bot.messages[-1][1]
+    assert "bonus" not in app.bot.messages[-1][1].lower()
+    h(update("/medeniyyet"))
+    assert app.bot.messages[-1][2]
+    h(update(cb="cmd:medeniyyetxal"))
+    assert "Qrupun liderləri" in app.bot.messages[-1][1]
+    h(update("/cultureme"))
+    assert "Statistikam" in app.bot.messages[-1][1]
+    h(update("/cultureglobal"))
+    assert "Ümumi liderlər" in app.bot.messages[-1][1]
