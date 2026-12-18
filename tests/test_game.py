@@ -122,7 +122,24 @@ def test_sessions_and_stop(app):
     assert app.state(-2)["phase"] == "stopped"
 
 
-def test_race_and_recovery(app):
+@pytest.mark.parametrize("has_remaining_bonus", [False, True])
+def test_race_and_recovery(app, has_remaining_bonus):
+    # Always exercise both early completion and waiting for the bonus deadline.
+    app.db.cultural_questions.update_many(
+        {
+            "category": "film",
+            "$or": [
+                {"bonus.actor": {"$exists": True}},
+                {"bonus.character": {"$exists": True}},
+            ],
+        }
+        if not has_remaining_bonus
+        else {
+            "category": "film",
+            "bonus.actor": {"$exists": False},
+        },
+        {"$set": {"enabled": False}},
+    )
     q = first(app, "film")
     with ThreadPoolExecutor(6) as pool:
         list(
@@ -140,7 +157,11 @@ def test_race_and_recovery(app):
         new.answer(-1, Player(22, "Samir"), q["bonus"]["creator"][0])
     assert app.db.cultural_scores.count_documents({"award": "creator"}) == 1
     new.answer(-1, Player(23, "A"), q["bonus"]["year"][0])
-    app.clock.advance(15)
+    if has_remaining_bonus:
+        assert app.state()["phase"] == "bonus"
+        app.clock.advance(15)
+    else:
+        assert app.state()["phase"] == "pause"
     new.recover()
     new.recover()
     assert sum(x["score"] for x in scoring.totals(app.db)) == 13
