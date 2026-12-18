@@ -5,10 +5,16 @@ from time import time
 from uuid import uuid4
 
 import telebot
-from pymongo.errors import PyMongoError
+from pymongo.errors import (
+    ConfigurationError,
+    InvalidName,
+    OperationFailure,
+    PyMongoError,
+    ServerSelectionTimeoutError,
+)
 from telebot.apihelper import ApiException, ApiTelegramException
 
-from config import USERNAME, Settings
+from config import USERNAME, Settings, StartupError
 from culture.daily import Culture
 from culture.profile import sync_profile
 from culture.transport import Telegram
@@ -31,14 +37,41 @@ def poll(bot, db, cfg, stop):
         workers = None
         try:
             if not ready:
-                prepare(db)
+                try:
+                    prepare(db)
+                except OperationFailure as exc:
+                    if exc.code in (13, 18, 8000):
+                        raise StartupError(
+                            "MongoDB girişi rədd etdi. MONGO_URI və MONGO_DB üçün readWrite icazəsini yoxlayın."
+                        ) from None
+                    raise
+                except ServerSelectionTimeoutError:
+                    log.error(
+                        "MongoDB əlçatan deyil. Atlas Network Access və Render çıxış IP-lərini yoxlayın."
+                    )
+                    raise
             if not acquire(db, owner, time()):
                 stop.wait(4)
                 continue
             if not ready:
-                if bot.get_me().username.lower() != USERNAME:
-                    raise ValueError("BOT_TOKEN gözlənilən bota aid deyil.")
-                seed(db)
+                try:
+                    identity = bot.get_me()
+                except ApiTelegramException as exc:
+                    if exc.error_code in (401, 404):
+                        raise StartupError(
+                            "Telegram BOT_TOKEN açarını qəbul etmədi. @BotFather-dən yeni açar alın."
+                        ) from None
+                    raise
+                if (identity.username or "").lower() != USERNAME:
+                    raise StartupError(
+                        f"BOT_TOKEN başqa bota aiddir. @{USERNAME} üçün açarı daxil edin."
+                    )
+                try:
+                    seed(db)
+                except (ValueError, KeyError, TypeError):
+                    raise StartupError(
+                        "Məzmun xətası. python -m scripts.manage_content validate əmrini işlədin."
+                    ) from None
                 ready = True
                 if not acquire(db, owner, time()):
                     continue
@@ -78,7 +111,9 @@ def poll(bot, db, cfg, stop):
                             e.result_json.get("parameters", {}).get("retry_after", 10)
                         )
                     elif e.error_code == 401:
-                        raise ValueError("Bot açarı etibarsızdır.") from None
+                        raise StartupError(
+                            "Telegram BOT_TOKEN açarını rədd etdi."
+                        ) from None
                     else:
                         stop.wait(4)
                     continue
@@ -103,8 +138,6 @@ def poll(bot, db, cfg, stop):
                     )
                 else:
                     stop.wait(3)
-        except ValueError:
-            raise
         except (ApiException, OSError, RuntimeError, PyMongoError) as e:
             log.error(
                 "Initialization or database failure (%s). Retrying.", type(e).__name__
@@ -132,14 +165,24 @@ def main():
     stop = Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stop.set())
+    bot = telebot.TeleBot(cfg.token, parse_mode="HTML", threaded=False)
     server = serve(cfg.port)
-    db = connect(cfg)
     try:
-        poll(
-            telebot.TeleBot(cfg.token, parse_mode="HTML", threaded=False), db, cfg, stop
-        )
+        try:
+            db = connect(cfg)
+        except InvalidName:
+            raise StartupError(
+                "MONGO_DB üçün düzgün baza adı yazın. Məsələn, ozan_culture."
+            ) from None
+        except (ValueError, ConfigurationError):
+            raise StartupError(
+                "MONGO_URI oxunmadı. Atlas ünvanını, DNS və parolun URL kodlamasını yoxlayın."
+            ) from None
+        try:
+            poll(bot, db, cfg, stop)
+        finally:
+            db.client.close()
     finally:
-        db.client.close()
         server.shutdown()
         server.server_close()
 
@@ -147,9 +190,17 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except StartupError as exc:
+        log.critical("Başlanğıc xətası. %s", exc)
+        raise SystemExit(1) from None
     except Exception as exc:  # noqa: BLE001 - avoid exposing credentials in third-party tracebacks
+        import traceback
+
+        frame = traceback.extract_tb(exc.__traceback__)[-1]
         log.critical(
-            "Başlanğıc xətası (%s). BOT_TOKEN, MONGO_URI və ayarları yoxlayın.",
+            "Başlanğıc xətası (%s), %s, sətir %s.",
             type(exc).__name__,
+            frame.name,
+            frame.lineno,
         )
         raise SystemExit(1) from None

@@ -194,9 +194,9 @@ def test_media_reuse_and_fallback(app, data):
 
 
 def test_settings(monkeypatch):
-    monkeypatch.setenv("BOT_TOKEN", "  example\n")
+    monkeypatch.setenv("BOT_TOKEN", "  1:example\n")
     monkeypatch.setenv("MONGO_URI", " mongodb://localhost/test\n")
-    assert Settings.read().token == "example"
+    assert Settings.read().token == "1:example"
     assert Settings.read().uri == "mongodb://localhost/test"
     monkeypatch.setenv("HINT_SECONDS", "45,35,50")
     with pytest.raises(ValueError):
