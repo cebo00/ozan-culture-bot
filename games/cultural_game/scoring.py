@@ -22,7 +22,7 @@ def sync(db, g):
     }
     prefix = f"{g['sid']}:{g['index']}:"
     rows = [
-        base | event | {"_id": prefix + key, "award": key}
+        base | event | {"_id": prefix + key, "award": key.split(":")[0]}
         for key, event in g["awards"].items()
     ]
     rows.extend(
@@ -36,10 +36,27 @@ def sync(db, g):
         }
         for uid, player in g["players"].items()
     )
+    if g["index"] == 0:
+        # Include registered players even if they never submit a guess. Category
+        # statistics still measure actual participation in that category.
+        rows.extend(
+            base
+            | {
+                "_id": prefix + "member:" + uid,
+                "name": name,
+                "at": g["started"],
+                "user": int(uid),
+                "category": None,
+                "points": 0,
+                "award": "member",
+            }
+            for uid, name in g.get("members", {}).items()
+            if uid not in g["players"]
+        )
     insert_missing(db.cultural_scores, rows)
 
 
-def totals(db, **filters):
+def totals(db, *, limit=10, **filters):
     pipeline = [
         {"$match": filters},
         {"$sort": {"at": 1}},
@@ -53,8 +70,9 @@ def totals(db, **filters):
         },
         {"$match": {"score": {"$gt": 0}}},
         {"$sort": {"score": -1, "wins": -1, "_id": 1}},
-        {"$limit": 10},
     ]
+    if limit:
+        pipeline.append({"$limit": limit})
     return list(db.cultural_scores.aggregate(pipeline))
 
 
@@ -97,6 +115,8 @@ def stats(db, uid):
         f"👤 <b>Statistikam</b>\nOyun sayı · {played}\nDüzgün cavablar · {sum(r['correct'] for r in rows)}\nXal · {sum(r['score'] for r in rows)}"
     ]
     for r in rows:
+        if r["_id"] is None:
+            continue
         text.append(
             f"{CATEGORIES.get(r['_id'], 'Digər')} · {len(r['games'])} oyun · {r['correct']} cavab · {r['score']} xal"
         )

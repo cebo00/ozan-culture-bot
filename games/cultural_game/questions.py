@@ -143,13 +143,34 @@ def choose(db, chat, categories, count):
             {"category": {"$in": list(categories)}, "enabled": True}
         )
     )
-    # Rotate across sessions as well as within them.
-    recent = [
-        r["question"]
-        for r in db.cultural_history.find({"chat": chat, "question": {"$exists": True}})
-        .sort("ended", -1)
-        .limit(90)
-    ]
+    # Last appearance per question, including older sessions in other modes.
+    # A fixed history window would forget questions in a larger collection.
+    recent = {
+        row["_id"]: row["last"]
+        for row in db.cultural_history.aggregate(
+            [
+                {
+                    "$match": {
+                        "chat": chat,
+                        "question": {"$in": [q["_id"] for q in pool]},
+                    }
+                },
+                {"$group": {"_id": "$question", "last": {"$max": "$ended"}}},
+            ]
+        )
+    }
     random.shuffle(pool)
-    pool.sort(key=lambda q: -(recent.index(q["_id"]) if q["_id"] in recent else 91))
-    return pool[:count]
+    pool.sort(key=lambda q: recent.get(q["_id"], -1))
+    chosen = pool[:count]
+    # Keep unseen questions first even when only a few are left. Shuffle
+    # repeated questions within the batch so full games get a new order.
+    unseen = [q for q in chosen if q["_id"] not in recent]
+    repeats = [q for q in chosen if q["_id"] in recent]
+    random.shuffle(repeats)
+    if (
+        not unseen
+        and len(repeats) > 1
+        and repeats[0]["_id"] == max(recent, key=recent.get)
+    ):
+        repeats[0], repeats[1] = repeats[1], repeats[0]
+    return unseen + repeats

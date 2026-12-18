@@ -10,11 +10,11 @@ from pymongo.errors import DuplicateKeyError
 
 from . import hints, scoring
 from .answer_validator import match
-from .models import CATEGORIES, PROMPTS, Match, aliases
+from .models import CATEGORIES, LOBBY_SECONDS, PROMPTS, Match, aliases
 from .questions import choose, refresh_clue
 
 log = logging.getLogger(__name__)
-ACTIVE = ("sending", "question", "reveal", "pause")
+ACTIVE = ("lobby", "sending", "question", "reveal", "pause")
 
 
 class Engine:
@@ -31,7 +31,7 @@ class Engine:
     def lock(self, chat):
         return self.locks[chat % len(self.locks)]
 
-    def start(self, chat, host, categories):
+    def start(self, chat, host, categories, name="Oyunçu"):
         with self.lock(chat):
             if self.games.find_one(
                 {"_id": chat, "phase": {"$in": list(ACTIVE)}}, {"_id": 1}
@@ -47,11 +47,12 @@ class Engine:
                 "host": host,
                 "sid": uuid4().hex,
                 "rev": 0,
-                "phase": "sending",
+                "phase": "lobby",
+                "members": {str(host): name},
                 "categories": list(categories),
                 "questions": questions,
                 "index": 0,
-                "due": self.clock(),
+                "due": self.clock() + LOBBY_SECONDS,
                 "duration": self.cfg.duration,
                 "schedule": list(self.cfg.hints) if opts.get("hints", True) else [],
                 "awards": {},
@@ -65,8 +66,50 @@ class Engine:
                 )
             except DuplicateKeyError:
                 return "Qrupda artıq oyun gedir."
-            self.tick(chat)
+            msg = self.io.invite(chat, g)
+            if not msg:
+                self.save(g, phase="stopped")
+                return "Dəvət göndərilmədi. /culture ilə yenidən sınayın."
+            self.save(g, invite_id=msg.message_id, due=self.clock() + LOBBY_SECONDS)
             return ""
+
+    def lobby(self, chat, sid, player, action, admin=False):
+        with self.lock(chat):
+            g = self.games.find_one({"_id": chat, "sid": sid, "phase": "lobby"})
+            if not g or self.clock() >= g["due"]:
+                return "Bu yarışa qeydiyyat bitib."
+            uid = str(player.uid)
+            members = g["members"]
+            if action == "list":
+                return (
+                    f"İştirakçılar ({len(members)}) · "
+                    + ", ".join(members.values())[:145]
+                )
+            if action == "play":
+                if player.uid != g["host"] and not admin:
+                    return "Yalnız təşkilatçı və ya inzibatçı vaxtından əvvəl başlada bilər."
+                self.begin(g)
+                return "Yarış başlayır!"
+            if action == "join":
+                if uid in members:
+                    return "Artıq qoşulmusunuz."
+                members[uid] = player.name
+                notice = f"Qoşuldunuz! İştirakçı sayı · {len(members)}"
+            elif action == "leave":
+                if player.uid == g["host"]:
+                    return "Yarışı dayandırmaq üçün /culturestop yazın."
+                if uid not in members:
+                    return "Bu yarışa qoşulmamısınız."
+                del members[uid]
+                notice = "Yarışdan ayrıldınız."
+            else:
+                return "Yanlış seçim."
+            return notice if self.save(g) else "Qeydiyyat dəyişdi. Yenidən cəhd edin."
+
+    def begin(self, g):
+        if self.save(g, phase="sending", due=self.clock()):
+            self.io.close_invite(g)
+            self.tick(g["_id"])
 
     def save(self, g, **changes):
         prev = g["rev"]
@@ -105,18 +148,39 @@ class Engine:
                 return (
                     "Yalnız oyunu başladan şəxs və ya qrup inzibatçısı dayandıra bilər."
                 )
-            self.archive(g)
+            lobby = g["phase"] == "lobby"
+            if g["phase"] == "question" and self.clock() >= g["deadline"]:
+                self.tick(chat)
+                g = self.games.find_one({"_id": chat})
+            if g["phase"] in ("question", "reveal"):
+                self.archive(g)
             if self.save(g, phase="stopped"):
+                if lobby:
+                    self.io.close_invite(g)
+                    return "Qeydiyyat dayandırıldı."
                 return "Oyun dayandırıldı.\n" + scoring.board(self.db, session=g["sid"])
             return "Oyun dəyişdi. Yenidən cəhd edin."
 
-    def answer(self, chat, player, text, message_id=None, sent=None):
+    def answer(self, chat, player, text, message_id=None, sent=None, *, route=None):
+        """Keep correct submissions private until closing time. No message text is stored."""
         with self.lock(chat):
-            g = self.games.find_one({"_id": chat, "phase": "question"})
+            uid = str(player.uid)
+            query = {
+                "_id": chat,
+                "phase": "question",
+                "$or": [
+                    {"members": {"$exists": False}},
+                    {f"members.{uid}": {"$exists": True}},
+                ],
+                f"pending.{uid}": {"$exists": False},
+            }
+            if route is not None:
+                query.update(sid=route["sid"], index=route["index"])
+            g = self.games.find_one(query)
             if not g:
                 return
             now = self.clock()
-            if message_id is not None and message_id <= g["last_id"]:
+            if route is None and message_id is not None and message_id <= g["last_id"]:
                 return
             if sent and sent < int(g["started"]):
                 return
@@ -125,30 +189,21 @@ class Engine:
                 return
             q = g["questions"][g["index"]]
             result = match(text, aliases(q), self.cfg.threshold)
-            key = str(player.uid)
-            # Store participation once, never ordinary group message bodies.
-            if key not in g["players"]:
-                g["players"][key] = {"name": player.name, "at": now}
-            elif result == Match.WRONG:
-                return
-            if message_id is not None:
-                g["last_id"] = message_id
-            if result != Match.CORRECT:
-                notify = result == Match.PARTIAL and now - g.get("clarified", -100) > 6
-                if notify:
-                    g["clarified"] = now
-                if self.save(g) and notify:
-                    self.io.text(chat, "Bir az daha dəqiq yazın.")
-                return
-            g["awards"]["main"] = {
-                "user": player.uid,
-                "name": player.name,
-                "points": scoring.main_points(g["hint"]),
-                "at": now,
-            }
-            # Claim the round before any Telegram I/O. Recovery can replay the ledger.
-            if self.save(g, phase="reveal", due=now):
-                self.tick(chat)
+            changes = {}
+            if uid not in g["players"]:
+                changes[f"players.{uid}"] = {"name": player.name, "at": now}
+            if result == Match.CORRECT:
+                changes[f"pending.{uid}"] = {
+                    "user": player.uid,
+                    "name": player.name,
+                    "points": scoring.main_points(g["hint"]),
+                    "at": now,
+                }
+            if changes:
+                # Atomic, narrow writes even in a busy group. Replays cannot overwrite
+                # a player's first correct submission or reopen a closed round.
+                query.update(sid=g["sid"], index=g["index"], deadline={"$gt": now})
+                self.games.update_one(query, {"$set": changes, "$inc": {"rev": 1}})
 
     def tick(self, chat):
         with self.lock(chat):
@@ -175,14 +230,25 @@ class Engine:
         chat = g["_id"]
         phase = g["phase"]
         q = g["questions"][g["index"]]
+        if phase == "lobby":
+            self.begin(g)
+            return
         if phase == "pause":
             idx = g["index"] + 1
             if idx >= len(g["questions"]):
-                result = scoring.board(self.db, session=g["sid"])
+                rows = scoring.totals(self.db, limit=None, session=g["sid"])
                 if self.save(g, phase="done"):
-                    self.io.text(chat, result)
+                    self.io.final(chat, rows, len(g["questions"]))
                 return
-            if self.save(g, phase="sending", index=idx, players={}, awards={}, due=now):
+            if self.save(
+                g,
+                phase="sending",
+                index=idx,
+                players={},
+                pending={},
+                awards={},
+                due=now,
+            ):
                 self.tick(chat)
             return
         if phase == "sending":
@@ -195,7 +261,7 @@ class Engine:
             prompt = f"<b>{title}</b>\n\n{escape(q['text'])}\n\n✍️ {ask}"
             if not self.save(g, due=now + 15):
                 return
-            msg = self.io.prompt(chat, q, prompt)
+            msg = self.io.prompt(chat, q, prompt, game=g)
             if not msg:
                 attempts = g.get("retry", 0) + 1
                 self.save(
@@ -221,6 +287,12 @@ class Engine:
                 else:
                     self.save(g, due=min(now + 3, g["deadline"]))
             return
+        if phase == "question":
+            awards = {
+                f"main:{uid}": event for uid, event in g.get("pending", {}).items()
+            }
+            if not self.save(g, phase="reveal", awards=awards, pending={}, due=now):
+                return
         # Archive before advancing. A crash can replay the same immutable award IDs.
         self.archive(g)
         if self.save(g, phase="pause", due=now + 5):
@@ -242,6 +314,8 @@ class Engine:
                     or not isinstance(g["host"], int)
                 ):
                     raise ValueError
+                if g["phase"] == "lobby" and str(g["host"]) not in g["members"]:
+                    raise ValueError
                 if g["phase"] in ("question", "bonus") and not (
                     isinstance(g["started"], (float, int))
                     and isinstance(g["deadline"], (float, int))
@@ -257,7 +331,7 @@ class Engine:
                     g, phase="reveal", due=self.clock()
                 ):
                     continue
-                if g["phase"] in ("question", "reveal", "pause"):
+                if g["phase"] in ("reveal", "pause"):
                     scoring.sync(self.db, g)
                 if g["phase"] == "sending":
                     self.save(g, due=self.clock())

@@ -1,9 +1,12 @@
 """Telegram boundary. Only validated group commands can mutate a session."""
 
 import logging
+import re
+from html import escape
 from time import time
 
 from telebot.apihelper import ApiException
+from telebot.types import ForceReply
 from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
@@ -22,8 +25,8 @@ COMMAND_ALIASES = {
     "medeniyyetxal": "culturetop",
     "medeniyyetqlobal": "cultureglobal",
     "medeniyyetmen": "cultureme",
-    "gunun_medeniyyeti": "cultureday",
-    "gunun_medaniyyeti": "cultureday",
+    "gunun_medeniyyeti": "fakt",
+    "gunun_medaniyyeti": "fakt",
     "medeniyyet": "culture",
     "culturedayan": "culturestop",
     "culturexal": "culturetop",
@@ -31,6 +34,11 @@ COMMAND_ALIASES = {
     "culturemen": "cultureme",
     "cultureyardim": "culturehelp",
 }
+
+
+def player_for(user):
+    name = " ".join(filter(None, [user.first_name, user.last_name]))
+    return Player(user.id, " ".join(name.split())[:80] or "Oyunçu")
 
 
 def buttons(rows):
@@ -43,9 +51,9 @@ def buttons(rows):
 def home():
     return buttons(
         [
-            [("🎭 Mədəniyyət Ovçusu", "cmd:culture")],
+            [("🏆 Yarış aç", "cmd:culture")],
             [
-                ("📚 Günün mədəniyyəti", "cmd:cultureday"),
+                ("📜 Günün faktı", "cmd:fakt"),
                 ("🎨 Sənət dünyası", "cmd:world"),
             ],
             [
@@ -63,8 +71,7 @@ def options(db, chat):
         [
             [
                 (
-                    "Gündəlik paylaşım · "
-                    + ("açıq" if settings.get("daily") else "bağlı"),
+                    "Gündəlik fakt · " + ("açıq" if settings.get("daily") else "bağlı"),
                     "set:daily",
                 )
             ],
@@ -138,7 +145,10 @@ class Handlers:
             try:
                 if not cb.data or cb.data.startswith("cmd:"):
                     if cb.data:
-                        self.command(chat, uid, group, cb.data[4:])
+                        cmd = cb.data[4:]
+                        self.command(
+                            chat, uid, group, "fakt" if cmd == "cultureday" else cmd
+                        )
                 elif group:
                     alert = self.callback(cb, chat, uid)
             finally:
@@ -153,13 +163,59 @@ class Handlers:
         if text.startswith("/"):
             cmd, _, address = text.split()[0][1:].lower().partition("@")
             if not address or address == USERNAME:
+                payload = text.split(maxsplit=1)
+                if m.chat.type == "private" and cmd == "start" and len(payload) == 2:
+                    return self.private_prompt(chat, uid, payload[1])
                 self.command(chat, uid, group, cmd)
-        elif group and text and not getattr(m, "forward_origin", None):
-            name = (
-                " ".join(filter(None, [user.first_name, user.last_name])).strip()[:80]
-                or "Oyunçu"
+        elif text and not getattr(m, "forward_origin", None):
+            if group:
+                self.game.answer(chat, player_for(user), text, m.message_id, m.date)
+            elif m.chat.type == "private" and m.reply_to_message:
+                route = self.db.bot_runtime.find_one(
+                    {"_id": f"reply:{uid}:{m.reply_to_message.message_id}"}
+                )
+                if route and self.game.clock() < route["until"]:
+                    self.game.answer(
+                        route["chat"], player_for(user), text, sent=m.date, route=route
+                    )
+                elif route:
+                    self.io.text(chat, "Bu turun vaxtı bitib.")
+
+    def private_prompt(self, chat, uid, payload):
+        # Each reply targets its own session and round even across several groups.
+        key = re.fullmatch(r"q_([a-f0-9]{32})_(\d{1,2})", payload)
+        if not key:
+            return self.command(chat, uid, False, "start")
+        ref = {"sid": key[1], "index": int(key[2])}
+        g = self.game.games.find_one(
+            {
+                **ref,
+                "phase": "question",
+                f"members.{uid}": {"$exists": True},
+                "deadline": {"$gt": self.game.clock()},
+            }
+        )
+        if not g:
+            return self.io.text(chat, "Bu tur bitib və ya yarışa qoşulmamısınız.")
+        q = g["questions"][g["index"]]
+        prompt = self.io.text(
+            chat,
+            f"🔒 <b>{g['index'] + 1}-ci tur</b>\n{escape(q['text'])}\n\nHər cəhddə bu mesaja cavab yazın. Nəticə tur bitəndə qrupda açıqlanacaq.",
+            ForceReply(),
+        )
+        if prompt:
+            self.db.bot_runtime.update_one(
+                {"_id": f"reply:{uid}:{prompt.message_id}"},
+                {
+                    "$set": {
+                        **ref,
+                        "chat": g["_id"],
+                        "created": self.game.clock(),
+                        "until": g["deadline"],
+                    }
+                },
+                upsert=True,
             )
-            self.game.answer(chat, Player(uid, name), text, m.message_id, m.date)
 
     def command(self, chat, uid, group, cmd):
         cmd = COMMAND_ALIASES.get(cmd, cmd)
@@ -180,15 +236,13 @@ class Handlers:
                     [
                         [
                             ("📜 Sitat", "cmd:sitat"),
-                            ("🎨 Fakt", "cmd:fakt"),
+                            ("🧩 Tapmaca", "cmd:tapmaca"),
                             ("📚 Tövsiyə", "cmd:tovsiye"),
                         ]
                     ]
                 ),
             )
-        if cmd == "cultureday":
-            return self.culture.send(chat)
-        if cmd in ("sitat", "fakt", "tovsiye"):
+        if cmd in ("sitat", "fakt", "tovsiye", "tapmaca"):
             return self.culture.send(chat, cmd)
         if cmd == "cultureglobal":
             return send(scoring.board(self.db))
@@ -208,7 +262,7 @@ class Handlers:
             if not self.admin(chat, uid):
                 return send("Bu əmrdən yalnız qrup inzibatçıları istifadə edə bilər.")
             return send(
-                "⚙️ Qrup ayarları · gündəlik paylaşım saat 09.00-da (Bakı vaxtı)\nTur və ipucu ayarları növbəti oyuna tətbiq edilir.",
+                "⚙️ Qrup ayarları · gündəlik fakt saat 09.00-da (Bakı vaxtı)\nTur və ipucu ayarları növbəti oyuna tətbiq edilir.",
                 options(self.db, chat),
             )
         if self.db.cultural_games.find_one(
@@ -218,7 +272,7 @@ class Handlers:
         if not self.db.cultural_questions.find_one({"enabled": True}):
             return send("Hazırda oynamaq üçün sual yoxdur.")
         return send(
-            "🎭 <b>Mədəniyyət Ovçusu</b>\n\nHansı mövzuda oynamaq istəyirsiniz?",
+            "<b>Ozanlar Culture</b>\n\nHansı mövzuda oynamaq istəyirsiniz?",
             menu(self.db, uid),
         )
 
@@ -229,6 +283,15 @@ class Handlers:
         def edit(keyboard):
             self.bot.edit_message_reply_markup(chat, mid, reply_markup=keyboard)
 
+        if len(parts) == 3 and parts[0] == "lobby":
+            _, sid, action = parts
+            return self.game.lobby(
+                chat,
+                sid,
+                player_for(cb.from_user),
+                action,
+                admin=action == "play" and self.admin(chat, uid),
+            )
         if len(parts) == 2 and parts[0] == "set":
             if not self.admin(chat, uid):
                 return "Yalnız qrup inzibatçısı ayarları dəyişə bilər."
@@ -280,7 +343,7 @@ class Handlers:
             chosen = {key}
         else:
             return "Yanlış seçim."
-        msg = self.game.start(chat, uid, sorted(chosen))
+        msg = self.game.start(chat, uid, sorted(chosen), player_for(cb.from_user).name)
         if not msg:
             self.db.bot_runtime.update_one(
                 {"_id": menu_id},

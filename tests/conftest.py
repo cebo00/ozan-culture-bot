@@ -19,6 +19,7 @@ class FakeBot:
     def __init__(self):
         self.messages = []
         self.pictures = []
+        self.photo_keys = []
         self.answers = []
         self.keys = []
         self.fail = False
@@ -33,6 +34,7 @@ class FakeBot:
         if self.fail:
             raise OSError("offline")
         self.seq += 1
+        self.photo_keys.append(kw.get("reply_markup"))
         self.pictures.append(
             (chat, photo if isinstance(photo, str) else photo.read(), kw.get("caption"))
         )

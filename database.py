@@ -23,6 +23,8 @@ def prepare(db):
     db.cultural_scores.create_index([("chat", 1), ("user", 1), ("session", 1)])
     db.cultural_scores.create_index([("user", 1), ("category", 1)])
     db.cultural_history.create_index([("chat", 1), ("ended", -1)])
+    db.cultural_games.create_index("sid")
+    db.cultural_scores.create_index("session")
     db.group_settings.create_index("daily")
 
 

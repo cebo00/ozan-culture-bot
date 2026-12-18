@@ -59,8 +59,13 @@ def test_commands_and_mixed(app):
     assert not app.state()
     h(update(cb="go:1:all"))
     assert len(app.state()["categories"]) == 9
+    assert app.state()["phase"] == "lobby"
+    app.clock.advance(30)
+    app.game.tick(-1)
     h(update(primary(app.state()["questions"][0]), mid=201))
-    assert app.state()["awards"]["main"]["name"] == "Şəbnəm"
+    app.clock.advance(30)
+    app.game.tick(-1)
+    assert app.state()["awards"]["main:1"]["name"] == "Şəbnəm"
     h(update("/culturestop", uid=2))
     assert app.state()["phase"] == "pause"
     h(update("/culturestop", uid=10))
@@ -115,7 +120,7 @@ def test_daily_scheduler(app):
         app.culture.send(-1, automatic=True)
         assert len(app.bot.pictures) == 1
         app.culture.send(-1)
-        assert app.bot.pictures[-1][2] == app.bot.pictures[0][2]
+        assert app.bot.pictures[-1][2] != app.bot.pictures[0][2]
         ids = []
         for i in range(30):
             item = app.culture.choose(-1, None)
@@ -191,13 +196,13 @@ def test_health():
 def test_new_commands_and_old_buttons(app):
     assert {
         "culture",
-        "cultureday",
         "cultureme",
         "culturetop",
         "culturestop",
         "culturehelp",
         "cultureglobal",
     } <= set(COMMANDS)
+    assert "cultureday" not in COMMANDS
     assert all("medeniyyet" not in c for c in COMMANDS)
     h = app.handlers.handle
     h(update("/culturehelp"))
@@ -212,3 +217,81 @@ def test_new_commands_and_old_buttons(app):
     assert "Statistikam" in app.bot.messages[-1][1]
     h(update("/cultureglobal"))
     assert "Ümumi liderlər" in app.bot.messages[-1][1]
+
+
+def test_join_leave_count_and_authority(app):
+    send = app.handlers.handle
+    send(update("/culture", uid=5))
+    send(update(cb="go:5:book", uid=5))
+    g = app.state()
+    assert g["phase"] == "lobby" and g["members"] == {"5": "Şəbnəm"}
+    keyboard = app.bot.photo_keys[-1].to_dict()["inline_keyboard"]
+    join, leave, roster, start = [b["callback_data"] for row in keyboard for b in row]
+    assert all(len(s.encode()) <= 64 for s in (join, leave, roster, start))
+    send(update(cb=join, uid=7))
+    send(update(cb=join, uid=7))
+    assert "Artıq" in app.bot.answers[-1]
+    send(update(cb=roster, uid=7))
+    assert "(2)" in app.bot.answers[-1]
+    send(update(cb=start, uid=7))
+    assert app.state()["phase"] == "lobby"
+    send(update(cb=leave, uid=7))
+    assert set(app.state()["members"]) == {"5"}
+    send(update(cb=join, uid=7))
+    send(update(cb=start, uid=5))
+    assert app.state()["phase"] == "question"
+    send(update(cb=join, uid=6))
+    assert "6" not in app.state()["members"]
+    send(update("/culturestop", uid=5))
+    send(update(cb="go:7:book", mid=77, uid=7))
+    send(update(cb=join, uid=5))
+    assert set(app.state()["members"]) == {"7"}
+    send(update(cb=f"lobby:{app.state()['sid']}:play", uid=10))
+    assert app.state()["phase"] == "question"
+
+
+def test_private_route_and_stale_reply(app):
+    h = app.handlers.handle
+    for c in (-1, -2):
+        h(update(cb="go:1:book", chat=c))
+        app.clock.advance(30 if c == -2 else 0)
+    for c in (-1, -2):
+        app.game.tick(c)
+    keyboard = app.bot.messages[-2][2].to_dict()["inline_keyboard"]
+    url = keyboard[0][0]["url"]
+    payload = url.split("?start=")[-1]
+    assert payload == f"q_{app.state()['sid']}_0"
+    h(update("/start " + payload, uid=3, chat=3))
+    assert "qoşulmamısınız" in app.bot.messages[-1][1]
+    h(update("/start " + payload, chat=1))
+    prompt_id = app.bot.seq
+    assert app.bot.messages[-1][2].to_dict()["force_reply"]
+    msg = update(primary(app.state()["questions"][0]), chat=1)
+    msg.message.reply_to_message = update(chat=1, mid=prompt_id).message
+    h(msg)
+    assert list(app.state()["pending"]) == ["1"]
+    assert not app.state(-2).get("pending")
+    assert app.db.cultural_scores.count_documents({}) == 0
+    app.clock.advance(30)
+    app.game.tick(-1)
+    app.clock.advance(5)
+    app.game.tick(-1)
+    msg.message.text = primary(app.state()["questions"][1])
+    h(msg)
+    assert app.state()["pending"] == {}
+    assert "vaxtı bitib" in app.bot.messages[-1][1]
+
+
+def test_only_fact_command_and_button(app):
+    h = app.handlers.handle
+    h(update("/cultureday"))
+    assert not app.bot.pictures and not app.bot.messages
+    h(update("/start"))
+    buttons = app.bot.messages[-1][2].to_json()
+    assert "cmd:fakt" in buttons and "cultureday" not in buttons
+    h(update(cb="cmd:cultureday"))
+    assert "Günün faktı" in app.bot.pictures[-1][2]
+    for _ in range(2):
+        h(update("/fakt"))
+        assert "Günün faktı" in app.bot.pictures[-1][2]
+    assert app.bot.pictures[0][2] != app.bot.pictures[1][2]

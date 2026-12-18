@@ -1,12 +1,13 @@
 # Ozanlar Derneyi
 
-[**@ozanculture_bot**](https://t.me/ozanculture_bot) · Mədəniyyət Ovçusu
+[**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Culture
 
-Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 90 soru, 30 günlük içerik ve [kaynakları belirtilen 20 görsel](assets/SOURCES.md) depoyla birlikte gelir.
+Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 270 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 60 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
 <p>
   <img src="assets/avatar.jpg" width="150" alt="Ozanlar Derneyi">
-  <img src="assets/templates/winner.jpg" width="200" alt="Örnek kazanan kartı">
+  <img src="assets/templates/winner.jpg" width="200" alt="Örnek tur kartı">
+  <img src="assets/templates/final.jpg" width="200" alt="Ortak kazananlar">
   <img src="assets/templates/daily.jpg" width="200" alt="Örnek günlük kart">
 </p>
 
@@ -25,24 +26,27 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 | Komut | Açıklama |
 | --- | --- |
 | /start, /help | Ana menyu və əmrlər |
-| /cultureday | Günün mədəniyyəti |
-| /sitat, /fakt, /tovsiye | Sitat, fakt və tövsiyə |
+| /fakt | Günün faktı və növbəti faktlar |
+| /sitat, /tovsiye | Sitat və tövsiyə |
 | /culture, /culturehelp | Oyun menyusu və qaydalar |
 | /culturestop | Oyunu başladan şəxs və ya inzibatçı üçün dayandırma |
 | /culturetop, /cultureglobal | Qrup və ümumi liderlər |
 | /cultureme | Şəxsi statistika |
 | /ayarlar | İnzibatçılar üçün gündəlik paylaşım, ipucları və tur sayı |
 
-Eski `/medeniyyet` komutları, günlük paylaşım komutları ve önceki mesajlardaki düğmeler de çalışmaya devam eder.
+Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı 09.00 paylaşımı aynı 30 bilgilik sırayı kullanır. `/fakt` her çağrıda sıradaki kartı getirir. Bulmacalar ana menüde “Sənət dünyası” bölümündedir.
 
 ### Oyun
 
 Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun olur. Farklı grupların oyunları ve ayarları ayrıdır. Varsayılan 10 turdur. Yönetici 5, 10, 15, 20 veya 30 tur seçebilir. Yeterli içerik yoksa oturum tekrarsız soru sayısında biter.
 
+- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen otomatik katılır. Diğer üyeler 30 saniye içinde **Qoşul** ile kaydolur. **Ayrıl** kaydı iptal eder. Katılımcı sayısı ve isimleri **İştirakçılar** ile görülebilir. Süre bittiğinde ilk soru gelir. Düzenleyen veya grup yöneticisi **İndi başla** ile beklemeyi kısaltabilir.
 - Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
-- İlk doğru cevap turu bitirir. İpucu gelmeden 10 puan kazanılır. 10, 18 ve 25. saniyedeki ipuçları puanı sırasıyla 7, 5 ve 3'e düşürür. Ek soru sorulmaz.
-- Cevap gelmezse 30. saniyede çözüm açıklanır. Sonuçtan 5 saniye sonra sıradaki tur başlar.
-- Kişisel oyuna katılım, açık turda en az bir normal cevap mesajı gönderen benzersiz kullanıcı ve oturum sayısına göre hesaplanır. Oyun sırasında yazılan sıradan sohbet mesajları da katılım sayılabilir. Metinler veritabanına kaydedilmez. Kullanıcı ve sohbet kimliği, görünen ad, zaman, tur ve puan saklanır. Global tabloda görünen adlar gruplar arasında görünür.
+- Katılımcılar 30 saniye boyunca gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
+- Tur erken kapanmaz. Her oyuncunun ilk doğru cevabı tur sonunda bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür. Zaman dolmadan durdurulan turun bekleyen cevaplarına puan verilmez.
+- Tur kartında en fazla altı isim görünür. Her doğru cevap puanlanır. Beş saniye sonra yeni soru veya final tablosu gelir. Finalde ilk 10 ve en yüksek puanı paylaşan herkes gösterilir. Sıfır puanla kazanan ilan edilmez.
+- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Bir kategoride 30, karma havuzda 270 farklı soru bulunur. Yeni sürüm kurulurken açık olan eski oturumlar için katılım zorunluluğu bir sonraki oyundan itibaren geçerlidir.
+- Yanıt metinleri kaydedilmez. Üye kimliği, görünen ad, zaman, grup, tur ve puan bilgileri saklanır. Kişisel istatistikte ilk tur oynandığında kayıtlı katılımcılar sayılır. Kategori istatistikleri katılımcının o konuda bir mesaj göndermesine bağlıdır. Özel cevapların geçici yönlendirme kayıtları bir saat sonra temizlenir. Global tabloda görünen adlar gruplar arasında görünür.
 
 ## Yerel çalıştırma
 
@@ -91,7 +95,7 @@ python -m scripts.manage_content import ./data
 
 `bot.py` giriş noktasıdır. `culture/` profil, içerik rotasyonu ve Telegram gönderimini yönetir. `games/cultural_game/` oyun, cevap doğrulama, puanlama ve Pillow kartlarını içerir. `database.py` bağlantı, indeksler ve tek çalışan kilidini, `scheduler.py` sıralı grup işleri ile zamanlayıcıyı yönetir.
 
-MongoDB koleksiyonları `cultural_questions`, `cultural_content`, `cultural_games`, `cultural_scores`, `cultural_history`, `group_settings`, `content_history`, `media_cache` ve `bot_runtime` olarak ayrılır. Puanlar oturum, tur ve ödül başına benzersizdir. Durum kaydı ile puan kaydı arasında kesinti olursa başlangıçta aynı ödül kimlikleri tekrar işlenir. Telegram ağ hatalarında bir gönderinin gerçekten teslim edildiği her zaman belirlenemez. Günlük otomatik gönderim için tekrar yerine olası eksik teslim tercih edilir.
+MongoDB koleksiyonları `cultural_questions`, `cultural_content`, `cultural_games`, `cultural_scores`, `cultural_history`, `group_settings`, `content_history`, `media_cache` ve `bot_runtime` olarak ayrılır. Yeni oyunlarda `members` kayıtlı oyuncuları, `pending` tur kapanana kadar ilk doğru cevapların puanlarını tutar. Ödüller oturum, tur ve oyuncu başına benzersizdir. Mevcut puan kayıtları korunur. Durum kaydı ile puan kaydı arasında kesinti olursa başlangıçta aynı ödül kimlikleri tekrar işlenir. Telegram ağ hatalarında bir gönderinin gerçekten teslim edildiği her zaman belirlenemez. Günlük otomatik gönderim için tekrar yerine olası eksik teslim tercih edilir.
 
 Telegram 409 hatasında başka bir bot sürecini veya aynı anahtarla çalışan webhook'u kontrol edin. Tek örnek kullanın. Render geçişlerindeki MongoDB kilidi aynı veritabanını paylaşan örnekleri koordine eder. Beklenmedik kapanmadan sonra kilit en fazla 45 saniyede düşer.
 
@@ -101,4 +105,4 @@ Varsayılan testler Telegram taklidi ve mongomock ile çalışır. Gerçek Mongo
 TEST_MONGO_URI=mongodb://127.0.0.1:27017/ python -m pytest -q
 ```
 
-Yayın sonrası iki test grubunda oyun başlatın. Bir grupta tur ortasında servisi yeniden başlatıp kalan süreyi, diğerinde tek doğru cevapla turun kapandığını kontrol edin. Fotoğrafların tekrarında `media_cache` kaydını, yönetici olmayan kullanıcının ayarlara erişemediğini ve günlük gönderimin yalnızca açılan gruba gittiğini doğrulayın.
+Yayın sonrası iki test grubunda oyun başlatın. Bir grupta tur ortasında servisi yeniden başlatıp kalan süreyi, diğerinde iki oyuncunun aynı turda puan aldığını ve eşitlik durumunda birinciliği paylaştığını kontrol edin. Fotoğrafların tekrarında `media_cache` kaydını, yönetici olmayan kullanıcının ayarlara erişemediğini ve günlük gönderimin yalnızca açılan gruba gittiğini doğrulayın.

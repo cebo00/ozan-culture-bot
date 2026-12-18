@@ -3,17 +3,18 @@ from hashlib import sha256
 from telebot import types
 
 from config import BRAND, ROOT
+from games.cultural_game.models import LOBBY_SECONDS
 
 ABOUT = "Ozanlar Derneyi — Ədəbiyyat, incəsənət və mədəniyyət dünyasına açılan qapı."
 DESCRIPTION = """📜 Ozanlar Derneyi
 
 Ədəbiyyat, kino, rəssamlıq, musiqi və fəlsəfə dünyasını bizimlə kəşf et.
 
-🎭 Mədəniyyət Ovçusu oyununda iştirak et.
+🎭 Ozanlar Culture yarışına qoşul.
 📚 Hər gün yeni məlumatlar öyrən.
 🎨 Dünya sənətinin incilərini tanı.
 🏆 Dostlarınla yarış və lider ol."""
-START = """📜 <b>Ozanlar Derneyi</b>
+START = """<b>Ozanlar Culture</b> · Ozanlar Derneyi
 
 Xoş gəlmisən, sənətsevər!
 
@@ -23,11 +24,10 @@ Səyahətinə başlamaq üçün bir mövzu seç."""
 COMMANDS = {
     "start": "Botu başlat",
     "help": "İstifadə qaydaları",
-    "cultureday": "Günün mədəniyyət paylaşımı",
     "sitat": "Təsadüfi sitat",
-    "fakt": "Maraqlı mədəniyyət faktı",
+    "fakt": "Günün faktı və yeni faktlar",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
-    "culture": "Mədəniyyət Ovçusunu başlat",
+    "culture": "Qrupda yarış aç",
     "culturestop": "Oyunu dayandır",
     "culturetop": "Qrupun liderlər cədvəli",
     "cultureglobal": "Ümumi liderlər cədvəli",
@@ -43,24 +43,28 @@ HELP = (
 
 
 def rules(cfg):
-    return f"""🎭 <b>Mədəniyyət Ovçusu</b>
+    return f"""🏆 <b>Ozanlar Culture</b>
 
-Qrupda /culture yaz və mövzu seç. Hər tur {cfg.duration} saniyədir.
+İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. Təşkilatçı avtomatik qoşulur. Digər oyunçuların «Qoşul» düyməsinə basmaq üçün {LOBBY_SECONDS} saniyəsi var.
 
-Bir cavab kifayətdir. Film, kitab, rəsm, şeir, pyes, musiqi və tikili üçün yalnız adı yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə isə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
+<b>Hər tur {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Vaxt bitənədək yenidən cəhd edə bilərsən.
 
-İlk düzgün cavab turu bitirir. İpucundan əvvəl 10 xal, ipuclarından sonra 7, 5 və ya 3 xal qazanırsan.
+Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 
-Oyunu başladan şəxs və ya inzibatçı /culturestop ilə oyunu dayandıra bilər."""
+Turun sonunda düzgün cavab verən hər kəs bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
+
+Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
 
 
 def sync_profile(bot, db):
     path = ROOT / "assets/avatar.jpg"
     avatar = sha256(path.read_bytes()).hexdigest()
-    meta = sha256(str((ABOUT, DESCRIPTION, COMMANDS, BRAND)).encode()).hexdigest()
+    meta = sha256(
+        str((ABOUT, DESCRIPTION, COMMANDS, BRAND, "Ozanlar Culture")).encode()
+    ).hexdigest()
     previous = db.bot_runtime.find_one({"_id": "profile"}) or {}
     if previous.get("meta") != meta:
-        bot.set_my_name(BRAND)
+        bot.set_my_name("Ozanlar Culture")
         bot.set_my_description(DESCRIPTION)
         bot.set_my_short_description(ABOUT)
         bot.set_my_commands([types.BotCommand(k, v) for k, v in COMMANDS.items()])

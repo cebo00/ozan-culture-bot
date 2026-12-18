@@ -240,5 +240,149 @@
     "answer": "İkar",
     "enabled": true,
     "language": "az"
+  },
+  {
+    "_id": "daily_031",
+    "kind": "fakt",
+    "text": "Şəkinin tarixi mərkəzi Xan sarayı ilə birlikdə 2019-cu ildə UNESCO-nun Dünya İrsi Siyahısına daxil edilib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_032",
+    "kind": "fakt",
+    "text": "İlk Azərbaycan baleti «Qız qalası» 1940-cı ildə Bakıda səhnəyə qoyulub. Musiqisini Əfrasiyab Bədəlbəyli bəstələyib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_033",
+    "kind": "fakt",
+    "text": "Azərbaycan Milli Xalça Muzeyinin Bakı bulvarındakı binası bükülmüş xalçanı xatırladır. Yeni bina 2014-cü ildə açılıb.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_034",
+    "kind": "fakt",
+    "text": "Hacı Zeynalabdin Tağıyevin təşəbbüsü və maliyyə dəstəyi ilə 1901-ci ildə Bakıda müsəlman qızlar üçün məktəb açılıb.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_035",
+    "kind": "fakt",
+    "text": "Azərbaycanda Milli Musiqi Günü Üzeyir Hacıbəylinin doğum günü olan 18 sentyabrda qeyd olunur.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_036",
+    "kind": "fakt",
+    "text": "Azərbaycanın milli peşəkar teatrının tarixi 1873-cü ildə Bakıda «Lənkəran xanının vəziri» komediyasının tamaşası ilə bağlanır.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_037",
+    "kind": "fakt",
+    "text": "Əcəmi Naxçıvaninin yaratdığı Möminə xatun türbəsinin on üzündə fərqli həndəsi kompozisiyalar var.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_038",
+    "kind": "fakt",
+    "text": "Qobustanın qayaüstü təsvirləri arasında qayıq, ov və rəqs səhnələrinə rast gəlinir.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_039",
+    "kind": "fakt",
+    "text": "Azərbaycan aşıq sənəti 2009-cu ildə UNESCO-nun bəşəriyyətin qeyri-maddi mədəni irsi üzrə Reprezentativ Siyahısına daxil edilib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_040",
+    "kind": "fakt",
+    "text": "«Don Kixot»un iki hissəsi on il fasilə ilə, 1605 və 1615-ci illərdə çap olunub.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_041",
+    "kind": "fakt",
+    "text": "Hokusayın məşhur dalğa qravürü «Fudzi dağının otuz altı görünüşü» silsiləsinə daxildir. Dağ dalğanın arxasında kiçik görünür.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_042",
+    "kind": "fakt",
+    "text": "Yan van Eykin «Arnolfini cütlüyünün portreti» əsərində qabarıq güzgü otağa daxil olan iki nəfəri də göstərir.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_043",
+    "kind": "fakt",
+    "text": "Qustav Eyfelin şirkətinin Parisdə ucaltdığı qüllə 1889-cu il Ümumdünya sərgisi üçün tikilmişdi.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_044",
+    "kind": "fakt",
+    "text": "«Ay işığı sonatası» adını Bethoven özü seçməyib. Bu ad bəstəkarın ölümündən sonra yayılıb.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_045",
+    "kind": "fakt",
+    "text": "Antuan de Sent-Ekzüperinin «Balaca şahzadə» kitabındakı akvarelləri müəllif özü çəkib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_046",
+    "kind": "fakt",
+    "text": "«Parazit» 2020-ci ildə ən yaxşı film üzrə Oskar qazanan ilk qeyri-ingilisdilli film oldu.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_047",
+    "kind": "fakt",
+    "text": "Rozetta daşındakı fərman iki dildə və üç yazı sistemi ilə həkk olunub. Həmin mətnlər Misir heroqliflərini anlamağa kömək edib.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
+  },
+  {
+    "_id": "daily_048",
+    "kind": "fakt",
+    "text": "Holbeynin «Səfirlər» tablosunda aşağıdakı uzunsov forma yan tərəfdən baxanda insan kəlləsinə çevrilir. Bu üsula anamorfiz deyilir.",
+    "answer": "",
+    "enabled": true,
+    "language": "az"
   }
 ]

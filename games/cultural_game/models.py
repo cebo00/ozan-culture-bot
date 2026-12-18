@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from enum import Enum
 
+LOBBY_SECONDS = 30
+
 CATEGORIES = {
     "film": "🎬 Film",
     "book": "📚 Kitab",
@@ -16,7 +18,7 @@ PROMPTS = {
     "film": "Filmin adı",
     "book": "Kitabın adı",
     "art": "Rəsmin adı",
-    "poetry": "Şeirin adı",
+    "poetry": "Əsərin adı",
     "theatre": "Pyesin adı",
     "music": "Əsərin adı",
     "architecture": "Tikilinin adı",
