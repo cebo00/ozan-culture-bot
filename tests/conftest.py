@@ -22,6 +22,7 @@ class FakeBot:
         self.photo_keys = []
         self.answers = []
         self.keys = []
+        self.edits = []
         self.fail = False
         self.seq = 100
 
@@ -39,6 +40,12 @@ class FakeBot:
             (chat, photo if isinstance(photo, str) else photo.read(), kw.get("caption"))
         )
         return NS(message_id=self.seq, photo=[NS(file_id="valid-file-id")])
+
+    def edit_message_caption(self, caption, chat_id, message_id, reply_markup=None):
+        self.edits.append(("photo", chat_id, message_id, caption, reply_markup))
+
+    def edit_message_text(self, text, chat_id, message_id, reply_markup=None, **kw):
+        self.edits.append(("text", chat_id, message_id, text, reply_markup))
 
     def answer_callback_query(self, id, text=None):
         self.answers.append(text)

@@ -225,6 +225,8 @@ class Handlers:
 
         if cmd == "start":
             return send(profile.START, home())
+        if cmd == "privacy":
+            return send(profile.PRIVACY)
         if cmd == "help":
             return send(profile.HELP, home())
         if cmd == "culturehelp":
@@ -248,12 +250,45 @@ class Handlers:
             return send(scoring.board(self.db))
         if cmd == "cultureme":
             return send(scoring.stats(self.db, uid))
-        if cmd not in ("culture", "culturestop", "culturetop", "ayarlar"):
+        if cmd not in (
+            "culture",
+            "culturestart",
+            "cultureleave",
+            "culturelist",
+            "culturestop",
+            "culturetop",
+            "ayarlar",
+        ):
             return
         if not group:
             return send(
                 "Bu əmr qrup üçündür. Məni qrupa əlavə edin və orada yenidən yoxlayın."
             )
+        if cmd in ("culturestart", "cultureleave"):
+            action = "play" if cmd == "culturestart" else "leave"
+            notice = self.game.lobby(
+                chat,
+                None,
+                Player(uid, ""),
+                action,
+                admin=action == "play" and self.admin(chat, uid),
+            )
+            return send(notice) if notice else None
+        if cmd == "culturelist":
+            g = self.game.games.find_one(
+                {"_id": chat, "phase": "lobby"}, {"members": 1}
+            )
+            if not g:
+                return send("Açıq qeydiyyat yoxdur.")
+            members = g["members"]
+            text = f"👥 <b>İştirakçılar · {len(members)}</b>"
+            for i, name in enumerate(members.values(), 1):
+                line = f"{i:02}  {escape(name)}"
+                if len(text) + len(line) > 2000:
+                    send(text)
+                    text = ""
+                text += "\n" + line
+            return send(text.strip())
         if cmd == "culturetop":
             return send(scoring.board(self.db, chat=chat))
         if cmd == "culturestop":

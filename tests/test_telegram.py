@@ -226,28 +226,96 @@ def test_join_leave_count_and_authority(app):
     g = app.state()
     assert g["phase"] == "lobby" and g["members"] == {"5": "Şəbnəm"}
     keyboard = app.bot.photo_keys[-1].to_dict()["inline_keyboard"]
-    join, leave, roster, start = [b["callback_data"] for row in keyboard for b in row]
-    assert all(len(s.encode()) <= 64 for s in (join, leave, roster, start))
-    send(update(cb=join, uid=7))
+    join = f"lobby:{g['sid']}:join"
+    assert keyboard == [[{"text": "Qoşul", "callback_data": join}]]
+    assert len(join.encode()) <= 64 and "01  Şəbnəm" in app.bot.pictures[-1][2]
+    new = update(cb=join, uid=7)
+    new.callback_query.from_user.first_name = "Günel <&>"
+    send(new)
+    assert len(app.bot.pictures) == 1 and len(app.bot.edits) == 1
+    kind, chat, mid, caption, buttons = app.bot.edits[-1]
+    assert (kind, chat, mid) == ("photo", -1, g["invite_id"])
+    assert "02  Günel &lt;&amp;&gt;" in caption
+    assert buttons.to_dict()["inline_keyboard"] == keyboard
     send(update(cb=join, uid=7))
     assert "Artıq" in app.bot.answers[-1]
-    send(update(cb=roster, uid=7))
-    assert "(2)" in app.bot.answers[-1]
-    send(update(cb=start, uid=7))
+    assert len(app.bot.edits) == 1
+    send(update("/culturelist", uid=7))
+    assert "İştirakçılar · 2" in app.bot.messages[-1][1]
+    assert "Günel &lt;&amp;&gt;" in app.bot.messages[-1][1]
+    send(update("/culturestart", uid=7))
     assert app.state()["phase"] == "lobby"
-    send(update(cb=leave, uid=7))
+    send(update("/cultureleave", uid=7))
     assert set(app.state()["members"]) == {"5"}
+    app.clock.advance(2)
+    app.game.tick(-1)
+    assert "Günel" not in app.bot.edits[-1][3]
+    assert app.state()["due"] == g["due"]
     send(update(cb=join, uid=7))
-    send(update(cb=start, uid=5))
+    send(update("/culturestart", uid=5))
     assert app.state()["phase"] == "question"
+    assert app.bot.edits[-1][-1] is None
     send(update(cb=join, uid=6))
     assert "6" not in app.state()["members"]
     send(update("/culturestop", uid=5))
     send(update(cb="go:7:book", mid=77, uid=7))
     send(update(cb=join, uid=5))
     assert set(app.state()["members"]) == {"7"}
-    send(update(cb=f"lobby:{app.state()['sid']}:play", uid=10))
+    send(update("/culturestart@ozanculture_bot", uid=10))
     assert app.state()["phase"] == "question"
+
+
+def test_text_invite_and_coalesced_edits(app, monkeypatch):
+    app.bot.fail = True
+    app.game.start(-1, 1, ["book"], "X")
+    g = app.state()
+    assert not g["invite_photo"]
+    keyboard = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
+    assert keyboard == [[{"text": "Qoşul", "callback_data": f"lobby:{g['sid']}:join"}]]
+    for uid in (2, 3, 4, 5):
+        app.handlers.handle(update(cb=keyboard[0][0]["callback_data"], uid=uid))
+    assert len(app.bot.edits) == 1
+    app.clock.advance(2)
+    monkeypatch.setattr("scheduler.time", app.clock)
+    queue = Dispatcher()
+    try:
+        sched = Scheduler(app.game, app.culture, queue, "test")
+        sched.once()
+        assert sched.pending[-1].result()
+    finally:
+        queue.close()
+    assert len(app.bot.edits) == 2
+    kind, chat, mid, body, buttons = app.bot.edits[-1]
+    assert (kind, chat, mid) == ("text", -1, g["invite_id"])
+    assert "İştirakçılar · 5" in body and "05  Şəbnəm" in body
+    assert buttons.to_dict()["inline_keyboard"] == keyboard
+    assert app.state()["due"] == g["due"]
+    assert "invite_refresh" not in app.state()
+
+
+def test_long_roster_and_privacy(app):
+    app.game.start(-1, 1, ["film"])
+    g = app.state()
+    g["members"] = {str(i): "👩" * 40 for i in range(1, 80)}
+    g["members"]["80"] = "Son & <ad>"
+    caption, _ = app.io.invitation(g)
+    assert len(caption.encode("utf-16-le")) // 2 <= 1024
+    assert "/culturelist" in caption and "Son &amp; &lt;ad&gt;" in caption
+    app.handlers.handle(update("/privacy", chat=42))
+    assert "IP ünvanını bota göndərmir" in app.bot.messages[-1][1]
+
+
+def test_transient_lobby_edit_failure_keeps_registration(app, monkeypatch):
+    app.game.start(-1, 1, ["film"])
+    g = app.state()
+    with monkeypatch.context() as m:
+        m.setattr(app.bot, "edit_message_caption", Mock(side_effect=OSError()))
+        app.handlers.handle(update(cb=f"lobby:{g['sid']}:join", uid=2))
+    assert "2" in app.state()["members"] and "Qoşuldunuz" in app.bot.answers[-1]
+    app.clock.advance(3)
+    app.game.tick(-1)
+    assert "02  Şəbnəm" in app.bot.edits[-1][3]
+    assert app.state()["due"] == g["due"]
 
 
 def test_private_route_and_stale_reply(app):

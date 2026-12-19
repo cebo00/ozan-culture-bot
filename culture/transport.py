@@ -28,30 +28,44 @@ class Telegram:
         except (ApiException, OSError, ValueError, PyMongoError) as e:
             log.warning("Text delivery %s", type(e).__name__)
 
-    def invite(self, chat, g):
-        sid = g["sid"]
-        keyboard = Keyboard()
-        keyboard.row(
-            Button("✦ Qoşul", callback_data=f"lobby:{sid}:join"),
-            Button("Ayrıl", callback_data=f"lobby:{sid}:leave"),
-        )
-        keyboard.row(
-            Button("İştirakçılar", callback_data=f"lobby:{sid}:list"),
-            Button("İndi başla", callback_data=f"lobby:{sid}:play"),
-        )
+    @staticmethod
+    def invitation(g, *, closed=False):
         subjects = (
             "Qarışıq"
             if len(g["categories"]) == len(CATEGORIES)
             else " · ".join(CATEGORIES[k] for k in g["categories"])
         )
-        caption = (
-            f"<b>Ozanlar Culture · Qeydiyyat açıqdır</b>\n{subjects}\n"
-            f"{len(g['questions'])} tur · hər tur {g['duration']} saniyə\n"
-            f"Təşkilatçı · {escape(g['members'][str(g['host'])])}\n\n"
-            f"⏳ {LOBBY_SECONDS} saniyəyə başlayırıq. «Qoşul» düyməsinə basın. "
-            "Təşkilatçı artıq siyahıdadır.\n\n"
-            "Cavabı qrupa və ya botun şəxsi mesajına yazın. Vaxt bitəndə düzgün cavab verən hər kəs xal qazanır."
+        status = "Qeydiyyat bağlandı" if closed else f"Qeydiyyat · {LOBBY_SECONDS} san."
+        members = g["members"]
+        head = (
+            f"<b>Ozanlar Culture</b> · {subjects}\n"
+            f"{len(g['questions'])} tur · {status}\n\n"
+            f"👥 <b>İştirakçılar · {len(members)}</b>"
         )
+        # Leave room for the overflow notice within Telegram's 1024-unit caption.
+        # Keep the newest arrivals visible, in their original order.
+        budget = 960 - len(head.encode("utf-16-le")) // 2
+        lines = []
+        for i, name in enumerate(reversed(members.values())):
+            label = name if len(name) <= 32 else name[:31] + "…"
+            line = f"{len(members) - i:02}  {label}"
+            budget -= 1 + len(line.encode("utf-16-le")) // 2
+            if budget < 0:
+                break
+            lines.append(escape(line))
+        if len(lines) < len(members):
+            head += f"\n… daha {len(members) - len(lines)} nəfər"
+            if not closed:
+                head += " · /culturelist"
+        keyboard = (
+            None
+            if closed
+            else Keyboard().row(Button("Qoşul", callback_data=f"lobby:{g['sid']}:join"))
+        )
+        return "\n".join([head, *reversed(lines)]), keyboard
+
+    def invite(self, chat, g):
+        caption, keyboard = self.invitation(g)
         try:
             return self.photo(
                 chat, {"file": "avatar.jpg"}, caption, keyboard, avatar=True
@@ -60,14 +74,38 @@ class Telegram:
             log.warning("Invitation fallback %s", type(e).__name__)
             return self.text(chat, caption, keyboard)
 
-    def close_invite(self, g):
-        if g.get("invite_id"):
-            try:
-                self.bot.edit_message_reply_markup(
-                    g["_id"], g["invite_id"], reply_markup=None
+    def update_invite(self, g, *, closed=False):
+        """Edit the original caption or its text fallback. Return a retry delay."""
+        if not g.get("invite_id"):
+            return 0
+        body, keyboard = self.invitation(g, closed=closed)
+        args = {
+            "chat_id": g["_id"],
+            "message_id": g["invite_id"],
+            "reply_markup": keyboard,
+        }
+        try:
+            if g.get("invite_photo", True):
+                self.bot.edit_message_caption(caption=body, **args)
+            else:
+                self.bot.edit_message_text(
+                    text=body, disable_web_page_preview=True, **args
                 )
-            except (ApiException, OSError, ValueError) as e:
-                log.warning("Closing invitation %s", type(e).__name__)
+        except ApiTelegramException as exc:
+            if exc.error_code == 429:
+                return max(
+                    1, exc.result_json.get("parameters", {}).get("retry_after", 3)
+                )
+            if "message is not modified" not in exc.description.lower():
+                log.warning("Invitation edit failed (%s)", exc.error_code)
+            return 3 if exc.error_code >= 500 else 0
+        except (ApiException, OSError, ValueError) as exc:
+            log.warning("Invitation edit failed (%s)", type(exc).__name__)
+            return 3
+        return 0
+
+    def close_invite(self, g):
+        self.update_invite(g, closed=True)
 
     def prompt(self, chat, q, caption, game=None):
         keyboard = None

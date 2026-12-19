@@ -21,6 +21,11 @@ Xoş gəlmisən, sənətsevər!
 Burada hər əsərin bir hekayəsi, hər sualın isə bir kəşfi var.
 
 Səyahətinə başlamaq üçün bir mövzu seç."""
+PRIVACY = """<b>Məxfilik</b>
+
+Telegram mesaj və düymə kliklərində IP ünvanını bota göndərmir. Oyun üçün Telegram ID-si, görünən ad, qrup ID-si, iştirak və xal qeydləri saxlanılır. Adın qoşulma panelində və reytinqdə görünə bilər. Yazdığın cavabın mətni bazada saxlanılmır.
+
+Xarici mənbə linkini açsan, həmin sayt bağlantının IP ünvanını görə bilər."""
 COMMANDS = {
     "start": "Botu başlat",
     "help": "İstifadə qaydaları",
@@ -28,6 +33,10 @@ COMMANDS = {
     "fakt": "Günün faktı və yeni faktlar",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
     "culture": "Qrupda yarış aç",
+    "culturestart": "Yarışı gözləmədən başlat",
+    "cultureleave": "Qeydiyyatdan çıx",
+    "culturelist": "İştirakçı siyahısı",
+    "privacy": "Məxfilik",
     "culturestop": "Oyunu dayandır",
     "culturetop": "Qrupun liderlər cədvəli",
     "cultureglobal": "Ümumi liderlər cədvəli",
@@ -53,7 +62,7 @@ def rules(cfg):
 
 Turun sonunda düzgün cavab verən hər kəs bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
-Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
+/cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestart ilə yarışı dərhal başlada, /culturestop ilə dayandıra bilər."""
 
 
 def sync_profile(bot, db):

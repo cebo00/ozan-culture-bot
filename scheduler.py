@@ -57,7 +57,13 @@ class Scheduler:
         now = time()
         self.pending = {k: f for k, f in self.pending.items() if not f.done()}
         for g in self.db.cultural_games.find(
-            {"phase": {"$in": list(ACTIVE)}, "due": {"$lte": now}}, {"_id": 1}
+            {
+                "$or": [
+                    {"phase": {"$in": list(ACTIVE)}, "due": {"$lte": now}},
+                    {"phase": "lobby", "invite_refresh": {"$lte": now}},
+                ]
+            },
+            {"_id": 1},
         ):
             chat = g["_id"]
             if chat not in self.pending:

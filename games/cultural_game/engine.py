@@ -70,12 +70,20 @@ class Engine:
             if not msg:
                 self.save(g, phase="stopped")
                 return "Dəvət göndərilmədi. /culture ilə yenidən sınayın."
-            self.save(g, invite_id=msg.message_id, due=self.clock() + LOBBY_SECONDS)
+            self.save(
+                g,
+                invite_id=msg.message_id,
+                invite_photo=bool(getattr(msg, "photo", None)),
+                due=self.clock() + LOBBY_SECONDS,
+            )
             return ""
 
     def lobby(self, chat, sid, player, action, admin=False):
         with self.lock(chat):
-            g = self.games.find_one({"_id": chat, "sid": sid, "phase": "lobby"})
+            query = {"_id": chat, "phase": "lobby"}
+            if sid is not None:
+                query["sid"] = sid
+            g = self.games.find_one(query)
             if not g or self.clock() >= g["due"]:
                 return "Bu yarışa qeydiyyat bitib."
             uid = str(player.uid)
@@ -89,7 +97,7 @@ class Engine:
                 if player.uid != g["host"] and not admin:
                     return "Yalnız təşkilatçı və ya inzibatçı vaxtından əvvəl başlada bilər."
                 self.begin(g)
-                return "Yarış başlayır!"
+                return "Yarış başlayır!" if sid is not None else ""
             if action == "join":
                 if uid in members:
                     return "Artıq qoşulmusunuz."
@@ -104,7 +112,25 @@ class Engine:
                 notice = "Yarışdan ayrıldınız."
             else:
                 return "Yanlış seçim."
-            return notice if self.save(g) else "Qeydiyyat dəyişdi. Yenidən cəhd edin."
+            now = self.clock()
+            refresh = max(
+                now, g.get("invite_refresh", 0), g.get("invite_edited", 0) + 1.5
+            )
+            if not self.save(g, invite_refresh=refresh):
+                return "Qeydiyyat dəyişdi. Yenidən cəhd edin."
+            self.refresh_invite(g, now)
+            return notice
+
+    def refresh_invite(self, g, now):
+        # Coalesce rapid joins without changing the start time or creating a timer per player.
+        if "invite_refresh" not in g or now < g["invite_refresh"]:
+            return
+        delay = self.io.update_invite(g)
+        if delay:
+            g["invite_refresh"] = now + delay
+        else:
+            g.pop("invite_refresh")
+        self.save(g, invite_edited=now)
 
     def begin(self, g):
         if self.save(g, phase="sending", due=self.clock()):
@@ -215,6 +241,8 @@ class Engine:
                     raise ValueError
                 now = self.clock()
                 if now < g["due"]:
+                    if g["phase"] == "lobby":
+                        self.refresh_invite(g, now)
                     return
                 self._step(g, now)
             except (KeyError, IndexError, ValueError, TypeError) as exc:
