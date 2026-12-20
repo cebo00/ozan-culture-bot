@@ -1,11 +1,23 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from time import monotonic
+
+_last_poll = None
+
+
+def record_poll():
+    global _last_poll
+    _last_poll = monotonic()
 
 
 class Health(BaseHTTPRequestHandler):
     def do_HEAD(self):
         ok = self.path in ("/", "/health")
         self.send_response(200 if ok else 404)
+        if ok:
+            # A 200 response alone only confirms that the web server started.
+            recent = _last_poll is not None and monotonic() - _last_poll < 60
+            self.send_header("X-Culture-Poll", "recent" if recent else "waiting")
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", "2" if ok else "0")
         self.end_headers()

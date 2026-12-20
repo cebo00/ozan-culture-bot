@@ -3,7 +3,7 @@ from hashlib import sha256
 from telebot import types
 
 from config import BRAND, ROOT
-from games.cultural_game.models import LOBBY_SECONDS
+from games.cultural_game.models import ANSWER_WINDOW, LOBBY_SECONDS
 
 ABOUT = "Ozanlar Derneyi — Ədəbiyyat, incəsənət və mədəniyyət dünyasına açılan qapı."
 DESCRIPTION = """📜 Ozanlar Derneyi
@@ -56,11 +56,11 @@ def rules(cfg):
 
 İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. Təşkilatçı avtomatik qoşulur. Digər oyunçuların «Qoşul» düyməsinə basmaq üçün {LOBBY_SECONDS} saniyəsi var.
 
-<b>Hər tur {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Vaxt bitənədək yenidən cəhd edə bilərsən.
+<b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Eyni anda yazanlar üçün ən çox {ANSWER_WINDOW} saniyə gözləyirik. Sonra cavab və qaliblər göstərilir.
 
 Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 
-Turun sonunda düzgün cavab verən hər kəs bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
+Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
 /cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestart ilə yarışı dərhal başlada, /culturestop ilə dayandıra bilər."""
 

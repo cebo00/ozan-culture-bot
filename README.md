@@ -2,7 +2,7 @@
 
 [**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Culture
 
-Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 270 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 60 görsel](assets/SOURCES.md) depoyla birlikte gelir.
+Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 380 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
 <p>
   <img src="assets/avatar.jpg" width="150" alt="Ozanlar Derneyi">
@@ -43,12 +43,12 @@ Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı
 
 Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun olur. Farklı grupların oyunları ve ayarları ayrıdır. Varsayılan 10 turdur. Yönetici 5, 10, 15, 20 veya 30 tur seçebilir. Yeterli içerik yoksa oturum tekrarsız soru sayısında biter.
 
-- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen otomatik katılır. Diğer üyeler 30 saniye içinde **Qoşul** ile kaydolur. İsimler aynı davet mesajında güncellenir. `/cultureleave` kaydı iptal eder. Liste görselin altına sığmazsa `/culturelist` tüm katılımcıları gösterir. Süre bittiğinde ilk soru gelir. Düzenleyen veya grup yöneticisi `/culturestart` ile beklemeyi kısaltabilir.
+- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen otomatik katılır. Diğer üyeler 30 saniye içinde **Qoşul** ile kaydolur. Katılım panelinde yalnızca metin ve **Qoşul** düğmesi vardır. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir. Süre bittiğinde ilk soru gelir. Düzenleyen veya grup yöneticisi `/culturestart` ile beklemeyi kısaltabilir.
 - Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
-- Katılımcılar 30 saniye boyunca gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
-- Tur erken kapanmaz. Her oyuncunun ilk doğru cevabı tur sonunda bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür. Zaman dolmadan durdurulan turun bekleyen cevaplarına puan verilmez.
-- Tur kartında en fazla altı isim görünür. Her doğru cevap puanlanır. Beş saniye sonra yeni soru veya final tablosu gelir. Finalde ilk 10 ve en yüksek puanı paylaşan herkes gösterilir. Sıfır puanla kazanan ilan edilmez.
-- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Bir kategoride 30, karma havuzda 270 farklı soru bulunur. Yeni sürüm kurulurken açık olan eski oturumlar için katılım zorunluluğu bir sonraki oyundan itibaren geçerlidir.
+- Katılımcılar en fazla 30 saniye içinde gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
+- İlk doğru cevap ipuçlarını durdurur. Aynı anda yazanların da puan alabilmesi için tur en fazla 2 saniye daha açık kalır. Turun özgün süresi aşılmaz. Herkes bildiyse sonuç hemen açıklanır. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür.
+- Sonuçta cevap, doğru cevaplayanların sayısı ve en fazla altı isim görünür. Sonraki soru veya final tablosu doğru cevaptan 3 saniye, zaman aşımından 5 saniye sonra gelir. Finalde ilk 10 ve en yüksek puanı paylaşan herkes gösterilir. Sıfır puanla kazanan ilan edilmez.
+- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Tarihte 60, diğer sekiz konunun her birinde 40, karma havuzda 380 farklı soru bulunur. Eski mitoloji soruları ve iki ilgili bilmece ilk açılışta devre dışı bırakılır. Açık oturumlarda henüz sorulmamış eski sorular yeni tarih sorularıyla değiştirilir. Önceki puanlar korunur.
 - Yanıt metinleri kaydedilmez. Üye kimliği, görünen ad, zaman, grup, tur ve puan bilgileri saklanır. Kişisel istatistikte ilk tur oynandığında kayıtlı katılımcılar sayılır. Kategori istatistikleri katılımcının o konuda bir mesaj göndermesine bağlıdır. Özel cevapların geçici yönlendirme kayıtları bir saat sonra temizlenir. Global tabloda görünen adlar gruplar arasında görünür.
 
 ## Yerel çalıştırma
@@ -99,6 +99,8 @@ python -m scripts.manage_content import ./data
 `bot.py` giriş noktasıdır. `culture/` profil, içerik rotasyonu ve Telegram gönderimini yönetir. `games/cultural_game/` oyun, cevap doğrulama, puanlama ve Pillow kartlarını içerir. `database.py` bağlantı, indeksler ve tek çalışan kilidini, `scheduler.py` sıralı grup işleri ile zamanlayıcıyı yönetir.
 
 MongoDB koleksiyonları `cultural_questions`, `cultural_content`, `cultural_games`, `cultural_scores`, `cultural_history`, `group_settings`, `content_history`, `media_cache` ve `bot_runtime` olarak ayrılır. Yeni oyunlarda `members` kayıtlı oyuncuları, `pending` tur kapanana kadar ilk doğru cevapların puanlarını tutar. Ödüller oturum, tur ve oyuncu başına benzersizdir. Mevcut puan kayıtları korunur. Durum kaydı ile puan kaydı arasında kesinti olursa başlangıçta aynı ödül kimlikleri tekrar işlenir. Telegram ağ hatalarında bir gönderinin gerçekten teslim edildiği her zaman belirlenemez. Günlük otomatik gönderim için tekrar yerine olası eksik teslim tercih edilir.
+
+`/health` yanıtındaki `X-Culture-Poll: recent` değeri, son 60 saniyede Telegram’dan en az bir başarılı `getUpdates` yanıtı alındığını belirtir.
 
 Telegram 409 hatasında başka bir bot sürecini veya aynı anahtarla çalışan webhook'u kontrol edin. Tek örnek kullanın. Render geçişlerindeki MongoDB kilidi aynı veritabanını paylaşan örnekleri koordine eder. Beklenmedik kapanmadan sonra kilit en fazla 45 saniyede düşer.
 

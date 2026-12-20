@@ -8,7 +8,7 @@ from telebot.apihelper import ApiException, ApiTelegramException
 from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
-from config import ROOT, USERNAME
+from config import USERNAME
 from games.cultural_game.models import CATEGORIES, LOBBY_SECONDS, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
@@ -65,17 +65,11 @@ class Telegram:
         return "\n".join([head, *reversed(lines)]), keyboard
 
     def invite(self, chat, g):
-        caption, keyboard = self.invitation(g)
-        try:
-            return self.photo(
-                chat, {"file": "avatar.jpg"}, caption, keyboard, avatar=True
-            )
-        except (ApiException, OSError, ValueError, PyMongoError) as e:
-            log.warning("Invitation fallback %s", type(e).__name__)
-            return self.text(chat, caption, keyboard)
+        body, keyboard = self.invitation(g)
+        return self.text(chat, body, keyboard)
 
     def update_invite(self, g, *, closed=False):
-        """Edit the original caption or its text fallback. Return a retry delay."""
+        """Edit the signup message, including older photo invitations. Return a retry delay."""
         if not g.get("invite_id"):
             return 0
         body, keyboard = self.invitation(g, closed=closed)
@@ -120,8 +114,8 @@ class Telegram:
                 log.warning("Using text clue %s", type(e).__name__)
         return self.text(chat, caption, keyboard)
 
-    def photo(self, chat, media, caption, keyboard=None, *, avatar=False):
-        path = ROOT / "assets/avatar.jpg" if avatar else media_path(media)
+    def photo(self, chat, media, caption, keyboard=None):
+        path = media_path(media)
         key = sha256(path.read_bytes()).hexdigest()
         with self.locks[int(key[:6], 16) % len(self.locks)]:
             stored = self.cache.find_one({"_id": key})

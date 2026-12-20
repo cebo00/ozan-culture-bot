@@ -10,11 +10,12 @@ from pymongo.errors import DuplicateKeyError
 
 from . import hints, scoring
 from .answer_validator import match
-from .models import CATEGORIES, LOBBY_SECONDS, PROMPTS, Match, aliases
-from .questions import choose, refresh_clue
+from .models import ANSWER_WINDOW, CATEGORIES, LOBBY_SECONDS, PROMPTS, Match, aliases
+from .questions import RETIRED_IDS, choose, refresh_clue
 
 log = logging.getLogger(__name__)
 ACTIVE = ("lobby", "sending", "question", "reveal", "pause")
+SOLVED_PAUSE = 3
 
 
 class Engine:
@@ -175,8 +176,11 @@ class Engine:
                     "Yalnız oyunu başladan şəxs və ya qrup inzibatçısı dayandıra bilər."
                 )
             lobby = g["phase"] == "lobby"
-            if g["phase"] == "question" and self.clock() >= g["deadline"]:
-                self.tick(chat)
+            if g["phase"] == "question" and (
+                g.get("pending") or self.clock() >= g["deadline"]
+            ):
+                # A host stopping during the short closing window cannot void a correct guess.
+                self._step(g, self.clock())
                 g = self.games.find_one({"_id": chat})
             if g["phase"] in ("question", "reveal"):
                 self.archive(g)
@@ -188,7 +192,7 @@ class Engine:
             return "Oyun dəyişdi. Yenidən cəhd edin."
 
     def answer(self, chat, player, text, message_id=None, sent=None, *, route=None):
-        """Keep correct submissions private until closing time. No message text is stored."""
+        """The first correct reply closes hints and starts a short, fixed tie window."""
         with self.lock(chat):
             uid = str(player.uid)
             query = {
@@ -218,7 +222,15 @@ class Engine:
             changes = {}
             if uid not in g["players"]:
                 changes[f"players.{uid}"] = {"name": player.name, "at": now}
+            close_now = False
             if result == Match.CORRECT:
+                pending = g.get("pending", {})
+                if not pending:
+                    ends = min(g["deadline"], now + ANSWER_WINDOW)
+                    changes.update(deadline=ends, due=ends)
+                if g.get("members") and len(pending) + 1 == len(g["members"]):
+                    close_now = True
+                    changes["due"] = now
                 changes[f"pending.{uid}"] = {
                     "user": player.uid,
                     "name": player.name,
@@ -229,7 +241,11 @@ class Engine:
                 # Atomic, narrow writes even in a busy group. Replays cannot overwrite
                 # a player's first correct submission or reopen a closed round.
                 query.update(sid=g["sid"], index=g["index"], deadline={"$gt": now})
-                self.games.update_one(query, {"$set": changes, "$inc": {"rev": 1}})
+                update = self.games.update_one(
+                    query, {"$set": changes, "$inc": {"rev": 1}}
+                )
+                if close_now and update.matched_count:
+                    self.tick(chat)
 
     def tick(self, chat):
         with self.lock(chat):
@@ -280,6 +296,17 @@ class Engine:
                 self.tick(chat)
             return
         if phase == "sending":
+            # Saved sessions contain snapshots, including old questions not yet shown.
+            if q["_id"] in RETIRED_IDS:
+                used = {row["_id"] for row in g["questions"]}
+                replacement = choose(self.db, chat, ["history"], 1, exclude=used)
+                if not replacement:
+                    self.save(g, phase="stopped")
+                    self.io.text(
+                        chat, "Tarix sualı qalmadı. Yeni yarış üçün /culture yazın."
+                    )
+                    return
+                q = g["questions"][g["index"]] = replacement[0]
             # Existing groups keep the timing already announced for the current turn.
             g["duration"] = self.cfg.duration
             g["schedule"] = list(self.cfg.hints) if g["schedule"] else []
@@ -306,7 +333,7 @@ class Engine:
             )
             self.save(g, phase="question", due=hints.next_due(g))
             return
-        if phase == "question" and now < g["deadline"]:
+        if phase == "question" and not g.get("pending") and now < g["deadline"]:
             n = hints.level(g["schedule"], now - g["started"])
             if n > g["hint"]:
                 if self.io.text(chat, f"💡 İpucu {n} · {escape(q['hints'][n - 1])}"):
@@ -323,9 +350,10 @@ class Engine:
                 return
         # Archive before advancing. A crash can replay the same immutable award IDs.
         self.archive(g)
-        if self.save(g, phase="pause", due=now + 5):
+        pause = SOLVED_PAUSE if g["awards"] else 5
+        if self.save(g, phase="pause", due=now + pause):
             self.io.reveal(chat, q, g["awards"])
-            self.save(g, due=self.clock() + 5)
+            self.save(g, due=self.clock() + pause)
 
     def recover(self):
         for g in self.games.find({"phase": {"$nin": ["stopped", "done", "invalid"]}}):
@@ -353,6 +381,14 @@ class Engine:
                     and 0 <= g["hint"] <= len(g["schedule"]) <= 3
                 ):
                     raise ValueError
+                if g["phase"] == "question" and g.get("pending"):
+                    # Older rounds could still have a scheduled hint after a correct answer.
+                    first = min(event["at"] for event in g["pending"].values())
+                    ends = min(g["deadline"], first + ANSWER_WINDOW)
+                    complete = len(g["pending"]) == len(g.get("members", {}))
+                    due = min(ends, self.clock()) if complete else ends
+                    if not self.save(g, deadline=ends, due=due):
+                        continue
                 # A previous release could leave a bonus window open. Keep any
                 # existing awards and finish it without asking for another answer.
                 if g["phase"] == "bonus" and not self.save(

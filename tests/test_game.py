@@ -18,7 +18,7 @@ from games.cultural_game.models import (
     aliases,
     primary,
 )
-from games.cultural_game.visuals import daily_card, result_card
+from games.cultural_game.visuals import daily_card, media_path, result_card
 
 P = Player(1, "Aysel <&>")
 
@@ -27,22 +27,25 @@ def first(app, cat="book"):
     assert not app.game.start(-1, 1, [cat])
     app.clock.advance(30)
     app.game.tick(-1)
-    del app.bot.pictures[0]
+    del app.bot.messages[0]
     return app.state()["questions"][0]
 
 
 def finish_round(app):
-    app.clock.advance(app.state()["deadline"] - app.clock())
-    app.game.tick(-1)
+    if app.state()["phase"] == "question":
+        app.clock.advance(app.state()["deadline"] - app.clock())
+        app.game.tick(-1)
 
 
 def test_data(data):
     questions, daily = data
-    assert len(questions) == 270 and len(daily) == 48
+    assert len(questions) == 380 and len(daily) == 48
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions}) == 270
-    assert len({q["media"]["file"] for q in questions if q["media"]}) == 60
-    assert Counter(q["category"] for q in questions) == {k: 30 for k in CATEGORIES}
+    assert len({q["text"] for q in questions}) == 380
+    assert len({q["media"]["file"] for q in questions if q["media"]}) == 80
+    assert Counter(q["category"] for q in questions) == {
+        k: 60 if k == "history" else 40 for k in CATEGORIES
+    }
     for q in questions:
         key = "creator" if q["category"] == "philosophy" else "title"
         assert primary(q) == q["answers"][key][0]
@@ -53,6 +56,9 @@ def test_data(data):
                 assert match(values[0], aliases(q)) != Match.CORRECT
         if q["media"]:
             assert q["media"]["source"].startswith("https://commons.wikimedia.org/")
+            with Image.open(media_path(q["media"])) as image:
+                assert image.format == "JPEG"
+                image.verify()
     assert Image.open(daily_card(daily[7])).size == (1080, 1350)
     assert Image.open(
         result_card(questions[20], [{"name": "ƏÜİıö Şövkət" * 20, "points": 10}])
@@ -152,9 +158,7 @@ def test_race_and_recovery(app):
                 range(1, 12),
             )
         )
-    assert app.state()["phase"] == "question"
-    assert not scoring.totals(app.db)
-    finish_round(app)
+    assert app.state()["phase"] == "pause"
     assert app.db.cultural_scores.count_documents({"award": "main"}) == 1
     assert app.state()["phase"] == "pause"
     new = Engine(app.db, app.io, app.cfg, app.clock)
@@ -166,7 +170,7 @@ def test_race_and_recovery(app):
     assert app.state()["phase"] == "pause"
     assert len(app.bot.pictures) == 1
     assert Image.open(BytesIO(app.bot.pictures[0][1])).size == (1080, 1350)
-    app.clock.advance(5)
+    app.clock.advance(3)
     new.tick(-1)
     assert app.state()["index"] == 1
     assert app.db.cultural_history.count_documents({}) == 1
@@ -299,7 +303,7 @@ def test_db_import_export(db, tmp_path, monkeypatch):
     from games.cultural_game.questions import seed, validate
 
     seed(db)
-    assert db.cultural_questions.count_documents({"enabled": True}) == 269
+    assert db.cultural_questions.count_documents({"enabled": True}) == 379
     rows[0]["hints"][0] = next(iter(rows[0]["bonus"].values()))[0]
     with pytest.raises(ValueError):
         validate(rows)
@@ -383,37 +387,41 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     app.clock.advance(30)
     app.game.tick(-1)
     q = primary(app.state()["questions"][0])
+    app.clock.advance(9)
     app.game.answer(-1, Player(66, "Not registered"), q)
     app.game.answer(-1, P, "Yanlış")
+    assert app.state()["deadline"] == app.clock() + 21
     app.game.answer(-1, P, q)
+    cutoff = app.clock() + 2
+    assert app.state()["due"] == app.state()["deadline"] == cutoff
     app.game.answer(-1, Player(2, "B"), q)
-    app.clock.advance(10)
+    app.clock.advance(1)
     app.game.tick(-1)
     app.game.answer(-1, P, q)
-    app.game.answer(-1, Player(3, "C"), q)
     other = Engine(app.db, app.io, app.cfg, app.clock)
     other.recover()
+    other.answer(-1, Player(3, "C"), q)
     assert not scoring.totals(app.db)
-    assert app.state()["phase"] == "question" and not app.state()["awards"]
-    assert "66" not in app.state()["players"]
-    app.clock.advance(15)
-    other.tick(-1)
+    assert app.state()["phase"] == "question" and app.state()["hint"] == 0
+    assert app.state()["due"] == cutoff and "66" not in app.state()["players"]
+    app.clock.advance(1)
     other.answer(-1, Player(4, "D"), q)
-    app.clock.advance(5)
     other.answer(-1, Player(5, "Late"), q)
     other.tick(-1)
-    assert [v["score"] for v in scoring.totals(app.db)] == [10, 10, 7, 3]
-    assert "Düzgün cavab verənlər · 4" in app.bot.pictures[-1][2]
+    assert not any("İpucu" in m[1] for m in app.bot.messages)
+    assert [v["score"] for v in scoring.totals(app.db)] == [10, 10, 10]
+    assert "Düzgün cavab verənlər · 3" in app.bot.pictures[-1][2]
+    assert q in app.bot.pictures[-1][2]
     other.recover()
-    assert app.db.cultural_scores.count_documents({"award": "main"}) == 4
+    assert app.db.cultural_scores.count_documents({"award": "main"}) == 3
     assert "Oyun sayı · 1" in scoring.stats(app.db, 5)
     assert "Oyun sayı · 0" in scoring.stats(app.db, 66)
     assert "Düzgün cavablar · 1" in scoring.stats(app.db, 3)
-    app.clock.advance(5)
+    app.clock.advance(3)
     other.tick(-1)
     caption = app.bot.pictures[-1][2]
-    assert caption.count("🥇") == 2 and "3. C · 7 xal" in caption
-    assert "2 iştirakçı birinciliyi bölüşür" in caption
+    assert caption.count("🥇") == 3 and "C · 10 xal" in caption
+    assert "3 iştirakçı birinciliyi bölüşür" in caption
     assert app.state()["phase"] == "done"
 
 
@@ -437,8 +445,7 @@ def test_concurrent_joined_players_and_replay(app):
                 list(range(1, 18)) * 2,
             )
         )
-    assert len(app.state()["pending"]) == 16
-    finish_round(app)
+    assert app.state()["phase"] == "pause" and not app.state()["pending"]
     assert app.db.cultural_scores.count_documents({"award": "main"}) == 16
     app.io.final(-1, scoring.totals(app.db, limit=None), 1)
     assert app.bot.pictures[-1][2].count("🥇") == 16
@@ -452,7 +459,7 @@ def test_lobby_restart_and_stop(app):
     assert app.state()["phase"] == "lobby"
     app.clock.advance(10)
     new.recover()
-    assert len(app.bot.pictures) == 2 and app.state()["phase"] == "question"
+    assert len(app.bot.pictures) == 1 and app.state()["phase"] == "question"
     assert app.bot.photo_keys[-1].to_dict()["inline_keyboard"][0][0]["url"]
     new.start(-2, 2, ["film"])
     new.stop(-2, 2, False)
@@ -465,7 +472,7 @@ def test_full_rotation_past_90_history_rows(db):
     from games.cultural_game.questions import choose
 
     played = []
-    for i in range(27):
+    for i in range(38):
         batch = choose(db, -1, CATEGORIES, 10)
         played.extend(q["_id"] for q in batch)
         db.cultural_history.insert_many(
@@ -474,7 +481,7 @@ def test_full_rotation_past_90_history_rows(db):
                 for n, q in enumerate(batch)
             ]
         )
-    assert len(set(played)) == 270
+    assert len(set(played)) == 380
     assert {q["_id"] for q in choose(db, -1, CATEGORIES, 10)} == set(played[:10])
     assert len(choose(db, -2, ["book"], 30)) == 30
 
@@ -484,7 +491,8 @@ def test_full_category_rotation(app):
 
     for category in CATEGORIES:
         seen = set()
-        for i in range(3):
+        size = 60 if category == "history" else 40
+        for i in range(size // 10):
             batch = choose(app.db, -1, [category], 10)
             assert not seen.intersection(q["_id"] for q in batch)
             seen.update(q["_id"] for q in batch)
@@ -494,4 +502,74 @@ def test_full_category_rotation(app):
                     for n, q in enumerate(batch)
                 ]
             )
-        assert len(seen) == 30
+        assert len(seen) == size
+
+
+def test_retired_content_is_not_played_after_upgrade(app):
+    from games.cultural_game.questions import RETIRED_IDS, RETIRED_RIDDLES, choose, seed
+
+    db = app.db
+    assert CATEGORIES["history"] == "🌍 Tarix"
+    old = dict(
+        db.cultural_questions.find_one({"_id": "history_001"}), _id="history_007"
+    )
+    assert old["_id"] in RETIRED_IDS
+    db.cultural_questions.insert_one(old)
+    db.cultural_content.insert_one(
+        {"_id": "daily_030", "enabled": True, "kind": "tapmaca"}
+    )
+    assert not RETIRED_IDS.intersection(
+        q["_id"] for q in choose(db, -1, CATEGORIES, 500)
+    )
+    seed(db)
+    assert not db.cultural_questions.find_one({"_id": old["_id"]})["enabled"]
+    assert not db.cultural_content.count_documents(
+        {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True}
+    )
+    assert db.cultural_questions.count_documents({"enabled": True}) == 380
+    assert db.cultural_content.count_documents({"enabled": True}) == 48
+    app.game.start(-1, 1, ["history"])
+    db.cultural_games.update_one({"_id": -1}, {"$set": {"questions.0": old}})
+    app.clock.advance(30)
+    app.game.recover()
+    questions = app.state()["questions"]
+    assert app.state()["phase"] == "question"
+    assert all(
+        q["category"] == "history" and q["_id"] not in RETIRED_IDS for q in questions
+    )
+    assert len({q["_id"] for q in questions}) == 10
+    assert questions[0]["text"] in app.bot.messages[-1][1]
+
+
+@pytest.mark.parametrize("action", ["stop", "restart", "deadline"])
+def test_closing_window_cannot_lose_extend_or_duplicate_scores(app, action):
+    app.game.start(-1, 1, ["film"])
+    app.game.lobby(-1, app.state()["sid"], Player(2, "B"), "join")
+    app.clock.advance(30)
+    app.game.tick(-1)
+    question = primary(app.state()["questions"][0])
+    if action == "deadline":
+        app.clock.advance(29)
+        app.game.tick(-1)
+    app.game.answer(-1, P, question)
+    if action == "deadline":
+        assert app.state()["due"] == app.clock() + 1
+        app.clock.advance(1)
+        app.game.answer(-1, Player(2, "B"), question)
+    elif action == "stop":
+        app.game.stop(-1, 1, False)
+    else:
+        # Session saved by the previous release with the next hint still scheduled.
+        app.db.cultural_games.update_one(
+            {"_id": -1},
+            {"$set": {"deadline": app.clock() + 30, "due": app.clock() + 10}},
+        )
+        app.clock.advance(12)
+    app.game.recover()
+    app.game.recover()
+    assert app.state()["phase"] == ("stopped" if action == "stop" else "pause")
+    assert app.state()["hint"] == (3 if action == "deadline" else 0)
+    assert list(app.state()["awards"]) == ["main:1"]
+    assert app.db.cultural_scores.count_documents({"award": "main"}) == 1
+    assert app.db.cultural_history.count_documents({}) == 1
+    assert len(app.bot.pictures) == 1

@@ -63,8 +63,7 @@ def test_commands_and_mixed(app):
     app.clock.advance(30)
     app.game.tick(-1)
     h(update(primary(app.state()["questions"][0]), mid=201))
-    app.clock.advance(30)
-    app.game.tick(-1)
+    assert app.state()["phase"] == "pause"
     assert app.state()["awards"]["main:1"]["name"] == "Şəbnəm"
     h(update("/culturestop", uid=2))
     assert app.state()["phase"] == "pause"
@@ -178,7 +177,10 @@ def test_actual_telegram_serialization(app, monkeypatch):
 @pytest.mark.skipif(
     not os.getenv("TEST_MONGO_URI"), reason="integration tests need local sockets"
 )
-def test_health():
+def test_health(monkeypatch):
+    import health
+
+    monkeypatch.setattr(health, "_last_poll", None)
     server = serve(0)
     try:
         for method in ("GET", "HEAD"):
@@ -187,6 +189,9 @@ def test_health():
                 timeout=2,
             ) as resp:
                 assert resp.status == 200
+                expected = "waiting" if method == "GET" else "recent"
+                assert resp.headers["X-Culture-Poll"] == expected
+                health.record_poll()
                 assert resp.read() == (b"OK" if method == "GET" else b"")
     finally:
         server.shutdown()
@@ -225,16 +230,17 @@ def test_join_leave_count_and_authority(app):
     send(update(cb="go:5:book", uid=5))
     g = app.state()
     assert g["phase"] == "lobby" and g["members"] == {"5": "Şəbnəm"}
-    keyboard = app.bot.photo_keys[-1].to_dict()["inline_keyboard"]
+    assert not app.bot.pictures
+    keyboard = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     join = f"lobby:{g['sid']}:join"
     assert keyboard == [[{"text": "Qoşul", "callback_data": join}]]
-    assert len(join.encode()) <= 64 and "01  Şəbnəm" in app.bot.pictures[-1][2]
+    assert len(join.encode()) <= 64 and "01  Şəbnəm" in app.bot.messages[-1][1]
     new = update(cb=join, uid=7)
     new.callback_query.from_user.first_name = "Günel <&>"
     send(new)
-    assert len(app.bot.pictures) == 1 and len(app.bot.edits) == 1
+    assert not app.bot.pictures and len(app.bot.edits) == 1
     kind, chat, mid, caption, buttons = app.bot.edits[-1]
-    assert (kind, chat, mid) == ("photo", -1, g["invite_id"])
+    assert (kind, chat, mid) == ("text", -1, g["invite_id"])
     assert "02  Günel &lt;&amp;&gt;" in caption
     assert buttons.to_dict()["inline_keyboard"] == keyboard
     send(update(cb=join, uid=7))
@@ -309,7 +315,7 @@ def test_transient_lobby_edit_failure_keeps_registration(app, monkeypatch):
     app.game.start(-1, 1, ["film"])
     g = app.state()
     with monkeypatch.context() as m:
-        m.setattr(app.bot, "edit_message_caption", Mock(side_effect=OSError()))
+        m.setattr(app.bot, "edit_message_text", Mock(side_effect=OSError()))
         app.handlers.handle(update(cb=f"lobby:{g['sid']}:join", uid=2))
     assert "2" in app.state()["members"] and "Qoşuldunuz" in app.bot.answers[-1]
     app.clock.advance(3)
@@ -337,9 +343,9 @@ def test_private_route_and_stale_reply(app):
     msg = update(primary(app.state()["questions"][0]), chat=1)
     msg.message.reply_to_message = update(chat=1, mid=prompt_id).message
     h(msg)
-    assert list(app.state()["pending"]) == ["1"]
+    assert list(app.state()["awards"]) == ["main:1"]
     assert not app.state(-2).get("pending")
-    assert app.db.cultural_scores.count_documents({}) == 0
+    assert app.db.cultural_scores.count_documents({"award": "main"}) == 1
     app.clock.advance(30)
     app.game.tick(-1)
     app.clock.advance(5)

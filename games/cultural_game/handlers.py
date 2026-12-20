@@ -200,7 +200,7 @@ class Handlers:
         q = g["questions"][g["index"]]
         prompt = self.io.text(
             chat,
-            f"🔒 <b>{g['index'] + 1}-ci tur</b>\n{escape(q['text'])}\n\nHər cəhddə bu mesaja cavab yazın. Nəticə tur bitəndə qrupda açıqlanacaq.",
+            f"🔒 <b>{g['index'] + 1}-ci tur</b>\n{escape(q['text'])}\n\nHər cəhddə bu mesaja cavab yazın. Düzgün cavab tapılan kimi tur bağlanır və nəticə qrupda göstərilir.",
             ForceReply(),
         )
         if prompt:

@@ -10,6 +10,14 @@ from database import insert_missing
 from .answer_validator import normalize
 from .models import CATEGORIES, PROMPTS, answer_key
 
+# Original mythology and epic-character IDs stay reserved so old imports and
+# snapshots cannot restore them or reassign an existing player's score history.
+RETIRED_IDS = frozenset(
+    f"history_{i:03d}" for i in (5, 7, 8, 9, 16, 17, 18, 25, 26, 27, 28)
+)
+
+RETIRED_RIDDLES = ("daily_027", "daily_030")
+
 FILES = {
     "cultural_questions": "cultural_questions.json",
     "cultural_content": "culture_data.json",
@@ -136,11 +144,24 @@ def seed(db, directory=ROOT / "data", replace=False):
                             {"_id": key, "text": previous}, {"$set": {"text": current}}
                         )
 
+    db.cultural_content.update_many(
+        {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True},
+        {"$set": {"enabled": False}},
+    )
+    db.cultural_questions.update_many(
+        {"_id": {"$in": list(RETIRED_IDS)}, "enabled": True},
+        {"$set": {"enabled": False}},
+    )
 
-def choose(db, chat, categories, count):
+
+def choose(db, chat, categories, count, *, exclude=()):
     pool = list(
         db.cultural_questions.find(
-            {"category": {"$in": list(categories)}, "enabled": True}
+            {
+                "category": {"$in": list(categories)},
+                "enabled": True,
+                "_id": {"$nin": list(RETIRED_IDS.union(exclude))},
+            }
         )
     )
     # Last appearance per question, including older sessions in other modes.

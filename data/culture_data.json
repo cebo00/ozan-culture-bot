@@ -210,10 +210,10 @@
     "language": "az"
   },
   {
-    "_id": "daily_027",
+    "_id": "daily_049",
     "kind": "tapmaca",
-    "text": "Oğuz igidlərinə ad verirəm, qopuz çalıram, boyun sonunda xeyir-dua söyləyirəm. Mən kiməm?",
-    "answer": "Dədə Qorqud",
+    "text": "Paytaxtım əvvəl Gəncə, sonra Bakı oldu. 1918-ci ilin mayından 1920-ci ilin aprelinə qədər yaşadım. Hansı dövlətəm?",
+    "answer": "Azərbaycan Xalq Cümhuriyyəti",
     "enabled": true,
     "language": "az"
   },
@@ -234,10 +234,10 @@
     "language": "az"
   },
   {
-    "_id": "daily_030",
+    "_id": "daily_050",
     "kind": "tapmaca",
-    "text": "Qanadlarım var, amma quş deyiləm. Günəşə çox yaxınlaşanda uçmaq qabiliyyətimi itirdim. Mən kiməm?",
-    "answer": "İkar",
+    "text": "Qədim Misirdən qalmışam. Üstümdə eyni mətn üç yazı ilə həkk olunub. Heroqlifləri oxumağa kömək etdim. Mən nəyəm?",
+    "answer": "Rozetta daşı",
     "enabled": true,
     "language": "az"
   },

@@ -22,7 +22,7 @@ from database import acquire, connect, prepare
 from games.cultural_game.engine import Engine
 from games.cultural_game.handlers import Handlers
 from games.cultural_game.questions import seed
-from health import serve
+from health import record_poll, serve
 from scheduler import Dispatcher, Scheduler
 
 log = logging.getLogger(__name__)
@@ -102,6 +102,7 @@ def poll(bot, db, cfg, stop):
                         long_polling_timeout=8,
                         allowed_updates=["message", "callback_query"],
                     )
+                    record_poll()
                 except ApiTelegramException as e:
                     if e.error_code == 409:
                         log.error("Telegram 409: another poller or webhook is active")
