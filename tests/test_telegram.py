@@ -176,13 +176,16 @@ def test_actual_telegram_serialization(app, monkeypatch):
 @pytest.mark.skipif(
     not os.getenv("TEST_MONGO_URI"), reason="integration tests need local sockets"
 )
-def test_health(monkeypatch):
+def test_health(monkeypatch, app):
     import health
 
     monkeypatch.setattr(health, "_last_poll", None)
     server = serve(0)
     try:
         for method in ("GET", "HEAD"):
+            value = "on" if method == "GET" else "off"
+            app.handlers.music.click(10, f"music:{value}", 10)
+            assert app.handlers.music.automatic() == (value == "on")
             with urlopen(
                 Request(f"http://127.0.0.1:{server.server_port}/health", method=method),
                 timeout=2,
@@ -190,6 +193,7 @@ def test_health(monkeypatch):
                 assert resp.status == 200
                 expected = "waiting" if method == "GET" else "recent"
                 assert resp.headers["X-Culture-Poll"] == expected
+                assert resp.headers["X-Culture-Auto"] == value
                 health.record_poll()
                 assert resp.read() == (b"OK" if method == "GET" else b"")
     finally:

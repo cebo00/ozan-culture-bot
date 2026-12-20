@@ -14,7 +14,7 @@ from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from games.cultural_game.questions import validate
-from health import record_channel
+from health import record_automatic, record_channel
 
 from .archive import ARCHIVE, TARGET, Archive, counts, retry_delay
 from .clips import (
@@ -175,7 +175,8 @@ class Music:
                 )
                 keys.row(Button("100 mahnını əlavə et", callback_data="music:archive"))
             body += (
-                "\n\nTək mahnı üçün paylaşımın linkini göndərin. "
+                "\n\nAvtomatik qəbul yalnız bundan sonra kanala yüklənən, istifadəsinə icazə verilmiş mahnılar üçündür. "
+                "Tək mahnı üçün paylaşımın linkini göndərin. "
                 "Adı çatışmırsa /mahni 1592 İfaçı — Mahnının adı yazın. "
                 "Mahnını çıxarmaq üçün /mahnisil 1592 yazın."
             )
@@ -224,6 +225,7 @@ class Music:
             self.db.bot_runtime.update_one(
                 {"_id": SETTINGS}, {"$set": {"auto": auto}}, upsert=True
             )
+            record_automatic(auto)
             result.append(
                 "Avtomatik qəbul açıldı." if auto else "Avtomatik qəbul bağlandı."
             )
@@ -356,6 +358,7 @@ class Music:
                 if time() >= check_at:
                     check_at = time() + 300
                     record_channel(self.admin(bot_id))
+                    record_automatic(self.automatic())
                     self.archive.initial(bot_id)
                 if self.once():
                     continue

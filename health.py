@@ -4,6 +4,7 @@ from time import monotonic
 
 _last_poll = None
 _channel = "checking"
+_automatic = "checking"
 _archive = ("checking", 0, 0, "checking", 0)
 
 
@@ -16,6 +17,11 @@ def record_archive(state, total, older, intake, scanned):
 def record_channel(ready):
     global _channel
     _channel = "ready" if ready else "unavailable"
+
+
+def record_automatic(enabled):
+    global _automatic
+    _automatic = "on" if enabled else "off"
 
 
 def record_poll():
@@ -37,6 +43,7 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Tracks", str(total))
             self.send_header("X-Culture-Older", str(older))
             self.send_header("X-Culture-Music", _channel)
+            self.send_header("X-Culture-Auto", _automatic)
             self.send_header("X-Culture-Poll", "recent" if recent else "waiting")
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", "2" if ok else "0")
