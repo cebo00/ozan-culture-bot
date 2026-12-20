@@ -37,14 +37,30 @@ def metadata(message):
         raise InvalidSong("Fayl Telegram botunun 20 MB yükləmə həddini keçir.")
     title = (getattr(audio, "title", None) or "").strip()
     artist = (getattr(audio, "performer", None) or "").strip()
-    # Telegram sometimes puts both fields in title, or only in the filename.
-    for field in (title, filename, (message.caption or "").partition("\n")[0]):
-        parts = re.split(r"\s+[-–—]\s+", field, maxsplit=1)
-        if len(parts) == 2:
+    # Some channel uploads carry no ID3 title. Prefer a labelled filename
+    # to a caption, and never treat an arbitrary caption as the answer.
+    filename = clean(filename.replace("_", " "))
+    title, artist = clean(title), clean(artist)
+    if re.fullmatch(
+        r"(?i)(unknown( title)?|untitled|audio|track|file|aud)([ _-]*\d+)?", title
+    ):
+        title = ""
+    for field in (title, filename, clean((message.caption or "").partition("\n")[0])):
+        parts = re.split(r"\s+[-–—]\s+|\s*[–—]\s*", field, maxsplit=1)
+        if len(parts) == 2 and all(parts):
             artist = artist or parts[0]
             if not title or title == field:
                 title = parts[1]
             break
+    if (
+        not title
+        and not re.fullmatch(
+            r"(?i)(source|download|music|mp3|song|unnamed|recording|voice|audio|track|file|aud|ptt)?[\d ._-]*",
+            filename,
+        )
+        and not re.fullmatch(r"(?i)[a-f\d]{16,}", filename)
+    ):
+        title = filename
     return {
         "file_id": audio.file_id,
         "unique": audio.file_unique_id,

@@ -107,10 +107,11 @@ def menu(db, uid, selected=None):
     if custom:
         rows.append([("Başla", f"go:{uid}:selected"), ("Geri", f"go:{uid}:back")])
     else:
-        if db.cultural_questions.find_one(
-            {"enabled": True, "audio_post": {"$exists": True}}, {"_id": 1}
-        ):
-            rows.append([("🎧 Dinlə və tap", f"go:{uid}:listen")])
+        tracks = db.cultural_questions.count_documents(
+            {"enabled": True, "audio_post": {"$exists": True}}
+        )
+        if tracks:
+            rows.insert(0, [(f"🎧 Dinlə və tap · {tracks} mahnı", f"go:{uid}:listen")])
         rows.append(
             [
                 ("🎲 Qarışıq rejim", f"go:{uid}:all"),

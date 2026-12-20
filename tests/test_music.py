@@ -327,3 +327,113 @@ def test_expired_worker_claim_recovers_once(app, audio):
     assert m.once() and not m.once()
     assert app.db.cultural_questions.count_documents({"audio_post": 1592}) == 1
     assert not audio
+
+
+def forwarded(uid, mid, title, unique):
+    m = post(mid=mid, title=title, file=unique).channel_post
+    m.chat.id, m.chat.type = uid, "private"
+    m.message_id = 9000 + mid
+    return m
+
+
+def test_archive_100_real_jobs_resume_and_dedup(app, audio, monkeypatch):
+    from culture.archive import ARCHIVE, counts
+
+    # Mock Telegram I/O, but use real database queries and the MP3 pipeline.
+    m = app.handlers.music
+    app.bot.delete_message = Mock(return_value=True)
+    m.enqueue(1592, song=metadata(post().channel_post))
+    assert m.once()
+    m.archive.initial(10)
+    assert m.archive.step(10) == 0  # 1592 is already done. It doesn't count.
+    app.db.music_imports.insert_one({"_id": 1588, "state": "removed"})
+
+    def get(target, source, mid, disable_notification):
+        assert target == 10 and source == CHANNEL_ID and disable_notification
+        f = "unique" if mid == 1591 else str(mid)
+        title = "Mahnı 1590" if mid == 1589 else f"Mahnı {mid}"
+        ret = forwarded(target, mid, title, f)
+        if mid == 1587:
+            ret.audio = None
+        return ret
+
+    app.bot.forward_message.side_effect = get
+    # Avoid encoding an identical test tone a hundred times.
+    clip = app.db.media_cache.find_one({"_id": "audio:1592"})["clip"]
+    monkeypatch.setattr("culture.music.excerpt", lambda *_: clip)
+    for n in range(110):
+        if n == 40:
+            m = Music(app.db, app.io)
+            m.archive.initial(10)
+        app.db.bot_runtime.update_one({"_id": ARCHIVE}, {"$set": {"due": 0}})
+        m.archive.step(10)
+        m.once()
+        if app.db.bot_runtime.find_one({"_id": ARCHIVE})["state"] == "done":
+            break
+    assert counts(app.db) == (101, 100)
+    assert app.db.bot_runtime.find_one({"_id": ARCHIVE})["state"] == "done"
+    assert "101 mahnı" in menu(app.db, 10).to_dict()["inline_keyboard"][0][0]["text"]
+    assert app.bot.forward_message.call_count == 103
+    assert app.bot.delete_message.call_count == 103
+    assert all(
+        c.args[0] == 10 and c.args[1] > 9000
+        for c in app.bot.delete_message.call_args_list
+    )
+    assert not audio and not app.bot.messages
+    assert not app.db.cultural_questions.find_one({"audio_post": 1588})
+
+
+def test_admin_archive_consent_pause_and_cleanup(app, audio):
+    from culture.archive import ARCHIVE
+
+    m = app.handlers.music
+    h = app.handlers.handle
+    h(private("/start music100"))
+    assert "səssiz" in app.bot.messages[-1][1]
+    h(private(button="music:archive", uid=12))
+    h(private(button="music:archive", chat=-1))
+    assert not app.db.bot_runtime.find_one({"_id": ARCHIVE})
+    h(private(button="music:archive"))
+    app.bot.forward_message.return_value = forwarded(10, 1592, "Sarı gəlin", "file")
+    app.bot.delete_message = Mock(return_value=True)
+    m.archive.step(500)
+    assert m.once()
+    app.bot.delete_message.assert_called_once_with(10, 10592)
+    h(private(button="music:pause"))
+    assert "uid" not in app.db.bot_runtime.find_one({"_id": ARCHIVE})
+    m.archive.step(500)
+    assert app.bot.forward_message.call_count == 1
+    h(private(button="music:archive"))
+    app.bot.delete_message.return_value = False
+    m.archive.step(500)
+    assert app.db.bot_runtime.find_one({"_id": ARCHIVE})["state"] == "paused"
+
+
+def test_self_forward_refusal_does_not_contact_admin(app, audio):
+    from telebot.apihelper import ApiTelegramException
+
+    from culture.archive import ARCHIVE
+
+    m = app.handlers.music
+    app.bot.get_chat_member = Mock(return_value=NS(status="administrator"))
+    app.db.music_imports.insert_one({"_id": 1592, "state": "failed"})
+    m.archive.initial(777)
+    app.bot.forward_message.side_effect = ApiTelegramException(
+        "forwardMessage", None, {"error_code": 403, "description": "Forbidden"}
+    )
+    m.archive.step(777)
+    m.archive.initial(777)
+    m.archive.step(777)
+    app.bot.forward_message.assert_called_once_with(
+        777, CHANNEL_ID, 1592, disable_notification=True
+    )
+    assert app.db.bot_runtime.find_one({"_id": ARCHIVE})["state"] == "admin_required"
+    assert not app.bot.messages and not audio
+
+
+def test_no_title_can_use_meaningful_filename():
+    m = post(title=None).channel_post
+    m.audio.file_name = "Sarı_gəlin.mp3"
+    assert metadata(m)["title"] == "Sarı gəlin"
+    m.audio.file_name = "audio_2026_12_19.mp3"
+    assert not metadata(m)["title"]

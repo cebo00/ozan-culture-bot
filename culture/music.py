@@ -16,6 +16,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 from games.cultural_game.questions import validate
 from health import record_channel
 
+from .archive import ARCHIVE, TARGET, Archive, counts, retry_delay
 from .clips import (
     CHANNEL_ID,
     CHANNEL_NAME,
@@ -38,6 +39,7 @@ class Music:
         self.db, self.io, self.bot = db, io, io.bot
         self.jobs = db.music_imports
         self.wake = Event()
+        self.archive = Archive(self)
 
     def admin(self, uid):
         try:
@@ -66,7 +68,7 @@ class Music:
             return
         self.enqueue(m.message_id, song=song)
 
-    def enqueue(self, post, *, uid=None, song=None, fields=None):
+    def enqueue(self, post, *, uid=None, song=None, fields=None, retry_failed=False):
         # One durable job per channel post, even when Telegram repeats an update.
         job = {"due": time(), "tries": 0, "state": "queued", "uid": uid}
         if song:
@@ -75,11 +77,13 @@ class Music:
             job["fields"] = fields
         added = self.jobs.update_one({"_id": post}, {"$setOnInsert": job}, upsert=True)
         if not added.upserted_id:
-            if not uid:
+            if not uid and not retry_failed:
                 return ""
+            states = ["failed", "removed"] if uid else ["failed"]
+            clear = {k: "" for k in ("error", "song", "fields") if k not in job}
             retry = self.jobs.update_one(
-                {"_id": post, "state": {"$in": ["failed", "removed"]}},
-                {"$set": job, "$unset": {"error": "", "song": ""}},
+                {"_id": post, "state": {"$in": states}},
+                {"$set": job, "$unset": clear},
             )
             if not retry.matched_count:
                 return "Bu paylaşım artıq əlavə edilib və ya hazırlanır."
@@ -93,7 +97,7 @@ class Music:
         )
         cmd = re.fullmatch(rf"/mahni ({POST})(?: (.+))?", text)
         remove = re.fullmatch(rf"/mahnisil ({POST})", text)
-        if not (link or cmd or remove or text == "/musiqi"):
+        if not (link or cmd or remove or text in ("/musiqi", "/start music100")):
             return False
         if not self.admin(uid):
             self.io.text(uid, DENIED)
@@ -142,14 +146,35 @@ class Music:
                 )
         else:
             auto = self.automatic()
-            total = self.db.cultural_questions.count_documents(
-                {"enabled": True, "audio_post": {"$exists": True}}
-            )
+            total, older = counts(self.db)
+            status = self.db.bot_runtime.find_one({"_id": ARCHIVE}) or {}
             failed = self.jobs.find_one({"state": "failed"}, sort=[("_id", -1)])
+            latest = self.db.cultural_questions.find_one(
+                {"enabled": True, "audio_post": {"$exists": True}},
+                sort=[("audio_post", -1)],
+            )
             body = (
-                f"🎧 <b>Mahnılar</b> · {total} sual\nAvtomatik qəbul · {'açıq' if auto else 'bağlı'}\n\n"
-                "Köhnə mahnı üçün paylaşımın linkini göndərin. Yalnız istifadəsinə icazə verilmiş MP3-ləri qoşun. "
-                "Avtomatik qəbul bütün yeni MP3-lərə aiddir.\n"
+                f"🎧 <b>Dinlə və tap</b> · {total} hazır mahnı\n"
+                f"Köhnə arxiv · {older}/{TARGET}\n"
+                f"Yeni mahnıların avtomatik qəbulu · {'açıq' if auto else 'bağlı'}\n"
+            )
+            if latest:
+                body += f"Son paylaşım · {escape(latest['answers']['title'][0])}\n"
+                body += "Qrupda /culture yazıb «🎧 Dinlə və tap» seçin.\n"
+            if status.get("state") == "running":
+                body += "\nArxiv yoxlanılır. Gedişatı görmək üçün /musiqi yazın."
+                keys.row(Button("İdxalı dayandır", callback_data="music:pause"))
+            elif status.get("state") == "exhausted":
+                body += "\nBütün köhnə paylaşımlar yoxlanılıb."
+            elif older < TARGET and status.get("state") != "done":
+                body += (
+                    "\nYalnız istifadə icazəniz olan arxivi qoşun. 100 fərqli mahnı hazır olana qədər "
+                    "paylaşımlar bu şəxsi çata səssiz yönləndiriləcək və müvəqqəti nüsxələr dərhal silinəcək. "
+                    "Kanala heç nə yazılmır. İstənilən vaxt /musiqi ilə dayandıra bilərsiniz."
+                )
+                keys.row(Button("100 mahnını əlavə et", callback_data="music:archive"))
+            body += (
+                "\n\nTək mahnı üçün paylaşımın linkini göndərin. "
                 "Adı çatışmırsa /mahni 1592 İfaçı — Mahnının adı yazın. "
                 "Mahnını çıxarmaq üçün /mahnisil 1592 yazın."
             )
@@ -167,6 +192,18 @@ class Music:
     def click(self, uid, data, mid):
         if not self.admin(uid):
             return DENIED
+        if data in ("music:archive", "music:pause"):
+            if data == "music:pause":
+                self.archive.pause()
+                notice = "İdxal dayandırıldı."
+            else:
+                notice = (
+                    "İdxal başladı."
+                    if self.archive.start(uid)
+                    else "Arxiv artıq yoxlanılır və ya tamamlanıb."
+                )
+            self.private(uid, "/musiqi")
+            return notice
         match = re.fullmatch(rf"music:(add|auto):({POST})", data)
         if not match and data not in ("music:on", "music:off"):
             return "Yanlış seçim."
@@ -193,8 +230,7 @@ class Music:
             raise InvalidSong(DENIED)
         song = job.get("song")
         if not song:
-            # The API cannot list old channel messages. Telegram only returns the
-            # message object when forwarded to the admin who requested the import.
+            # A single-post import requested from the administrator's DM.
             if not uid:
                 raise InvalidSong(DENIED)
             m = self.bot.forward_message(
@@ -246,7 +282,7 @@ class Music:
             return
         if uid:
             title = escape(song["title"])
-            body = f"✅ <b>{title}</b> oyuna əlavə edildi.\n/culture → 🎧 Dinlə və tap\n/musiqi · Kanal ayarları"
+            body = f"✅ <b>{title}</b> oyuna əlavə edildi.\nQrupda yenidən /culture yazın → 🎧 Dinlə və tap\n/musiqi · Kanal ayarları"
             if not self.io.audio(uid, post, body):
                 self.io.text(uid, body)
 
@@ -275,7 +311,12 @@ class Music:
             if not permanent and job["tries"] < 3:
                 self.jobs.update_one(
                     {"_id": job["_id"], "state": "running"},
-                    {"$set": {"state": "queued", "due": time() + 30 * job["tries"]}},
+                    {
+                        "$set": {
+                            "state": "queued",
+                            "due": time() + retry_delay(exc, 30 * job["tries"]),
+                        }
+                    },
                 )
                 return True
             error = (
@@ -299,13 +340,16 @@ class Music:
         # This worker does not block group messages, game clocks or lease renewal.
         check_at = 0
         while not stop.is_set():
+            delay = 10
             try:
                 if time() >= check_at:
                     check_at = time() + 300
                     record_channel(self.admin(bot_id))
+                    self.archive.initial(bot_id)
                 if self.once():
                     continue
+                delay = self.archive.step(bot_id)
             except (PyMongoError, KeyError, AttributeError, TypeError) as exc:
                 log.warning("Music worker failed (%s)", type(exc).__name__)
-            self.wake.wait(10)
+            self.wake.wait(delay)
             self.wake.clear()
