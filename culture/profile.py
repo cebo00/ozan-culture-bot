@@ -3,7 +3,7 @@ from hashlib import sha256
 from telebot import types
 
 from config import BRAND, ROOT
-from games.cultural_game.models import ANSWER_WINDOW, LOBBY_SECONDS
+from games.cultural_game.models import ANSWER_WINDOW
 
 ABOUT = "Ozanlar Derneyi — Ədəbiyyat, incəsənət və mədəniyyət dünyasına açılan qapı."
 DESCRIPTION = """📜 Ozanlar Derneyi
@@ -33,7 +33,7 @@ COMMANDS = {
     "fakt": "Günün faktı və yeni faktlar",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
     "culture": "Qrupda yarış aç",
-    "culturestart": "Yarışı gözləmədən başlat",
+    "culturestart": "Yarışı başlat",
     "cultureleave": "Qeydiyyatdan çıx",
     "culturelist": "İştirakçı siyahısı",
     "privacy": "Məxfilik",
@@ -54,7 +54,7 @@ HELP = (
 def rules(cfg):
     return f"""🏆 <b>Ozanlar Culture</b>
 
-İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. Təşkilatçı avtomatik qoşulur. Digər oyunçuların «Qoşul» düyməsinə basmaq üçün {LOBBY_SECONDS} saniyəsi var.
+İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. Təşkilatçı avtomatik qoşulur. Digər oyunçular «Qoşul» düyməsinə basır. Yarış yalnız təşkilatçı və ya qrup inzibatçısı «Başlat» düyməsinə basanda və ya /culturestart yazanda başlayır.
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Eyni anda yazanlar üçün ən çox {ANSWER_WINDOW} saniyə gözləyirik. Sonra cavab və qaliblər göstərilir.
 
@@ -62,7 +62,7 @@ def rules(cfg):
 
 Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
-/cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestart ilə yarışı dərhal başlada, /culturestop ilə dayandıra bilər."""
+/cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
 
 
 def sync_profile(bot, db):

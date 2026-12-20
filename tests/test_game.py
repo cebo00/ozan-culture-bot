@@ -25,8 +25,7 @@ P = Player(1, "Aysel <&>")
 
 def first(app, cat="book"):
     assert not app.game.start(-1, 1, [cat])
-    app.clock.advance(30)
-    app.game.tick(-1)
+    app.game.lobby(-1, None, P, "play")
     del app.bot.messages[0]
     return app.state()["questions"][0]
 
@@ -186,8 +185,7 @@ def test_scores_replay_and_global(app):
     scoring.sync(app.db, g)
     assert scoring.totals(app.db)[0]["score"] == 10
     app.game.start(-2, 1, ["book"])
-    app.clock.advance(30)
-    app.game.tick(-2)
+    app.game.lobby(-2, None, P, "play")
     app.game.answer(-2, P, primary(app.state(-2)["questions"][0]))
     app.clock.advance(30)
     app.game.tick(-2)
@@ -384,8 +382,7 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     sid = app.state()["sid"]
     for uid in (2, 3, 4, 5):
         app.game.lobby(-1, sid, Player(uid, str(uid)), "join")
-    app.clock.advance(30)
-    app.game.tick(-1)
+    app.game.lobby(-1, None, P, "play")
     q = primary(app.state()["questions"][0])
     app.clock.advance(9)
     app.game.answer(-1, Player(66, "Not registered"), q)
@@ -435,8 +432,7 @@ def test_concurrent_joined_players_and_replay(app):
                 range(2, 17),
             )
         )
-    app.clock.advance(30)
-    app.game.tick(-1)
+    app.game.lobby(-1, None, P, "play")
     title = primary(app.state()["questions"][0])
     with ThreadPoolExecutor(6) as pool:
         list(
@@ -457,8 +453,13 @@ def test_lobby_restart_and_stop(app):
     new = Engine(app.db, app.io, app.cfg, app.clock)
     new.recover()
     assert app.state()["phase"] == "lobby"
-    app.clock.advance(10)
+    app.clock.advance(86400)
+    new.tick(-1)
     new.recover()
+    assert app.state()["phase"] == "lobby" and not app.bot.pictures
+    new.lobby(-1, None, Player(2, "B"), "join")
+    assert "2" in app.state()["members"]
+    new.lobby(-1, None, P, "play")
     assert len(app.bot.pictures) == 1 and app.state()["phase"] == "question"
     assert app.bot.photo_keys[-1].to_dict()["inline_keyboard"][0][0]["url"]
     new.start(-2, 2, ["film"])
@@ -530,8 +531,8 @@ def test_retired_content_is_not_played_after_upgrade(app):
     assert db.cultural_content.count_documents({"enabled": True}) == 48
     app.game.start(-1, 1, ["history"])
     db.cultural_games.update_one({"_id": -1}, {"$set": {"questions.0": old}})
-    app.clock.advance(30)
     app.game.recover()
+    app.game.lobby(-1, None, P, "play")
     questions = app.state()["questions"]
     assert app.state()["phase"] == "question"
     assert all(
@@ -545,8 +546,7 @@ def test_retired_content_is_not_played_after_upgrade(app):
 def test_closing_window_cannot_lose_extend_or_duplicate_scores(app, action):
     app.game.start(-1, 1, ["film"])
     app.game.lobby(-1, app.state()["sid"], Player(2, "B"), "join")
-    app.clock.advance(30)
-    app.game.tick(-1)
+    app.game.lobby(-1, None, P, "play")
     question = primary(app.state()["questions"][0])
     if action == "deadline":
         app.clock.advance(29)

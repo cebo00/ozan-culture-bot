@@ -10,7 +10,7 @@ from pymongo.errors import DuplicateKeyError
 
 from . import hints, scoring
 from .answer_validator import match
-from .models import ANSWER_WINDOW, CATEGORIES, LOBBY_SECONDS, PROMPTS, Match, aliases
+from .models import ANSWER_WINDOW, CATEGORIES, PROMPTS, Match, aliases
 from .questions import RETIRED_IDS, choose, refresh_clue
 
 log = logging.getLogger(__name__)
@@ -53,7 +53,6 @@ class Engine:
                 "categories": list(categories),
                 "questions": questions,
                 "index": 0,
-                "due": self.clock() + LOBBY_SECONDS,
                 "duration": self.cfg.duration,
                 "schedule": list(self.cfg.hints) if opts.get("hints", True) else [],
                 "awards": {},
@@ -75,7 +74,6 @@ class Engine:
                 g,
                 invite_id=msg.message_id,
                 invite_photo=bool(getattr(msg, "photo", None)),
-                due=self.clock() + LOBBY_SECONDS,
             )
             return ""
 
@@ -85,7 +83,7 @@ class Engine:
             if sid is not None:
                 query["sid"] = sid
             g = self.games.find_one(query)
-            if not g or self.clock() >= g["due"]:
+            if not g:
                 return "Bu yarışa qeydiyyat bitib."
             uid = str(player.uid)
             members = g["members"]
@@ -96,7 +94,9 @@ class Engine:
                 )
             if action == "play":
                 if player.uid != g["host"] and not admin:
-                    return "Yalnız təşkilatçı və ya inzibatçı vaxtından əvvəl başlada bilər."
+                    return (
+                        "Yarışı yalnız təşkilatçı və ya qrup inzibatçısı başlada bilər."
+                    )
                 self.begin(g)
                 return "Yarış başlayır!" if sid is not None else ""
             if action == "join":
@@ -123,7 +123,7 @@ class Engine:
             return notice
 
     def refresh_invite(self, g, now):
-        # Coalesce rapid joins without changing the start time or creating a timer per player.
+        # Coalesce rapid joins without creating a timer per player.
         if "invite_refresh" not in g or now < g["invite_refresh"]:
             return
         delay = self.io.update_invite(g)
@@ -256,11 +256,15 @@ class Engine:
                 if g["phase"] not in ACTIVE:
                     raise ValueError
                 now = self.clock()
-                if now < g["due"]:
-                    if g["phase"] == "lobby":
-                        self.refresh_invite(g, now)
+                if g["phase"] == "lobby":
+                    # Refresh pre-upgrade invitations once, discarding their auto-start timer.
+                    if "due" in g:
+                        g.pop("due")
+                        g["invite_refresh"] = now
+                    self.refresh_invite(g, now)
                     return
-                self._step(g, now)
+                if now >= g["due"]:
+                    self._step(g, now)
             except (KeyError, IndexError, ValueError, TypeError) as exc:
                 log.error("Invalid session %s (%s)", chat, type(exc).__name__)
                 self.games.update_one(
@@ -274,9 +278,6 @@ class Engine:
         chat = g["_id"]
         phase = g["phase"]
         q = g["questions"][g["index"]]
-        if phase == "lobby":
-            self.begin(g)
-            return
         if phase == "pause":
             idx = g["index"] + 1
             if idx >= len(g["questions"]):
@@ -358,8 +359,8 @@ class Engine:
     def recover(self):
         for g in self.games.find({"phase": {"$nin": ["stopped", "done", "invalid"]}}):
             try:
-                if g["phase"] not in (*ACTIVE, "bonus") or not isinstance(
-                    g["due"], (float, int)
+                if g["phase"] not in (*ACTIVE, "bonus") or (
+                    g["phase"] != "lobby" and not isinstance(g["due"], (float, int))
                 ):
                     raise ValueError
                 q = g["questions"][g["index"]]

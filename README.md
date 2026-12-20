@@ -29,7 +29,7 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 | /fakt | Günün faktı və növbəti faktlar |
 | /sitat, /tovsiye | Sitat və tövsiyə |
 | /culture, /culturehelp | Oyun menyusu və qaydalar |
-| /culturestart | Təşkilatçı və ya inzibatçı üçün dərhal başlatma |
+| /culturestart | Yarışı başlatmaq üçün təşkilatçı və ya inzibatçı əmri |
 | /cultureleave, /culturelist | Qeydiyyatdan çıxmaq və iştirakçı siyahısını görmək |
 | /privacy | Məlumatların istifadəsi və məxfilik |
 | /culturestop | Oyunu başladan şəxs və ya inzibatçı üçün dayandırma |
@@ -43,7 +43,7 @@ Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı
 
 Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun olur. Farklı grupların oyunları ve ayarları ayrıdır. Varsayılan 10 turdur. Yönetici 5, 10, 15, 20 veya 30 tur seçebilir. Yeterli içerik yoksa oturum tekrarsız soru sayısında biter.
 
-- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen otomatik katılır. Diğer üyeler 30 saniye içinde **Qoşul** ile kaydolur. Katılım panelinde yalnızca metin ve **Qoşul** düğmesi vardır. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir. Süre bittiğinde ilk soru gelir. Düzenleyen veya grup yöneticisi `/culturestart` ile beklemeyi kısaltabilir.
+- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen otomatik katılır. Diğer üyeler **Qoşul** ile kaydolur. Kayıt süresiz açıktır. Yarışı yalnızca düzenleyen veya grup yöneticisi **Başlat** düğmesiyle ya da `/culturestart` komutuyla başlatabilir. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir.
 - Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
 - Katılımcılar en fazla 30 saniye içinde gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
 - İlk doğru cevap ipuçlarını durdurur. Aynı anda yazanların da puan alabilmesi için tur en fazla 2 saniye daha açık kalır. Turun özgün süresi aşılmaz. Herkes bildiyse sonuç hemen açıklanır. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür.

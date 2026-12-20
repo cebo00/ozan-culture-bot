@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
 
-LOBBY_SECONDS = 30
 ANSWER_WINDOW = 2
 
 CATEGORIES = {

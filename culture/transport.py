@@ -9,7 +9,7 @@ from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import USERNAME
-from games.cultural_game.models import CATEGORIES, LOBBY_SECONDS, primary
+from games.cultural_game.models import CATEGORIES, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
 log = logging.getLogger(__name__)
@@ -35,7 +35,7 @@ class Telegram:
             if len(g["categories"]) == len(CATEGORIES)
             else " · ".join(CATEGORIES[k] for k in g["categories"])
         )
-        status = "Qeydiyyat bağlandı" if closed else f"Qeydiyyat · {LOBBY_SECONDS} san."
+        status = "Qeydiyyat bağlandı" if closed else "Qeydiyyat açıqdır"
         members = g["members"]
         head = (
             f"<b>Ozanlar Culture</b> · {subjects}\n"
@@ -60,7 +60,10 @@ class Telegram:
         keyboard = (
             None
             if closed
-            else Keyboard().row(Button("Qoşul", callback_data=f"lobby:{g['sid']}:join"))
+            else Keyboard().row(
+                Button("Qoşul", callback_data=f"lobby:{g['sid']}:join"),
+                Button("Başlat", callback_data=f"lobby:{g['sid']}:play"),
+            )
         )
         return "\n".join([head, *reversed(lines)]), keyboard
 

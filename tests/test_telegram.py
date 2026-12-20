@@ -60,8 +60,7 @@ def test_commands_and_mixed(app):
     h(update(cb="go:1:all"))
     assert len(app.state()["categories"]) == 9
     assert app.state()["phase"] == "lobby"
-    app.clock.advance(30)
-    app.game.tick(-1)
+    h(update(cb=f"lobby:{app.state()['sid']}:play"))
     h(update(primary(app.state()["questions"][0]), mid=201))
     assert app.state()["phase"] == "pause"
     assert app.state()["awards"]["main:1"]["name"] == "Şəbnəm"
@@ -233,7 +232,14 @@ def test_join_leave_count_and_authority(app):
     assert not app.bot.pictures
     keyboard = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     join = f"lobby:{g['sid']}:join"
-    assert keyboard == [[{"text": "Qoşul", "callback_data": join}]]
+    play = f"lobby:{g['sid']}:play"
+    assert keyboard == [
+        [
+            {"text": "Qoşul", "callback_data": join},
+            {"text": "Başlat", "callback_data": play},
+        ]
+    ]
+    assert "san." not in app.bot.messages[-1][1]
     assert len(join.encode()) <= 64 and "01  Şəbnəm" in app.bot.messages[-1][1]
     new = update(cb=join, uid=7)
     new.callback_query.from_user.first_name = "Günel <&>"
@@ -249,6 +255,9 @@ def test_join_leave_count_and_authority(app):
     send(update("/culturelist", uid=7))
     assert "İştirakçılar · 2" in app.bot.messages[-1][1]
     assert "Günel &lt;&amp;&gt;" in app.bot.messages[-1][1]
+    send(update(cb=play, uid=7))
+    assert "yalnız təşkilatçı" in app.bot.answers[-1]
+    assert app.state()["phase"] == "lobby"
     send(update("/culturestart", uid=7))
     assert app.state()["phase"] == "lobby"
     send(update("/cultureleave", uid=7))
@@ -256,9 +265,9 @@ def test_join_leave_count_and_authority(app):
     app.clock.advance(2)
     app.game.tick(-1)
     assert "Günel" not in app.bot.edits[-1][3]
-    assert app.state()["due"] == g["due"]
+    assert "due" not in app.state()
     send(update(cb=join, uid=7))
-    send(update("/culturestart", uid=5))
+    send(update(cb=play, uid=5))
     assert app.state()["phase"] == "question"
     assert app.bot.edits[-1][-1] is None
     send(update(cb=join, uid=6))
@@ -277,7 +286,7 @@ def test_text_invite_and_coalesced_edits(app, monkeypatch):
     g = app.state()
     assert not g["invite_photo"]
     keyboard = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
-    assert keyboard == [[{"text": "Qoşul", "callback_data": f"lobby:{g['sid']}:join"}]]
+    assert [button["text"] for button in keyboard[0]] == ["Qoşul", "Başlat"]
     for uid in (2, 3, 4, 5):
         app.handlers.handle(update(cb=keyboard[0][0]["callback_data"], uid=uid))
     assert len(app.bot.edits) == 1
@@ -295,7 +304,7 @@ def test_text_invite_and_coalesced_edits(app, monkeypatch):
     assert (kind, chat, mid) == ("text", -1, g["invite_id"])
     assert "İştirakçılar · 5" in body and "05  Şəbnəm" in body
     assert buttons.to_dict()["inline_keyboard"] == keyboard
-    assert app.state()["due"] == g["due"]
+    assert "due" not in app.state()
     assert "invite_refresh" not in app.state()
 
 
@@ -321,16 +330,15 @@ def test_transient_lobby_edit_failure_keeps_registration(app, monkeypatch):
     app.clock.advance(3)
     app.game.tick(-1)
     assert "02  Şəbnəm" in app.bot.edits[-1][3]
-    assert app.state()["due"] == g["due"]
+    assert "due" not in app.state()
 
 
 def test_private_route_and_stale_reply(app):
     h = app.handlers.handle
     for c in (-1, -2):
         h(update(cb="go:1:book", chat=c))
-        app.clock.advance(30 if c == -2 else 0)
     for c in (-1, -2):
-        app.game.tick(c)
+        h(update("/culturestart", chat=c))
     keyboard = app.bot.messages[-2][2].to_dict()["inline_keyboard"]
     url = keyboard[0][0]["url"]
     payload = url.split("?start=")[-1]
@@ -369,3 +377,18 @@ def test_only_fact_command_and_button(app):
         h(update("/fakt"))
         assert "Günün faktı" in app.bot.pictures[-1][2]
     assert app.bot.pictures[0][2] != app.bot.pictures[1][2]
+
+
+def test_old_signup_recovers_with_manual_start(app):
+    app.game.start(-1, 1, ["film"])
+    app.db.cultural_games.update_one({"_id": -1}, {"$set": {"due": app.clock() + 30}})
+    app.clock.advance(3600)
+    app.game.recover()
+    assert app.state()["phase"] == "lobby" and "due" not in app.state()
+    _, _, _, text, keyboard = app.bot.edits[-1]
+    assert "Qeydiyyat açıqdır" in text
+    play = keyboard.to_dict()["inline_keyboard"][0][1]["callback_data"]
+    app.handlers.handle(update(cb=play, uid=10))
+    assert app.state()["phase"] == "question"
+    app.handlers.handle(update(cb=play, uid=10))
+    assert app.state()["index"] == 0 and len(app.bot.messages) == 2
