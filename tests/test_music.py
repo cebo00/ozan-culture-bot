@@ -437,3 +437,31 @@ def test_no_title_can_use_meaningful_filename():
     assert metadata(m)["title"] == "Sarı gəlin"
     m.audio.file_name = "audio_2026_12_19.mp3"
     assert not metadata(m)["title"]
+
+
+def test_audio_shortcut_admin_preview_and_empty_state(app, audio):
+    from culture.archive import intake_state
+
+    h = app.handlers.handle
+    h(private("/dinle", chat=-101))
+    assert "Hələ" in app.bot.messages[-1][1]
+    m = app.handlers.music
+    assert intake_state(m.jobs) == "empty"
+    m.enqueue(1592, song=metadata(post(title=None).channel_post))
+    assert intake_state(m.jobs) == "pending"
+    m.once()
+    assert intake_state(m.jobs) == "metadata"
+    m.jobs.update_one({"_id": 1592}, {"$set": {"error": "private information"}})
+    assert intake_state(m.jobs) == "processing_error"
+    m.enqueue(1592, song=metadata(post().channel_post), retry_failed=True)
+    m.once()
+    h(private(button="music:preview", uid=90))
+    assert app.bot.answers[-1] == DENIED and not audio
+    h(private(button="music:preview"))
+    assert len(audio) == 1 and audio[0][0] == 10
+    h(private("/dinle"))
+    assert "1 mahnı" in app.bot.messages[-1][1]
+    h(private("/dinle", chat=-1))
+    kb = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
+    h(private(button=kb[0][0]["callback_data"], chat=-1))
+    assert app.state()["listen"] and app.state()["phase"] == "lobby"

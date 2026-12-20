@@ -161,6 +161,7 @@ class Music:
             if latest:
                 body += f"Son paylaşım · {escape(latest['answers']['title'][0])}\n"
                 body += "Qrupda /culture yazıb «🎧 Dinlə və tap» seçin.\n"
+                keys.row(Button("▶️ Nümunəni dinlə", callback_data="music:preview"))
             if status.get("state") == "running":
                 body += "\nArxiv yoxlanılır. Gedişatı görmək üçün /musiqi yazın."
                 keys.row(Button("İdxalı dayandır", callback_data="music:pause"))
@@ -192,6 +193,16 @@ class Music:
     def click(self, uid, data, mid):
         if not self.admin(uid):
             return DENIED
+        if data == "music:preview":
+            latest = self.db.cultural_questions.find_one(
+                {"enabled": True, "audio_post": {"$exists": True}},
+                sort=[("audio_post", -1)],
+            )
+            if latest and self.io.audio(
+                uid, latest["audio_post"], "🎧 Dinlə və tap · Qrupda /dinle yazın."
+            ):
+                return "Nümunə hazırdır."
+            return "Nümunə hazır deyil. /musiqi ilə yoxlayın."
         if data in ("music:archive", "music:pause"):
             if data == "music:pause":
                 self.archive.pause()

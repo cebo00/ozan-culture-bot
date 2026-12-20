@@ -36,6 +36,33 @@ def counts(db):
     )
 
 
+def intake_state(jobs):
+    """Classify both legacy and current failures without exposing any source data."""
+    row = (
+        jobs.find_one(
+            {"state": {"$ne": "removed"}}, {"state": 1, "error": 1}, sort=[("_id", -1)]
+        )
+        or {}
+    )
+    if row.get("state") in ("queued", "running"):
+        return "pending"
+    if row.get("state") != "failed":
+        return "empty"
+    message = row.get("error", "")
+    for fragment, reason in (
+        ("20 MB", "size"),
+        ("Adı dəqiqləşdirin", "metadata"),
+        ("20 saniyəlik", "clip"),
+        ("MP3 tapılmadı", "media"),
+        ("Yalnız MP3", "format"),
+        ("inzibatçıları", "permission"),
+        ("artıq oyundadır", "duplicate"),
+    ):
+        if fragment in message:
+            return reason
+    return "processing_error"
+
+
 def retry_delay(exc, default):
     if isinstance(exc, ApiTelegramException) and exc.error_code == 429:
         return max(
@@ -132,7 +159,8 @@ class Archive:
         """At most one forward per step, behind ordinary intake on the same worker."""
         current = self.state.find_one({"_id": ARCHIVE}) or {}
         total, older = counts(self.music.db)
-        record_archive(current.get("state", "idle"), total, older)
+        intake = "ready" if total else intake_state(self.music.jobs)
+        record_archive(current.get("state", "idle"), total, older, intake)
         if current.get("state") != "running":
             return 10
         now = time()

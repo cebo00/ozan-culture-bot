@@ -12,6 +12,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import USERNAME
 from culture import profile
+from culture.archive import counts
 from culture.music import Music
 
 from . import scoring
@@ -107,9 +108,7 @@ def menu(db, uid, selected=None):
     if custom:
         rows.append([("Başla", f"go:{uid}:selected"), ("Geri", f"go:{uid}:back")])
     else:
-        tracks = db.cultural_questions.count_documents(
-            {"enabled": True, "audio_post": {"$exists": True}}
-        )
+        tracks, _ = counts(db)
         if tracks:
             rows.insert(0, [(f"🎧 Dinlə və tap · {tracks} mahnı", f"go:{uid}:listen")])
         rows.append(
@@ -253,6 +252,20 @@ class Handlers:
             return send(profile.HELP, home())
         if cmd == "culturehelp":
             return send(profile.rules(self.game.cfg), home())
+        if cmd == "dinle":
+            tracks, _ = counts(self.db)
+            if not tracks:
+                return send(
+                    "🎧 Hələ hazır mahnı yoxdur. Kanal inzibatçısı botun şəxsi çatında /musiqi ilə idxalı yoxlaya bilər."
+                )
+            if not group:
+                return send(
+                    f"🎧 {tracks} mahnı hazırdır. Yarış açmaq üçün qrupda /dinle yazın."
+                )
+            return send(
+                f"🎧 <b>Dinlə və tap</b> · {tracks} mahnı\n20 saniyəlik parçanı dinlə və mahnının adını tap.",
+                buttons([[("🎧 Yarış aç", f"go:{uid}:listen")]]),
+            )
         if cmd == "world":
             return send(
                 "Mövzu seçin",

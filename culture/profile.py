@@ -33,6 +33,7 @@ COMMANDS = {
     "fakt": "Günün faktı və yeni faktlar",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
     "culture": "Qrupda yarış aç",
+    "dinle": "Dinlə və tap · mahnı yarışı",
     "culturestart": "Yarışı başlat",
     "cultureleave": "Qeydiyyatdan çıx",
     "culturelist": "İştirakçı siyahısı",
