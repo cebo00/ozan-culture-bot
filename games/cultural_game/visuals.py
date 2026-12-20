@@ -1,4 +1,4 @@
-"""Pillow templates for the Ozanlar Culture family of Telegram cards."""
+"""Pillow templates for the OzanCulture family of Telegram cards."""
 
 import logging
 from functools import lru_cache
@@ -13,7 +13,8 @@ from .models import CATEGORIES, context, primary
 
 ASSETS = ROOT / "assets"
 INK = "#720f16"
-CREAM = "#ffe1b0"
+CREAM = "#fff0d4"
+GOLD = "#bd802e"
 
 
 @lru_cache(96)
@@ -59,35 +60,19 @@ def divider(draw, y):
 @lru_cache(maxsize=1)
 def stationery():
     paper = Image.new("RGB", (1080, 1350), CREAM)
-    # The wordmark and laurels come from the same master as the bot avatar.
-    with Image.open(ASSETS / "avatar.jpg") as logo:
-        header = (
-            logo.convert("RGB")
-            .resize((1080, 1080), Image.Resampling.LANCZOS)
-            .crop((0, 0, 1080, 510))
-        )
-    mask = Image.new("L", header.size, 0)
-    ImageDraw.Draw(mask).polygon(
-        [
-            (0, 0),
-            (1080, 0),
-            (1080, 510),
-            (824, 510),
-            (881, 392),
-            (199, 392),
-            (255, 510),
-            (0, 510),
-        ],
-        fill=255,
-    )
-    # Continue the same paper tone under the header and around the text.
-    strip = header.crop((0, 54, 1080, 68)).resize(
-        (1080, 1318), Image.Resampling.BILINEAR
-    )
-    paper.paste(strip)
-    paper.paste(header, (0, 0), mask)
     draw = ImageDraw.Draw(paper)
-    draw.line([(28, 505), (28, 1318), (1055, 1318), (1055, 505)], fill=INK, width=5)
+    draw.rectangle((27, 27, 1052, 1322), outline=INK, width=5)
+    draw.rectangle((39, 39, 1040, 1310), outline=GOLD, width=2)
+    # Keep the entire circular seal legible across all three card formats.
+    size = 354
+    with Image.open(ASSETS / "avatar.jpg") as logo:
+        seal = logo.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
+    mask = Image.new("L", seal.size)
+    ImageDraw.Draw(mask).ellipse((2, 2, size - 4, size - 4), fill=255)
+    paper.paste(seal, (540 - size // 2, 62), mask)
+    for x, end in [(115, 320), (965, 760)]:
+        draw.line((x, 239, end, 239), fill=GOLD, width=3)
+        draw.polygon([(end, 225), (end + 9, 239), (end, 253), (end - 9, 239)], fill=INK)
     divider(draw, 1200)
     center(draw, 1253, "@ozanculture_bot", 33, "Sans-Regular")
     return paper
@@ -96,7 +81,7 @@ def stationery():
 def frame(label):
     im = stationery().copy()
     draw = ImageDraw.Draw(im)
-    center(draw, 456, label, 40, "Sans-Regular", width=555)
+    center(draw, 458, label, 40, "Sans-Regular", width=890)
     divider(draw, 518)
     return im, draw
 

@@ -3,6 +3,7 @@
 import logging
 import re
 from html import escape
+from random import shuffle
 from subprocess import SubprocessError
 from threading import Event
 from time import time
@@ -16,7 +17,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 from games.cultural_game.questions import validate
 from health import record_automatic, record_channel
 
-from .archive import ARCHIVE, TARGET, Archive, counts, retry_delay
+from .archive import ARCHIVE, TARGET, Archive, counts, retry_delay, unavailable_post
 from .clips import (
     CHANNEL_ID,
     CHANNEL_NAME,
@@ -40,6 +41,56 @@ class Music:
         self.jobs = db.music_imports
         self.wake = Event()
         self.archive = Archive(self)
+
+    def random_track(self, chat):
+        """Forward one approved original. This command never opens a game."""
+        active = self.db.cultural_questions.distinct(
+            "audio_post",
+            {"category": "music", "enabled": True, "audio_post": {"$gt": 0}},
+        )
+        posts = self.jobs.distinct("_id", {"_id": {"$in": active}, "state": "done"})
+        if not posts:
+            return self.io.text(chat, "Arxivdə hələ hazır mahnı yoxdur.")
+        game = self.db.cultural_games.find_one(
+            {"_id": chat, "phase": {"$in": ["sending", "question"]}},
+            {"index": 1, "questions.audio_post": 1},
+        )
+        if game and 0 <= game.get("index", -1) < len(game.get("questions", [])):
+            current = game["questions"][game["index"]].get("audio_post")
+            if current in posts:
+                posts.remove(current)
+        if not posts:
+            return self.io.text(
+                chat, "Hazırda yeganə mahnı oyundadır. Tur bitəndə yenidən yoxlayın."
+            )
+
+        # The dispatcher serializes commands per chat. Keep only recent post
+        # numbers, never a second copy of the full track or the requester's ID.
+        key = f"{chat}:culturemusic"
+        previous = self.db.content_history.find_one({"_id": key}) or {}
+        recent = previous.get("recent", [])
+        shuffle(posts)
+        posts.sort(key=lambda post: recent.index(post) + 1 if post in recent else 0)
+        for post in posts[:4]:
+            try:
+                sent = self.bot.forward_message(chat, CHANNEL_ID, post)
+            except (ApiException, OSError, ValueError) as exc:
+                if unavailable_post(exc):
+                    continue
+                # Never send a second song after an ambiguous network failure.
+                log.warning("Channel track delivery failed (%s)", type(exc).__name__)
+                break
+            try:
+                kept = [item for item in recent if item != post]
+                self.db.content_history.update_one(
+                    {"_id": key}, {"$set": {"recent": [*kept[-9:], post]}}, upsert=True
+                )
+            except PyMongoError as exc:
+                log.warning("Music history failed (%s)", type(exc).__name__)
+            return sent
+        return self.io.text(
+            chat, "Mahnını göndərmək mümkün olmadı. Bir az sonra yenidən yoxlayın."
+        )
 
     def admin(self, uid):
         try:
@@ -160,7 +211,7 @@ class Music:
             )
             if latest:
                 body += f"Son paylaşım · {escape(latest['answers']['title'][0])}\n"
-                body += "Qrupda /culture yazıb «🎧 Dinlə və tap» seçin.\n"
+                body += "Qrupda /culture yazıb «🎼 Musiqi» seçin.\n"
                 keys.row(Button("▶️ Nümunəni dinlə", callback_data="music:preview"))
             if status.get("state") == "running":
                 body += "\nArxiv yoxlanılır. Gedişatı görmək üçün /musiqi yazın."
@@ -200,7 +251,9 @@ class Music:
                 sort=[("audio_post", -1)],
             )
             if latest and self.io.audio(
-                uid, latest["audio_post"], "🎧 Dinlə və tap · Qrupda /dinle yazın."
+                uid,
+                latest["audio_post"],
+                "🎧 Oyun nümunəsi · Qrupda /culture → 🎼 Musiqi seçin.",
             ):
                 return "Nümunə hazırdır."
             return "Nümunə hazır deyil. /musiqi ilə yoxlayın."
@@ -295,7 +348,7 @@ class Music:
             return
         if uid:
             title = escape(song["title"])
-            body = f"✅ <b>{title}</b> oyuna əlavə edildi.\nQrupda yenidən /culture yazın → 🎧 Dinlə və tap\n/musiqi · Kanal ayarları"
+            body = f"✅ <b>{title}</b> oyuna əlavə edildi.\nQrupda /culture → 🎼 Musiqi seçin.\n/musiqi · Kanal ayarları"
             if not self.io.audio(uid, post, body):
                 self.io.text(uid, body)
 

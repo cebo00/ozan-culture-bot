@@ -65,6 +65,23 @@ def intake_state(jobs):
     return "processing_error"
 
 
+def unavailable_post(exc):
+    """Retry a different source only if Telegram definitely rejected this post."""
+    return (
+        isinstance(exc, ApiTelegramException)
+        and exc.error_code == 400
+        and any(
+            part in exc.description.lower()
+            for part in (
+                "message to forward not found",
+                "message_id_invalid",
+                "message can't be forwarded",
+                "message cannot be forwarded",
+            )
+        )
+    )
+
+
 def retry_delay(exc, default):
     if isinstance(exc, ApiTelegramException) and exc.error_code == 429:
         return max(
@@ -128,7 +145,7 @@ class Archive:
         )
         if changed.matched_count and row.get("uid"):
             notice = {
-                "done": "✅ Arxivdən 100 mahnı oyuna hazırdır. Qrupda /culture → 🎧 Dinlə və tap seçin.",
+                "done": "✅ Arxivdən 100 mahnı oyuna hazırdır. Qrupda /culture → 🎼 Musiqi seçin.",
                 "exhausted": "Arxiv bitdi. Hazır mahnıların sayı üçün /musiqi yazın.",
                 "paused": "Arxiv idxalı dayandı. Davam etmək üçün /musiqi yazın.",
                 "admin_required": "Telegram yönləndirməyə icazə vermədi. /musiqi ilə yenidən yoxlayın.",
@@ -219,16 +236,7 @@ class Archive:
                 return 0
             except (ApiException, OSError, ValueError) as exc:
                 code = getattr(exc, "error_code", None)
-                detail = getattr(exc, "description", "").lower()
-                if code == 400 and any(
-                    part in detail
-                    for part in (
-                        "message to forward not found",
-                        "message_id_invalid",
-                        "message can't be forwarded",
-                        "message cannot be forwarded",
-                    )
-                ):
+                if unavailable_post(exc):
                     changes["due"] = now + 1.3
                 elif code in (400, 403):
                     self.finish(row, "admin_required")

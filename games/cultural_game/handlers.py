@@ -10,7 +10,7 @@ from telebot.types import ForceReply
 from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
-from config import USERNAME
+from config import BRAND, USERNAME
 from culture import profile
 from culture.archive import counts
 from culture.music import Music
@@ -99,18 +99,22 @@ def menu(db, uid, selected=None):
     enabled = set(db.cultural_questions.distinct("category", {"enabled": True}))
     custom = selected is not None
     prefix = "pick" if custom else "go"
+    labels = CATEGORIES.copy()
+    if not custom and "music" in enabled:
+        tracks = db.cultural_questions.count_documents(
+            {"category": "music", "enabled": True, "audio_post": {"$gt": 0}}
+        )
+        if tracks:
+            labels["music"] += f" · {tracks} mahnı"
     opts = [
         (("✓ " if selected and k in selected else "") + v, f"{prefix}:{uid}:{k}")
-        for k, v in CATEGORIES.items()
+        for k, v in labels.items()
         if k in enabled
     ]
     rows = [opts[i : i + 2] for i in range(0, len(opts), 2)]
     if custom:
         rows.append([("Başla", f"go:{uid}:selected"), ("Geri", f"go:{uid}:back")])
     else:
-        tracks, _ = counts(db)
-        if tracks:
-            rows.insert(0, [(f"🎧 Dinlə və tap · {tracks} mahnı", f"go:{uid}:listen")])
         rows.append(
             [
                 ("🎲 Qarışıq rejim", f"go:{uid}:all"),
@@ -252,6 +256,9 @@ class Handlers:
             return send(profile.HELP, home())
         if cmd == "culturehelp":
             return send(profile.rules(self.game.cfg), home())
+        if cmd == "culturemusic":
+            return self.music.random_track(chat)
+        # Keep old audio-only links working without a second music menu item.
         if cmd == "dinle":
             tracks, _ = counts(self.db)
             if not tracks:
@@ -260,7 +267,7 @@ class Handlers:
                 )
             if not group:
                 return send(
-                    f"🎧 {tracks} mahnı hazırdır. Yarış açmaq üçün qrupda /dinle yazın."
+                    f"🎧 {tracks} mahnı hazırdır. Qrupda /culture → 🎼 Musiqi seçin."
                 )
             return send(
                 f"🎧 <b>Dinlə və tap</b> · {tracks} mahnı\n20 saniyəlik parçanı dinlə və mahnının adını tap.",
@@ -342,7 +349,7 @@ class Handlers:
         if not self.db.cultural_questions.find_one({"enabled": True}):
             return send("Hazırda oynamaq üçün sual yoxdur.")
         return send(
-            "<b>Ozanlar Culture</b>\n\nHansı mövzuda oynamaq istəyirsiniz?",
+            f"<b>{BRAND}</b>\n\nHansı mövzuda oynamaq istəyirsiniz?",
             menu(self.db, uid),
         )
 

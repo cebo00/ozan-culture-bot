@@ -7,6 +7,8 @@ from zoneinfo import ZoneInfo
 
 from pymongo.errors import DuplicateKeyError
 
+from config import BRAND
+
 KINDS = {
     "sitat": "Günün sitatı",
     "fakt": "Günün faktı",
@@ -84,7 +86,7 @@ class Culture:
                 body += f"\n\nCavab · <tg-spoiler>{escape(item['answer'])}</tg-spoiler>"
             if item.get("source_url"):
                 body += f'\n\n<a href="{escape(item["source_url"])}">Mənbə</a>'
-            body += "\n\nOzanlar Derneyi"
+            body += f"\n\n{BRAND}"
             if kind == "fakt":
                 return self.io.daily(chat, item, body)
             return self.io.text(chat, body)

@@ -9,7 +9,7 @@ from telebot.apihelper import ApiException, ApiTelegramException
 from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
-from config import USERNAME
+from config import BRAND, USERNAME
 from culture.clips import post_url
 from games.cultural_game.models import CATEGORIES, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
@@ -42,7 +42,7 @@ class Telegram:
         status = "Qeydiyyat bağlandı" if closed else "Qeydiyyat açıqdır"
         members = g["members"]
         head = (
-            f"<b>Ozanlar Culture</b> · {subjects}\n"
+            f"<b>{BRAND}</b> · {subjects}\n"
             f"{len(g['questions'])} tur · {status}\n\n"
             f"👥 <b>İştirakçılar · {len(members)}</b>"
         )
@@ -137,7 +137,7 @@ class Telegram:
         key = f"audio:{post}"
         options = {
             "caption": caption,
-            "performer": "Ozanlar Culture",
+            "performer": BRAND,
             "title": "Dinlə və tap",
             "reply_markup": keyboard,
         }
@@ -157,7 +157,7 @@ class Telegram:
                 if not stored or not stored.get("clip"):
                     return None
                 f = BytesIO(stored["clip"])
-                f.name = "Ozanlar.mp3"
+                f.name = f"{BRAND}.mp3"
                 msg = self.bot.send_audio(chat, f, **options)
                 try:
                     self.cache.update_one(

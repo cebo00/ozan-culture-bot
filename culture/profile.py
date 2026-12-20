@@ -2,25 +2,22 @@ from hashlib import sha256
 
 from telebot import types
 
-from config import BRAND, ROOT
+from config import BRAND, COMMUNITY, ROOT
 from games.cultural_game.models import ANSWER_WINDOW
+from health import record_profile
 
-ABOUT = "Ozanlar Derneyi — Ədəbiyyat, incəsənət və mədəniyyət dünyasına açılan qapı."
-DESCRIPTION = """📜 Ozanlar Derneyi
+ABOUT = f"{BRAND} · {COMMUNITY} — Mədəniyyət yarışları, musiqi və günün faktı."
+DESCRIPTION = f"""📜 {BRAND} · {COMMUNITY}
 
-Ədəbiyyat, kino, rəssamlıq, musiqi və fəlsəfə dünyasını bizimlə kəşf et.
-
-🎭 Ozanlar Culture yarışına qoşul.
-📚 Hər gün yeni məlumatlar öyrən.
-🎨 Dünya sənətinin incilərini tanı.
-🏆 Dostlarınla yarış və lider ol."""
-START = """<b>Ozanlar Culture</b> · Ozanlar Derneyi
+🎭 /culture ilə dostlarınla mədəniyyət yarışına qoşul.
+🎧 /culturemusic ilə arxivdən təsadüfi bir mahnı dinlə.
+📚 /fakt ilə hər gün yeni bir məlumat öyrən."""
+START = f"""<b>{BRAND}</b> · {COMMUNITY}
 
 Xoş gəlmisən, sənətsevər!
 
-Burada hər əsərin bir hekayəsi, hər sualın isə bir kəşfi var.
-
-Səyahətinə başlamaq üçün bir mövzu seç."""
+Qrupda yarış açmaq üçün /culture yaz.
+Arxivdən bir mahnı dinləmək üçün /culturemusic yaz."""
 PRIVACY = """<b>Məxfilik</b>
 
 Telegram mesaj və düymə kliklərində IP ünvanını bota göndərmir. Oyun üçün Telegram ID-si, görünən ad, qrup ID-si, iştirak və xal qeydləri saxlanılır. Adın qoşulma panelində və reytinqdə görünə bilər. Yazdığın cavabın mətni bazada saxlanılmır.
@@ -33,7 +30,7 @@ COMMANDS = {
     "fakt": "Günün faktı və yeni faktlar",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
     "culture": "Qrupda yarış aç",
-    "dinle": "Dinlə və tap · mahnı yarışı",
+    "culturemusic": "Arxivdən təsadüfi mahnı dinlə",
     "culturestart": "Yarışı başlat",
     "cultureleave": "Qeydiyyatdan çıx",
     "culturelist": "İştirakçı siyahısı",
@@ -46,14 +43,14 @@ COMMANDS = {
     "ayarlar": "Qrup və paylaşım ayarları",
 }
 HELP = (
-    "<b>Ozanlar Derneyi</b>\n\n"
+    f"<b>{BRAND}</b>\n\n"
     + "\n".join("/" + k + " — " + v for k, v in COMMANDS.items())
     + "\n\nOyun üçün məni qrupa əlavə edin və adi mesajları oxuya bildiyimə əmin olun."
 )
 
 
 def rules(cfg):
-    return f"""🏆 <b>Ozanlar Culture</b>
+    return f"""🏆 <b>{BRAND}</b>
 
 İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. Təşkilatçı avtomatik qoşulur. Digər oyunçular «Qoşul» düyməsinə basır. Yarış yalnız təşkilatçı və ya qrup inzibatçısı «Başlat» düyməsinə basanda və ya /culturestart yazanda başlayır.
 
@@ -61,7 +58,7 @@ def rules(cfg):
 
 Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 
-«🎧 Dinlə və tap» rejimində 20 saniyəlik parçaya qulaq asıb yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
+«🎼 Musiqi» mövzusunda səsli sual gələndə 20 saniyəlik parçaya qulaq asıb yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
 
 Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
@@ -69,23 +66,28 @@ Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavab�
 
 
 def sync_profile(bot, db):
+    record_profile(False)
     path = ROOT / "assets/avatar.jpg"
     avatar = sha256(path.read_bytes()).hexdigest()
-    meta = sha256(
-        str((ABOUT, DESCRIPTION, COMMANDS, BRAND, "Ozanlar Culture")).encode()
-    ).hexdigest()
+    meta = sha256(str((ABOUT, DESCRIPTION, COMMANDS, BRAND)).encode()).hexdigest()
     previous = db.bot_runtime.find_one({"_id": "profile"}) or {}
     if previous.get("meta") != meta:
-        bot.set_my_name("Ozanlar Culture")
-        bot.set_my_description(DESCRIPTION)
-        bot.set_my_short_description(ABOUT)
-        bot.set_my_commands([types.BotCommand(k, v) for k, v in COMMANDS.items()])
+        commands = [types.BotCommand(k, v) for k, v in COMMANDS.items()]
+        if not (
+            bot.set_my_name(BRAND)
+            and bot.set_my_description(DESCRIPTION)
+            and bot.set_my_short_description(ABOUT)
+            and bot.set_my_commands(commands)
+        ):
+            return
         db.bot_runtime.update_one(
             {"_id": "profile"}, {"$set": {"meta": meta}}, upsert=True
         )
     if previous.get("avatar") != avatar:
         with path.open("rb") as f:
-            if bot.set_my_profile_photo(types.InputProfilePhotoStatic(f)):
-                db.bot_runtime.update_one(
-                    {"_id": "profile"}, {"$set": {"avatar": avatar}}, upsert=True
-                )
+            if not bot.set_my_profile_photo(types.InputProfilePhotoStatic(f)):
+                return
+            db.bot_runtime.update_one(
+                {"_id": "profile"}, {"$set": {"avatar": avatar}}, upsert=True
+            )
+    record_profile(True)

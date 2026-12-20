@@ -151,7 +151,11 @@ def test_admin_link_and_audio_round(app, audio):
         10, CHANNEL_ID, 1592, disable_notification=True
     )
     assert audio[0][0] == 10 and isinstance(audio[0][1], bytes)
-    assert "go:1:listen" in menu(app.db, 1).to_json()
+    keys = [b for row in menu(app.db, 1).to_dict()["inline_keyboard"] for b in row]
+    assert [b["text"] for b in keys if b["callback_data"] == "go:1:music"] == [
+        "🎼 Musiqi · 1 mahnı"
+    ]
+    assert all(b["callback_data"] != "go:1:listen" for b in keys)
     handle(private(button="music:add:1592"))
     assert not m.once()
     assert app.bot.download_file.call_count == 1
@@ -160,7 +164,7 @@ def test_admin_link_and_audio_round(app, audio):
     app.game.lobby(-1, None, Player(10, "A"), "play")
     chat, file, opts = audio[-1]
     assert (chat, file) == (-1, "clip_id")
-    assert opts["title"] == "Dinlə və tap" and opts["performer"] == "Ozanlar Culture"
+    assert opts["title"] == "Dinlə və tap" and opts["performer"] == "OzanCulture"
     assert "Sarı gəlin" not in str(opts) and URL not in opts["reply_markup"].to_json()
     assert app.state()["deadline"] - app.state()["started"] == 30
     app.game.answer(-1, Player(10, "A"), "sari gelin")
@@ -201,7 +205,11 @@ def test_auto_channel_and_timeout(app, audio):
     handle(post(mid=1594, title="Yaz", file="other"))
     assert not music.once()
     handle(private("/mahnisil 1592", uid=9))
-    assert "go:1:listen" in menu(app.db, 1).to_json()
+    keys = [b for row in menu(app.db, 1).to_dict()["inline_keyboard"] for b in row]
+    assert [b["text"] for b in keys if b["callback_data"] == "go:1:music"] == [
+        "🎼 Musiqi · 1 mahnı"
+    ]
+    assert all(b["callback_data"] != "go:1:listen" for b in keys)
     handle(private("/mahnisil 1592"))
     assert "go:1:listen" not in menu(app.db, 1).to_json()
     assert not app.db.media_cache.find_one({"_id": "audio:1592"})
@@ -280,12 +288,10 @@ def test_bot_api_audio_payload(app, sample, monkeypatch):
     def request(token, method_name, **params):
         assert method_name == "sendAudio"
         args = params["params"]
-        assert (
-            args["title"] == "Dinlə və tap" and args["performer"] == "Ozanlar Culture"
-        )
+        assert args["title"] == "Dinlə və tap" and args["performer"] == "OzanCulture"
         if not calls:
             uploaded = params["files"]["audio"]
-            assert uploaded.name == "Ozanlar.mp3"
+            assert uploaded.name == "OzanCulture.mp3"
             assert b"SECRET_TITLE" not in uploaded.read()
         else:
             assert args["audio"] == "cache-id" and not params.get("files")
@@ -372,7 +378,7 @@ def test_archive_100_real_jobs_resume_and_dedup(app, audio, monkeypatch):
             break
     assert counts(app.db) == (101, 100)
     assert app.db.bot_runtime.find_one({"_id": ARCHIVE})["state"] == "done"
-    assert "101 mahnı" in menu(app.db, 10).to_dict()["inline_keyboard"][0][0]["text"]
+    assert any("101 mahnı" in b.text for row in menu(app.db, 10).keyboard for b in row)
     assert app.bot.forward_message.call_count == 103
     assert app.bot.delete_message.call_count == 103
     assert all(
@@ -515,3 +521,111 @@ def test_non_audio_and_playlist_rejected():
         metadata(m)
     with pytest.raises(InvalidSong):
         excerpt(b"#EXTM3U\n#EXTINF:30,Test\nfile:///not-a-song.mp3\n", 30)
+
+
+def seed_tracks(app, posts):
+    for mid in posts:
+        app.db.cultural_questions.insert_one(
+            {
+                "_id": f"song_{mid}",
+                "category": "music",
+                "audio_post": mid,
+                "enabled": True,
+            }
+        )
+        app.db.music_imports.insert_one({"_id": mid, "state": "done"})
+
+
+def test_culturemusic_forwards_original_once_per_command(app, audio):
+    seed_tracks(app, [1592, 1591, 1590])
+    handle = app.handlers.handle
+    handle(private("/culturemusic@another_bot"))
+    app.bot.forward_message.assert_not_called()
+    for _ in range(3):
+        handle(private("/culturemusic@ozanculture_bot", chat=-23, uid=35))
+    handle(private("/culturemusic", uid=35))
+    calls = [c.args for c in app.bot.forward_message.call_args_list]
+    assert len(calls) == 4
+    assert set(calls[:3]) == {(-23, CHANNEL_ID, i) for i in [1592, 1591, 1590]}
+    assert calls[-1][:2] == (35, CHANNEL_ID)
+    assert not app.bot.messages and not audio
+    app.bot.download_file.assert_not_called()
+    assert not app.db.cultural_games.find_one({})
+    assert not app.db.cultural_scores.find_one({})
+
+
+def test_culturemusic_filters_removed_pending_and_current_answer(app, audio):
+    h = app.handlers.handle
+    h(private("/culturemusic"))
+    assert "Arxivdə" in app.bot.messages[-1][1]
+    seed_tracks(app, [1592, 1591, 1590, 1589])
+    app.db.cultural_questions.update_one(
+        {"audio_post": 1591}, {"$set": {"enabled": False}}
+    )
+    app.db.music_imports.update_one({"_id": 1590}, {"$set": {"state": "removed"}})
+    app.db.music_imports.update_one({"_id": 1589}, {"$set": {"state": "queued"}})
+    game = {
+        "_id": -11,
+        "phase": "question",
+        "index": 1,
+        "questions": [{"category": "film"}, {"audio_post": 1592}],
+    }
+    app.db.cultural_games.insert_one(game)
+    h(private("/culturemusic", chat=-11))
+    app.bot.forward_message.assert_not_called()
+    seed_tracks(app, [1588])
+    h(private("/culturemusic", chat=-11))
+    app.bot.forward_message.assert_called_once_with(-11, CHANNEL_ID, 1588)
+    assert app.state(-11) == game
+
+
+def test_culturemusic_deleted_post_and_uncertain_network_delivery(app, audio):
+    from telebot.apihelper import ApiTelegramException
+
+    seed_tracks(app, [1590, 1591, 1592])
+    app.bot.forward_message.side_effect = [
+        ApiTelegramException(
+            "forwardMessage",
+            None,
+            {
+                "error_code": 400,
+                "description": "Bad Request: message to forward not found",
+            },
+        ),
+        post().channel_post,
+        OSError("offline"),
+    ]
+    app.handlers.handle(private("/culturemusic"))
+    first, second = app.bot.forward_message.call_args_list
+    assert first.args[2] != second.args[2]
+    assert not app.bot.messages
+    app.handlers.handle(private("/culturemusic"))
+    assert app.bot.forward_message.call_count == 3
+    assert "mümkün olmadı" in app.bot.messages[-1][1]
+
+
+def test_culturemusic_random_track_telegram_payload(app, monkeypatch):
+    import telebot
+
+    seed_tracks(app, [1592])
+    calls = []
+
+    def request(token, method_name, **kw):
+        calls.append(method_name)
+        assert method_name == "forwardMessage"
+        args = kw["params"]
+        assert int(args["chat_id"]) == 45
+        assert int(args["from_chat_id"]) == CHANNEL_ID
+        assert int(args["message_id"]) == 1592
+        return {
+            "message_id": 20,
+            "date": int(time()),
+            "chat": {"id": 45, "type": "private"},
+            "audio": {"file_id": "song", "file_unique_id": "original", "duration": 219},
+        }
+
+    monkeypatch.setattr(telebot.apihelper, "_make_request", request)
+    music = app.handlers.music
+    music.bot = telebot.TeleBot("1:dummy", threaded=False)
+    assert music.random_track(45).audio.duration == 219
+    assert calls == ["forwardMessage"]

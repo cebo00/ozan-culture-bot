@@ -1,11 +1,11 @@
-# Ozanlar Derneyi
+# OzanCulture
 
-[**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Culture
+[**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Derneyi
 
 Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 380 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
 <p>
-  <img src="assets/avatar.jpg" width="150" alt="Ozanlar Derneyi">
+  <img src="assets/avatar.jpg" width="150" alt="OzanCulture">
   <img src="assets/templates/winner.jpg" width="200" alt="Örnek tur kartı">
   <img src="assets/templates/final.jpg" width="200" alt="Ortak kazananlar">
   <img src="assets/templates/daily.jpg" width="200" alt="Örnek günlük kart">
@@ -29,6 +29,7 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 | /fakt | Günün faktı və növbəti faktlar |
 | /sitat, /tovsiye | Sitat və tövsiyə |
 | /culture, /culturehelp | Oyun menyusu və qaydalar |
+| /culturemusic | Arxivdən təsadüfi tam mahnı · şəxsi çat və qrup |
 | /culturestart | Yarışı başlatmaq üçün təşkilatçı və ya inzibatçı əmri |
 | /cultureleave, /culturelist | Qeydiyyatdan çıxmaq və iştirakçı siyahısını görmək |
 | /privacy | Məlumatların istifadəsi və məxfilik |
@@ -59,7 +60,7 @@ Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun o
 2. Yalnızca oyun için kullanma izniniz olan kayıtları ekleyin. **Əlavə et və avtomatik qəbulu aç** ayrıca yeni ses gönderilerini de alır. Otomatik alım ilk kurulumda kapalıdır. Özel sohbette `/musiqi` ile durumuna bakabilir veya kapatabilirsiniz. Yeni gönderilerin otomatik alımı ile eski arşivin taranması birbirinden bağımsızdır.
 3. Kaynağın paylaşılabilir, en az 20 saniyelik ve en fazla 20 MB büyüklüğünde bir ses kaydı olması gerekir. MP3, M4A, AAC, Ogg/Opus, WebM, FLAC ve WAV kayıtları etiketsiz bir MP3 örneğine dönüştürülür. Bot başlığı ve sanatçıyı Telegram ses bilgilerinden veya “Sanatçı - Başlık” biçimindeki dosya adından ya da açıklamadan okur. Eksik bilgiyi `/mahni 1592 İfaçı — Mahnının adı` ile verin. Yanlış kaydı yeni oyunlardan çıkarmak için `/mahnisil 1592` kullanın.
 4. Eski arşiv için bot, 1592 numaralı ilk içe aktarma isteğinin ardından o gönderiyi kontrol eder ve önceki 100 farklı oynanabilir parçayı arar. Bot önce kendi özel sohbetini dener. Telegram buna izin vermiyorsa kanal yöneticisi [arşiv panelini](https://t.me/ozanculture_bot?start=music100) açıp **100 mahnını əlavə et** düğmesine basabilir. Bu durumda gönderiler onay veren kişinin botla özel sohbetine sessizce iletilir ve yalnızca geçici kopyalar silinir. Silme başarısız olursa tarama durur. `/musiqi` ile durdurabilir, devam edebilir ve hazır parça sayısına bakabilirsiniz. İlerleme `bot_runtime` içinde saklanır. Tekrarlar, bozuk kayıtlar, kaldırılan parçalar ve eksik gönderiler hedefe dahil edilmez.
-5. İlk kayıt hazır olunca grupta /dinle ile doğrudan sesli yarış menüsüne girin veya tekrar /culture yazın. Menüde hazır parça sayısı görünür. **🎧 Dinlə və tap** sadece sesli soruları seçer. **🎼 Musiqi** sesli ve yazılı soruları birlikte kullanır. Sonuç kartındaki bağlantı, tam parçanın kanaldaki asıl paylaşımını açar.
+5. Grupta `/culture` → **🎼 Musiqi** sesli ve yazılı soruları birlikte kullanır. Sesli turların sonucunda tam parçaya bağlantı verilir. Özel sohbette veya grupta `/culturemusic` ise bir oyun başlatmadan arşivden rastgele bir tam şarkıyı Telegram üzerinden iletir. Bot yalnızca kullanıma izin verilen, başarıyla işlenmiş ve etkin gönderilerden seçer. O anda sorulan parçayı atlar ve sohbet başına son 10 gönderi numarasını `content_history` içinde tutar. Eski `/dinle` kısayolu hâlâ çalışır.
 6. Ayrı bir iş parçacığı `music_imports` kuyruğunu işler. FFmpeg, `imageio-ffmpeg` paketiyle kurulur. Render üzerinde tam dosya geçici bir bellek dosyasından okunur. 20 saniyelik etiketsiz MP3 (yaklaşık 240 kB) ve ilk başarılı gönderimin Telegram dosya kimliği `media_cache` içinde saklanır. JSON dışa aktarma ses verisini içermez. Taşımada MongoDB yedeğini kullanın. `/health` yanıtında `X-Culture-Music: ready` son kanal yöneticiliği kontrolünün başarılı olduğunu gösterir. `X-Culture-Tracks` hazır parça sayısını, `X-Culture-Older` 1592 öncesi hazır parça sayısını, `X-Culture-Auto` yeni parça alımının açık veya kapalı olduğunu, `X-Culture-Archive` ise kuyruğun durumunu bildirir.
 
 ## Yerel çalıştırma

@@ -5,7 +5,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent
-BRAND = "Ozanlar Derneyi"
+BRAND = "OzanCulture"
+COMMUNITY = "Ozanlar Derneyi"
 USERNAME = "ozanculture_bot"
 
 

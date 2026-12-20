@@ -48,6 +48,7 @@ def test_commands_and_mixed(app):
     h = app.handlers.handle
     h(update("/start"))
     assert "Ozanlar Derneyi" in app.bot.messages[-1][1]
+    assert "OzanCulture" in app.bot.messages[-1][1]
     h(update("/culture@another_bot"))
     assert len(app.bot.messages) == 1
     h(update("/culture@ozanculture_bot"))
@@ -147,6 +148,9 @@ def test_bot_lifecycle(app):
     sync_profile(bot, app.db)
     bot.set_my_profile_photo.assert_called_once()
     bot.set_my_commands.assert_called_once()
+    bot.set_my_name.assert_called_once_with("OzanCulture")
+    commands = [c.command for c in bot.set_my_commands.call_args.args[0]]
+    assert "culturemusic" in commands and "dinle" not in commands
     assert not app.db.bot_runtime.find_one({"_id": "poll"})
 
 
