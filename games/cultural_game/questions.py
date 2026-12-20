@@ -72,6 +72,12 @@ def validate(rows, questions=True):
                 for x in values
             ):
                 raise ValueError(f"{key}: ipucunda cavab var")
+        if "audio_post" in q and (
+            q["category"] != "music"
+            or type(q["audio_post"]) is not int
+            or not 0 < q["audio_post"] <= 2147483647
+        ):
+            raise ValueError(key)
         media = q.get("media")
         if q["category"] in ("art", "architecture") and not media:
             raise ValueError(key)
@@ -154,11 +160,12 @@ def seed(db, directory=ROOT / "data", replace=False):
     )
 
 
-def choose(db, chat, categories, count, *, exclude=()):
+def choose(db, chat, categories, count, *, exclude=(), listen=False):
     pool = list(
         db.cultural_questions.find(
             {
                 "category": {"$in": list(categories)},
+                **({"audio_post": {"$exists": True}} if listen else {}),
                 "enabled": True,
                 "_id": {"$nin": list(RETIRED_IDS.union(exclude))},
             }
@@ -181,6 +188,9 @@ def choose(db, chat, categories, count, *, exclude=()):
         )
     }
     random.shuffle(pool)
+    # Let new channel tracks appear first when the user picks Music.
+    if set(categories) == {"music"}:
+        pool.sort(key=lambda q: "audio_post" not in q)
     pool.sort(key=lambda q: recent.get(q["_id"], -1))
     chosen = pool[:count]
     # Keep unseen questions first even when only a few are left. Shuffle

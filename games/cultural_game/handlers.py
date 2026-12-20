@@ -12,6 +12,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import USERNAME
 from culture import profile
+from culture.music import Music
 
 from . import scoring
 from .models import CATEGORIES, Player
@@ -106,6 +107,10 @@ def menu(db, uid, selected=None):
     if custom:
         rows.append([("Başla", f"go:{uid}:selected"), ("Geri", f"go:{uid}:back")])
     else:
+        if db.cultural_questions.find_one(
+            {"enabled": True, "audio_post": {"$exists": True}}, {"_id": 1}
+        ):
+            rows.append([("🎧 Dinlə və tap", f"go:{uid}:listen")])
         rows.append(
             [
                 ("🎲 Qarışıq rejim", f"go:{uid}:all"),
@@ -119,6 +124,7 @@ class Handlers:
     def __init__(self, engine, culture):
         self.game, self.culture = engine, culture
         self.db, self.io, self.bot = engine.db, engine.io, engine.io.bot
+        self.music = Music(self.db, self.io)
 
     def admin(self, chat, uid):
         try:
@@ -131,6 +137,8 @@ class Handlers:
             return False
 
     def handle(self, update):
+        if update.channel_post:
+            return self.music.channel(update.channel_post)
         cb = update.callback_query
         m = cb.message if cb else update.message
         if not m:
@@ -149,6 +157,12 @@ class Handlers:
                         self.command(
                             chat, uid, group, "fakt" if cmd == "cultureday" else cmd
                         )
+                elif (
+                    m.chat.type == "private"
+                    and chat == uid
+                    and cb.data.startswith("music:")
+                ):
+                    alert = self.music.click(uid, cb.data, m.message_id)
                 elif group:
                     alert = self.callback(cb, chat, uid)
             finally:
@@ -160,6 +174,13 @@ class Handlers:
         if not m.text:
             return
         text = m.text.strip()
+        if (
+            m.chat.type == "private"
+            and uid == chat
+            and not getattr(m, "forward_origin", None)
+            and self.music.private(uid, text)
+        ):
+            return
         if text.startswith("/"):
             cmd, _, address = text.split()[0][1:].lower().partition("@")
             if not address or address == USERNAME:
@@ -372,13 +393,21 @@ class Handlers:
         if key == "selected":
             if not chosen:
                 return "Ən azı bir mövzu seçin."
+        elif key == "listen":
+            chosen = {"music"}
         elif key == "all":
             chosen = set(CATEGORIES)
         elif key in CATEGORIES:
             chosen = {key}
         else:
             return "Yanlış seçim."
-        msg = self.game.start(chat, uid, sorted(chosen), player_for(cb.from_user).name)
+        msg = self.game.start(
+            chat,
+            uid,
+            sorted(chosen),
+            player_for(cb.from_user).name,
+            listen=key == "listen",
+        )
         if not msg:
             self.db.bot_runtime.update_one(
                 {"_id": menu_id},

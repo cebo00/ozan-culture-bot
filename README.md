@@ -51,6 +51,16 @@ Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun o
 - Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Tarihte 60, diğer sekiz konunun her birinde 40, karma havuzda 380 farklı soru bulunur. Eski mitoloji soruları ve iki ilgili bilmece ilk açılışta devre dışı bırakılır. Açık oturumlarda henüz sorulmamış eski sorular yeni tarih sorularıyla değiştirilir. Önceki puanlar korunur.
 - Yanıt metinleri kaydedilmez. Üye kimliği, görünen ad, zaman, grup, tur ve puan bilgileri saklanır. Kişisel istatistikte ilk tur oynandığında kayıtlı katılımcılar sayılır. Kategori istatistikleri katılımcının o konuda bir mesaj göndermesine bağlıdır. Özel cevapların geçici yönlendirme kayıtları bir saat sonra temizlenir. Global tabloda görünen adlar gruplar arasında görünür.
 
+### Mahnılar kanalından sesli sorular
+
+`@mahnlar_77` kanalında botun yönetici olması gerekir. Kanal kimliği sabittir. Bot kanala yazmaz ve gönderileri değiştirmez. Yeni bir ortam değişkeni gerekmez.
+
+1. Kanal yöneticisi [1592 numaralı gönderiyi açar](https://t.me/ozanculture_bot?start=music_1592) veya botun özel sohbetine tek bir `https://t.me/mahnlar_77/1592` bağlantısı gönderir. Bot yetkiyi Telegram'dan doğrular. **Mahnını əlavə et** yalnızca o gönderiyi yöneticinin özel sohbetine iletir ve örneği hazırlar. Bot API eski gönderilerin listesini vermez.
+2. Yalnızca oyun için kullanma izniniz olan kayıtları ekleyin. **Əlavə et və avtomatik qəbulu aç** ayrıca yeni MP3 gönderilerini de alır. Otomatik alım ilk kurulumda kapalıdır. Özel sohbette `/musiqi` ile durumuna bakabilir veya kapatabilirsiniz. Onaydan sonra kanal gönderileri Telegram üzerinden gelir, geçmiş topluca taranmaz.
+3. Kaynağın paylaşılabilir, en az 20 saniyelik ve en fazla 20 MB büyüklüğünde bir MP3 olması gerekir. Bot başlığı ve sanatçıyı Telegram ses bilgilerinden veya “Sanatçı - Başlık” biçimindeki dosya adından ya da açıklamadan okur. Eksik bilgiyi `/mahni 1592 İfaçı — Mahnının adı` ile verin. Yanlış kaydı yeni oyunlardan çıkarmak için `/mahnisil 1592` kullanın.
+4. İlk kayıt hazır olunca grupta `/culture` menüsündeki **🎧 Dinlə və tap** sadece sesli soruları seçer. **🎼 Musiqi** sesli ve yazılı soruları birlikte kullanır. Sonuç kartındaki bağlantı, tam parçanın kanaldaki asıl paylaşımını açar.
+5. Ayrı bir iş parçacığı `music_imports` kuyruğunu işler. FFmpeg, `imageio-ffmpeg` paketiyle kurulur. Tam dosya diske kaydedilmez. 20 saniyelik etiketsiz MP3 (yaklaşık 240 kB) ve ilk başarılı gönderimin Telegram dosya kimliği `media_cache` içinde saklanır. JSON dışa aktarma ses verisini içermez. Taşımada MongoDB yedeğini kullanın. `/health` yanıtında `X-Culture-Music: ready` son kanal yöneticiliği kontrolünün başarılı olduğunu gösterir.
+
 ## Yerel çalıştırma
 
 Python 3.12 ve MongoDB gereklidir. `.env.example` ayar isimlerini gösterir. Uygulama doğrudan süreç değişkenlerini okur. Aşağıdaki Bash komutları gizli değerleri terminal geçmişine yazmaz. Render çalışırken aynı botu yerelde başlatmayın.

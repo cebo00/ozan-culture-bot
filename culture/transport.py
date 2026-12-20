@@ -1,6 +1,7 @@
 import logging
 from hashlib import sha256
 from html import escape
+from io import BytesIO
 from threading import RLock
 
 from pymongo.errors import PyMongoError
@@ -9,6 +10,7 @@ from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import USERNAME
+from culture.clips import post_url
 from games.cultural_game.models import CATEGORIES, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
@@ -35,6 +37,8 @@ class Telegram:
             if len(g["categories"]) == len(CATEGORIES)
             else " · ".join(CATEGORIES[k] for k in g["categories"])
         )
+        if g.get("listen"):
+            subjects = "🎧 Dinlə və tap"
         status = "Qeydiyyat bağlandı" if closed else "Qeydiyyat açıqdır"
         members = g["members"]
         head = (
@@ -109,6 +113,18 @@ class Telegram:
         if game and game.get("members"):
             url = f"https://t.me/{USERNAME}?start=q_{game['sid']}_{game['index']}"
             keyboard = Keyboard().row(Button("🔒 Gizli cavab yaz", url=url))
+        if post := q.get("audio_post"):
+            msg = self.audio(chat, post, caption, keyboard)
+            if msg:
+                return msg
+            # Keep a playable clue if Telegram cannot deliver the audio.
+            return self.text(
+                chat,
+                caption.replace(
+                    escape(q["text"]), "Səs açılmadı. " + escape(" ".join(q["hints"]))
+                ),
+                keyboard,
+            )
         media = q.get("media")
         if media and media.get("clue", True):
             try:
@@ -116,6 +132,43 @@ class Telegram:
             except (ApiException, OSError, ValueError, PyMongoError) as e:
                 log.warning("Using text clue %s", type(e).__name__)
         return self.text(chat, caption, keyboard)
+
+    def audio(self, chat, post, caption, keyboard=None):
+        key = f"audio:{post}"
+        options = {
+            "caption": caption,
+            "performer": "Ozanlar Culture",
+            "title": "Dinlə və tap",
+            "reply_markup": keyboard,
+        }
+        with self.locks[post % len(self.locks)]:
+            try:
+                stored = self.cache.find_one({"_id": key}, {"file_id": 1}) or {}
+                if stored.get("file_id"):
+                    try:
+                        return self.bot.send_audio(chat, stored["file_id"], **options)
+                    except ApiTelegramException as exc:
+                        if exc.error_code != 400 or not any(
+                            x in exc.description.lower()
+                            for x in ("file", "identifier", "reference")
+                        ):
+                            raise
+                stored = self.cache.find_one({"_id": key})
+                if not stored or not stored.get("clip"):
+                    return None
+                f = BytesIO(stored["clip"])
+                f.name = "Ozanlar.mp3"
+                msg = self.bot.send_audio(chat, f, **options)
+                try:
+                    self.cache.update_one(
+                        {"_id": key}, {"$set": {"file_id": msg.audio.file_id}}
+                    )
+                except (AttributeError, PyMongoError) as exc:
+                    log.warning("Audio cache %s", type(exc).__name__)
+                return msg
+            except (ApiException, OSError, ValueError, PyMongoError) as exc:
+                log.warning("Music delivery %s", type(exc).__name__)
+                return None
 
     def photo(self, chat, media, caption, keyboard=None):
         path = media_path(media)
@@ -180,16 +233,24 @@ class Telegram:
         if q.get("source_url"):
             parts.append(f'<a href="{escape(q["source_url"])}">Mənbə</a>')
         caption = "\n".join(parts)
+        keyboard = None
+        if post := q.get("audio_post"):
+            keyboard = Keyboard().row(
+                Button("🎧 Tam musiqini dinlə", url=post_url(post))
+            )
         try:
             if winners:
                 return self.bot.send_photo(
-                    chat, result_card(q, winners), caption=caption
+                    chat,
+                    result_card(q, winners),
+                    caption=caption,
+                    reply_markup=keyboard,
                 )
             if media and not media.get("clue", True):
                 return self.photo(chat, media, caption)
         except (ApiException, OSError, ValueError, PyMongoError) as e:
             log.warning("Optional visual %s", type(e).__name__)
-        return self.text(chat, caption)
+        return self.text(chat, caption, keyboard)
 
     def final(self, chat, rows, rounds):
         if not rows:

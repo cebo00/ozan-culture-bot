@@ -32,7 +32,7 @@ class Engine:
     def lock(self, chat):
         return self.locks[chat % len(self.locks)]
 
-    def start(self, chat, host, categories, name="Oyunçu"):
+    def start(self, chat, host, categories, name="Oyunçu", *, listen=False):
         with self.lock(chat):
             if self.games.find_one(
                 {"_id": chat, "phase": {"$in": list(ACTIVE)}}, {"_id": 1}
@@ -40,7 +40,7 @@ class Engine:
                 return "Qrupda artıq oyun gedir."
             opts = self.db.group_settings.find_one({"_id": chat}) or {}
             count = max(1, min(int(opts.get("rounds", 10)), 30))
-            questions = choose(self.db, chat, categories, count)
+            questions = choose(self.db, chat, categories, count, listen=listen)
             if not questions:
                 return "Bu mövzuda hələ sual yoxdur."
             g = {
@@ -51,6 +51,7 @@ class Engine:
                 "phase": "lobby",
                 "members": {str(host): name},
                 "categories": list(categories),
+                "listen": listen,
                 "questions": questions,
                 "index": 0,
                 "duration": self.cfg.duration,

@@ -1,0 +1,329 @@
+import subprocess
+from threading import Event
+from time import time
+from types import SimpleNamespace as NS
+from unittest.mock import Mock
+
+import pytest
+from imageio_ffmpeg import get_ffmpeg_exe
+from telebot import types
+
+from bot import poll
+from culture.clips import CHANNEL_ID, MAX_BYTES, InvalidSong, excerpt, metadata
+from culture.music import DENIED, Music
+from games.cultural_game.handlers import menu
+from games.cultural_game.models import Player
+
+URL = "https://t.me/mahnlar_77/1592"
+
+
+def post(mid=1592, channel=CHANNEL_ID, title="Sarı gəlin", file="unique", size=350_000):
+    return types.Update.de_json(
+        {
+            "update_id": mid,
+            "channel_post": {
+                "chat": {"id": channel, "type": "channel", "title": "Mahnılar"},
+                "date": int(time()),
+                "message_id": mid,
+                "audio": {
+                    "file_id": "original",
+                    "file_unique_id": file,
+                    "duration": 29,
+                    "file_size": size,
+                    "mime_type": "audio/mpeg",
+                    "title": title,
+                    "performer": "İfaçı <A>",
+                    "file_name": "source.mp3",
+                },
+            },
+        }
+    )
+
+
+def private(text="", uid=10, button=None, chat=None):
+    user = {"id": uid, "first_name": "A", "is_bot": False}
+    msg = {
+        "chat": {"id": chat or uid, "type": "private" if not chat else "supergroup"},
+        "date": int(time()),
+        "message_id": 18,
+        "text": text or "panel",
+        "from": user,
+    }
+    update = (
+        {
+            "callback_query": {
+                "message": msg,
+                "from": user,
+                "id": "abc",
+                "data": button,
+                "chat_instance": "1",
+            }
+        }
+        if button
+        else {"message": msg}
+    )
+    return types.Update.de_json({"update_id": 25, **update})
+
+
+@pytest.fixture(scope="module")
+def sample():
+    # A generated test tone, with an intentionally revealing title.
+    return subprocess.check_output(
+        [
+            get_ffmpeg_exe(),
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:duration=29",
+            "-metadata",
+            "title=SECRET_TITLE",
+            "-metadata",
+            "artist=ARTIST",
+            "-c:a",
+            "libmp3lame",
+            "-f",
+            "mp3",
+            "pipe:1",
+        ]
+    )
+
+
+@pytest.fixture
+def audio(app, sample):
+    app.bot.forward_message = Mock(return_value=post().channel_post)
+    app.bot.get_file = Mock(
+        return_value=NS(file_path="music/a.mp3", file_size=len(sample))
+    )
+    app.bot.download_file = Mock(return_value=sample)
+    calls = []
+
+    def send(chat, file, **kw):
+        calls.append((chat, file if isinstance(file, str) else file.read(), kw))
+        return NS(message_id=200, audio=NS(file_id="clip_id"))
+
+    app.bot.send_audio = send
+    return calls
+
+
+def test_real_clip_sanitized_and_bounded(sample):
+    assert b"SECRET_TITLE" in sample
+    data = excerpt(sample, 29)
+    assert not any(tag in data for tag in [b"SECRET_TITLE", b"ARTIST", b"ID3"])
+    pcm = subprocess.check_output(
+        [
+            get_ffmpeg_exe(),
+            "-v",
+            "error",
+            "-f",
+            "mp3",
+            "-i",
+            "pipe:0",
+            "-ar",
+            "8000",
+            "-ac",
+            "1",
+            "-f",
+            "s16le",
+            "pipe:1",
+        ],
+        input=data,
+    )
+    assert 19.95 < len(pcm) / 16000 < 20.1
+    with pytest.raises(InvalidSong):
+        excerpt(b"not an mp3", 42)
+
+
+def test_admin_link_and_audio_round(app, audio):
+    m = app.handlers.music
+    handle = app.handlers.handle
+    assert "go:1:listen" not in menu(app.db, 1).to_json()
+    handle(private("/start music_1592"))
+    kb = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
+    assert kb[0][0]["callback_data"] == "music:add:1592"
+    assert not app.bot.forward_message.called
+    handle(private(button=kb[0][0]["callback_data"]))
+    assert not m.automatic()
+    # A restart between accepting a job and fetching the message is safe.
+    assert Music(app.db, app.io).once()
+    app.bot.forward_message.assert_called_once_with(
+        10, CHANNEL_ID, 1592, disable_notification=True
+    )
+    assert audio[0][0] == 10 and isinstance(audio[0][1], bytes)
+    assert "go:1:listen" in menu(app.db, 1).to_json()
+    handle(private(button="music:add:1592"))
+    assert not m.once()
+    assert app.bot.download_file.call_count == 1
+    handle(private(button="go:10:listen", chat=-1))
+    assert app.state()["listen"] and len(app.state()["questions"]) == 1
+    app.game.lobby(-1, None, Player(10, "A"), "play")
+    chat, file, opts = audio[-1]
+    assert (chat, file) == (-1, "clip_id")
+    assert opts["title"] == "Dinlə və tap" and opts["performer"] == "Ozanlar Culture"
+    assert "Sarı gəlin" not in str(opts) and URL not in opts["reply_markup"].to_json()
+    assert app.state()["deadline"] - app.state()["started"] == 30
+    app.game.answer(-1, Player(10, "A"), "sari gelin")
+    assert app.state()["awards"]["main:10"]["points"] == 10
+    assert "Sarı gəlin" in app.bot.pictures[-1][2]
+    assert "&lt;A&gt;" in app.bot.pictures[-1][2]
+    assert app.bot.photo_keys[-1].to_dict()["inline_keyboard"][0][0]["url"] == URL
+    assert app.bot.download_file.call_count == 1
+
+
+def test_auto_channel_and_timeout(app, audio):
+    handle = app.handlers.handle
+    music = app.handlers.music
+    handle(post())
+    assert not music.once()
+    handle(private(button="music:on"))
+    handle(post(channel=-1000000000001))
+    handle(post(size=MAX_BYTES + 1))
+    assert not music.once()
+    handle(post())
+    handle(post())
+    assert music.once() and not music.once()
+    handle(post(mid=1593))
+    assert music.once()
+    assert not app.bot.forward_message.called and not audio
+    assert app.bot.download_file.call_count == 1
+    assert (
+        app.db.cultural_questions.count_documents({"audio_post": {"$exists": True}})
+        == 1
+    )
+    app.game.start(-1, 1, ["music"])
+    app.game.lobby(-1, None, Player(1, "A"), "play")
+    assert audio[0][0] == -1 and isinstance(audio[0][1], bytes)
+    app.clock.advance(30)
+    app.game.tick(-1)
+    assert app.bot.messages[-1][2].to_dict()["inline_keyboard"][0][0]["url"] == URL
+    handle(private(button="music:off"))
+    handle(post(mid=1594, title="Yaz", file="other"))
+    assert not music.once()
+    handle(private("/mahnisil 1592", uid=9))
+    assert "go:1:listen" in menu(app.db, 1).to_json()
+    handle(private("/mahnisil 1592"))
+    assert "go:1:listen" not in menu(app.db, 1).to_json()
+    assert not app.db.media_cache.find_one({"_id": "audio:1592"})
+
+
+def test_access_control_and_replay(app, audio):
+    h = app.handlers.handle
+    h(private(URL, uid=12))
+    assert app.bot.messages[-1][1] == DENIED
+    h(private(button="music:auto:1592", uid=12))
+    assert app.bot.answers[-1] == DENIED
+    h(private(button="music:auto:1592", chat=-1))
+    h(private("https://t.me/mahnlar_77_bad/1592"))
+    assert not app.handlers.music.automatic() and not app.handlers.music.once()
+    h(private(URL))
+    h(private(button="music:auto:1592"))
+    assert app.handlers.music.automatic()
+    app.bot.get_chat_member = Mock(return_value=NS(status="left"))
+    app.handlers.music.once()
+    assert not audio and not app.bot.forward_message.called
+    assert app.db.music_imports.find_one()["state"] == "failed"
+
+
+def test_missing_metadata_and_manual_correction(app, audio):
+    app.bot.forward_message.return_value = post(title=None).channel_post
+    h = app.handlers.handle
+    h(private(button="music:add:1592"))
+    app.handlers.music.once()
+    assert "/mahni 1592" in app.bot.messages[-1][1]
+    assert not app.bot.download_file.called
+    h(private("/mahni 1592 İfaçı — Bahar"))
+    app.handlers.music.once()
+    assert "Bahar" in audio[-1][2]["caption"]
+    assert app.db.music_imports.find_one()["state"] == "done"
+
+
+def test_protected_document_and_title():
+    m = post().channel_post
+    m.has_protected_content = True
+    with pytest.raises(InvalidSong):
+        metadata(m)
+    m.has_protected_content = False
+    m.document, m.audio = m.audio, None
+    m.document.title = None
+    m.document.performer = None
+    m.document.file_name = "Müğənni - Mahnı @channel.mp3"
+    assert metadata(m)["title"] == "Mahnı" and metadata(m)["artist"] == "Müğənni"
+
+
+def test_polling_accepts_channel_posts(app):
+    stop = Event()
+    bot = Mock()
+    bot.get_me.return_value = NS(username="ozanculture_bot")
+    app.handlers.music.click(10, "music:on", 12)
+
+    def updates(**kw):
+        assert "channel_post" in kw["allowed_updates"]
+        stop.set()
+        return [post()]
+
+    bot.get_updates.side_effect = updates
+    poll(bot, app.db, app.cfg, stop)
+    assert app.db.music_imports.find_one({"_id": 1592})["state"] == "queued"
+    bot.send_message.assert_not_called()
+
+
+def test_bot_api_audio_payload(app, sample, monkeypatch):
+    import telebot
+
+    from culture.transport import Telegram
+
+    store = app.db.media_cache
+    store.insert_one({"_id": "audio:1592", "clip": excerpt(sample, 29)})
+    calls = []
+
+    def request(token, method_name, **params):
+        assert method_name == "sendAudio"
+        args = params["params"]
+        assert (
+            args["title"] == "Dinlə və tap" and args["performer"] == "Ozanlar Culture"
+        )
+        if not calls:
+            uploaded = params["files"]["audio"]
+            assert uploaded.name == "Ozanlar.mp3"
+            assert b"SECRET_TITLE" not in uploaded.read()
+        else:
+            assert args["audio"] == "cache-id" and not params.get("files")
+        calls.append(args["chat_id"])
+        return {
+            "date": int(time()),
+            "message_id": 19,
+            "chat": {"id": args["chat_id"], "type": "supergroup"},
+            "audio": {"duration": 20, "file_id": "cache-id", "file_unique_id": "a1"},
+        }
+
+    monkeypatch.setattr(telebot.apihelper, "_make_request", request)
+    io = Telegram(telebot.TeleBot("1:dummy", threaded=False), app.db)
+    for chat in [-1, -2]:
+        assert io.audio(chat, 1592, "Dinlə").audio.file_id == "cache-id"
+    assert calls == [-1, -2]
+
+
+def test_malformed_download_does_not_create_question(app, audio):
+    m = app.handlers.music
+    app.bot.download_file.return_value = b"invalid"
+    m.enqueue(1592, uid=10)
+    assert m.once()
+    assert not audio and app.db.music_imports.find_one()["state"] == "failed"
+    assert not app.db.cultural_questions.find_one({"audio_post": 1592})
+    assert not app.db.media_cache.find_one({"_id": "audio:1592"})
+    m.private(10, "/musiqi")
+    assert "1592" in app.bot.messages[-1][1]
+
+
+def test_expired_worker_claim_recovers_once(app, audio):
+    m = app.handlers.music
+    m.enqueue(1592, song=metadata(post().channel_post))
+    app.db.music_imports.update_one(
+        {"_id": 1592}, {"$set": {"state": "running", "due": time() + 45}}
+    )
+    assert not m.once()
+    app.db.music_imports.update_one({"_id": 1592}, {"$set": {"due": time() - 1}})
+    assert m.once() and not m.once()
+    assert app.db.cultural_questions.count_documents({"audio_post": 1592}) == 1
+    assert not audio

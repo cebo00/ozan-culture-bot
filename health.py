@@ -3,6 +3,12 @@ from threading import Thread
 from time import monotonic
 
 _last_poll = None
+_channel = "checking"
+
+
+def record_channel(ready):
+    global _channel
+    _channel = "ready" if ready else "unavailable"
 
 
 def record_poll():
@@ -17,6 +23,7 @@ class Health(BaseHTTPRequestHandler):
         if ok:
             # A 200 response alone only confirms that the web server started.
             recent = _last_poll is not None and monotonic() - _last_poll < 60
+            self.send_header("X-Culture-Music", _channel)
             self.send_header("X-Culture-Poll", "recent" if recent else "waiting")
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", "2" if ok else "0")

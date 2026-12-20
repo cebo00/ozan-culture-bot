@@ -60,6 +60,8 @@ def rules(cfg):
 
 Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 
+«🎧 Dinlə və tap» rejimində 20 saniyəlik parçaya qulaq asıb yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
+
 Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
 /cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""

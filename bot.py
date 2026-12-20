@@ -1,6 +1,6 @@
 import logging
 import signal
-from threading import Event
+from threading import Event, Thread
 from time import time
 from uuid import uuid4
 
@@ -34,6 +34,7 @@ def poll(bot, db, cfg, stop):
     ready = False
     while not stop.is_set():
         scheduler = None
+        music_thread = None
         workers = None
         try:
             if not ready:
@@ -87,6 +88,14 @@ def poll(bot, db, cfg, stop):
             scheduler = Scheduler(engine, culture, workers, owner)
             scheduler.thread.start()
             engine.recover()
+            if getattr(identity, "id", None):
+                music_thread = Thread(
+                    target=handler.music.run,
+                    args=(scheduler.stop, identity.id),
+                    name="music",
+                    daemon=True,
+                )
+                music_thread.start()
             try:
                 sync_profile(bot, db)
             except (ApiException, OSError, ValueError, PyMongoError) as exc:
@@ -100,7 +109,7 @@ def poll(bot, db, cfg, stop):
                         limit=50,
                         timeout=20,
                         long_polling_timeout=8,
-                        allowed_updates=["message", "callback_query"],
+                        allowed_updates=["message", "callback_query", "channel_post"],
                     )
                     record_poll()
                 except ApiTelegramException as e:
@@ -126,8 +135,10 @@ def poll(bot, db, cfg, stop):
                     continue
                 futures = []
                 for upd in batch:
-                    m = upd.message or (
-                        upd.callback_query and upd.callback_query.message
+                    m = (
+                        upd.channel_post
+                        or upd.message
+                        or (upd.callback_query and upd.callback_query.message)
                     )
                     if m:
                         futures.append(workers.submit(m.chat.id, handler.handle, upd))
@@ -148,6 +159,9 @@ def poll(bot, db, cfg, stop):
             if scheduler:
                 scheduler.stop.set()
                 scheduler.thread.join(timeout=12)
+            if music_thread:
+                handler.music.wake.set()
+                music_thread.join(timeout=5)
             if workers:
                 workers.close()
             try:
