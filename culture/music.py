@@ -132,12 +132,12 @@ class Music:
                 return True
             body = (
                 f"🎧 <b>Mahnılar · {post}</b>\n\n"
-                "İstifadə icazəsi olan MP3-ü seçin. Bot paylaşımı bu şəxsi çata yönləndirib "
+                "İstifadə icazəsi olan səs faylını seçin. Bot paylaşımı bu şəxsi çata yönləndirib "
                 "oyun üçün 20 saniyəlik nümunə hazırlayacaq. Kanala heç nə yazılmayacaq."
             )
             keys.row(Button("Mahnını əlavə et", callback_data=f"music:add:{post}"))
             if not self.automatic():
-                body += "\n\nİkinci seçim gələcək MP3-ləri də avtomatik əlavə edir. Yalnız hamısına icazəniz varsa seçin."
+                body += "\n\nİkinci seçim gələcək mahnıları də avtomatik əlavə edir. Yalnız hamısına icazəniz varsa seçin."
                 keys.row(
                     Button(
                         "Əlavə et və avtomatik qəbulu aç",
@@ -333,7 +333,7 @@ class Music:
             error = (
                 str(exc)
                 if isinstance(exc, InvalidSong)
-                else "Mahnı hazırlanmadı. Paylaşımın açıq, yönləndirilə bilən MP3 olduğunu yoxlayın."
+                else "Mahnı hazırlanmadı. Paylaşımın açıq, yönləndirilə bilən səs faylı olduğunu yoxlayın."
             )
             changed = self.jobs.update_one(
                 {"_id": job["_id"], "state": "running"},

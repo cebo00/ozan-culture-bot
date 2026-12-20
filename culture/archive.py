@@ -54,6 +54,8 @@ def intake_state(jobs):
         ("Adı dəqiqləşdirin", "metadata"),
         ("20 saniyəlik", "clip"),
         ("MP3 tapılmadı", "media"),
+        ("səs faylı tapılmadı", "media"),
+        ("səs faylı deyil", "format"),
         ("Yalnız MP3", "format"),
         ("inzibatçıları", "permission"),
         ("artıq oyundadır", "duplicate"),
@@ -160,7 +162,13 @@ class Archive:
         current = self.state.find_one({"_id": ARCHIVE}) or {}
         total, older = counts(self.music.db)
         intake = "ready" if total else intake_state(self.music.jobs)
-        record_archive(current.get("state", "idle"), total, older, intake)
+        record_archive(
+            current.get("state", "idle"),
+            total,
+            older,
+            intake,
+            max(0, REFERENCE - current.get("post", REFERENCE)),
+        )
         if current.get("state") != "running":
             return 10
         now = time()
@@ -182,6 +190,22 @@ class Archive:
             self.finish(row, "exhausted")
             return 0
         changes = {"post": post - 1, "tries": 0, "due": now}
+        # A running MP3-only import may already have passed the original request.
+        # Retry that one rejected source once, without rewinding the archive.
+        if (
+            post < REFERENCE
+            and not row.get("formats_checked")
+            and self.music.jobs.find_one(
+                {
+                    "_id": REFERENCE,
+                    "state": "failed",
+                    "error": {"$regex": "^Yalnız MP3"},
+                }
+            )
+        ):
+            changes["post"] = post
+            post = REFERENCE
+        changes["formats_checked"] = True
         previous = self.music.jobs.find_one({"_id": post}, {"state": 1})
         if not previous or previous["state"] == "failed":
             try:

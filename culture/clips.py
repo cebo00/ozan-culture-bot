@@ -1,8 +1,10 @@
 """Extract bounded, anonymous MP3s from Telegram music posts."""
 
+import os
 import re
 import subprocess
 from hashlib import sha256
+from tempfile import TemporaryFile
 
 from imageio_ffmpeg import get_ffmpeg_exe
 
@@ -13,6 +15,8 @@ CHANNEL_ID = -1002251317505
 CHANNEL_NAME = "mahnlar_77"
 MAX_BYTES = 20 * 1024 * 1024
 SECONDS = 20
+EXTENSION = r"\.(?:mp3|m4a|mp4|aac|ogg|oga|opus|flac|wav|weba|webm|wma|aiff|alac)\b"
+AUDIO_FORMATS = "mp3,mov,mp4,m4a,3gp,3g2,mj2,aac,ogg,flac,wav,asf,aiff,matroska,webm"
 
 
 class InvalidSong(ValueError):
@@ -26,13 +30,14 @@ def post_url(post):
 def metadata(message):
     audio = message.audio or message.document
     if not audio or getattr(message, "has_protected_content", False):
-        raise InvalidSong("Bu paylaşımda istifadə edilə bilən MP3 tapılmadı.")
+        raise InvalidSong("Bu paylaşımda istifadə edilə bilən səs faylı tapılmadı.")
     filename = (audio.file_name or "").strip()
-    if audio.mime_type not in (
-        "audio/mpeg",
-        "audio/mp3",
-    ) and not filename.lower().endswith(".mp3"):
-        raise InvalidSong("Yalnız MP3 faylı qəbul edilir.")
+    if not (
+        message.audio
+        or (audio.mime_type or "").startswith("audio/")
+        or re.search(EXTENSION + "$", filename, re.IGNORECASE)
+    ):
+        raise InvalidSong("Bu sənəd səs faylı deyil.")
     if (audio.file_size or 0) > MAX_BYTES:
         raise InvalidSong("Fayl Telegram botunun 20 MB yükləmə həddini keçir.")
     title = (getattr(audio, "title", None) or "").strip()
@@ -71,67 +76,76 @@ def metadata(message):
 
 
 def clean(text):
-    text = re.sub(r"(?i)https?://\S+|@\w+|#\w+|\.mp3\b", "", text)
+    text = re.sub(r"(?i)https?://\S+|@\w+|#\w+|" + EXTENSION, "", text)
     return " ".join(text.split()).strip(" -–—|")
 
 
 def excerpt(data: bytes, duration: int) -> bytes:
     if not data or len(data) > MAX_BYTES:
-        raise InvalidSong("MP3 faylı boşdur və ya 20 MB həddini keçir.")
-    # Input is never a URL or path. Decode only MP3 from stdin. No inherited
-    # credentials, artwork, source metadata, or original filename reach the clip.
+        raise InvalidSong("Səs faylı boşdur və ya 20 MB həddini keçir.")
+    # M4A may store its index at the end. Give the decoder a seekable,
+    # anonymous descriptor, never a source URL, path or playlist.
     start = min(35, max(0, (duration - SECONDS) // 3))
-    proc = subprocess.run(
-        [
-            get_ffmpeg_exe(),
-            "-v",
-            "error",
-            "-nostdin",
-            "-threads",
-            "1",
-            "-protocol_whitelist",
-            "pipe",
-            "-f",
-            "mp3",
-            "-i",
-            "pipe:0",
-            "-ss",
-            str(start),
-            "-t",
-            str(SECONDS),
-            "-map",
-            "0:a:0",
-            "-vn",
-            "-map_metadata",
-            "-1",
-            "-map_chapters",
-            "-1",
-            "-ar",
-            "44100",
-            "-ac",
-            "2",
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "96k",
-            "-id3v2_version",
-            "0",
-            "-write_id3v1",
-            "0",
-            "-f",
-            "mp3",
-            "pipe:1",
-        ],
-        input=data,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        timeout=18,
-        env={},
-        check=False,
-    )
+    with (
+        os.fdopen(os.memfd_create("audio"), "w+b")
+        if hasattr(os, "memfd_create")
+        else TemporaryFile()
+    ) as stream:
+        stream.write(data)
+        stream.seek(0)
+        proc = subprocess.run(
+            [
+                get_ffmpeg_exe(),
+                "-v",
+                "error",
+                "-nostdin",
+                "-threads",
+                "1",
+                "-protocol_whitelist",
+                "fd",
+                "-format_whitelist",
+                AUDIO_FORMATS,
+                "-fd",
+                "0",
+                "-i",
+                "fd:",
+                "-ss",
+                str(start),
+                "-t",
+                str(SECONDS),
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-map_metadata",
+                "-1",
+                "-map_chapters",
+                "-1",
+                "-ar",
+                "44100",
+                "-ac",
+                "2",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "96k",
+                "-id3v2_version",
+                "0",
+                "-write_id3v1",
+                "0",
+                "-f",
+                "mp3",
+                "pipe:1",
+            ],
+            stdin=stream,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=18,
+            env={},
+            check=False,
+        )
     # At 96 kbit/s a complete 20-second sample contains ~240 KB.
     if proc.returncode or not 239_500 <= len(proc.stdout) <= 242_000:
-        raise InvalidSong("Ən azı 20 saniyəlik oxuna bilən MP3 lazımdır.")
+        raise InvalidSong("Ən azı 20 saniyəlik oxuna bilən səs faylı lazımdır.")
     return proc.stdout
 
 

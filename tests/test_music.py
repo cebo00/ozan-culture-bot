@@ -465,3 +465,53 @@ def test_audio_shortcut_admin_preview_and_empty_state(app, audio):
     kb = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     h(private(button=kb[0][0]["callback_data"], chat=-1))
     assert app.state()["listen"] and app.state()["phase"] == "lobby"
+
+
+@pytest.mark.parametrize(
+    ("suffix", "codec", "mime"),
+    [
+        ("m4a", "aac", "audio/mp4"),
+        ("ogg", "libopus", "audio/ogg"),
+        ("flac", "flac", "audio/flac"),
+        ("aac", "aac", "audio/aac"),
+        ("wav", "pcm_s16le", "audio/wav"),
+        ("webm", "libopus", "audio/webm"),
+    ],
+)
+def test_channel_converts_other_formats_to_anonymous_mp3(tmp_path, suffix, codec, mime):
+    path = tmp_path / f"recording.{suffix}"
+    subprocess.run(
+        [
+            get_ffmpeg_exe(),
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:duration=24",
+            "-metadata",
+            "title=SECRET_TITLE",
+            "-c:a",
+            codec,
+            str(path),
+        ],
+        check=True,
+    )
+    m = post(title=None).channel_post
+    m.audio.file_name = f"Aşıq — Bahar.{suffix}"
+    m.audio.mime_type = mime
+    assert metadata(m)["title"] == "Bahar"
+    data = excerpt(path.read_bytes(), 24)
+    assert len(data) >= 239500 and b"SECRET_TITLE" not in data
+    assert data[:2] in (b"\xff\xfb", b"\xff\xfa")
+
+
+def test_non_audio_and_playlist_rejected():
+    m = post(title=None).channel_post
+    m.document, m.audio = m.audio, None
+    m.document.mime_type = "text/html"
+    m.document.file_name = "song.html"
+    with pytest.raises(InvalidSong):
+        metadata(m)
+    with pytest.raises(InvalidSong):
+        excerpt(b"#EXTM3U\n#EXTINF:30,Test\nfile:///not-a-song.mp3\n", 30)

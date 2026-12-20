@@ -4,13 +4,13 @@ from time import monotonic
 
 _last_poll = None
 _channel = "checking"
-_archive = ("checking", 0, 0, "checking")
+_archive = ("checking", 0, 0, "checking", 0)
 
 
-def record_archive(state, total, older, intake):
+def record_archive(state, total, older, intake, scanned):
     global _archive
     if state in {"idle", "running", "admin_required", "paused", "done", "exhausted"}:
-        _archive = (state, int(total), int(older), intake)
+        _archive = (state, int(total), int(older), intake, int(scanned))
 
 
 def record_channel(ready):
@@ -30,7 +30,8 @@ class Health(BaseHTTPRequestHandler):
         if ok:
             # A 200 response alone only confirms that the web server started.
             recent = _last_poll is not None and monotonic() - _last_poll < 60
-            state, total, older, intake = _archive
+            state, total, older, intake, scanned = _archive
+            self.send_header("X-Culture-Scanned", str(scanned))
             self.send_header("X-Culture-Intake", intake)
             self.send_header("X-Culture-Archive", state)
             self.send_header("X-Culture-Tracks", str(total))
