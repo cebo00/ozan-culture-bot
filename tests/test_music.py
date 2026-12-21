@@ -345,6 +345,7 @@ def forwarded(uid, mid, title, unique):
 def test_archive_100_real_jobs_resume_and_dedup(app, audio, monkeypatch):
     from culture.archive import ARCHIVE, counts
 
+    monkeypatch.setattr("culture.archive.TARGET", 100)
     # Mock Telegram I/O, but use real database queries and the MP3 pipeline.
     m = app.handlers.music
     app.bot.delete_message = Mock(return_value=True)
@@ -396,10 +397,10 @@ def test_admin_archive_consent_pause_and_cleanup(app, audio):
     h = app.handlers.handle
     h(private("/start music100"))
     assert "səssiz" in app.bot.messages[-1][1]
-    h(private(button="music:archive", uid=12))
-    h(private(button="music:archive", chat=-1))
+    h(private(button="music:archive:1000", uid=12))
+    h(private(button="music:archive:1000", chat=-1))
     assert not app.db.bot_runtime.find_one({"_id": ARCHIVE})
-    h(private(button="music:archive"))
+    h(private(button="music:archive:1000"))
     app.bot.forward_message.return_value = forwarded(10, 1592, "Sarı gəlin", "file")
     app.bot.delete_message = Mock(return_value=True)
     m.archive.step(500)
@@ -409,7 +410,7 @@ def test_admin_archive_consent_pause_and_cleanup(app, audio):
     assert "uid" not in app.db.bot_runtime.find_one({"_id": ARCHIVE})
     m.archive.step(500)
     assert app.bot.forward_message.call_count == 1
-    h(private(button="music:archive"))
+    h(private(button="music:archive:1000"))
     app.bot.delete_message.return_value = False
     m.archive.step(500)
     assert app.db.bot_runtime.find_one({"_id": ARCHIVE})["state"] == "paused"
@@ -629,3 +630,142 @@ def test_culturemusic_random_track_telegram_payload(app, monkeypatch):
     music.bot = telebot.TeleBot("1:dummy", threaded=False)
     assert music.random_track(45).audio.duration == 219
     assert calls == ["forwardMessage"]
+
+
+def seed_archive_ready(app, posts):
+    items = list(posts)
+    app.db.cultural_questions.insert_many(
+        [
+            {
+                "_id": f"song_{i}",
+                "audio_post": i,
+                "enabled": True,
+                "category": "music",
+                "answers": {"title": [f"Başlıq {i}"]},
+            }
+            for i in items
+        ]
+    )
+    app.db.media_cache.insert_many(
+        [{"_id": f"audio:{i}", "clip": b"clip", "song_id": str(i)} for i in items]
+    )
+    app.db.music_imports.insert_many([{"_id": i, "state": "done"} for i in items])
+
+
+def test_archive_extends_100_only_after_new_private_opt_in(app, audio):
+    from culture.archive import ARCHIVE
+
+    m = app.handlers.music
+    seed_archive_ready(app, range(1492, 1597))  # 100 older, 5 at or after the reference
+    state = app.db.bot_runtime
+    state.insert_one({"_id": ARCHIVE, "post": 1326, "state": "done"})
+    m.archive.initial(500)
+    m.archive.step(500)
+    assert state.find_one({"_id": ARCHIVE})["state"] == "admin_required"
+    h = app.handlers.handle
+    h(private("/start music1000"))
+    assert "100/1000" in app.bot.messages[-1][1]
+    assert "900 mahnı" in app.bot.messages[-1][1]
+    assert "music:archive:1000" in app.bot.messages[-1][2].to_json()
+    h(private(button="music:archive"))
+    h(private(button="music:archive:1000", uid=12))
+    h(private(button="music:archive:1000", chat=-11))
+    m.archive.step(500)
+    app.bot.forward_message.assert_not_called()
+    h(private(button="music:archive:1000"))
+    app.bot.forward_message.return_value = forwarded(10, 1326, "Sarı gəlin", "a")
+    app.bot.delete_message = Mock(return_value=True)
+    m.archive.step(500)
+    app.bot.forward_message.assert_called_once_with(
+        10, CHANNEL_ID, 1326, disable_notification=True
+    )
+    assert m.once()
+    resumed = Music(app.db, app.io)
+    resumed.archive.initial(500)
+    row = state.find_one({"_id": ARCHIVE})
+    assert (row["state"], row["target"], row["post"], row["gap_start"]) == (
+        "running",
+        1000,
+        1325,
+        1327,
+    )
+    assert not resumed.archive.start(20)
+    assert state.find_one({"_id": ARCHIVE})["uid"] == 10
+
+
+def test_archive_stops_at_1000_despite_late_retry_and_new_posts(app, audio):
+    from culture.archive import ARCHIVE, counts
+
+    seed_archive_ready(app, range(593, 1597))
+    assert counts(app.db) == (1004, 999)
+    m = app.handlers.music
+    app.db.bot_runtime.insert_one(
+        {"_id": ARCHIVE, "post": 591, "state": "paused", "target": 1000}
+    )
+    assert m.archive.start(10)
+    m.enqueue(592, song=metadata(post(mid=592, file="last").channel_post))
+    assert m.archive.step(500) == 3
+    assert m.once()
+    m.archive.step(500)
+    assert counts(app.db) == (1005, 1000)
+    row = app.db.bot_runtime.find_one({"_id": ARCHIVE})
+    assert row["state"] == "done" and "uid" not in row
+    assert "1000 mahnı" in app.bot.messages[-1][1]
+    assert not m.archive.start(10)
+    app.bot.forward_message.assert_not_called()
+
+
+def test_archive_recovers_old_format_gaps_then_reports_true_shortfall(app, audio):
+    from culture.archive import ARCHIVE
+
+    m = app.handlers.music
+    state = app.db.bot_runtime
+    state.insert_one(
+        {
+            "_id": ARCHIVE,
+            "post": 0,
+            "gap_start": 1589,
+            "state": "paused",
+            "target": 1000,
+        }
+    )
+    seed_archive_ready(app, [1591])
+    app.db.music_imports.insert_one({"_id": 1590, "state": "removed"})
+    assert m.archive.start(10)
+    m.archive.step(500)
+    app.bot.forward_message.return_value = forwarded(10, 1589, "Mahnı", "a")
+    app.bot.delete_message = Mock(return_value=True)
+    m.archive.step(500)
+    app.bot.forward_message.assert_called_once_with(
+        10, CHANNEL_ID, 1589, disable_notification=True
+    )
+    assert m.once()
+    state.update_one({"_id": ARCHIVE}, {"$set": {"due": 0}})
+    m.archive.step(500)
+    assert state.find_one({"_id": ARCHIVE})["state"] == "exhausted"
+    assert "2/1000" in app.bot.messages[-1][1]
+
+
+def test_archive_respects_telegram_backoff_on_admin_lookup(app, audio):
+    from telebot.apihelper import ApiTelegramException
+
+    from culture.archive import ARCHIVE
+
+    m = app.handlers.music
+    assert m.archive.start(10)
+    app.bot.get_chat_member = Mock(
+        side_effect=ApiTelegramException(
+            "getChatMember",
+            None,
+            {
+                "error_code": 429,
+                "description": "Too Many Requests",
+                "parameters": {"retry_after": 65},
+            },
+        )
+    )
+    m.archive.step(500)
+    row = app.db.bot_runtime.find_one({"_id": ARCHIVE})
+    assert row["state"] == "running" and row["due"] > time() + 60
+    assert row["post"] == 1592
+    app.bot.forward_message.assert_not_called()

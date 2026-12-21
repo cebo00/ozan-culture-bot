@@ -6,13 +6,13 @@ _last_poll = None
 _channel = "checking"
 _profile = "checking"
 _automatic = "checking"
-_archive = ("checking", 0, 0, "checking", 0)
+_archive = ("checking", 0, 0, "checking", 0, 0)
 
 
-def record_archive(state, total, older, intake, scanned):
+def record_archive(state, total, older, intake, scanned, target):
     global _archive
     if state in {"idle", "running", "admin_required", "paused", "done", "exhausted"}:
-        _archive = (state, int(total), int(older), intake, int(scanned))
+        _archive = (state, int(total), int(older), intake, int(scanned), int(target))
 
 
 def record_profile(ready):
@@ -42,7 +42,8 @@ class Health(BaseHTTPRequestHandler):
         if ok:
             # A 200 response alone only confirms that the web server started.
             recent = _last_poll is not None and monotonic() - _last_poll < 60
-            state, total, older, intake, scanned = _archive
+            state, total, older, intake, scanned, target = _archive
+            self.send_header("X-Culture-Target", str(target))
             self.send_header("X-Culture-Scanned", str(scanned))
             self.send_header("X-Culture-Intake", intake)
             self.send_header("X-Culture-Archive", state)

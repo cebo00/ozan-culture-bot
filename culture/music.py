@@ -92,13 +92,15 @@ class Music:
             chat, "Mahnını göndərmək mümkün olmadı. Bir az sonra yenidən yoxlayın."
         )
 
-    def admin(self, uid):
+    def admin(self, uid, *, propagate=False):
         try:
             return self.bot.get_chat_member(CHANNEL_ID, uid).status in (
                 "administrator",
                 "creator",
             )
         except (ApiException, OSError, ValueError):
+            if propagate:
+                raise
             return False
 
     def automatic(self):
@@ -148,7 +150,12 @@ class Music:
         )
         cmd = re.fullmatch(rf"/mahni ({POST})(?: (.+))?", text)
         remove = re.fullmatch(rf"/mahnisil ({POST})", text)
-        if not (link or cmd or remove or text in ("/musiqi", "/start music100")):
+        if not (
+            link
+            or cmd
+            or remove
+            or text in ("/musiqi", "/start music100", f"/start music{TARGET}")
+        ):
             return False
         if not self.admin(uid):
             self.io.text(uid, DENIED)
@@ -214,17 +221,23 @@ class Music:
                 body += "Qrupda /culture yazıb «🎼 Musiqi» seçin.\n"
                 keys.row(Button("▶️ Nümunəni dinlə", callback_data="music:preview"))
             if status.get("state") == "running":
-                body += "\nArxiv yoxlanılır. Gedişatı görmək üçün /musiqi yazın."
+                body += f"\nArxiv yoxlanılır. Hədəfə {max(0, TARGET - older)} mahnı qalıb. Gedişatı görmək üçün /musiqi yazın."
                 keys.row(Button("İdxalı dayandır", callback_data="music:pause"))
             elif status.get("state") == "exhausted":
                 body += "\nBütün köhnə paylaşımlar yoxlanılıb."
             elif older < TARGET and status.get("state") != "done":
                 body += (
-                    "\nYalnız istifadə icazəniz olan arxivi qoşun. 100 fərqli mahnı hazır olana qədər "
+                    f"\nHədəfə {TARGET - older} mahnı qalıb. Yalnız istifadə icazəniz olan arxivi qoşun. "
+                    f"Cəmi {TARGET} fərqli köhnə mahnı hazır olana və ya arxiv bitənə qədər "
                     "paylaşımlar bu şəxsi çata səssiz yönləndiriləcək və müvəqqəti nüsxələr dərhal silinəcək. "
                     "Kanala heç nə yazılmır. İstənilən vaxt /musiqi ilə dayandıra bilərsiniz."
                 )
-                keys.row(Button("100 mahnını əlavə et", callback_data="music:archive"))
+                keys.row(
+                    Button(
+                        f"{TARGET} mahnıya çatdır",
+                        callback_data=f"music:archive:{TARGET}",
+                    )
+                )
             body += (
                 "\n\nAvtomatik qəbul yalnız bundan sonra kanala yüklənən, istifadəsinə icazə verilmiş mahnılar üçündür. "
                 "Tək mahnı üçün paylaşımın linkini göndərin. "
@@ -257,7 +270,10 @@ class Music:
             ):
                 return "Nümunə hazırdır."
             return "Nümunə hazır deyil. /musiqi ilə yoxlayın."
-        if data in ("music:archive", "music:pause"):
+        if data == "music:archive":
+            self.private(uid, "/musiqi")
+            return "Hədəf dəyişib. Yeni paneldən seçin."
+        if data in (f"music:archive:{TARGET}", "music:pause"):
             if data == "music:pause":
                 self.archive.pause()
                 notice = "İdxal dayandırıldı."
@@ -409,10 +425,10 @@ class Music:
             delay = 10
             try:
                 if time() >= check_at:
-                    check_at = time() + 300
                     record_channel(self.admin(bot_id))
                     record_automatic(self.automatic())
                     self.archive.initial(bot_id)
+                    check_at = time() + 300
                 if self.once():
                     continue
                 delay = self.archive.step(bot_id)

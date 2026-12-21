@@ -12,16 +12,23 @@ from .clips import CHANNEL_ID, InvalidSong, metadata
 
 ARCHIVE = "mahnilar_before_1592_v1"
 REFERENCE = 1592
-TARGET = 100
+TARGET = 1000
 
 
-def counts(db):
+def counts(db, *, verify_clips=True):
     """Count playable questions only, without pulling MP3 blobs into memory."""
     posts = db.cultural_questions.distinct(
         "audio_post", {"category": "music", "enabled": True, "audio_post": {"$gt": 0}}
     )
     if not posts:
         return 0, 0
+    if not verify_clips:
+        # The worker writes 'done' only after committing both the clip and
+        # the question. Avoid repeatedly reading 240 MB of audio on Atlas.
+        done = db.music_imports.distinct(
+            "_id", {"state": "done", "_id": {"$in": posts}}
+        )
+        return len(done), sum(post < REFERENCE for post in done)
     keys = set(
         db.media_cache.distinct(
             "_id",
@@ -96,19 +103,35 @@ class Archive:
         self.state = music.db.bot_runtime
 
     def initial(self, bot_id):
-        # One requested migration for this specific archive. Never infer a DM
-        # recipient from a past import. Only the bot's own chat can be automatic.
-        if (
-            not self.state.find_one({"_id": ARCHIVE})
-            and self.music.jobs.find_one(
-                {"_id": REFERENCE, "state": {"$ne": "removed"}}
+        # Keep the legacy cursor and the 100 completed recordings. A previous
+        # 100-post DM opt-in must never authorize a larger batch by itself.
+        previous = self.state.find_one({"_id": ARCHIVE})
+        if previous:
+            if previous.get("target") == TARGET:
+                return
+            _, older = counts(self.music.db)
+            cursor = previous.get("post", REFERENCE)
+            changes = {
+                "target": TARGET,
+                "state": "done" if older >= TARGET else "admin_required",
+                "post": cursor,
+                # Before support for M4A/Opus, some messages were skipped
+                # without an import job. Revisit only those gaps if necessary.
+                "gap_start": cursor + 1,
+            }
+            self.state.update_one(
+                {"_id": ARCHIVE, "target": {"$ne": TARGET}},
+                {"$set": changes, "$unset": {"uid": "", "claim": ""}},
             )
-            and self.music.admin(bot_id)
-        ):
+            return
+        if self.music.jobs.find_one(
+            {"_id": REFERENCE, "state": {"$ne": "removed"}}
+        ) and self.music.admin(bot_id):
             self.state.update_one(
                 {"_id": ARCHIVE},
                 {
                     "$setOnInsert": {
+                        "target": TARGET,
                         "state": "running",
                         "post": REFERENCE,
                         "due": time(),
@@ -121,11 +144,15 @@ class Archive:
         # Only invoked by a verified channel admin in their own private chat.
         self.state.update_one(
             {"_id": ARCHIVE},
-            {"$setOnInsert": {"post": REFERENCE, "state": "idle"}},
+            {"$setOnInsert": {"post": REFERENCE, "state": "idle", "target": TARGET}},
             upsert=True,
         )
         started = self.state.update_one(
-            {"_id": ARCHIVE, "state": {"$in": ["idle", "paused", "admin_required"]}},
+            {
+                "_id": ARCHIVE,
+                "target": TARGET,
+                "state": {"$in": ["idle", "paused", "admin_required"]},
+            },
             {"$set": {"uid": uid, "state": "running", "due": time(), "tries": 0}},
         )
         self.music.wake.set()
@@ -138,15 +165,15 @@ class Archive:
         )
         self.music.wake.set()
 
-    def finish(self, row, state):
+    def finish(self, row, state, older):
         changed = self.state.update_one(
             {"_id": ARCHIVE, "claim": row["claim"]},
             {"$set": {"state": state}, "$unset": {"claim": "", "uid": ""}},
         )
         if changed.matched_count and row.get("uid"):
             notice = {
-                "done": "✅ Arxivdən 100 mahnı oyuna hazırdır. Qrupda /culture → 🎼 Musiqi seçin.",
-                "exhausted": "Arxiv bitdi. Hazır mahnıların sayı üçün /musiqi yazın.",
+                "done": f"✅ Köhnə arxivdən {older} mahnı hazırdır. /culturemusic ilə dinləyin və ya qrupda /culture → 🎼 Musiqi seçin.",
+                "exhausted": f"Arxiv bitdi. {older}/{TARGET} fərqli köhnə mahnı hazırdır. Hədəfə {TARGET - older} mahnı çatmadı.",
                 "paused": "Arxiv idxalı dayandı. Davam etmək üçün /musiqi yazın.",
                 "admin_required": "Telegram yönləndirməyə icazə vermədi. /musiqi ilə yenidən yoxlayın.",
             }
@@ -177,7 +204,7 @@ class Archive:
     def step(self, bot_id):
         """At most one forward per step, behind ordinary intake on the same worker."""
         current = self.state.find_one({"_id": ARCHIVE}) or {}
-        total, older = counts(self.music.db)
+        total, older = counts(self.music.db, verify_clips=False)
         intake = "ready" if total else intake_state(self.music.jobs)
         record_archive(
             current.get("state", "idle"),
@@ -185,14 +212,32 @@ class Archive:
             older,
             intake,
             max(0, REFERENCE - current.get("post", REFERENCE)),
+            TARGET,
         )
-        if current.get("state") != "running":
+        if current.get("state") != "running" or current.get("target") != TARGET:
             return 10
         now = time()
         if current["due"] > now:
             return min(10, current["due"] - now)
+        # A retry is already occupying a slot. Respect its backoff and never
+        # send more copies while a previous download is waiting for storage.
+        pending = self.music.jobs.find_one(
+            {
+                "_id": {"$lt": REFERENCE},
+                "due": {"$exists": True},
+                "state": {"$in": ["queued", "running"]},
+            },
+            {"_id": 1},
+        )
+        if pending:
+            return 3
         row = self.state.find_one_and_update(
-            {"_id": ARCHIVE, "state": "running", "due": {"$lte": now}},
+            {
+                "_id": ARCHIVE,
+                "state": "running",
+                "target": TARGET,
+                "due": {"$lte": now},
+            },
             {"$set": {"claim": uuid4().hex, "due": now + 120}},
             return_document=ReturnDocument.AFTER,
         )
@@ -200,51 +245,52 @@ class Archive:
             return 2
         post = row["post"]
         target = row.get("uid", bot_id)
-        if older >= TARGET:
-            self.finish(row, "done")
-            return 0
-        if post < 1:
-            self.finish(row, "exhausted")
-            return 0
+        if older >= TARGET or (post < 1 and not row.get("gaps")):
+            _, older = counts(self.music.db)
+            if older >= TARGET:
+                self.finish(row, "done", older)
+                return 0
         changes = {"post": post - 1, "tries": 0, "due": now}
-        # A running MP3-only import may already have passed the original request.
-        # Retry that one rejected source once, without rewinding the archive.
-        if (
-            post < REFERENCE
-            and not row.get("formats_checked")
-            and self.music.jobs.find_one(
-                {
-                    "_id": REFERENCE,
-                    "state": "failed",
-                    "error": {"$regex": "^Yalnız MP3"},
-                }
-            )
-        ):
-            changes["post"] = post
-            post = REFERENCE
-        changes["formats_checked"] = True
+        if post < 1:
+            start = row.get("gap_start", REFERENCE)
+            if start < REFERENCE and "gaps" not in row:
+                known = set(self.music.jobs.distinct("_id", {"_id": {"$gte": start}}))
+                gaps = [n for n in range(start, REFERENCE) if n not in known]
+                self.state.update_one(
+                    {"_id": ARCHIVE, "claim": row["claim"]},
+                    {"$set": {"gaps": gaps, "due": now}, "$unset": {"claim": ""}},
+                )
+                return 0
+            gaps = row.get("gaps", [])
+            if not gaps:
+                self.finish(row, "exhausted", older)
+                return 0
+            post = gaps[-1]
+            changes.update(post=0, gaps=gaps[:-1])
         previous = self.music.jobs.find_one({"_id": post}, {"state": 1})
         if not previous or previous["state"] == "failed":
             try:
-                if not self.music.admin(target):
-                    self.finish(row, "admin_required")
+                if not self.music.admin(target, propagate=True):
+                    self.finish(row, "admin_required", older)
                     return 0
                 self.fetch(target, post)
                 changes["due"] = now + 1.3
             except RuntimeError:
-                self.finish(row, "paused" if row.get("uid") else "admin_required")
+                self.finish(
+                    row, "paused" if row.get("uid") else "admin_required", older
+                )
                 return 0
             except (ApiException, OSError, ValueError) as exc:
                 code = getattr(exc, "error_code", None)
                 if unavailable_post(exc):
                     changes["due"] = now + 1.3
                 elif code in (400, 403):
-                    self.finish(row, "admin_required")
+                    self.finish(row, "admin_required", older)
                     return 0
                 else:
                     tries = row.get("tries", 0) + 1
                     if tries > 4 and code != 429:
-                        self.finish(row, "paused")
+                        self.finish(row, "paused", older)
                         return 0
                     changes = {
                         "tries": tries,
