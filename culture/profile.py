@@ -11,7 +11,7 @@ DESCRIPTION = f"""📜 {BRAND} · {COMMUNITY}
 
 🎭 /culture ilə dostlarınla mədəniyyət yarışına qoşul.
 🏅 /cultureleague ilə mövsümün liderlərini gör.
-🌐 «App-də oyna» düyməsi ilə Mini App-də yarış.
+🌐 /cultureapp ilə şəxsi kabineti aç və Mini App-də yarış.
 🎧 /culturemusic ilə arxivdən təsadüfi bir mahnı dinlə.
 📚 /fakt ilə hər gün yeni bir məlumat öyrən."""
 START = f"""<b>{BRAND}</b> · {COMMUNITY}
@@ -78,15 +78,13 @@ def sync_profile(bot, db, mini_app_url=""):
     record_profile(False)
     path = ROOT / "assets/avatar.jpg"
     avatar = sha256(path.read_bytes()).hexdigest()
-    meta = sha256(str((ABOUT, DESCRIPTION, COMMANDS, BRAND)).encode()).hexdigest()
+    meta = sha256(str((COMMANDS, BRAND)).encode()).hexdigest()
     previous = db.bot_runtime.find_one({"_id": "profile"}) or {}
     if previous.get("meta") != meta:
         commands = [types.BotCommand(k, v) for k, v in COMMANDS.items()]
-        # Preserve a manually edited About for existing bots when commands change.
+        # About and Description are managed manually by the bot owner.
         if not (
             bot.set_my_name(BRAND)
-            and bot.set_my_description(DESCRIPTION)
-            and (previous.get("meta") or bot.set_my_short_description(ABOUT))
             and bot.set_my_commands(commands)
         ):
             return
