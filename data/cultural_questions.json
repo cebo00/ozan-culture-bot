@@ -11568,5 +11568,4229 @@
     ],
     "explanation": "Keçidlərin açılması 1990-cı ildə Almaniyanın birləşməsinə doğru mühüm addım oldu.",
     "media": null
+  },
+  {
+    "_id": "film_041",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "İki sürücünün macərası kənd həyatının qayğılarını və insan münasibətlərini komediya dilində göstərir.",
+    "answers": {
+      "title": [
+        "Yol əhvalatı"
+      ],
+      "creator": [
+        "Teymur Bəkirzadə"
+      ]
+    },
+    "hints": [
+      "Azərbaycan komediyasıdır.",
+      "1980-ci ildə çəkilib.",
+      "Sürücülərdən birinin adı Qurban, digərinin adı Mustafadır."
+    ],
+    "explanation": "Sürücülərin başına gələn hadisələr süjetin mərkəzindədir.",
+    "media": null
+  },
+  {
+    "_id": "film_042",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bağ evində dincələn qonşular arasında kiçik bir zinət əşyasının itməsi hay-küy yaradır.",
+    "answers": {
+      "title": [
+        "Bəxt üzüyü"
+      ],
+      "creator": [
+        "Ramiz Əzizbəyli"
+      ]
+    },
+    "hints": [
+      "Azərbaycan komediyasıdır.",
+      "Vaqif Səmədoğlunun pyesi əsasında çəkilib.",
+      "Moşu və Söylü əsas obrazlardandır."
+    ],
+    "explanation": "İtki ailələr arasındakı münasibətləri üzə çıxarır.",
+    "media": null
+  },
+  {
+    "_id": "film_043",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Sirkdə çalışan iki dost Qafqaza gedir və macəralara qarışır.",
+    "answers": {
+      "title": [
+        "Qorxma, mən səninləyəm"
+      ],
+      "creator": [
+        "Yuli Qusman"
+      ]
+    },
+    "hints": [
+      "Musiqili macəra komediyasıdır.",
+      "Teymur və Telli də süjetdə mühüm yer tutur.",
+      "Dostların adları Rüstəm və San Sanıçdır."
+    ],
+    "explanation": "Musiqi və döyüş səhnələri süjeti birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "film_044",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Gənc qadının ağır keçmişi və onu qəbul etməkdən çəkinən insanlarla münasibətləri mübahisə doğurur.",
+    "answers": {
+      "title": [
+        "Onu bağışlamaq olarmı"
+      ],
+      "creator": [
+        "Rza Təhmasib"
+      ]
+    },
+    "hints": [
+      "Azərbaycan dramıdır.",
+      "1959-cu ildə çəkilib.",
+      "Sara obrazını Nəcibə Məlikova oynayır."
+    ],
+    "explanation": "Film qəhrəmanın cəmiyyətdə yer tapmaq problemini göstərir.",
+    "media": null
+  },
+  {
+    "_id": "film_045",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "IX əsrdə xalq hərəkatına başçılıq edən sərkərdənin mübarizəsi ekrana gətirilir.",
+    "answers": {
+      "title": [
+        "Babək"
+      ],
+      "creator": [
+        "Eldar Quliyev"
+      ]
+    },
+    "hints": [
+      "Tarixi filmdir.",
+      "Hadisələr Bəzz qalası ilə bağlıdır.",
+      "Baş rolda Rasim Balayev oynayır."
+    ],
+    "explanation": "Film Xürrəmilər hərəkatına həsr olunub.",
+    "media": null
+  },
+  {
+    "_id": "film_046",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Zaurun ailəsi onun sevdiyi qadınla münasibətinə qarşı çıxır.",
+    "answers": {
+      "title": [
+        "Təhminə"
+      ],
+      "creator": [
+        "Rasim Ocaqov"
+      ]
+    },
+    "hints": [
+      "Azərbaycan dramıdır.",
+      "Anarın romanından ekranlaşdırılıb.",
+      "Baş qadın rolunu Meral Konrat oynayır."
+    ],
+    "explanation": "Filmdə sevgi və ailə təzyiqi qarşı-qarşıya gəlir.",
+    "media": null
+  },
+  {
+    "_id": "film_047",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Səfər və alış-veriş bir qrup insanın fərqli məqsədlərini və münasibətlərini üzə çıxarır.",
+    "answers": {
+      "title": [
+        "Həm ziyarət, həm ticarət"
+      ],
+      "creator": [
+        "Rasim Ocaqov"
+      ]
+    },
+    "hints": [
+      "Azərbaycan filmidir.",
+      "1990-cı illərin əvvəlində çəkilib.",
+      "Hadisələrin mühüm hissəsi İstanbul səfəri ilə bağlıdır."
+    ],
+    "explanation": "Səfərin dini və maddi tərəfləri başlıqda yanaşı gətirilir.",
+    "media": null
+  },
+  {
+    "_id": "film_048",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Bir müəllimin həyatına təsadüfi tanışlıq və evdə qurulan kiçik məclis rəng qatır.",
+    "answers": {
+      "title": [
+        "Ad günü"
+      ],
+      "creator": [
+        "Rasim Ocaqov"
+      ]
+    },
+    "hints": [
+      "Azərbaycan televiziya filmidir.",
+      "Süjetdə Mustafa və Əli obrazları var.",
+      "Məclis bir doğum ildönümü münasibətilə qurulur."
+    ],
+    "explanation": "Film adi adamların dostluğunu və tənhalığını göstərir.",
+    "media": null
+  },
+  {
+    "_id": "film_049",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Bir alimin daxil olduğu böhran onu keçmiş qərarlarını və ətrafındakı insanları yenidən dəyərləndirməyə vadar edir.",
+    "answers": {
+      "title": [
+        "Özgə ömür"
+      ],
+      "creator": [
+        "Rasim Ocaqov"
+      ]
+    },
+    "hints": [
+      "Azərbaycan psixoloji dramıdır.",
+      "Ssenari müəllifi Rüstəm İbrahimbəyovdur.",
+      "Baş rollardan birini Fəxrəddin Manafov oynayır."
+    ],
+    "explanation": "Filmdə mənəvi seçim və şəxsi məsuliyyət əsas mövzudur.",
+    "media": null
+  },
+  {
+    "_id": "film_050",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Kənddə yaşayan balaca oğlanın həyatında qoca kişi və xalça toxuyan nənəsi xüsusi yer tutur.",
+    "answers": {
+      "title": [
+        "Buta"
+      ],
+      "creator": [
+        "İlqar Nəcəf"
+      ]
+    },
+    "hints": [
+      "Müasir Azərbaycan filmidir.",
+      "Baş qəhrəman uşaqdır.",
+      "Filmin adı xalçalardakı ənənəvi damla formalı naxışla eynidir."
+    ],
+    "explanation": "Naxış uşaq dünyasını və yaddaşı birləşdirən rəmzdir.",
+    "media": null
+  },
+  {
+    "_id": "film_051",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ferma quşları sahiblərinin onları kökəyə çevirmək planından xəbər tutub birlikdə xilas yolu axtarırlar.",
+    "answers": {
+      "title": [
+        "Toyuq qaçışı",
+        "Chicken Run"
+      ],
+      "creator": [
+        "Piter Lord və Nik Park"
+      ]
+    },
+    "hints": [
+      "Plastilin animasiyasıdır.",
+      "Hadisələr ingilis fermasında cərəyan edir.",
+      "Rokki adlı xoruz uçuş planına qoşulur."
+    ],
+    "explanation": "Film məhbəsdən qaçış süjetini komik şəkildə dəyişir.",
+    "media": null
+  },
+  {
+    "_id": "film_052",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Ata və oğul yeni iş üçün vacib nəqliyyat vasitəsini Romanın küçələrində axtarırlar.",
+    "answers": {
+      "title": [
+        "Velosiped oğruları",
+        "Ladri di biciclette"
+      ],
+      "creator": [
+        "Vittorio De Sika"
+      ]
+    },
+    "hints": [
+      "İtalyan neorealizminin nümunəsidir.",
+      "Ata divarlara afişa yapışdırmaq işi tapır.",
+      "Uşağın adı Brunodur."
+    ],
+    "explanation": "Əşyanın itməsi ailənin güzəranını təhlükəyə salır.",
+    "media": null
+  },
+  {
+    "_id": "film_053",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Bir hadisəni nəql edən şahidlərin dedikləri elə ziddir ki, həqiqət qaranlıqda qalır.",
+    "answers": {
+      "title": [
+        "Raşomon",
+        "Rashomon"
+      ],
+      "creator": [
+        "Akira Kurosava"
+      ]
+    },
+    "hints": [
+      "Yaponiya filmidir.",
+      "Əsas hadisə meşədə baş verir.",
+      "Əhvalat xaraba şəhər darvazasında müzakirə edilir."
+    ],
+    "explanation": "Bir hadisənin ziddiyyətli izahlarına filmin adı ilə bağlı effekt deyilir.",
+    "media": null
+  },
+  {
+    "_id": "film_054",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gələcəyin şəhərində işçilər yerin altında çalışır, hakim təbəqə isə yuxarıda yaşayır.",
+    "answers": {
+      "title": [
+        "Metropolis"
+      ],
+      "creator": [
+        "Frits Lanq"
+      ]
+    },
+    "hints": [
+      "Səssiz alman filmidir.",
+      "1927-ci ildə ekranlara çıxıb.",
+      "Süjetdə Mariyanın robot bənzəri var."
+    ],
+    "explanation": "Elmi fantastika sinfi bölünməni memarlıqla görünən edir.",
+    "media": null
+  },
+  {
+    "_id": "film_055",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Cavan fırıldaqçı saxta çeklərlə pul qazanır və bir neçə peşə sahibi kimi davranır.",
+    "answers": {
+      "title": [
+        "Fürsət düşəndə məni tut",
+        "Catch Me If You Can",
+        "Bacarırsansa, məni tut"
+      ],
+      "creator": [
+        "Stiven Spilberq"
+      ]
+    },
+    "hints": [
+      "Amerika filmidir.",
+      "Baş qəhrəmanı Leonardo Di Kaprio oynayır.",
+      "Federal agent onu illərlə izləyir."
+    ],
+    "explanation": "Frank Abiqneylin hekayəsindən ilhamlanıb.",
+    "media": null
+  },
+  {
+    "_id": "film_056",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Tərk edilmiş Yer kürəsində zibil yığan balaca robotun qarşısına başqa planetlərarası maşın çıxır.",
+    "answers": {
+      "title": [
+        "Uoll-İ",
+        "Wall E"
+      ],
+      "creator": [
+        "Endryu Stenton"
+      ]
+    },
+    "hints": [
+      "Piksar animasiyasıdır.",
+      "Hadisələrin bir hissəsi Aksiom gəmisində keçir.",
+      "EVA bitki izi axtarmağa göndərilib."
+    ],
+    "explanation": "Bitkinin tapılması insanların geri dönüşünə ümid yaradır.",
+    "media": null
+  },
+  {
+    "_id": "film_057",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Genetik üsulla geri qaytarılan qədim canlılar adadakı əyləncə məkanında nəzarətdən çıxır.",
+    "answers": {
+      "title": [
+        "Yura dövrü parkı",
+        "Jurassic Park"
+      ],
+      "creator": [
+        "Stiven Spilberq"
+      ]
+    },
+    "hints": [
+      "Elmi-fantastik macəra filmidir.",
+      "Hekayə Maykl Kraytonun romanına əsaslanır.",
+      "Başlıca təhlükələrdən biri tirannozavrdır."
+    ],
+    "explanation": "Alimlər adada qurulan parkın təhlükəsizliyini qiymətləndirmək üçün dəvət olunurlar.",
+    "media": null
+  },
+  {
+    "_id": "film_058",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yeni xatirələr yarada bilməyən adam araşdırma aparmaq üçün şəkillər və bədənindəki yazılardan istifadə edir.",
+    "answers": {
+      "title": [
+        "Memento",
+        "Yadda saxla"
+      ],
+      "creator": [
+        "Kristofer Nolan"
+      ]
+    },
+    "hints": [
+      "Psixoloji triller filmidir.",
+      "Baş qəhrəmanın adı Leonard Şelbidir.",
+      "Rəngli səhnələrin əsas hissəsi tərs vaxt sırası ilə gedir."
+    ],
+    "explanation": "Quruluş tamaşaçıya qəhrəmanın yaddaş çətinliyini hiss etdirir.",
+    "media": null
+  },
+  {
+    "_id": "film_059",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Münsiflər gənc müttəhimin taleyini həll etməlidirlər, ancaq bir nəfər hökmə tələsmək istəmir.",
+    "answers": {
+      "title": [
+        "On iki qəzəbli kişi",
+        "12 Angry Men",
+        "12 qəzəbli kişi"
+      ],
+      "creator": [
+        "Sidni Lümet"
+      ]
+    },
+    "hints": [
+      "Məhkəmə dramıdır.",
+      "Hadisələrin çoxu bir otaqda keçir.",
+      "Səkkizinci münsifi Henri Fonda oynayır."
+    ],
+    "explanation": "Müzakirə ilkin yekdil görünən mövqeləri dəyişir.",
+    "media": null
+  },
+  {
+    "_id": "film_060",
+    "category": "film",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Parisdə balaca bir gəmirici aşpaz olmaq xəyalını restoran işçisi ilə birgə həyata keçirməyə çalışır.",
+    "answers": {
+      "title": [
+        "Ratatuy",
+        "Ratatouille"
+      ],
+      "creator": [
+        "Bred Börd"
+      ]
+    },
+    "hints": [
+      "Piksar animasiyasıdır.",
+      "Gəmiricinin adı Remidir.",
+      "Kulinariya tənqidçisi Anton Eqo rol oynayır."
+    ],
+    "explanation": "Başlığın adı filmin sonundakı məşhur tərəvəz yeməyinə bağlıdır.",
+    "media": null
+  },
+  {
+    "_id": "book_041",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Atanın ölümü ailənin onsuz da gərgin olan münasibətlərini cinayət işinə çevirir.",
+    "answers": {
+      "title": [
+        "Karamazov qardaşları",
+        "The Brothers Karamazov",
+        "Bratya Karamazovy"
+      ],
+      "creator": [
+        "Fyodor Dostoyevski"
+      ]
+    },
+    "hints": [
+      "Rus romanıdır.",
+      "İvanın söylədiyi Böyük inkvizitor əfsanəsi məşhurdur.",
+      "Dmitri və Alyoşa əsas qəhrəmanlardandır."
+    ],
+    "explanation": "Roman ailə münaqişəsi ilə inam və məsuliyyət məsələlərini birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "book_042",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Haqqsız yerə həbs edilən dənizçi illər sonra kimliyini dəyişərək intiqam almaq üçün geri gəlir.",
+    "answers": {
+      "title": [
+        "Monte Kristo qrafı",
+        "The Count of Monte Cristo",
+        "Le Comte de Monte-Cristo"
+      ],
+      "creator": [
+        "Aleksandr Düma"
+      ]
+    },
+    "hints": [
+      "Fransız macəra romanıdır.",
+      "Məhbəsdə abbat Fariya ilə tanışlıq dönüş nöqtəsidir.",
+      "Gəncin adı Edmon Dantesdir."
+    ],
+    "explanation": "Dantes xəzinə tapır və keçmiş düşmənlərini yeni kimliklə qarşılayır.",
+    "media": null
+  },
+  {
+    "_id": "book_043",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Əyalətdə yaşayan həkimin xanımı oxuduğu romantik hekayələrdəki həyatı gerçəklikdə axtarır.",
+    "answers": {
+      "title": [
+        "Madam Bovari",
+        "Madame Bovary"
+      ],
+      "creator": [
+        "Qustav Flober"
+      ]
+    },
+    "hints": [
+      "Fransız realist romanıdır.",
+      "Qadının adı Emmadır.",
+      "Rodolfa və Leona olan münasibətləri süjetin bir hissəsidir."
+    ],
+    "explanation": "Roman arzularla əyalət gündəliyi arasındakı uçurumu göstərir.",
+    "media": null
+  },
+  {
+    "_id": "book_044",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Yetim böyüyən gənc qadın bir malikanədə müəllimə işləyərkən ev sahibinin sirri ilə üzləşir.",
+    "answers": {
+      "title": [
+        "Ceyn Eyr",
+        "Jane Eyre"
+      ],
+      "creator": [
+        "Şarlotta Bronte"
+      ]
+    },
+    "hints": [
+      "İngilis romanıdır.",
+      "Malikanənin adı Tornfilddir.",
+      "Ev sahibi Rochester adlı kişidir."
+    ],
+    "explanation": "Qəhrəman sevgi ilə müstəqil yaşamaq arasında seçim qarşısında qalır.",
+    "media": null
+  },
+  {
+    "_id": "book_045",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Yerli ailənin evində böyüyən ögey uşaq illər sonra qisas almaq üçün geri qayıdır.",
+    "answers": {
+      "title": [
+        "Uğultulu təpələr",
+        "Wuthering Heights",
+        "Tufanlı təpələr"
+      ],
+      "creator": [
+        "Emili Bronte"
+      ]
+    },
+    "hints": [
+      "İngilis romanıdır.",
+      "Hadisələr Yorkşir çöllərində cərəyan edir.",
+      "Hitkliflə Ketrinin faciəli əlaqəsi süjetin mərkəzindədir."
+    ],
+    "explanation": "Ailə hekayəsi iki nəsli əhatə edir.",
+    "media": null
+  },
+  {
+    "_id": "book_046",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dəniz səyyahı əvvəl balacaboy insanların, sonra nəhənglərin diyarına gəlib çıxır.",
+    "answers": {
+      "title": [
+        "Qulliverin səyahətləri",
+        "Gulliver's Travels",
+        "Gullivers Travels",
+        "Qulliverin səyahəti"
+      ],
+      "creator": [
+        "Conatan Svift"
+      ]
+    },
+    "hints": [
+      "Satirik ingilis nəsridir.",
+      "Baş qəhrəman gəmi cərrahıdır.",
+      "Onun ilk dayanacağı Liliputdur."
+    ],
+    "explanation": "Fantastik ölkələr vasitəsilə cəmiyyət və siyasət tənqid edilir.",
+    "media": null
+  },
+  {
+    "_id": "book_047",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir qız saat daşıyan ağ dovşanı izləyərək qəribə qaydaları olan yerə düşür.",
+    "answers": {
+      "title": [
+        "Alisa möcüzələr ölkəsində",
+        "Alice in Wonderland",
+        "Alice's Adventures in Wonderland"
+      ],
+      "creator": [
+        "Lyuis Kerroll"
+      ]
+    },
+    "hints": [
+      "İngilis uşaq ədəbiyyatı nümunəsidir.",
+      "Pişiyin təbəssümü özü yox olanda da görünür.",
+      "Kart kraliçası və qəribə çay süfrəsi məşhurdur."
+    ],
+    "explanation": "Süjet məntiq və dil oyunları ilə doludur.",
+    "media": null
+  },
+  {
+    "_id": "book_048",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Sərt sələmçinin pula bağlılığı bir vəkilin danışdığı hadisələr vasitəsilə açılır.",
+    "answers": {
+      "title": [
+        "Qobsek",
+        "Gobseck"
+      ],
+      "creator": [
+        "Onore de Balzak"
+      ]
+    },
+    "hints": [
+      "Fransız realist nəsridir.",
+      "Əsər İnsan komediyasına daxildir.",
+      "Dervil hadisələri nəql edən vəkildir."
+    ],
+    "explanation": "Pul hərisliliyi sələmçinin həyatının əsas qüvvəsidir.",
+    "media": null
+  },
+  {
+    "_id": "book_049",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Müəssisədə ac böyüyən yetim Londona qaçır, burada oğru dəstəsi ilə qarşılaşır.",
+    "answers": {
+      "title": [
+        "Oliver Tvist",
+        "Oliver Twist"
+      ],
+      "creator": [
+        "Çarlz Dikkens"
+      ]
+    },
+    "hints": [
+      "Viktoriya dövrü romanıdır.",
+      "Uşaq yeməkdən ikinci pay istəyir.",
+      "Feygin uşaqlardan ibarət dəstəyə rəhbərlik edir."
+    ],
+    "explanation": "Yetimin hekayəsi yoxsulluq və uşaq istismarını tənqid edir.",
+    "media": null
+  },
+  {
+    "_id": "book_050",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yetim oğlan naməlum himayəçinin köməyi ilə təhsil və imkanlar əldə edir.",
+    "answers": {
+      "title": [
+        "Böyük ümidlər",
+        "Great Expectations"
+      ],
+      "creator": [
+        "Çarlz Dikkens"
+      ]
+    },
+    "hints": [
+      "Viktoriya dövrü romanıdır.",
+      "Miss Hevişem köhnə gəlin paltarında yaşayır.",
+      "Qəhrəmanı Pip çağırırlar."
+    ],
+    "explanation": "Pip rifahının həqiqi qaynağını gec öyrənir.",
+    "media": null
+  },
+  {
+    "_id": "book_051",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qar səbəbindən dayanan qatarda detektiv bir sərnişinin ölümünü araşdırır.",
+    "answers": {
+      "title": [
+        "Qətl Şərq ekspresində",
+        "Şərq ekspresində qətl",
+        "Murder on the Orient Express"
+      ],
+      "creator": [
+        "Aqata Kristi"
+      ]
+    },
+    "hints": [
+      "Detektiv romandır.",
+      "Hadisə sərnişinlərdən birinin kupesində baş verir.",
+      "Araşdırmanı Erkül Puaro aparır."
+    ],
+    "explanation": "Qatarın dayanması şübhəli dairəsini məhdudlaşdırır.",
+    "media": null
+  },
+  {
+    "_id": "book_052",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "On nəfər adaya dəvət olunur və hər biri keçmişindən gələn ittihamla üzləşir.",
+    "answers": {
+      "title": [
+        "Və sonra heç kim qalmadı",
+        "And Then There Were None",
+        "On zənci balası",
+        "On balaca əsgər"
+      ],
+      "creator": [
+        "Aqata Kristi"
+      ]
+    },
+    "hints": [
+      "Qapalı məkan detektividir.",
+      "Sirləri açıqlayan səs yazısı səsləndirilir.",
+      "Hadisələr uşaq saymacasının ardıcıllığını xatırladır."
+    ],
+    "explanation": "Təcrid olunmuş ada dəvətlilərin çıxış yolunu bağlayır.",
+    "media": null
+  },
+  {
+    "_id": "book_053",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Gənc hüquqşünas Transilvaniyada uzaq bir qəsrə gedir və ev sahibinin qəribə sirrini görür.",
+    "answers": {
+      "title": [
+        "Drakula",
+        "Dracula"
+      ],
+      "creator": [
+        "Brem Stoker"
+      ]
+    },
+    "hints": [
+      "Qotik romandır.",
+      "Məktub və gündəliklərlə nəql edilir.",
+      "Van Helsinq vampiri izləyir."
+    ],
+    "explanation": "Qrafın İngiltərəyə gəlişi əsas hadisələrdən biridir.",
+    "media": null
+  },
+  {
+    "_id": "book_054",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc alim canlı varlıq yaradır, lakin nəticələrindən dəhşətə gəlib onu tərk edir.",
+    "answers": {
+      "title": [
+        "Frankenşteyn",
+        "Frankenstein",
+        "Frankenşteyn və ya Müasir Prometey"
+      ],
+      "creator": [
+        "Meri Şelli"
+      ]
+    },
+    "hints": [
+      "Qotik elmi-fantastik əsərdir.",
+      "Hekayə Arktikaya gedən dənizçinin məktubları ilə çərçivələnir.",
+      "Alimin adı Viktordur."
+    ],
+    "explanation": "Məxluqun faciəsində tənhalıq mühüm rol oynayır.",
+    "media": null
+  },
+  {
+    "_id": "book_055",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Adada qalan məktəblilər böyüklərsiz qayda yaratmağa çalışırlar, sonra zorakılıq üstün gəlir.",
+    "answers": {
+      "title": [
+        "Milçəklər tanrısı",
+        "Lord of the Flies",
+        "Milçəklərin tanrısı"
+      ],
+      "creator": [
+        "Uilyam Qoldinq"
+      ]
+    },
+    "hints": [
+      "Britaniya romanıdır.",
+      "İclaslarda danışmaq haqqını dəniz qabığı verir.",
+      "Ralf və Cek ayrı mövqe tuturlar."
+    ],
+    "explanation": "Əsər qrup içində hakimiyyət və qorxunun təsirini göstərir.",
+    "media": null
+  },
+  {
+    "_id": "book_056",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Gələcək cəmiyyətdə fərdlər əvvəlcədən təbəqələrə ayrılır və süni rahatlıqla idarə olunur.",
+    "answers": {
+      "title": [
+        "Cəsur yeni dünya",
+        "Brave New World"
+      ],
+      "creator": [
+        "Oldos Haksli"
+      ]
+    },
+    "hints": [
+      "Distopik romandır.",
+      "Soma adlı maddə narahatlığı yatırır.",
+      "Bernard Marks və Con əsas fiqurlardandır."
+    ],
+    "explanation": "Əsər rahatlıq və fərdi azadlıq arasındakı ziddiyyəti araşdırır.",
+    "media": null
+  },
+  {
+    "_id": "book_057",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Şimali Afrika şəhərində yoluxucu xəstəlik yayılıb şəhər darvazalarının bağlanmasına səbəb olur.",
+    "answers": {
+      "title": [
+        "Taun",
+        "La Peste",
+        "The Plague"
+      ],
+      "creator": [
+        "Alber Kamü"
+      ]
+    },
+    "hints": [
+      "Fransızdilli romandır.",
+      "Hadisələr Oran şəhərində cərəyan edir.",
+      "Doktor Riyö xəstələrə kömək edir."
+    ],
+    "explanation": "Epidemiya həm real fəlakət, həm də həmrəylik sınağıdır.",
+    "media": null
+  },
+  {
+    "_id": "book_058",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Anasının dəfnindən sonra bir kişi cinayət törədir və məhkəmədə onun hissləri də sorğuya çəkilir.",
+    "answers": {
+      "title": [
+        "Yad",
+        "L'Étranger",
+        "The Stranger",
+        "The Outsider"
+      ],
+      "creator": [
+        "Alber Kamü"
+      ]
+    },
+    "hints": [
+      "Fransızdilli romandır.",
+      "Hadisələr Əlcəzairdə baş verir.",
+      "Qəhrəmanın soyadı Mersodur."
+    ],
+    "explanation": "Əsər insanın cəmiyyət gözləntiləri ilə uyğunsuzluğunu göstərir.",
+    "media": null
+  },
+  {
+    "_id": "book_059",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Məryəm və Leylanın yolları müharibə və ailə zorakılığı içində eyni evdə birləşir.",
+    "answers": {
+      "title": [
+        "Min möhtəşəm günəş",
+        "A Thousand Splendid Suns",
+        "Min əzəmətli günəş"
+      ],
+      "creator": [
+        "Xalid Hüseyni"
+      ]
+    },
+    "hints": [
+      "Əfqanıstan haqqında romandır.",
+      "Qəhrəmanlar Kabilin dəyişən siyasi həyatını yaşayırlar.",
+      "Rəşid hər iki qadının əridir."
+    ],
+    "explanation": "Mərkəzdə iki qadının bir-birinə dayaq olması dayanır.",
+    "media": null
+  },
+  {
+    "_id": "book_060",
+    "category": "book",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "İnsanların qəfil görmə qabiliyyətini itirməsi şəhərdə nizamı dağıdır, az sayda adam birlikdə yaşamağa çalışır.",
+    "answers": {
+      "title": [
+        "Körlük",
+        "Ensaio sobre a Cegueira",
+        "Blindness"
+      ],
+      "creator": [
+        "Joze Saramaqo"
+      ]
+    },
+    "hints": [
+      "Portuqaliya romanıdır.",
+      "Xəstəlik əvvəlcə sürücüdə üzə çıxır.",
+      "Həkimin arvadı görə bilən yeganə əsas obrazdır."
+    ],
+    "explanation": "Yazıçı epidemiya vasitəsilə ictimai münasibətləri sınayır.",
+    "media": null
+  },
+  {
+    "_id": "poetry_041",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Qeys sevdiyi qıza qovuşa bilməyəndə səhraya çəkilir və öz adından başqa bir adla tanınır.",
+    "answers": {
+      "title": [
+        "Leyli və Məcnun",
+        "Leyli ile Mecnun",
+        "Leyli və Məcnun poeması"
+      ],
+      "creator": [
+        "Məhəmməd Füzuli"
+      ]
+    },
+    "hints": [
+      "Şərq məhəbbət dastanı əsasında yazılıb.",
+      "Azərbaycandilli məşhur variant XVI əsrə aiddir.",
+      "Üzeyir Hacıbəyli bu versiyadan opera üçün istifadə edib."
+    ],
+    "explanation": "Sevginin ictimai maneələri və mənəvi dəyişmə süjetin mərkəzindədir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_042",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bəhram şah müxtəlif ölkələrdən gələn şahzadələr üçün rəngləri bir-birindən fərqli yeddi saray tikdirir.",
+    "answers": {
+      "title": [
+        "Yeddi gözəl",
+        "Haft Paykar",
+        "Seven Beauties"
+      ],
+      "creator": [
+        "Nizami Gəncəvi"
+      ]
+    },
+    "hints": [
+      "Xəmsəyə daxil olan poemadır.",
+      "Hər şahzadə hökmdara bir əhvalat danışır.",
+      "Hekayələr sarayların rənglərinə və günlərə bağlanır."
+    ],
+    "explanation": "Poema Bəhram Gurun həyatından və mənəvi dəyişməsindən bəhs edir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_043",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Şair kollektiv nitq formasında təkəbbür, gerilik və lovğalığı zahirən tərifləyirmiş kimi göstərir.",
+    "answers": {
+      "title": [
+        "Fəxriyyə"
+      ],
+      "creator": [
+        "Mirzə Ələkbər Sabir"
+      ]
+    },
+    "hints": [
+      "Azərbaycan satirasıdır.",
+      "Müəllif Molla Nəsrəddin ədəbi məktəbinə bağlıdır.",
+      "Başlığı lovğalanmaq anlamı ilə bağlı ədəbi söz təşkil edir."
+    ],
+    "explanation": "Zahiri öyünmə satirik özünütənqidə çevrilir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_044",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Balaca qəhrəman qışda sürüşüb yıxılır və soyuq səthə sanki canlı imiş kimi müraciət edir.",
+    "answers": {
+      "title": [
+        "Uşaq və buz"
+      ],
+      "creator": [
+        "Mirzə Ələkbər Sabir"
+      ]
+    },
+    "hints": [
+      "Uşaqlar üçün şeirdir.",
+      "Hadisə şaxtalı gündə baş verir.",
+      "Qəhrəman yayda həmin səthin əriyəcəyini xatırladır."
+    ],
+    "explanation": "Şeir gündəlik hadisədən yumor yaradır.",
+    "media": null
+  },
+  {
+    "_id": "poetry_045",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Bir balaca meşə heyvanına üz tutub onun danışdıqlarını anlamağa çalışır.",
+    "answers": {
+      "title": [
+        "Uşaq və dovşan"
+      ],
+      "creator": [
+        "Abbas Səhhət"
+      ]
+    },
+    "hints": [
+      "Azərbaycan uşaq poeziyasındandır.",
+      "Şeirdə dialoqdan istifadə olunur.",
+      "Heyvanın uzun qulaqları var."
+    ],
+    "explanation": "Söhbət uşağın təbiətə marağına söykənir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_046",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Lirik qəhrəman ötüb keçən illəri düşünür və özündən vaxtın niyə bu qədər sürətlə getdiyini soruşur.",
+    "answers": {
+      "title": [
+        "Şair, nə tez qocaldın sən"
+      ],
+      "creator": [
+        "Səməd Vurğun"
+      ]
+    },
+    "hints": [
+      "Azərbaycan lirikasındandır.",
+      "Müraciət müəllifin özünə yönəlir.",
+      "Şeirin məşhur təkrarı erkən qocalıq hissinə bağlıdır."
+    ],
+    "explanation": "Şeir zamanın insana təsirini şəxsi müraciətlə ifadə edir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_047",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qarabağ xanlığının sarayında şairlə hökmdarın münasibətləri mənzum səhnə əsərinin əsas xəttini təşkil edir.",
+    "answers": {
+      "title": [
+        "Vaqif",
+        "Vaqif dramı"
+      ],
+      "creator": [
+        "Səməd Vurğun"
+      ]
+    },
+    "hints": [
+      "Azərbaycan mənzum dramıdır.",
+      "Əsərdə Qacar obrazı var.",
+      "Baş qəhrəman Molla Pənahdır."
+    ],
+    "explanation": "Tarixi şairin taleyi saray qarşıdurmaları fonunda təsvir olunur.",
+    "media": null
+  },
+  {
+    "_id": "poetry_048",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Müharibələrin yaratdığı vəhşilik bir şər obrazı və Arif adlı qəhrəmanın qarşılaşması ilə göstərilir.",
+    "answers": {
+      "title": [
+        "İblis",
+        "İblis faciəsi"
+      ],
+      "creator": [
+        "Hüseyn Cavid"
+      ]
+    },
+    "hints": [
+      "Azərbaycan mənzum faciəsidir.",
+      "Əsər insanın şər qarşısında məsuliyyətini soruşur.",
+      "Başlıq insanı yoldan çıxaran rəmzi varlığın adıdır."
+    ],
+    "explanation": "Müəllif şəri təkcə fövqəltəbii qüvvə kimi təqdim etmir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_049",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Bir din adamının Xumara sevgisi onun qarşısına inancı ilə bağlı ağır seçimlər çıxarır.",
+    "answers": {
+      "title": [
+        "Şeyx Sənan"
+      ],
+      "creator": [
+        "Hüseyn Cavid"
+      ]
+    },
+    "hints": [
+      "Mənzum faciədir.",
+      "Azərbaycan romantizmindən nümunədir.",
+      "Xumar gürcü qızıdır."
+    ],
+    "explanation": "Məhəbbət qəhrəmanı dini sərhədlərə yenidən baxmağa vadar edir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_050",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Məktəblilər elm və oxumağı tərifləyən bir toplu çağırışla çıxış edirlər.",
+    "answers": {
+      "title": [
+        "Məktəb şərqisi"
+      ],
+      "creator": [
+        "Abbas Səhhət"
+      ]
+    },
+    "hints": [
+      "Azərbaycan maarifçi poeziyasındandır.",
+      "Şeir uşaqların dilindən verilir.",
+      "Oxuyub kamala çatmaq fikri vurğulanır."
+    ],
+    "explanation": "Əsərdə təhsil cəmiyyətin yüksəlişi üçün yol kimi təqdim olunur.",
+    "media": null
+  },
+  {
+    "_id": "poetry_051",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Səyyah Beatriçenin rəhbərliyi altında göy sferalarına yüksəlir.",
+    "answers": {
+      "title": [
+        "Cənnət nəğməsi",
+        "Paradiso",
+        "Cənnət"
+      ],
+      "creator": [
+        "Dante Aligyeri"
+      ]
+    },
+    "hints": [
+      "İtalyan mənzum əsəridir.",
+      "Otuz üç nəğmədən ibarətdir.",
+      "Dantenin böyük poemasının üçüncü və son hissəsidir."
+    ],
+    "explanation": "Səyahət ilahi eşqin dərki ilə tamamlanır.",
+    "media": null
+  },
+  {
+    "_id": "poetry_052",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Qaranlıq meşədə yolunu itirən səyyaha Vergili yol göstərir.",
+    "answers": {
+      "title": [
+        "Cəhənnəm",
+        "Inferno",
+        "Cəhənnəm nəğməsi"
+      ],
+      "creator": [
+        "Dante Aligyeri"
+      ]
+    },
+    "hints": [
+      "İtalyan mənzum əsəridir.",
+      "Təsvir olunan aləm doqquz dairəyə bölünür.",
+      "Dantenin böyük poemasının birinci hissəsidir."
+    ],
+    "explanation": "Səyyah günahları və onların cəzalarını görür.",
+    "media": null
+  },
+  {
+    "_id": "poetry_053",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Qocalmış kral və zülm görən xalq haqqında siyasi sonet ümidli bir sonluqla tamamlanır.",
+    "answers": {
+      "title": [
+        "İngiltərə 1819",
+        "England in 1819",
+        "İngiltərə 1819-cu ildə"
+      ],
+      "creator": [
+        "Persi Biş Şelli"
+      ]
+    },
+    "hints": [
+      "İngilis romantik poeziyasındandır.",
+      "Şeir 14 misradır.",
+      "Başlıq ölkənin adını və tarixi ili birləşdirir."
+    ],
+    "explanation": "Şair siyasi haqsızlığı ifşa edir və dəyişiklik ehtimalına işarə vurur.",
+    "media": null
+  },
+  {
+    "_id": "poetry_054",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Payızın güclü təbiət qüvvəsi yarpaqları qovur, şair öz sözlərini də onunla yaymaq istəyir.",
+    "answers": {
+      "title": [
+        "Qərb küləyinə oda",
+        "Ode to the West Wind",
+        "Qərb küləyinə mədhiyyə"
+      ],
+      "creator": [
+        "Persi Biş Şelli"
+      ]
+    },
+    "hints": [
+      "İngilis romantik şeiridir.",
+      "Beş hissədən ibarətdir.",
+      "Son sual qışdan sonra baharın gələcəyini xatırladır."
+    ],
+    "explanation": "Təbiət qüvvəsi həm dağıdıcı, həm də yeniləyici kimi çəkilir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_055",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qədim qabın üzərindəki fiqurlar zaman keçməsinə baxmayaraq dəyişməz qalır.",
+    "answers": {
+      "title": [
+        "Yunan vazasına oda",
+        "Ode on a Grecian Urn",
+        "Yunan urnasına oda"
+      ],
+      "creator": [
+        "Con Kits"
+      ]
+    },
+    "hints": [
+      "İngilis romantik şeiridir.",
+      "Musiqiçi və bir-birinə qovuşmayan sevgililər təsvir edilir.",
+      "Sonda gözəllik və həqiqət yanaşı qoyulur."
+    ],
+    "explanation": "Əsər donmuş sənət anını keçici həyatla qarşılaşdırır.",
+    "media": null
+  },
+  {
+    "_id": "poetry_056",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Quşun nəğməsi şairi gündəlik həyatın yorğunluğundan uzaqlaşmaq xəyalına aparır.",
+    "answers": {
+      "title": [
+        "Bülbülə oda",
+        "Ode to a Nightingale",
+        "Bülbülə mədhiyyə"
+      ],
+      "creator": [
+        "Con Kits"
+      ]
+    },
+    "hints": [
+      "İngilis romantik poeziyasındandır.",
+      "Şair təxəyyülün qanadları ilə uzaqlaşmaq istəyir.",
+      "Nəğmə bitəndə eşitdiyinin yuxu olub-olmadığını soruşur."
+    ],
+    "explanation": "Şeir sənət və insan ömrünün keçiciliyini düşünür.",
+    "media": null
+  },
+  {
+    "_id": "poetry_057",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Ölüm səhnəsinin səssizliyini adi bir həşəratın səsi pozur.",
+    "answers": {
+      "title": [
+        "Öləndə milçəyin vızıltısını eşitdim",
+        "I heard a Fly buzz when I died"
+      ],
+      "creator": [
+        "Emili Dikinson"
+      ]
+    },
+    "hints": [
+      "Amerika poeziyasındandır.",
+      "Nəql ölən insanın dilindədir.",
+      "Həşərat işıqla qəhrəmanın arasına girir."
+    ],
+    "explanation": "Şeir əzəmətli anın gözlənilməz bir detalla kəsilməsini göstərir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_058",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Sakit gecədə lirik qəhrəman dəniz səsini eşidib inamın dünyadan çəkilməsini düşünür.",
+    "answers": {
+      "title": [
+        "Dover sahili",
+        "Dover Beach",
+        "Dover çimərliyi"
+      ],
+      "creator": [
+        "Metyu Arnold"
+      ]
+    },
+    "hints": [
+      "İngilis şeiridir.",
+      "Müəllif Viktoriya dövrünə aiddir.",
+      "Söhbət La-Manş boğazının İngiltərə tərəfindəki sahildən gedir."
+    ],
+    "explanation": "Geri çəkilən dalğalar inamın zəifləməsinin rəmzinə çevrilir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_059",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Danışan öz varlığını qeyd edərək hər kəslə ortaq olan atomlardan bəhs edir.",
+    "answers": {
+      "title": [
+        "Özümün nəğməm",
+        "Song of Myself",
+        "Özüm haqqında nəğmə"
+      ],
+      "creator": [
+        "Volt Uitmen"
+      ]
+    },
+    "hints": [
+      "Amerika sərbəst şeirinin məşhur nümunəsidir.",
+      "Ot yarpaqları toplusunun ən tanınan hissəsidir.",
+      "1855-ci ilin ilk nəşrində bu uzun şeir adsız idi."
+    ],
+    "explanation": "Əsərin geniş mənliyi başqa insanlar və təbiətlə birləşir.",
+    "media": null
+  },
+  {
+    "_id": "poetry_060",
+    "category": "poetry",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Şair eyni sözü dəftərlərə, quma, qara və ən müxtəlif səthlərə yazmaqdan danışır.",
+    "answers": {
+      "title": [
+        "Azadlıq",
+        "Liberte"
+      ],
+      "creator": [
+        "Pol Elüar"
+      ]
+    },
+    "hints": [
+      "Fransız müqavimət poeziyasıdır.",
+      "Müharibə dövründə çap olunub.",
+      "Son misrada yazılan sözün nə olduğu müəyyənləşir."
+    ],
+    "explanation": "Təkrarlanan yazı hərəkəti bir siyasi və mənəvi çağırışa çevrilir.",
+    "media": null
+  },
+  {
+    "_id": "art_041",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Uzun masa arxasındakı şagirdlərdən kiminsə xəyanət edəcəyi elan olunur. Bu əsər hansıdır?",
+    "answers": {
+      "title": [
+        "Sonuncu şam yeməyi",
+        "Son şam yeməyi",
+        "The Last Supper"
+      ]
+    },
+    "hints": [
+      "Fiqurlar üçlü qruplarla düzülüb.",
+      "Əsər Leonardonundur.",
+      "Milan monastırının yemək zalının divarındadır."
+    ],
+    "explanation": "Leonardo da Vinçi mərkəzi perspektivi İsanın başına yönəldir.",
+    "media": null
+  },
+  {
+    "_id": "art_042",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Səhraya bənzəyən mənzərədə saatlar yumşalıb budaqdan və kənarlardan sallanır. Əsərin adı nədir?",
+    "answers": {
+      "title": [
+        "Yaddaşın davamlılığı",
+        "The Persistence of Memory"
+      ]
+    },
+    "hints": [
+      "Sürrealizm nümunəsidir.",
+      "Müəllifi Salvador Dalidir.",
+      "1931-ci ilə aiddir."
+    ],
+    "explanation": "Əriyən saatlar Dalinin ən tanınmış obrazlarındandır.",
+    "media": null
+  },
+  {
+    "_id": "art_043",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Monoxrom kompozisiyada at, öküz və fəryad edən ana müharibənin faciəsini göstərir. Hansı əsərdir?",
+    "answers": {
+      "title": [
+        "Gernika",
+        "Guernica"
+      ]
+    },
+    "hints": [
+      "Müəllifi Pablo Pikassodur.",
+      "1937-ci ildə yaradılıb.",
+      "Mövzusu Bask şəhərinin bombardmanıdır."
+    ],
+    "explanation": "Pikasso əsəri Paris sərgisindəki İspaniya pavilyonu üçün hazırlayıb.",
+    "media": null
+  },
+  {
+    "_id": "art_044",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir freskada iki uzadılmış əl bir-birinə az qala toxunur. Hansı freskadır?",
+    "answers": {
+      "title": [
+        "Adəmin yaradılışı",
+        "The Creation of Adam"
+      ]
+    },
+    "hints": [
+      "Renessans nümunəsidir.",
+      "Müəllifi Mikelancelodur.",
+      "Sikstin kapellasının tavanında yerləşir."
+    ],
+    "explanation": "Səhnədə Tanrının ilk insana həyat verməsi təsvir olunur.",
+    "media": null
+  },
+  {
+    "_id": "art_045",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Çayda duran İsanın başına su tökülür, sahildə iki mələk də görünür. Verrokkionun emalatxanasından çıxan hansı əsərdir?",
+    "answers": {
+      "title": [
+        "İsanın vəftizi",
+        "The Baptism of Christ"
+      ]
+    },
+    "hints": [
+      "İtaliya Renessansına aiddir.",
+      "Səhnə İordan çayında keçir.",
+      "Mələklərdən biri Leonardoya aid edilir."
+    ],
+    "explanation": "Bu əsər Verrokkio ilə onun emalatxanasının əməkdaşlıq nümunəsidir.",
+    "media": null
+  },
+  {
+    "_id": "art_046",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Üçqanadlı əsərin ortasında qəribə meyvələr və çılpaq fiqurlar, sağında cəhənnəm görünür. Hansı əsərdir?",
+    "answers": {
+      "title": [
+        "Dünyəvi ləzzətlər bağı",
+        "The Garden of Earthly Delights"
+      ]
+    },
+    "hints": [
+      "Muzeyi Madriddədir.",
+      "Müəllifi İeronim Bosxdur.",
+      "Sol paneldə Cənnət səhnəsi var."
+    ],
+    "explanation": "Prado muzeyindəki triptixin panelləri fərqli dünyaları üz-üzə qoyur.",
+    "media": null
+  },
+  {
+    "_id": "art_047",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bayrağı qaldıran qadın barrikadada irəli addımlayır. Bu tablo necə adlanır?",
+    "answers": {
+      "title": [
+        "Xalqı irəli aparan Azadlıq",
+        "Azadlıq xalqı irəli aparır",
+        "Liberty Leading the People"
+      ]
+    },
+    "hints": [
+      "Müəllifi Ejen Delakruadır.",
+      "Fransanın üçrəngli bayrağı görünür.",
+      "1830-cu il İyul inqilabına istinad edir."
+    ],
+    "explanation": "Tabloda qadın fiquru siyasi azadlığı təcəssüm etdirir.",
+    "media": null
+  },
+  {
+    "_id": "art_048",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir kənd mənzərəsində insanlar onlarla məcazi ifadəni əyani canlandırırlar. Bu əsər hansıdır?",
+    "answers": {
+      "title": [
+        "Niderland atalar sözləri",
+        "Netherlandish Proverbs"
+      ]
+    },
+    "hints": [
+      "Müəllifi Böyük Piter Breygeldir.",
+      "Əsər 1559-cu ildə çəkilib.",
+      "Mavi plaş səhnələrdən birinin vacib detalıdır."
+    ],
+    "explanation": "Breygel dilin məcazlarını gündəlik həyat səhnələrinə çevirir.",
+    "media": null
+  },
+  {
+    "_id": "art_049",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İtlərlə kəndə qayıdan insanlar buz bağlamış gölməçələrə yuxarıdan baxırlar. Tablo hansıdır?",
+    "answers": {
+      "title": [
+        "Qarda ovçular",
+        "Hunters in the Snow"
+      ]
+    },
+    "hints": [
+      "Böyük Piter Breygelin əsəridir.",
+      "Ön planda qara ağaclar görünür.",
+      "İlin fəsillərini əks etdirən silsilədəndir."
+    ],
+    "explanation": "1565-ci il tablosu qış mənzərəsi və kənd həyatını birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "art_050",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ağ fonda tünd dördbucaq görünən məşhur suprematist əsər necə adlanır?",
+    "answers": {
+      "title": [
+        "Qara kvadrat",
+        "Black Square"
+      ]
+    },
+    "hints": [
+      "Müəllifi Kazimir Maleviçdir.",
+      "Kompozisiyada tanınan insan və ya əşya yoxdur.",
+      "1915-ci ildə Petroqradda nümayiş olunub."
+    ],
+    "explanation": "Əsərin sərgidə otağın yuxarı küncündən asılması onun təqdimatının əsas detalıdır.",
+    "media": null
+  },
+  {
+    "_id": "art_051",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qızılı naxışlar içində əllərini qoşmuş qadın təsvir olunur. Həmin 1907-ci il portretinin adı nədir?",
+    "answers": {
+      "title": [
+        "Adele Bloch-Bauerin portreti I",
+        "Portrait of Adele Bloch-Bauer I",
+        "Qızıl paltarlı qadın"
+      ]
+    },
+    "hints": [
+      "Müəllifi Qustav Klimtdir.",
+      "Model Vyana mədəni mühitindən idi.",
+      "Portret bu modelin iki tablosundan birincisidir."
+    ],
+    "explanation": "Zərli ornament üz və əlləri daha aydın ön plana çıxarır.",
+    "media": null
+  },
+  {
+    "_id": "art_052",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Çay kənarında çılpaq fiqurlar üçbucağı xatırladan ağacların altında qruplaşıb. Filadelfiyadakı bu tablo hansıdır?",
+    "answers": {
+      "title": [
+        "Böyük yuyunan qadınlar",
+        "The Large Bathers"
+      ]
+    },
+    "hints": [
+      "Müəllifi Pol Sezandır.",
+      "Əsər rəssamın son dövrünə aiddir.",
+      "Fiqurlar və mənzərə iri rəng səthləri ilə qurulub."
+    ],
+    "explanation": "Filadelfiya İncəsənət Muzeyində nümayiş olunan kompozisiya rəssamın yuyunan fiqurlar mövzusunun böyük nümunəsidir.",
+    "media": null
+  },
+  {
+    "_id": "art_053",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Beş qadının kəskin, bucaqlı fiqurları göstərilir; sağdakı üzlər maskanı xatırladır. Əsərin adı nədir?",
+    "answers": {
+      "title": [
+        "Avinyonlu qızlar",
+        "Avinyonlu xanımlar",
+        "Les Demoiselles d’Avignon"
+      ]
+    },
+    "hints": [
+      "Müəllifi Pablo Pikassodur.",
+      "1907-ci ilin əsəridir.",
+      "Nyu-Yorkdakı MoMA kolleksiyasındadır."
+    ],
+    "explanation": "Əsər Pikassonun perspektiv və fiqur təsvirində dönüş nöqtələrindən sayılır.",
+    "media": null
+  },
+  {
+    "_id": "art_054",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qırmızı kərpicli dükanlar küçənin boş səki boyunca uzanan fasadını təşkil edir. Hopperin 1930-cu il tablosu necə adlanır?",
+    "answers": {
+      "title": [
+        "Erkən bazar səhəri",
+        "Bazar günü səhəri",
+        "Early Sunday Morning"
+      ]
+    },
+    "hints": [
+      "Səhnədə küçə boyu bərbər dirəyi görünür.",
+      "Vitrinlərdə insan yoxdur.",
+      "Əsər Whitney Muzeyinin kolleksiyasındadır."
+    ],
+    "explanation": "Rəssam səhər işığı və boş küçə ilə şəhər sükutunu vurğulayır.",
+    "media": null
+  },
+  {
+    "_id": "art_055",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Üç müştəri və xidmətçi işıqlı yeməkxanadadır, küçə isə boşdur. Əsərin adı nədir?",
+    "answers": {
+      "title": [
+        "Nighthawks",
+        "Gecə quşları"
+      ]
+    },
+    "hints": [
+      "Müəllifi Edvard Hopperdir.",
+      "1942-ci ildə çəkilib.",
+      "Hazırda Çikaqo İncəsənət İnstitutundadır."
+    ],
+    "explanation": "Yeməkxananı küçədən ayıran geniş şüşə tənhalıq təəssüratını gücləndirir.",
+    "media": null
+  },
+  {
+    "_id": "art_056",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Çəhrayı paltarlı fiqur otlu yamacdan uzaqdakı evə doğru baxır. Tablo necə adlanır?",
+    "answers": {
+      "title": [
+        "Kristinanın dünyası",
+        "Christina’s World",
+        "Christinas World"
+      ]
+    },
+    "hints": [
+      "Müəllifi Endryu Uayetdir.",
+      "1948-ci ildə çəkilib.",
+      "Fonun ilham mənbəyi Mendəki Olson evidir."
+    ],
+    "explanation": "Ön plandakı fiqur üçün rəssamın qonşusu Kristina Olson ilham mənbəyi olub.",
+    "media": null
+  },
+  {
+    "_id": "art_057",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Eyni markanın müxtəlif dadlı konservləri 32 ayrı kətanda təsvir edilir. Hansı əsər silsiləsidir?",
+    "answers": {
+      "title": [
+        "Campbell’s Soup Cans",
+        "Campbells Soup Cans",
+        "Kempbell şorba bankaları"
+      ]
+    },
+    "hints": [
+      "Pop-art nümunəsidir.",
+      "Müəllifi Endi Uorholdur.",
+      "İlk dəfə 1962-ci ildə sərgilənib."
+    ],
+    "explanation": "Rəssam supermarket qablaşdırmasını sənət qalereyasına daşıyıb.",
+    "media": null
+  },
+  {
+    "_id": "art_058",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Pop-art tablosunda uzanmış stilizə edilmiş qadın, məişət əşyaları və vətənpərvər rənglər birləşir. Tom Vesselmanın 1967-ci il tarixli 98 nömrəli əsəri necə adlanır?",
+    "answers": {
+      "title": [
+        "Böyük Amerika çılpağı № 98",
+        "Great American Nude No. 98"
+      ]
+    },
+    "hints": [
+      "Qırmızı, ağ və mavi rənglər silsilədə geniş işlənib.",
+      "Əsərin adı iri bir silsilənin adını daşıyır.",
+      "Rəssam jurnal və reklam estetikasından istifadə edib."
+    ],
+    "explanation": "Vesselmanın seriyası istehlak mədəniyyətinin vizual dilini çılpaq fiqur ənənəsi ilə birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "art_059",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qara şlyapalı kişinin üzünün böyük hissəsini havada asılmış yaşıl alma gizlədir. Əsər hansıdır?",
+    "answers": {
+      "title": [
+        "İnsanın oğlu",
+        "The Son of Man"
+      ]
+    },
+    "hints": [
+      "Müəllifi Rene Maqritdir.",
+      "Arxada dəniz və alçaq divar görünür.",
+      "1964-cü ilin sürrealist tablosudur."
+    ],
+    "explanation": "Maqrit görünən üzlə onu gizlədən əşya arasında qarşıdurma yaradır.",
+    "media": null
+  },
+  {
+    "_id": "art_060",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Tütün çubuğu təsvirinin aşağısında fransızca onun təsvir edilən əşya olmadığını bildirən yazı var. Tablo necə adlanır?",
+    "answers": {
+      "title": [
+        "Şəkillərin xəyanəti",
+        "The Treachery of Images",
+        "La Trahison des images"
+      ]
+    },
+    "hints": [
+      "Müəllifi Rene Maqritdir.",
+      "1920-ci illərin sonlarında yaradılıb.",
+      "Yazı təsvirlə real əşyanı fərqləndirir."
+    ],
+    "explanation": "Əsər söz, təsvir və fiziki əşya arasındakı fərqi sorğulayır.",
+    "media": null
+  },
+  {
+    "_id": "architecture_041",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "1889-cu il dünya sərgisi üçün Parisdə ucaldılan dəmir konstruksiya necə adlanır?",
+    "answers": {
+      "title": [
+        "Eyfel qülləsi",
+        "Eyfel",
+        "Eiffel Tower"
+      ]
+    },
+    "hints": [
+      "Sena yaxınlığında yerləşir.",
+      "Dörd dayağı olan açıq metal karkasdır.",
+      "Şan de Mars meydanının simvoludur."
+    ],
+    "explanation": "Parisin məşhur metal tikilisi 1889-cu ildə açılıb.",
+    "media": null
+  },
+  {
+    "_id": "architecture_042",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İtaliyada zəng qülləsi kimi tikilən ağ mərmər bina yumşaq torpağa görə yana əyilib. Hansı tikilidir?",
+    "answers": {
+      "title": [
+        "Piza qülləsi",
+        "Pizan qülləsi",
+        "Leaning Tower of Pisa"
+      ]
+    },
+    "hints": [
+      "Toskana bölgəsindədir.",
+      "Açıq arkadaları ardıcıl mərtəbələrdə təkrarlanır.",
+      "Möcüzələr meydanındakı katedral kompleksinə daxildir."
+    ],
+    "explanation": "Əyilmə bünövrə altındakı torpağın qeyri-bərabər oturması ilə bağlıdır.",
+    "media": null
+  },
+  {
+    "_id": "architecture_043",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Romadakı monumental barokko kompozisiyasında Okean tanrısı dəniz atlarının çəkdiyi araba ilə görünür. Hansı abidədir?",
+    "answers": {
+      "title": [
+        "Trevi fəvvarəsi",
+        "Fontana di Trevi",
+        "Trevi Fountain"
+      ]
+    },
+    "hints": [
+      "Nikkolo Salvi layihələndirib.",
+      "Bir sarayın fasadına bitişir.",
+      "Qonaqlar ora xırda pul atırlar."
+    ],
+    "explanation": "Fəvvarə qədim su kəməri ilə bağlı Roma abidələrindəndir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_044",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Parisdə rəngli boruları və eskalatoru fasadın kənarında nümayiş etdirilən incəsənət mərkəzi necə adlanır?",
+    "answers": {
+      "title": [
+        "Pompidu Mərkəzi",
+        "Jorj Pompidu Mərkəzi",
+        "Centre Pompidou",
+        "Pompidou Centre"
+      ]
+    },
+    "hints": [
+      "1977-ci ildə açılıb.",
+      "Layihənin əsas memarları Renzo Piano və Riçard Rocersdir.",
+      "Binada müasir incəsənət muzeyi və ictimai kitabxana yerləşir."
+    ],
+    "explanation": "Mühəndis sistemlərinin fasada çıxarılması qalereyalar üçün daha sərbəst daxili sahə yaradır.",
+    "media": null
+  },
+  {
+    "_id": "architecture_045",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Vatikanda Bernininin geniş sütunlu meydanının arxasında hansı nəhəng dini tikili dayanır?",
+    "answers": {
+      "title": [
+        "Müqəddəs Pyotr bazilikası",
+        "Müqəddəs Pyotr kilsəsi",
+        "St Peter’s Basilica",
+        "Saint Peter's Basilica"
+      ]
+    },
+    "hints": [
+      "Qübbənin layihəsi Mikelancelo ilə bağlıdır.",
+      "İçəridə məşhur Pieta heykəli var.",
+      "Katolik dünyasının tanınmış ziyarət məkanlarındandır."
+    ],
+    "explanation": "İndiki bazilika Renessans və barokko memarlığını birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_046",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "XIV Lüdovikin əzəmətini nümayiş etdirən, Güzgülər qalereyası ilə məşhur saray hansıdır?",
+    "answers": {
+      "title": [
+        "Versal sarayı",
+        "Versal",
+        "Palace of Versailles"
+      ]
+    },
+    "hints": [
+      "Fransadadır.",
+      "André Le Nôtre onun bağlarının tərtibatında çalışıb.",
+      "Kral sarayını 1682-ci ildə buraya köçürüb."
+    ],
+    "explanation": "Bağların simmetriyası və Güzgülər qalereyası kompleksin əsas cəhətlərindəndir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_047",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qranadada hündür təpədə yerləşən Nəsrilər dövrü saray-qala kompleksi necə adlanır?",
+    "answers": {
+      "title": [
+        "Əlhambra",
+        "Alhambra"
+      ]
+    },
+    "hints": [
+      "İspaniyanın Əndəlüs bölgəsindədir.",
+      "Aslanlı həyəti ilə tanınır.",
+      "Adı ərəb mənşəlidir."
+    ],
+    "explanation": "Kompleks su kanalları və incə həndəsi bəzəkləri ilə seçilir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_048",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İordaniyanın Petra şəhərində dar dərədən çıxan ziyarətçilər qayaya yonulmuş hansı məşhur fasadla qarşılaşırlar?",
+    "answers": {
+      "title": [
+        "Əl-Xəznə",
+        "Xəzinə",
+        "Al Khazneh"
+      ]
+    },
+    "hints": [
+      "Nəbatilərin abidəsidir.",
+      "Qumdaşı qayasında yonulub.",
+      "Yuxarı hissədə urna görünür."
+    ],
+    "explanation": "Fasadın məşhur adı sonrakı yerli rəvayətlə əlaqələndirilir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_049",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Kambocada əvvəlcə Vişnuya həsr edilmiş möhtəşəm məbəd kompleksi hansıdır?",
+    "answers": {
+      "title": [
+        "Anqkor Vat",
+        "Angkor Wat"
+      ]
+    },
+    "hints": [
+      "Xmer memarlığı nümunəsidir.",
+      "XII əsrdə II Suryavarmanın dövründə tikilib.",
+      "Silueti Kamboca bayrağında görünür."
+    ],
+    "explanation": "Əvvəl hindu məbədi olan kompleks sonradan buddist ibadət məkanı kimi istifadə olunub.",
+    "media": null
+  },
+  {
+    "_id": "architecture_050",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yava adasında pilləli terrası, relyefləri və zəngşəkilli stupaları olan məbəd hansıdır?",
+    "answers": {
+      "title": [
+        "Borobudur",
+        "Borobudur məbədi"
+      ]
+    },
+    "hints": [
+      "İndoneziyadadır.",
+      "Buddist abidəsidir.",
+      "Dairəvi terraslarında deşikli stupalar görünür."
+    ],
+    "explanation": "Aşağı terraslarda relyeflər, yuxarı hissədə isə çoxsaylı stupalar yerləşir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_051",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Amritsarda su hövzəsinin ortasındakı qızılı ziyarətgah hansı adla tanınır?",
+    "answers": {
+      "title": [
+        "Harmandir Sahib",
+        "Qızıl məbəd",
+        "Golden Temple"
+      ]
+    },
+    "hints": [
+      "Hindistanın Pəncab bölgəsindədir.",
+      "Siqh dini üçün mühüm məkandır.",
+      "Ziyarətçilər ora su üzərindən uzanan keçidlə gedirlər."
+    ],
+    "explanation": "Geniş yayılmış adı binanın qızılı üst hissəsindən gəlir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_052",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dehlidə qırmızı qumdaşı və ağ günbəzi ilə tanınan, bağ içindəki Moğol imperatoru məqbərəsi hansıdır?",
+    "answers": {
+      "title": [
+        "Humayun türbəsi",
+        "Humayunun türbəsi",
+        "Humayun's Tomb"
+      ]
+    },
+    "hints": [
+      "Kompleks dörd hissəli bağ planına malikdir.",
+      "XVI əsrə aiddir.",
+      "Tikintisini hökmdarın dul xanımı sifariş edib."
+    ],
+    "explanation": "Məqbərə Moğol bağ-məqbərə memarlığının erkən nümunələrindəndir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_053",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Florensiyada Arno çayını keçən hansı orta əsr körpüsünün üstündə dükanlar sıralanır?",
+    "answers": {
+      "title": [
+        "Ponte Vecchio",
+        "Ponte Vekkio"
+      ]
+    },
+    "hints": [
+      "İtaliyadadır.",
+      "Zərgərlik dükanları ilə tanınır.",
+      "Vazari dəhlizi onun üstündən keçir."
+    ],
+    "explanation": "Arno üzərindəki bu körpü şəhərin tarixi ticarət məkanlarından biridir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_054",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Memar Sinanın I Süleyman üçün İstanbulda inşa etdiyi məscid kompleksi necə adlanır?",
+    "answers": {
+      "title": [
+        "Süleymaniyyə məscidi",
+        "Süleymaniyə məscidi",
+        "Süleymaniye Mosque"
+      ]
+    },
+    "hints": [
+      "Qızıl Buynuza baxan təpədədir.",
+      "XVI əsrin ortalarında tamamlanıb.",
+      "Dörd minarəsi və geniş həyəti var."
+    ],
+    "explanation": "Məscid böyük Osmanlı külliyəsinin mərkəzində yerləşir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_055",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İstanbulda bir neçə ardıcıl həyəti olan və əsrlərlə Osmanlı sultanlarına iqamətgah olmuş saray hansıdır?",
+    "answers": {
+      "title": [
+        "Topqapı sarayı",
+        "Topkapı sarayı",
+        "Topkapi Palace"
+      ]
+    },
+    "hints": [
+      "Tarixi yarımadanın ucundadır.",
+      "İnşası II Mehmed dövründə başlayıb.",
+      "İçəridə Divan bölməsi və Hərəm yerləşir."
+    ],
+    "explanation": "Saray uzun müddət Osmanlı idarəçilik və saray həyatının mərkəzi olub.",
+    "media": null
+  },
+  {
+    "_id": "architecture_056",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dubayda 2010-cu ildə açılmış, zirvəsi nazik şpillə bitən 828 metrlik göydələn necə adlanır?",
+    "answers": {
+      "title": [
+        "Bürc Xəlifə",
+        "Burc Xəlifə",
+        "Burj Khalifa"
+      ]
+    },
+    "hints": [
+      "Birləşmiş Ərəb Əmirliklərindədir.",
+      "Planda üçqollu forma istifadə olunub.",
+      "Layihədə memar Adrian Smith iştirak edib."
+    ],
+    "explanation": "Pilləli daralmalar tikilinin tanınan siluetini formalaşdırır.",
+    "media": null
+  },
+  {
+    "_id": "architecture_057",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Üç qüllənin üstünü gəmi formasını xatırladan uzun platforma birləşdirir. Bu kompleks hansıdır?",
+    "answers": {
+      "title": [
+        "Sinqapur Marina Bay Sands",
+        "Marina Bay Sands"
+      ]
+    },
+    "hints": [
+      "Cənub-Şərqi Asiyada yerləşir.",
+      "Layihənin memarı Moşe Safdidir.",
+      "Dam platformasında hovuz var."
+    ],
+    "explanation": "Damın birləşdirici platforması şəhər mənzərəsinin məşhur elementidir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_058",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bakıda alovu xatırladan üç əyri göydələndən ibarət kompleks necə adlanır?",
+    "answers": {
+      "title": [
+        "Alov qüllələri",
+        "Flame Towers"
+      ]
+    },
+    "hints": [
+      "Dağüstü park yaxınlığındadır.",
+      "Gecə fasadlar işıqla canlanır.",
+      "Kompleksin silueti şəhərin bir çox yerindən seçilir."
+    ],
+    "explanation": "Üç qüllənin konturları Azərbaycanın odla bağlı rəmzlərinə istinad edir.",
+    "media": null
+  },
+  {
+    "_id": "architecture_059",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bakının cənubunda, sahilə baxan və tarixi ziyarətgahın yerində yenidən inşa edilmiş məscid hansıdır?",
+    "answers": {
+      "title": [
+        "Bibiheybət məscidi",
+        "Bibi Heybət məscidi",
+        "Bibiheybət"
+      ]
+    },
+    "hints": [
+      "Şıx qəsəbəsi yaxınlığındadır.",
+      "Üç günbəzli kompozisiyası ilə tanınır.",
+      "Kompleksdə Hökümə xanımın məzarı yerləşir."
+    ],
+    "explanation": "Müasir məscid XX əsrdə dağıdılmış əvvəlki ziyarətgahın yerində ucaldılıb.",
+    "media": null
+  },
+  {
+    "_id": "architecture_060",
+    "category": "architecture",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qobustanın Mərəzə ərazisində yamacın qayasına bitişik iki mərtəbəli məqbərə necə adlanır?",
+    "answers": {
+      "title": [
+        "Diri Baba türbəsi",
+        "Diri Baba məqbərəsi"
+      ]
+    },
+    "hints": [
+      "Şirvan memarlığı nümunəsidir.",
+      "XV əsrin əvvəlinə aiddir.",
+      "Memarlıq həlli binanı sanki qayadan asılmış kimi göstərir."
+    ],
+    "explanation": "Türbə qaya ilə tikili arasındakı sıx əlaqəyə görə seçilir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_041",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Əbdürrəhim bəy Haqverdiyevin XVIII əsrin saray hakimiyyət mübarizəsini səhnəyə gətirən faciəsi hansıdır?",
+    "answers": {
+      "title": [
+        "Ağa Məhəmməd şah Qacar",
+        "Ağa Məhəmməd şah",
+        "Ağa Məhəmməd Qacar"
+      ]
+    },
+    "hints": [
+      "Tarixi dramdır.",
+      "İran və Qafqaz hadisələri ilə bağlıdır.",
+      "Baş qəhrəman bir sülalənin qurucusudur."
+    ],
+    "explanation": "Pyes tarixi hökmdarın fəaliyyəti və faciəli aqibəti üzərində qurulur.",
+    "media": null
+  },
+  {
+    "_id": "theatre_042",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Mirzə Fətəli Axundzadənin saray çəkişmələrini və vəzirin məişətini gülüş hədəfinə çevirən komediyası hansıdır?",
+    "answers": {
+      "title": [
+        "Sərgüzəşti vəziri xani Lənkəran",
+        "Lənkəran xanının vəziri",
+        "Sərgüzəşti-vəziri-xani-Lənkəran"
+      ]
+    },
+    "hints": [
+      "Azərbaycan dramaturgiyasının erkən nümunəsidir.",
+      "Hadisələr cənub bölgəsinin xanlığında baş verir.",
+      "Komediyada hakimiyyət və ailə münasibətləri qarşılaşır."
+    ],
+    "explanation": "Axundzadə saray və məişət münasibətlərini komik vəziyyətlərlə açır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_043",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Axundzadənin adi maddəni gümüşə çevirəcəyini vəd edən fırıldaqçını ifşa edən komediyası hansıdır?",
+    "answers": {
+      "title": [
+        "Hekayəti Molla İbrahimxəlil kimyagər",
+        "Molla İbrahimxəlil kimyagər",
+        "Molla İbrahimxəlil"
+      ]
+    },
+    "hints": [
+      "XIX əsrə aiddir.",
+      "Fırıldaqçının vədi varlanmaq istəyənləri cəlb edir.",
+      "Müəllif batil inancı və tamahı satira edir."
+    ],
+    "explanation": "Əsər müəllifin erkən komediyalarındandır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_044",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Hüseyn Cavidin İran və Turan arasındakı qarşıdurmanın ortasında qalan bir şahzadə haqqında dramı hansıdır?",
+    "answers": {
+      "title": [
+        "Səyavuş",
+        "Siyavuş"
+      ]
+    },
+    "hints": [
+      "Mövzu Şahnamə ənənəsindən gəlir.",
+      "Əfrasiyab süjetdə iştirak edir.",
+      "Baş qəhrəman Keykavusun oğludur."
+    ],
+    "explanation": "Cavid qədim süjet vasitəsilə müharibə, ədalət və xəyanəti səhnəyə gətirir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_045",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Hüseyn Cavidin Nişapurlu şair və riyaziyyatçını əsas personaj seçdiyi dramı hansıdır?",
+    "answers": {
+      "title": [
+        "Xəyyam",
+        "Xəyyam dramı",
+        "Ömər Xəyyam"
+      ]
+    },
+    "hints": [
+      "Baş personaj rübailərlə tanınır.",
+      "Orta əsr Şərqinin intellektual mühiti ilə bağlıdır.",
+      "Baş qəhrəmanın adı Ömərdir."
+    ],
+    "explanation": "Pyes tarixi şəxsiyyətin dünyagörüşünü bədii səhnələrdə canlandırır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_046",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Molyerin Arqanı həkimlərə həddindən artıq bağlı və daim həkim axtaran biri kimi göstərdiyi komediyası hansıdır?",
+    "answers": {
+      "title": [
+        "Vasvası xəstə",
+        "Xəyali xəstə",
+        "Le Malade imaginaire"
+      ]
+    },
+    "hints": [
+      "Ailə başçısı qızını həkimə ərə vermək istəyir.",
+      "XVII əsr fransız komediya-baletidir.",
+      "Molyer özü Arqan rolunda çıxış edib."
+    ],
+    "explanation": "Komediyada tibbə kor inam və həkimlərin peşə iddiaları satirik təsvir olunur.",
+    "media": null
+  },
+  {
+    "_id": "theatre_047",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Cənab Jurden yüksək təbəqəyə bənzəmək üçün müəllimlər tutur. Molyerin hansı pyesidir?",
+    "answers": {
+      "title": [
+        "Meşşan zadəgan",
+        "Zadəgan olmuş meşşan",
+        "Le Bourgeois gentilhomme"
+      ]
+    },
+    "hints": [
+      "Komediyanın musiqisi Jan Batist Lülliyə aiddir.",
+      "Baş qəhrəman danışığının nəsr olduğunu öyrənib heyrətlənir.",
+      "Komediyanın sonunda saxta mərasim var."
+    ],
+    "explanation": "Jurdenin status həvəsi satiranın mərkəzindədir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_048",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Alsest kübar cəmiyyətin süni nəzakətini qəbul etmir, amma Selimenaya vurulur. Bu pyesin adı nədir?",
+    "answers": {
+      "title": [
+        "Mizantrop",
+        "İnsanlara nifrət edən",
+        "Le Misanthrope"
+      ]
+    },
+    "hints": [
+      "Müəllifi Molyerdir.",
+      "Fransız klassisizminə aiddir.",
+      "Bir şeir haqqında sərt rəy mübahisə yaradır."
+    ],
+    "explanation": "Komediya dürüstlük və ictimai münasibətlər arasındakı gərginliyi göstərir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_049",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Şekspirin pyesində Puk meşədə sehrli şirə ilə sevgililəri çaşdırır. Pyes necə adlanır?",
+    "answers": {
+      "title": [
+        "Yay gecəsinin yuxusu",
+        "Bir yay gecəsinin yuxusu",
+        "A Midsummer Night's Dream"
+      ]
+    },
+    "hints": [
+      "Hadisələr Afina ətrafında keçir.",
+      "Oberon və Titaniya mifoloji personajlardır.",
+      "Həvəskar aktyorların tamaşası da süjetə daxildir."
+    ],
+    "explanation": "Komediyada insan və pəri aləmlərinin qarışması anlaşılmazlıqlar yaradır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_050",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gəmi qəzasından sonra Viola kişi kimi geyinib hersoqun xidmətinə girir. Bu komediya hansıdır?",
+    "answers": {
+      "title": [
+        "On ikinci gecə",
+        "Twelfth Night"
+      ]
+    },
+    "hints": [
+      "Müəllifi Şekspirdir.",
+      "Hadisələr İlliriyada cərəyan edir.",
+      "Əkiz qardaşın ortaya çıxması qarışıqlığı artırır."
+    ],
+    "explanation": "Vizual oxşarlıq və gizli kimlik komediyanın əsas vasitələridir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_051",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Fivdə yayılan xəstəliyin səbəbini axtaran hökmdar özü barədə qorxunc həqiqəti öyrənir. Faciənin adı nədir?",
+    "answers": {
+      "title": [
+        "Kral Edip",
+        "Çar Edip",
+        "Oedipus Rex",
+        "Oedipus the King"
+      ]
+    },
+    "hints": [
+      "Müəllifi Sofokldur.",
+      "Tiresias adlı görücü yer alır.",
+      "Baş qəhrəman atasının kimliyini gec öyrənir."
+    ],
+    "explanation": "Araşdırma süjeti qəhrəmanı öz keçmişinə aparır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_052",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yasonun onu tərk etməsindən sonra Kolxidalı qadının qisasını göstərən Evripid faciəsi hansıdır?",
+    "answers": {
+      "title": [
+        "Medea",
+        "Medeya"
+      ]
+    },
+    "hints": [
+      "Hadisələr Korinfdə keçir.",
+      "Qızıl yun rəvayəti personajların keçmişi ilə bağlıdır.",
+      "Qəhrəman yeni gəlinə zəhərli hədiyyə göndərir."
+    ],
+    "explanation": "Faciədə qisas ailənin və gələcəyin məhvinə çevrilir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_053",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İbsenin pyesində Tesmanla evlənmiş bir qadın Lövborqun əlyazmasını məhv edir. Hansı əsərdir?",
+    "answers": {
+      "title": [
+        "Hedda Qabler",
+        "Hedda Gabler"
+      ]
+    },
+    "hints": [
+      "Müəllifi norveçli dramaturqdur.",
+      "Generalın tapançaları əhəmiyyətli detaldır.",
+      "Titul obrazı evləndikdən sonra da atasının soyadı ilə xatırlanır."
+    ],
+    "explanation": "Pyesdə evlilik, nüfuz və nəzarət istəyi faciəvi sonluğa aparır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_054",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Doktor Stokman kurort sularının çirkləndiyini aşkarlayır, lakin şəhər rəhbərliyi tapıntını gizlətmək istəyir. Hansı pyesdir?",
+    "answers": {
+      "title": [
+        "Xalq düşməni",
+        "An Enemy of the People",
+        "En folkefiende"
+      ]
+    },
+    "hints": [
+      "Müəllifi Henrik İbsendir.",
+      "Hadisələr Norveçdə kiçik şəhərdə keçir.",
+      "Doktorun qardaşı şəhərin rəhbəridir."
+    ],
+    "explanation": "Pyes ictimai sağlamlıqla iqtisadi maraqların toqquşmasını göstərir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_055",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Çexovun pyesində Serebryakov mülkü satmağı təklif edir, İvan Voynitski isə buna qarşı çıxır. Əsər necə adlanır?",
+    "answers": {
+      "title": [
+        "Vanya dayı",
+        "Дядя Ваня",
+        "Uncle Vanya"
+      ]
+    },
+    "hints": [
+      "Mülkdə Sonya adlı personaj yaşayır.",
+      "Həkim Astrov mühüm obrazdır.",
+      "Son səhnədə Sonya işləyib dözməkdən danışır."
+    ],
+    "explanation": "Pyes boşa keçmiş ömür və dəyişiklik arzusunu kənd mühitində açır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_056",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Villi Lomanın uğur xəyalları ailəsi ilə münasibətlərini gərginləşdirir. Artur Millerin bu pyesi hansıdır?",
+    "answers": {
+      "title": [
+        "Satıcının ölümü",
+        "Death of a Salesman",
+        "Kommivoyajörün ölümü"
+      ]
+    },
+    "hints": [
+      "Əsər 1949-cu ildə səhnəyə qoyulub.",
+      "Biff və Heppi onun oğullarıdır.",
+      "Baş qəhrəman iş üçün səfər edən ticarət nümayəndəsidir."
+    ],
+    "explanation": "Pyes Amerika uğur idealını bir ailənin faciəsi vasitəsilə sorğulayır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_057",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Artur Millerin XVII əsrdə Massaçusetsdəki cadugərlik ittihamlarından bəhs edən dramı hansıdır?",
+    "answers": {
+      "title": [
+        "Salem cadugərləri",
+        "Salem ifritələri",
+        "The Crucible"
+      ]
+    },
+    "hints": [
+      "Con Proktor mühüm obrazdır.",
+      "1953-cü ildə ilk dəfə səhnəyə qoyulub.",
+      "Pyes kütləvi qorxu və ədalətsiz məhkəmə ilə bağlıdır."
+    ],
+    "explanation": "Əsər tarixi Salem məhkəmələrini bədii şəkildə işləmişdir.",
+    "media": null
+  },
+  {
+    "_id": "theatre_058",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Blanş Dübua Yeni Orleanda bacısı Stellanın evinə gəlir və Stenli ilə toqquşur. Bu dram hansıdır?",
+    "answers": {
+      "title": [
+        "Arzu tramvayı",
+        "A Streetcar Named Desire"
+      ]
+    },
+    "hints": [
+      "Müəllifi Tennessi Vilyamsdır.",
+      "1947-ci ildə səhnəyə çıxıb.",
+      "Əsərdə keçmiş haqqında qurulan illüziyalar mühüm yer tutur."
+    ],
+    "explanation": "Blanşın keçmişi ilə yeni mühitin sərtliyi arasındakı fərq faciəni formalaşdırır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_059",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Laura kiçik kövrək heyvan fiqurları kolleksiyası saxlayır, Tom isə evdən ayrılmaq istəyir. Pyes necə adlanır?",
+    "answers": {
+      "title": [
+        "Şüşə heyvanxana",
+        "Şüşə menajeri",
+        "The Glass Menagerie"
+      ]
+    },
+    "hints": [
+      "Müəllifi Tennessi Vilyamsdır.",
+      "Amanda onların anasıdır.",
+      "Tom hadisələri xatirə kimi danışır."
+    ],
+    "explanation": "Qırılan təkbuynuzlu fiqur Lauranın kövrək daxili dünyasını simvollaşdırır.",
+    "media": null
+  },
+  {
+    "_id": "theatre_060",
+    "category": "theatre",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Federiko Qarsia Lorkanın pyesində gəlin nikah günü Leonardo ilə qaçır. Faciənin adı nədir?",
+    "answers": {
+      "title": [
+        "Qanlı toy",
+        "Bodas de sangre",
+        "Blood Wedding"
+      ]
+    },
+    "hints": [
+      "Hadisələr İspaniya kənd mühitində keçir.",
+      "Ay səhnədə personaj kimi canlandırılır.",
+      "Ailə düşmənçiliyi və namus anlayışı süjeti gərginləşdirir."
+    ],
+    "explanation": "Qaçış hadisəsi şəxsi arzu ilə ictimai qaydaların faciəli toqquşmasına çevrilir.",
+    "media": null
+  },
+  {
+    "_id": "music_041",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Aleksandr Borodinin ölümündən sonra dostlarının tamamladığı rus operasının adı nədir?",
+    "answers": {
+      "title": [
+        "Knyaz İqor",
+        "Prince Igor"
+      ]
+    },
+    "hints": [
+      "Mövzu orta əsr yürüşüdür.",
+      "Qıpçaq rəqsləri bu operadan gəlir.",
+      "Rimski-Korsakov və Qlazunov əsərin tamamlanmasında iştirak ediblər."
+    ],
+    "explanation": "Libretto qədim rus dastanına əsaslanır.",
+    "media": null
+  },
+  {
+    "_id": "music_042",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Musorqskinin Puşkinin tarixi dramı əsasında yazdığı və hakimiyyət uğrunda mübarizə aparan rus çarından bəhs edən operanın adı nədir?",
+    "answers": {
+      "title": [
+        "Boris Qodunov",
+        "Boris Godunov"
+      ]
+    },
+    "hints": [
+      "Əsərdə hakimiyyət və vicdan mövzuları var.",
+      "Tacqoyma səhnəsi məşhurdur.",
+      "Müəllif əsəri iki fərqli redaksiyada hazırlayıb."
+    ],
+    "explanation": "Opera XVI əsrin sonundakı hakimiyyət mübarizəsini təsvir edir.",
+    "media": null
+  },
+  {
+    "_id": "music_043",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Motsartın Praqada ilk dəfə səhnələşən, cəzalandırılan məşhur qadın düşkünü haqqında operasının adı nədir?",
+    "answers": {
+      "title": [
+        "Don Covanni",
+        "Don Giovanni"
+      ]
+    },
+    "hints": [
+      "Librettonu Lorenso da Ponte yazıb.",
+      "Əsər italyan dilindədir.",
+      "Daş heykəl finalda şam yeməyinə gəlir."
+    ],
+    "explanation": "1787-ci ildə səhnəyə qoyulan opera faciəvi və komik ünsürləri birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "music_044",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Motsartın iki nişanlının sədaqətini sınamaq üçün qurulan oyun haqqında operasını tapın.",
+    "answers": {
+      "title": [
+        "Così fan tutte",
+        "Cosi fan tutte"
+      ]
+    },
+    "hints": [
+      "Librettonu Lorenso da Ponte yazıb.",
+      "Hadisələr Neapolda cərəyan edir.",
+      "İki zabit özlərini başqa adam kimi təqdim edir."
+    ],
+    "explanation": "1790-cı ildə Vyanada səhnəyə qoyulan əsər komik operadır.",
+    "media": null
+  },
+  {
+    "_id": "music_045",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qlükün sevdiyi qadını geri gətirmək üçün yeraltı dünyaya enən müğənni haqqında operası hansıdır?",
+    "answers": {
+      "title": [
+        "Orfey və Evridika",
+        "Orfeo ed Euridice",
+        "Orpheus and Eurydice"
+      ]
+    },
+    "hints": [
+      "Süjet yunan mifidir.",
+      "Baş qəhrəman lira çalır.",
+      "Xoşbəxt ruhların rəqsi adlı musiqi parçası əsərdəndir."
+    ],
+    "explanation": "1762-ci il Vyana versiyası italyan dilindədir.",
+    "media": null
+  },
+  {
+    "_id": "music_046",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Ofenbaxın bir şairin keçmiş sevgiləri ətrafında qurulan fantastik operasının adı nədir?",
+    "answers": {
+      "title": [
+        "Hoffmanın nağılları",
+        "Hofmanın nağılları",
+        "Les contes d’Hoffmann"
+      ]
+    },
+    "hints": [
+      "Müəllif onu tamamlamadan vəfat edib.",
+      "Olimpiya adlı mexaniki kukla var.",
+      "Məşhur barkarola Venesiya səhnəsində səslənir."
+    ],
+    "explanation": "Opera alman yazıçısının fantastik hekayələrindən ilhamlanır.",
+    "media": null
+  },
+  {
+    "_id": "music_047",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Çaykovskinin Tatyana, Lenski və soyuq münasibətli bir zadəgan haqqında operası hansıdır?",
+    "answers": {
+      "title": [
+        "Yevgeni Onegin",
+        "Eugene Onegin"
+      ]
+    },
+    "hints": [
+      "Süjet Puşkinin mənzum romanından götürülüb.",
+      "Məktub səhnəsi mühüm yer tutur.",
+      "Duel dostlardan birinin ölümü ilə bitir."
+    ],
+    "explanation": "Bəstəkar əsəri lirik səhnələr adlandırırdı.",
+    "media": null
+  },
+  {
+    "_id": "music_048",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Çaykovskinin üç oyun kartının sirrini öyrənməyə çalışan bir zabit haqqında operasını tapın.",
+    "answers": {
+      "title": [
+        "Qaratoxmaq qadın",
+        "Pik dama",
+        "The Queen of Spades",
+        "Пиковая дама"
+      ]
+    },
+    "hints": [
+      "Süjet Puşkinin povestindəndir.",
+      "Baş qəhrəman Herman adlı zabitdir.",
+      "Yaşlı qrafinya bu sirri bilir."
+    ],
+    "explanation": "Opera 1890-cı ildə Sankt-Peterburqda səhnəyə qoyulub.",
+    "media": null
+  },
+  {
+    "_id": "music_049",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Puççinin onunla evlənmək istəyənləri tapmacalarla sınayan şahzadə haqqında son operası hansıdır?",
+    "answers": {
+      "title": [
+        "Turandot"
+      ]
+    },
+    "hints": [
+      "Hadisələr əfsanəvi Çində baş verir.",
+      "Kalaf əsas obrazlardandır.",
+      "Nessun dorma ariyası bu əsərdədir."
+    ],
+    "explanation": "Puççini vəfat edəndə opera yarımçıq idi, Franko Alfano finalı tamamladı.",
+    "media": null
+  },
+  {
+    "_id": "music_050",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Puççinin kasıb gənc sənətçilər və Mimi adlı tikişçi haqqında operasının adı nədir?",
+    "answers": {
+      "title": [
+        "Bohema",
+        "La bohème",
+        "La boheme"
+      ]
+    },
+    "hints": [
+      "Hadisələr Parisdə cərəyan edir.",
+      "Rodolfo şairdir.",
+      "Şamın sönməsi və açarın itməsi ilk görüşə səbəb olur."
+    ],
+    "explanation": "Əsər Anri Mürjenin Paris həyatını təsvir edən yazılarından ilhamlanır.",
+    "media": null
+  },
+  {
+    "_id": "music_051",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Puççinin amerikalı dəniz zabiti ilə evlənən gənc yapon qadın haqqında operasını tapın.",
+    "answers": {
+      "title": [
+        "Madam Batterflay",
+        "Madama Butterfly",
+        "Madame Butterfly"
+      ]
+    },
+    "hints": [
+      "Hadisələr Naqasakidə baş verir.",
+      "Zabitin adı Pinkertondur.",
+      "Qəhrəmanın adı Çio-Çio-Sandır."
+    ],
+    "explanation": "Süjetdə ayrı-ayrı mədəni kontekstlərdə fərqli anlaşılan evlilik faciəyə gətirir.",
+    "media": null
+  },
+  {
+    "_id": "music_052",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Corc Gerşvinin Çarlstondakı məhəllə sakinləri haqqında operasının adı nədir?",
+    "answers": {
+      "title": [
+        "Porgi və Bess",
+        "Porgy and Bess"
+      ]
+    },
+    "hints": [
+      "Əsər 1935-ci ildə səhnəyə qoyulub.",
+      "Spiritual və caz elementləri eşidilir.",
+      "Summertime laylası ilə tanınır."
+    ],
+    "explanation": "Hadisələr uydurma Catfish Row məhəlləsində cərəyan edir.",
+    "media": null
+  },
+  {
+    "_id": "music_053",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Stravinskinin qurban mərasimi ilə bitən, 1913-cü ildə Parisdə qalmaqallı premyerası olan baletini tapın.",
+    "answers": {
+      "title": [
+        "Müqəddəs bahar",
+        "The Rite of Spring",
+        "Le Sacre du printemps",
+        "Bahar ayini"
+      ]
+    },
+    "hints": [
+      "İlk xoreoqrafı Vaslav Nijinski idi.",
+      "Açılışda faqot yüksək registrdə səslənir.",
+      "Süjet qədim slavyan ayinlərindən ilhamlanıb."
+    ],
+    "explanation": "Əsərin qeyri-adi ritmləri və orkestr yazısı XX əsr musiqisinə təsir göstərdi.",
+    "media": null
+  },
+  {
+    "_id": "music_054",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Stravinskinin yarmarkada canlanan, rəqibi ilə qarşılaşan kukla haqqında baletinin adı nədir?",
+    "answers": {
+      "title": [
+        "Petruşka",
+        "Petrushka"
+      ]
+    },
+    "hints": [
+      "Hadisələr Sankt-Peterburqda baş verir.",
+      "Digər kuklalardan biri balerinadır.",
+      "İlk tamaşada baş rolu Nijinski oynayıb."
+    ],
+    "explanation": "Balet 1911-ci ildə Parisdə nümayiş etdirilib.",
+    "media": null
+  },
+  {
+    "_id": "music_055",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Stravinskinin İvan adlı şahzadəyə sehrli lələk verən varlıq haqqında baleti hansıdır?",
+    "answers": {
+      "title": [
+        "Od quşu",
+        "Alov quşu",
+        "The Firebird",
+        "L’Oiseau de feu"
+      ]
+    },
+    "hints": [
+      "Süjet rus nağıllarından ilhamlanır.",
+      "Düşmən ölümsüz Kaşşeydir.",
+      "Sergey Dyagilevin truppası əsəri 1910-cu ildə Parisdə göstərib."
+    ],
+    "explanation": "Bu balet gənc bəstəkarın beynəlxalq şöhrətini artırdı.",
+    "media": null
+  },
+  {
+    "_id": "music_056",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Süleyman Ələsgərovun Sabit Rəhmanın librettosu əsasında yazdığı eyniadlı baş qəhrəmanlı Azərbaycan operettasını tapın.",
+    "answers": {
+      "title": [
+        "Ulduz"
+      ]
+    },
+    "hints": [
+      "Əsər musiqili komediya janrındadır.",
+      "Adı bir qadın obrazına məxsusdur.",
+      "Əsər əsasında 1964-cü ildə musiqili film çəkilib."
+    ],
+    "explanation": "Operettanın müəllifləri komik dialoqları mahnı nömrələri ilə birləşdirir.",
+    "media": null
+  },
+  {
+    "_id": "music_057",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qara Qarayev və Cövdət Hacıyevin birlikdə yazdığı operanın adı nədir?",
+    "answers": {
+      "title": [
+        "Vətən"
+      ]
+    },
+    "hints": [
+      "Azərbaycan səhnəsi üçün yazılıb.",
+      "Mövzusu müharibə dövründə mübarizədir.",
+      "İlk tamaşa 1945-ci ildə olub."
+    ],
+    "explanation": "Bu opera iki Azərbaycan bəstəkarının birgə işidir.",
+    "media": null
+  },
+  {
+    "_id": "music_058",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Əşrəf Abbasovun balaca xalq nağılı qəhrəmanı haqqında yazdığı baletin adı nədir?",
+    "answers": {
+      "title": [
+        "Cırtdan"
+      ]
+    },
+    "hints": [
+      "Əsər uşaqlar üçün nəzərdə tutulub.",
+      "Balaca qəhrəmanın qarşısında Div dayanır.",
+      "Qəhrəman güc yox, ağıl hesabına qalib gəlir."
+    ],
+    "explanation": "1965-ci ildə səhnəyə qoyulan balet Azərbaycan xalq nağılı əsasında yazılıb.",
+    "media": null
+  },
+  {
+    "_id": "music_059",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Üzeyir Hacıbəyliyə görə, Şüştərdən daha dərin kədər oyadan Azərbaycan muğamı hansıdır?",
+    "answers": {
+      "title": [
+        "Humayun",
+        "Hümayun"
+      ]
+    },
+    "hints": [
+      "Rast və Segah ilə eyni təsnifata daxildir.",
+      "Adı fars mənşəlidir.",
+      "Eyni söz Moğol hökmdarlarından birinin adıdır."
+    ],
+    "explanation": "Bu muğamın ifadə xüsusiyyətləri haqqında «Azərbaycan xalq musiqisinin əsasları» kitabında bəhs edilir.",
+    "media": null
+  },
+  {
+    "_id": "music_060",
+    "category": "music",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Üzeyir Hacıbəylinin həyəcan və ehtiras hissi ilə bağladığı, adı farsca dörd və yer sözlərindən yaranan Azərbaycan muğamını tapın.",
+    "answers": {
+      "title": [
+        "Çahargah",
+        "Çahargah muğamı"
+      ]
+    },
+    "hints": [
+      "Yeddi əsas muğamdan biridir.",
+      "Adın ilk hissəsi bir ədədi bildirir.",
+      "Müxalif onun məşhur şöbələrindəndir."
+    ],
+    "explanation": "Bu dəstgah dramatik musiqi inkişafı ilə tanınır.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_041",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dəyişməz varlıq fikrini irəli sürən, fikirlərini mənzum əsərdə çatdıran Eleya filosofu kimdir?",
+    "answers": {
+      "creator": [
+        "Parmenid",
+        "Parmenides"
+      ]
+    },
+    "hints": [
+      "Sokratdan əvvəl yaşayıb.",
+      "Həqiqət yolu ilə rəy yolunu fərqləndirir.",
+      "Zenon onun düşüncə məktəbinin davamçısı sayılır."
+    ],
+    "explanation": "O, varlığın yaranmadığını və yox olmadığını müdafiə edirdi.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_042",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Axilleslə tısbağanın yarışı paradoksunu irəli sürən düşünür kimdir?",
+    "answers": {
+      "creator": [
+        "Eleyalı Zenon",
+        "Zeno of Elea",
+        "Zenon"
+      ]
+    },
+    "hints": [
+      "Qədim yunan filosofudur.",
+      "Hərəkət və çoxluq anlayışlarını sual altına alırdı.",
+      "Uçan ox haqqında başqa məşhur paradoksu da var."
+    ],
+    "explanation": "Paradokslar hərəkətin sadə görünən təsvirində ziddiyyətlər göstərir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_043",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Dünyanın başlanğıcını hüdudsuz apeyron anlayışı ilə açıqlayan filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Anaksimandr",
+        "Anaximander"
+      ]
+    },
+    "hints": [
+      "Milet məktəbindəndir.",
+      "Eramızdan əvvəl VI əsrdə yaşayıb.",
+      "İlkin başlanğıcı su və ya hava ilə eyniləşdirmirdi."
+    ],
+    "explanation": "Apeyron müəyyən formaya malik olmayan başlanğıc kimi təqdim edilir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_044",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Təbiəti dörd kök və onları birləşdirən, ayıran iki qüvvə ilə izah edən filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Empedokl",
+        "Empedokles",
+        "Empedocles"
+      ]
+    },
+    "hints": [
+      "Siciliyada yaşayıb.",
+      "Köklər torpaq, su, hava və oddur.",
+      "Qüvvələr Sevgi və Nifaq adlanır."
+    ],
+    "explanation": "Bu modeldə maddi köklər qalır, onların birləşmələri dəyişir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_045",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İnsanı hər şeyin ölçüsü adlandıran sofist kimdir?",
+    "answers": {
+      "creator": [
+        "Protaqor",
+        "Protagoras"
+      ]
+    },
+    "hints": [
+      "Qədim Yunanıstanda yaşayıb.",
+      "İdrak və baxış bucağı barədə fikirləri ilə məşhurdur.",
+      "Platonun dialoqlarından biri onun adını daşıyır."
+    ],
+    "explanation": "Bu ifadə həqiqətin insan qavrayışı ilə əlaqəsi barədə mübahisələrə səbəb olub.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_046",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Bütün mövcudluğun Vahid adlı başlanğıcdan törədiyini izah edən, mətnləri Enneadlar adı ilə toplanan filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Plotin",
+        "Plotinus"
+      ]
+    },
+    "hints": [
+      "Roma imperiyası dövründə yaşayıb.",
+      "Neoplatonizmin əsas nümayəndəsidir.",
+      "Yazılarını şagirdi Porfiri tərtib edib."
+    ],
+    "explanation": "Sistemində Vahiddən ağıl, ağıldan isə ruh mərhələsi gəlir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_047",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Etiraflar əsərində yaddaş, zaman və inanc haqqında düşünən Hippo yepiskopu kimdir?",
+    "answers": {
+      "creator": [
+        "Avqustin",
+        "Aureli Avqustin",
+        "Augustine of Hippo"
+      ]
+    },
+    "hints": [
+      "Gec antik dövrdə yaşayıb.",
+      "Şimali Afrikada fəaliyyət göstərib.",
+      "Tanrı şəhəri adlı əsəri də var."
+    ],
+    "explanation": "Onun zaman təhlili keçmiş və gələcəyi insanın təcrübəsi ilə əlaqələndirir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_048",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Həbsdə ikən təsəlli verən fəlsəfəni qadın obrazı kimi canlandıran romalı düşünür kimdir?",
+    "answers": {
+      "creator": [
+        "Boetsi",
+        "Boethius"
+      ]
+    },
+    "hints": [
+      "Gec antik dövrdə yaşayıb.",
+      "Əsərdə tale çarxı obrazı işlənir.",
+      "Başlıca əsəri «Fəlsəfənin təsəllisi» adlanır."
+    ],
+    "explanation": "Mətn xoşbəxtliyin ötəri sərvət və hakimiyyətdən asılı olmadığını müzakirə edir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_049",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Tanrının mövcudluğu üçün beş yol arqumentini sistemləşdirən orta əsr filosofu kimdir?",
+    "answers": {
+      "creator": [
+        "Foma Akvinski",
+        "Thomas Aquinas",
+        "Akvinalı Tomas"
+      ]
+    },
+    "hints": [
+      "Dominikan ordeninə mənsub idi.",
+      "Aristotel fəlsəfəsindən geniş istifadə edib.",
+      "«Summa Theologiae» onun əsas əsəridir."
+    ],
+    "explanation": "Beş yol hərəkət və səbəb kimi fərqli başlanğıc nöqtələrindən çıxış edir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_050",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Lazım olmadıqda fərziyyələri artırmamaq prinsipinin adı ilə əlaqələndirildiyi orta əsr filosofu kimdir?",
+    "answers": {
+      "creator": [
+        "Uilyam Okkam",
+        "William of Ockham",
+        "Okkamlı Uilyam"
+      ]
+    },
+    "hints": [
+      "İngilis fransiskan idi.",
+      "Nominalizmlə əlaqələndirilir.",
+      "Onun soyadı ilə bağlı məşhur ifadədə ülgüc sözü işlədilir."
+    ],
+    "explanation": "Sadəlik prinsipi eyni işi görən izahlar arasında lazımsız fərziyyələrdən qaçmağı tövsiyə edir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_051",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Tanrıya inamı qərar və mümkün nəticələr baxımından izah edən mərc arqumenti hansı düşünürə aiddir?",
+    "answers": {
+      "creator": [
+        "Bleiz Paskal",
+        "Blez Paskal",
+        "Blaise Pascal"
+      ]
+    },
+    "hints": [
+      "Fransız riyaziyyatçı və filosofdur.",
+      "XVII əsrdə yaşayıb.",
+      "Arqument «Düşüncələr» əsəri ilə tanınır."
+    ],
+    "explanation": "Mərc arqumenti Tanrının mövcudluğunun birbaşa sübutu kimi qurulmayıb.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_052",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dünyanı monad adlı bölünməz vahidlərlə izah edən filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Qotfrid Leybnits",
+        "Gottfried Wilhelm Leibniz",
+        "Leybnits"
+      ]
+    },
+    "hints": [
+      "Alman düşünürü idi.",
+      "Hesablama tarixində də mühüm fiqurdur.",
+      "Əvvəlcədən qurulmuş harmoniya anlayışı onun sisteminə aiddir."
+    ],
+    "explanation": "Monadlar onun metafizikasında sadə və hissəsiz substansiyalardır.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_053",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Maddi substansiyaya qarşı çıxıb duyulan şeylər üçün mövcud olmağı qavranılmaqla əlaqələndirən filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Corc Berkli",
+        "George Berkeley",
+        "Berkli"
+      ]
+    },
+    "hints": [
+      "İrlandiyalı yepiskop idi.",
+      "XVIII əsrdə yaşayıb.",
+      "Latınca ifadəsi «esse est percipi» şəklindədir."
+    ],
+    "explanation": "Onun idealizmində duyulan obyektlər qavrayışdan müstəqil maddə kimi izah edilmir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_054",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Əxlaqi mühakiməni rəğbət və qərəzsiz müşahidəçi anlayışları ilə izah edən şotland düşünürü kimdir?",
+    "answers": {
+      "creator": [
+        "Adam Smit",
+        "Adam Smith"
+      ]
+    },
+    "hints": [
+      "Şotland maarifçiliyinin nümayəndəsidir.",
+      "«Əxlaqi hisslər nəzəriyyəsi» kitabını yazıb.",
+      "İqtisadiyyat haqqında ən məşhur kitabı «Xalqların sərvəti»dir."
+    ],
+    "explanation": "Onun əxlaq fəlsəfəsində öz davranışımıza kənar müşahidəçinin gözü ilə baxmaq mühümdür.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_055",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "İnsanların bir-birinə «Mən–Sən» və «Mən–O» münasibətləri ilə yanaşa bildiyini irəli sürən filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Martin Buber",
+        "Buber"
+      ]
+    },
+    "hints": [
+      "Vyanada doğulub.",
+      "Dialoq fəlsəfəsi ilə tanınır.",
+      "1923-cü ildə bu iki münasibətdən bəhs edən əsərini nəşr etdirib."
+    ],
+    "explanation": "Onun təsvirində «Mən–Sən» münasibəti qarşıdakı şəxsi sadəcə müşahidə edilən obyekt kimi görməkdən fərqlənir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_056",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qorxu və titrəyiş əsərində İbrahimin seçimini müzakirə edən danimarkalı filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Sören Kyerkeqor",
+        "Søren Kierkegaard",
+        "Kierkegaard"
+      ]
+    },
+    "hints": [
+      "XIX əsrdə yaşayıb.",
+      "Bəzi yazılarını təxəllüslə çap etdirib.",
+      "Fərdin seçimi və inamı onun düşüncəsində mühümdür."
+    ],
+    "explanation": "Əsər şəxsi inamın ümumi etik tələb ilə gərginliyini araşdırır.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_057",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Təcrübənin necə göründüyünü öyrənərkən dünyaya dair adi fərziyyələri mötərizəyə almağı tövsiyə edən fenomenoloq kimdir?",
+    "answers": {
+      "creator": [
+        "Edmund Husserl",
+        "Husserl"
+      ]
+    },
+    "hints": [
+      "Əvvəl riyaziyyat öyrənib.",
+      "İntensionallıq onun fəlsəfəsində əsas anlayışdır.",
+      "Bu mötərizəyə alma üsulu «epoxe» adlanır."
+    ],
+    "explanation": "Məqsəd şüurda təcrübənin quruluşunu aydınlaşdırmaqdır.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_058",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Dini təcrübənin müxtəlif formalarını öyrənən və praqmatizmi mühazirələrlə yayan amerikalı filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Uilyam Ceyms",
+        "William James"
+      ]
+    },
+    "hints": [
+      "Həm də psixoloq idi.",
+      "Şüur axını ifadəsi ilə əlaqələndirilir.",
+      "Harvardda dərs deyib."
+    ],
+    "explanation": "Praqmatist üsul anlayışların praktik nəticələrinə diqqət yetirir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_059",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Təhsildə təcrübəni və demokratik iştirakı önə çəkən, Demokratiya və təhsil kitabını yazan amerikalı filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Con Dyui",
+        "John Dewey",
+        "Dyui"
+      ]
+    },
+    "hints": [
+      "Praqmatizm ənənəsinə aiddir.",
+      "Çikaqoda laboratoriya məktəbi ilə bağlıdır.",
+      "Öyrənmənin real problemləri araşdırmaqla əlaqəsini vurğulayıb."
+    ],
+    "explanation": "Onun yanaşmasında məktəb birgə yaşama və araşdırma mühitidir.",
+    "media": null
+  },
+  {
+    "_id": "philosophy_060",
+    "category": "philosophy",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Şüuru bədəndə yaşayan ayrıca varlıq kimi təsəvvür etməyi «maşındakı ruh» ifadəsi ilə tənqid edən filosof kimdir?",
+    "answers": {
+      "creator": [
+        "Qilbert Rayl",
+        "Gilbert Ryle",
+        "Rayl"
+      ]
+    },
+    "hints": [
+      "Britaniya analitik fəlsəfə ənənəsinə aiddir.",
+      "Kateqoriya səhvi anlayışı ilə tanınır.",
+      "Əsas kitabı «The Concept of Mind» adlanır."
+    ],
+    "explanation": "Tənqidi zehni hadisələri bir-birindən ayrı iki substansiya ilə izah etməyə yönəlir.",
+    "media": null
+  },
+  {
+    "_id": "history_072",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "XVI əsrin əvvəlində Təbrizi paytaxt edən, daha sonra mərkəzini Qəzvinə və İsfahana köçürən dövlət hansıdır?",
+    "answers": {
+      "title": [
+        "Səfəvilər dövləti",
+        "Səfəvi dövləti",
+        "Səfəvilər"
+      ]
+    },
+    "hints": [
+      "Qızılbaş tayfaları quruculuqda mühüm rol oynayıb.",
+      "İsmayıl 1501-ci ildə Təbrizdə şah elan olunub.",
+      "I Təhmasib və I Abbas tanınmış hökmdarlarıdır."
+    ],
+    "explanation": "Bu sülalənin hakimiyyəti XVI və XVII əsrlərdə bölgənin siyasi tarixini formalaşdırdı.",
+    "media": null
+  },
+  {
+    "_id": "history_073",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "XV əsrdə Qara Yusifin möhkəmləndirdiyi və Cahanşahın hakim olduğu türkmən dövləti hansıdır?",
+    "answers": {
+      "title": [
+        "Qaraqoyunlular",
+        "Qaraqoyunlu dövləti",
+        "Qaraqoyunlu"
+      ]
+    },
+    "hints": [
+      "Mərkəzlərindən biri Təbriz idi.",
+      "Teymurilərlə mübarizə aparıb.",
+      "Ağqoyunlular onun əsas rəqiblərindən idi."
+    ],
+    "explanation": "Cahanşah 1467-ci ildə rəqib hökmdar Uzun Həsənlə mübarizədə öldürüldü.",
+    "media": null
+  },
+  {
+    "_id": "history_074",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Uzun Həsənin hakimiyyəti dövründə Təbrizi mərkəzə çevirən türkmən dövləti hansıdır?",
+    "answers": {
+      "title": [
+        "Ağqoyunlular",
+        "Ağqoyunlu dövləti",
+        "Ağqoyunlu"
+      ]
+    },
+    "hints": [
+      "Bayandur boyu sülalədə aparıcı rol oynayırdı.",
+      "Venesiya ilə diplomatik əlaqələr qurub.",
+      "1473-cü ildə Osmanlı ordusu ilə Otluqbeli döyüşündə üzləşib."
+    ],
+    "explanation": "Uzun Həsənin dövründə dövlətin əraziləri xeyli genişləndi.",
+    "media": null
+  },
+  {
+    "_id": "history_075",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "XVIII əsrin sonunda İranı yenidən bir mərkəzdə birləşdirən və 1797-ci ildə Şuşada öldürülən şah kimdir?",
+    "answers": {
+      "title": [
+        "Ağa Məhəmməd şah Qacar",
+        "Ağa Məhəmməd xan Qacar",
+        "Ağa Məhəmməd Qacar"
+      ]
+    },
+    "hints": [
+      "Paytaxtı Tehran seçib.",
+      "1795-ci ildə Tiflisə yürüş edib.",
+      "Ondan sonra Fətəli şah taxta çıxıb."
+    ],
+    "explanation": "Onun hakimiyyəti yeni bir sülalənin möhkəmlənməsi ilə nəticələndi.",
+    "media": null
+  },
+  {
+    "_id": "history_076",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "«Gülüstani-İrəm» tarixi əsərinin müəllifi kimdir?",
+    "answers": {
+      "title": [
+        "Abbasqulu ağa Bakıxanov",
+        "Abbasqulu Bakıxanov",
+        "Bakıxanov"
+      ]
+    },
+    "hints": [
+      "XIX əsrdə yaşayıb.",
+      "Qüdsi təxəllüsü ilə şeirlər yazıb.",
+      "Diplomatik işlərdə və tərcüməçilikdə çalışıb."
+    ],
+    "explanation": "Əsərində Şirvan və Dağıstanın keçmişindən bəhs edir.",
+    "media": null
+  },
+  {
+    "_id": "history_077",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "XIX əsrdə əlifba islahatı layihələri hazırlayan, Azərbaycan dramaturgiyasının inkişafında əsas rol oynayan yazıçı kimdir?",
+    "answers": {
+      "title": [
+        "Mirzə Fətəli Axundzadə",
+        "Mirzə Fətəli Axundov",
+        "Axundzadə",
+        "Axundov"
+      ]
+    },
+    "hints": [
+      "Tiflisdə tərcüməçi kimi çalışıb.",
+      "Komediyalarında cəmiyyətin problemlərini satira ilə göstərib.",
+      "«Hekayəti-Müsyö Jordan» onun əsərlərindəndir."
+    ],
+    "explanation": "Onun əlifba layihələri yazının oxunmasını və öyrənilməsini asanlaşdırmaq məqsədi daşıyırdı.",
+    "media": null
+  },
+  {
+    "_id": "history_078",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "1919-cu ildə Azərbaycan Xalq Cümhuriyyətinin hökumətinə rəhbərlik etməyə başlayan siyasətçi kimdir?",
+    "answers": {
+      "title": [
+        "Nəsib bəy Yusifbəyli",
+        "Nəsib Yusifbəyli",
+        "Yusifbəyli"
+      ]
+    },
+    "hints": [
+      "Gəncədə doğulub.",
+      "Əvvəl maarif naziri olub.",
+      "Fətəli xan Xoyskidən sonra hökumətin başına keçib."
+    ],
+    "explanation": "O, Cümhuriyyətin dördüncü və beşinci hökumət kabinetlərinə rəhbərlik edib.",
+    "media": null
+  },
+  {
+    "_id": "history_079",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Azərbaycan Xalq Cümhuriyyətinin ilk ədliyyə naziri kimdir?",
+    "answers": {
+      "title": [
+        "Xəlil bəy Xasməmmədov",
+        "Xəlil Xasməmmədov",
+        "Xasməmmədov"
+      ]
+    },
+    "hints": [
+      "Gəncədə dünyaya gəlib.",
+      "Rusiya imperiyasının Dövlət Dumasında deputat olub.",
+      "Cümhuriyyət hökumətində daxili işlər naziri vəzifəsində də çalışıb."
+    ],
+    "explanation": "Hüquq təhsilli bu siyasətçi parlament və hökumət işində iştirak edib.",
+    "media": null
+  },
+  {
+    "_id": "history_080",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İtaliyada vokal təhsilini davam etdirən, Azərbaycan klassik vokal məktəbinin yaranmasında mühüm rol oynayan müğənni kimdir?",
+    "answers": {
+      "title": [
+        "Bülbül",
+        "Murtuza Məmmədov",
+        "Murtuza Rza oğlu Məmmədov"
+      ]
+    },
+    "hints": [
+      "Şuşada doğulub.",
+      "Opera səhnəsində Koroğlu partiyası ilə tanınıb.",
+      "Onun sənət adı oxuyan bir quşun adıdır."
+    ],
+    "explanation": "O, xalq ifaçılığının xüsusiyyətlərini Avropa vokal təcrübəsi ilə birləşdirib.",
+    "media": null
+  },
+  {
+    "_id": "history_081",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "1837-ci ildən 1901-ci ilədək Böyük Britaniyada hakimiyyətdə olmuş kraliça kimdir?",
+    "answers": {
+      "title": [
+        "Viktoriya",
+        "Viktoriya kraliçası",
+        "Queen Victoria",
+        "Kraliça Viktoriya"
+      ]
+    },
+    "hints": [
+      "Onun dövründə Britaniya imperiyası genişlənib.",
+      "Şahzadə Albert onun həyat yoldaşı idi.",
+      "1876-cı ildə Hindistan imperatriçası titulunu alıb."
+    ],
+    "explanation": "Onun uzun hakimiyyət dövrü Britaniya tarixində ayrıca dövr adı kimi işlədilir.",
+    "media": null
+  },
+  {
+    "_id": "history_082",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Punt ölkəsinə məşhur ticarət səfəri təşkil edən qədim Misir qadın fironu kimdir?",
+    "answers": {
+      "title": [
+        "Hatşepsut",
+        "Hatshepsut"
+      ]
+    },
+    "hints": [
+      "XVIII sülaləyə aiddir.",
+      "Deyr əl-Bəhridə böyük məbəd tikdirib.",
+      "III Tutmosla eyni dövrdə hakimiyyətdə olub."
+    ],
+    "explanation": "Məbəd relyefləri Puntdan gətirilən malları təsvir edir.",
+    "media": null
+  },
+  {
+    "_id": "history_083",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Hetlərlə Kadeş döyüşündə üzləşən və Əbu Simbel məbədlərini tikdirən Misir fironu kimdir?",
+    "answers": {
+      "title": [
+        "II Ramzes",
+        "Ramses II",
+        "Böyük Ramzes"
+      ]
+    },
+    "hints": [
+      "Yeni padşahlıq dövründə yaşayıb.",
+      "XIX sülalənin hökmdarı idi.",
+      "Hakimiyyəti altmış ildən çox davam edib."
+    ],
+    "explanation": "Hetlərlə bağlanan sülh müqaviləsi çox erkən yazılı diplomatik nümunələrdəndir.",
+    "media": null
+  },
+  {
+    "_id": "history_084",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Eramızdan əvvəl 480-ci ildə yunan donanmasının Kserksin qüvvələri üzərində qələbə qazandığı dəniz döyüşü hansıdır?",
+    "answers": {
+      "title": [
+        "Salamin döyüşü",
+        "Salamin",
+        "Salamis döyüşü"
+      ]
+    },
+    "hints": [
+      "Attika sahillərinə yaxın boğazda baş verib.",
+      "Femistokl yunan tərəfinin planında mühüm rol oynayıb.",
+      "Fars donanması dar suda manevr imkanını itirib."
+    ],
+    "explanation": "Qələbə yunan-fars müharibələrinin gedişinə təsir edib.",
+    "media": null
+  },
+  {
+    "_id": "history_085",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Leonidin başçılıq etdiyi müdafiəçilərin eramızdan əvvəl 480-ci ildə dar keçiddə fars ordusuna qarşı dayandığı döyüş hansıdır?",
+    "answers": {
+      "title": [
+        "Termopil döyüşü",
+        "Termopil",
+        "Thermopylae"
+      ]
+    },
+    "hints": [
+      "Müdafiədə spartalılardan başqa yunan dəstələri də vardı.",
+      "Fars ordusuna Kserks rəhbərlik edirdi.",
+      "Dağ yolu müdafiəçilərin arxasına çıxmağa imkan verdi."
+    ],
+    "explanation": "Döyüş farsların keçidi ələ keçirməsi ilə başa çatdı.",
+    "media": null
+  },
+  {
+    "_id": "history_086",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Hannibalın Roma ordusunu iki tərəfdən mühasirəyə aldığı eramızdan əvvəl 216-cı il döyüşü hansıdır?",
+    "answers": {
+      "title": [
+        "Kann döyüşü",
+        "Kanna döyüşü",
+        "Cannae döyüşü",
+        "Kann"
+      ]
+    },
+    "hints": [
+      "İkinci Pun müharibəsinə aiddir.",
+      "İtaliyanın cənubunda baş verib.",
+      "Mərkəzin geri çəkilməsi qanadların bağlanmasına kömək etdi."
+    ],
+    "explanation": "Karfagen ordusu sayca üstün Roma qüvvələrinə ağır məğlubiyyət yaşatdı.",
+    "media": null
+  },
+  {
+    "_id": "history_087",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "1791-ci ildə Sen-Domenqdə əsarət altında olan insanların qiyamı ilə başlayan və müstəqil dövlətin elan olunması ilə bitən inqilab hansıdır?",
+    "answers": {
+      "title": [
+        "Haiti inqilabı",
+        "Haitian Revolution"
+      ]
+    },
+    "hints": [
+      "Karib dənizi bölgəsində baş verib.",
+      "Tussen Luvertür onun tanınmış rəhbərlərindəndir.",
+      "Müstəqillik 1804-cü ildə elan olunub."
+    ],
+    "explanation": "İnqilabın nəticəsində Fransanın keçmiş koloniyası müstəqillik qazandı.",
+    "media": null
+  },
+  {
+    "_id": "history_088",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "1815-ci ildə Rusiya, Avstriya və Prussiya monarxlarının yaratdığı birlik hansıdır?",
+    "answers": {
+      "title": [
+        "Müqəddəs ittifaq",
+        "Holy Alliance"
+      ]
+    },
+    "hints": [
+      "Napoleon müharibələrindən sonra yaradılıb.",
+      "Təşəbbüs I Aleksandrla əlaqələndirilir.",
+      "Adı dini məna daşıyan iki sözdən ibarətdir."
+    ],
+    "explanation": "Təsis sənədi hökmdarların xristian prinsiplərinə əsaslanan əməkdaşlığını bəyan edirdi.",
+    "media": null
+  },
+  {
+    "_id": "history_089",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "1948–1949-cu illərdə Qərbi Berlinin təchizatı üçün ərzaq və kömürün təyyarələrlə daşındığı əməliyyat necə adlanır?",
+    "answers": {
+      "title": [
+        "Berlin hava körpüsü",
+        "Berlin Airlift"
+      ]
+    },
+    "hints": [
+      "Sovet blokadasına cavab idi.",
+      "ABŞ və Böyük Britaniya əsas iştirakçılar idi.",
+      "Tempelhof mühüm hava limanlarından biri idi."
+    ],
+    "explanation": "Quru yolları bağlananda şəhərin qərb hissəsi hava vasitəsilə təchiz edildi.",
+    "media": null
+  },
+  {
+    "_id": "history_090",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "İkinci Dünya müharibəsindən sonra ABŞ-nin Avropanın bərpasına yardım proqramı necə adlanır?",
+    "answers": {
+      "title": [
+        "Marşall planı",
+        "Marshall Plan"
+      ]
+    },
+    "hints": [
+      "1947-ci ildə elan edilib.",
+      "Rəsmi adı Avropa Bərpa Proqramıdır.",
+      "Adı təşəbbüsü açıqlayan ABŞ dövlət katibindən gəlir."
+    ],
+    "explanation": "Proqram müharibədən sonrakı istehsalın və ticarətin bərpasına yardım edirdi.",
+    "media": null
+  },
+  {
+    "_id": "history_091",
+    "category": "history",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "İnsanların ilk dəfə Ay səthinə endiyi 1969-cu il kosmik missiyasının adı nədir?",
+    "answers": {
+      "title": [
+        "Apollon 11",
+        "Apollo 11"
+      ]
+    },
+    "hints": [
+      "Ay modulunun adı Eagle idi.",
+      "Maykl Kollinz orbitdə qaldı.",
+      "Nil Armstronq və Bazz Oldrin səthə endilər."
+    ],
+    "explanation": "Missiya ekipajı Ayda nümunə topladıqdan sonra Yerə qayıtdı.",
+    "media": null
   }
 ]

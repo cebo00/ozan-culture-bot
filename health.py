@@ -1,6 +1,9 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from time import monotonic
+from urllib.parse import urlsplit
+
+from culture import miniapp
 
 _last_poll = None
 _channel = "checking"
@@ -37,6 +40,8 @@ def record_poll():
 
 class Health(BaseHTTPRequestHandler):
     def do_HEAD(self):
+        if miniapp.get(self, urlsplit(self.path).path, head=True):
+            return False
         ok = self.path in ("/", "/health")
         self.send_response(200 if ok else 404)
         if ok:
@@ -59,8 +64,14 @@ class Health(BaseHTTPRequestHandler):
         return ok
 
     def do_GET(self):
+        if miniapp.get(self, urlsplit(self.path).path):
+            return
         if self.do_HEAD():
             self.wfile.write(b"OK")
+
+    def do_POST(self):
+        if not miniapp.post(self, urlsplit(self.path).path):
+            miniapp.send(self, 404)
 
     def log_message(self, *args):
         pass

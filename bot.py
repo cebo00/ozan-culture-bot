@@ -194,6 +194,7 @@ def main():
                 "MONGO_URI oxunmadı. Atlas ünvanını, DNS və parolun URL kodlamasını yoxlayın."
             ) from None
         try:
+            server.mini_app = (cfg.token, db)
             poll(bot, db, cfg, stop)
         finally:
             db.client.close()

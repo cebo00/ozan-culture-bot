@@ -6,7 +6,7 @@ from html import escape
 from time import time
 
 from telebot.apihelper import ApiException
-from telebot.types import ForceReply
+from telebot.types import ForceReply, WebAppInfo
 from telebot.types import InlineKeyboardButton as Button
 from telebot.types import InlineKeyboardMarkup as Keyboard
 
@@ -15,8 +15,8 @@ from culture import profile
 from culture.archive import counts
 from culture.music import Music
 
-from . import scoring
-from .models import CATEGORIES, Player
+from . import league, scoring
+from .models import CATEGORIES, MODES, Player
 
 log = logging.getLogger(__name__)
 GROUPS = {"group", "supergroup"}
@@ -62,9 +62,24 @@ def home():
                 ("🏆 Liderlər cədvəli", "cmd:culturetop"),
                 ("👤 Statistikam", "cmd:cultureme"),
             ],
+            [("🏅 Ozan Liqası", "cmd:cultureleague"), ("🌐 Şəxsi kabinet", "cmd:cultureapp")],
             [("📖 Qaydalar", "cmd:culturehelp")],
         ]
     )
+
+
+def league_keyboard(period, mode, scope, group):
+    def option(label, p, m, s, selected):
+        return (("✓ " if selected else "") + label, f"league:{p}:{m}:{s}")
+
+    rows = [
+        [option(label, p, mode, scope, period == p) for p, label in league.PERIODS.items()],
+        [option(label, period, m, scope, mode == m) for m, label in league.MODES.items()],
+    ]
+    if group:
+        rows.append([option(label, period, mode, s, scope == s)
+                     for s, label in (("group", "Qrup"), ("global", "Ümumi"))])
+    return buttons(rows)
 
 
 def options(db, chat):
@@ -95,7 +110,7 @@ def options(db, chat):
     )
 
 
-def menu(db, uid, selected=None):
+def menu(db, uid, selected=None, mode="classic"):
     enabled = set(db.cultural_questions.distinct("category", {"enabled": True}))
     custom = selected is not None
     prefix = "pick" if custom else "go"
@@ -121,6 +136,10 @@ def menu(db, uid, selected=None):
                 ("☑️ Bir neçə mövzu", f"go:{uid}:custom"),
             ]
         )
+    rows.append([
+        ((("✓ " if mode == key else "") + label), f"mode:{uid}:{key}")
+        for key, label in MODES.items()
+    ])
     return buttons(rows)
 
 
@@ -159,7 +178,8 @@ class Handlers:
                     if cb.data:
                         cmd = cb.data[4:]
                         self.command(
-                            chat, uid, group, "fakt" if cmd == "cultureday" else cmd
+                            chat, uid, group, "fakt" if cmd == "cultureday" else cmd,
+                            display_name=player_for(user).name
                         )
                 elif (
                     m.chat.type == "private"
@@ -167,6 +187,18 @@ class Handlers:
                     and cb.data.startswith("music:")
                 ):
                     alert = self.music.click(uid, cb.data, m.message_id)
+                elif cb.data.startswith("league:"):
+                    parts = cb.data.split(":")
+                    if len(parts) == 4:
+                        _, period, mode, scope = parts
+                        if period in league.PERIODS and mode in league.MODES and scope in ("group", "global") and (group or scope == "global"):
+                            body = league.board(self.db, chat=chat if scope == "group" else None,
+                                                period=period, mode=mode, now=self.game.clock())
+                            try:
+                                self.bot.edit_message_text(body, chat, m.message_id,
+                                    reply_markup=league_keyboard(period, mode, scope, group), parse_mode="HTML")
+                            except ApiException:
+                                pass  # Selecting the current filter can be a Telegram no-op.
                 elif group:
                     alert = self.callback(cb, chat, uid)
             finally:
@@ -191,7 +223,11 @@ class Handlers:
                 payload = text.split(maxsplit=1)
                 if m.chat.type == "private" and cmd == "start" and len(payload) == 2:
                     return self.private_prompt(chat, uid, payload[1])
-                self.command(chat, uid, group, cmd)
+                self.command(
+                    chat, uid, group, cmd,
+                    args=payload[1].split() if cmd in ("cultureleague", "culturetop", "cultureglobal") and len(payload) == 2 else (),
+                    display_name=player_for(user).name,
+                )
         elif text and not getattr(m, "forward_origin", None):
             if group:
                 self.game.answer(chat, player_for(user), text, m.message_id, m.date)
@@ -207,6 +243,8 @@ class Handlers:
                     self.io.text(chat, "Bu turun vaxtı bitib.")
 
     def private_prompt(self, chat, uid, payload):
+        if payload == "app":
+            return self.command(chat, uid, False, "cultureapp")
         # Each reply targets its own session and round even across several groups.
         key = re.fullmatch(r"q_([a-f0-9]{32})_(\d{1,2})", payload)
         if not key:
@@ -242,7 +280,7 @@ class Handlers:
                 upsert=True,
             )
 
-    def command(self, chat, uid, group, cmd):
+    def command(self, chat, uid, group, cmd, *, args=(), display_name=None):
         cmd = COMMAND_ALIASES.get(cmd, cmd)
 
         def send(text, markup=None):
@@ -256,6 +294,16 @@ class Handlers:
             return send(profile.HELP, home())
         if cmd == "culturehelp":
             return send(profile.rules(self.game.cfg), home())
+        if cmd == "cultureapp":
+            url = getattr(self.game.cfg, "mini_app_url", "")
+            if not url:
+                return send("Şəxsi kabinet hələ aktiv deyil. /cultureme ilə statistikana baxa bilərsən.")
+            keyboard = Keyboard()
+            if group:
+                keyboard.row(Button("🌐 Şəxsi kabineti aç", url=f"https://t.me/{USERNAME}?start=app"))
+            else:
+                keyboard.row(Button("🌐 Şəxsi kabineti aç", web_app=WebAppInfo(url=url)))
+            return send("<b>OzanCulture</b> · Profilin, nailiyyətlərin və liqa nəticələrin bir yerdə.", keyboard)
         if cmd == "culturemusic":
             return self.music.random_track(chat)
         # Keep old audio-only links working without a second music menu item.
@@ -288,10 +336,25 @@ class Handlers:
             )
         if cmd in ("sitat", "fakt", "tovsiye", "tapmaca"):
             return self.culture.send(chat, cmd)
-        if cmd == "cultureglobal":
-            return send(scoring.board(self.db))
+        if cmd in ("cultureglobal", "culturetop") and (group or cmd == "cultureglobal"):
+            mode = args[0].casefold() if len(args) == 1 else "classic"
+            if len(args) > 1 or mode not in (*league.MODES, "all"):
+                return send(f"İstifadə: /{cmd} [easy|classic|expert|all]")
+            filters = {"chat": chat} if cmd == "culturetop" else {}
+            if mode != "all":
+                filters["mode"] = {"$in": ["classic", None]} if mode == "classic" else mode
+            return send(scoring.board(self.db, **filters) + "\n\nRejim: " + league.MODES.get(mode, "Hamısı"))
         if cmd == "cultureme":
-            return send(scoring.stats(self.db, uid))
+            return send(scoring.stats(self.db, uid, display_name))
+        if cmd == "cultureleague":
+            body = league.from_command(
+                self.db, args, chat=chat if group else None, now=self.game.clock()
+            )
+            period = args[0].casefold() if args else "week"
+            mode = args[1].casefold() if len(args) > 1 else "classic"
+            scope = "global" if not group or len(args) == 3 else "group"
+            markup = league_keyboard(period, mode, scope, group) if not body.startswith("İstifadə:") else None
+            return send(body, markup)
         if cmd not in (
             "culture",
             "culturestart",
@@ -360,6 +423,11 @@ class Handlers:
         def edit(keyboard):
             self.bot.edit_message_reply_markup(chat, mid, reply_markup=keyboard)
 
+        if len(parts) == 4 and parts[0] == "vote":
+            _, sid, index, choice = parts
+            if re.fullmatch(r"[a-f0-9]{32}", sid) and index.isdecimal() and choice in "0123" and len(choice) == 1:
+                return self.game.vote(chat, player_for(cb.from_user), sid, int(index), int(choice), mid)
+            return "Yanlış variant."
         if len(parts) == 3 and parts[0] == "lobby":
             _, sid, action = parts
             return self.game.lobby(
@@ -385,7 +453,7 @@ class Handlers:
             )
             edit(options(self.db, chat))
             return "Ayar saxlanıldı."
-        if len(parts) != 3 or parts[0] not in ("go", "pick"):
+        if len(parts) != 3 or parts[0] not in ("go", "pick", "mode"):
             return "Yanlış seçim."
         action, owner, key = parts
         if str(uid) != owner:
@@ -397,6 +465,17 @@ class Handlers:
         if record.get("used"):
             return "Bu seçim artıq istifadə edilib."
         chosen = set(record.get("chosen", []))
+        mode = record.get("mode", "classic")
+        if action == "mode":
+            if key not in MODES:
+                return "Yanlış oyun rejimi."
+            self.db.bot_runtime.update_one(
+                {"_id": menu_id},
+                {"$set": {"mode": key, "created": time()}},
+                upsert=True,
+            )
+            edit(menu(self.db, uid, chosen if record.get("custom") else None, key))
+            return ""
         if action == "pick" or key in ("back", "custom"):
             if action == "pick":
                 if key not in CATEGORIES:
@@ -406,10 +485,10 @@ class Handlers:
                 chosen.clear()
             self.db.bot_runtime.update_one(
                 {"_id": menu_id},
-                {"$set": {"chosen": sorted(chosen), "created": time()}},
+                {"$set": {"chosen": sorted(chosen), "created": time(), "custom": key != "back"}},
                 upsert=True,
             )
-            edit(menu(self.db, uid, None if key == "back" else chosen))
+            edit(menu(self.db, uid, None if key == "back" else chosen, mode))
             return ""
         if key == "selected":
             if not chosen:
@@ -428,6 +507,7 @@ class Handlers:
             sorted(chosen),
             player_for(cb.from_user).name,
             listen=key == "listen",
+            mode=mode,
         )
         if not msg:
             self.db.bot_runtime.update_one(

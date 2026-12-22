@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OzanCulture · Ozan Liqası</title>
+<link rel="stylesheet" href="/app/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="/app/app.js"></script>
+</head>
+<body>
+<main>
+ <header><p class="eyebrow">OZANCULTURE / OYUNÇU KABİNETİ</p><h1>Mədəniyyət meydanı</h1><p>Oyunlarını, nailiyyətlərini və liqadakı nəticələri bir yerdə gör.</p></header>
+ <p id="status" role="status">Profil yüklənir…</p>
+ <div id="dashboard" hidden>
+  <section class="card" aria-labelledby="profileName">
+   <p class="eyebrow">SƏNİN PROFİLİN</p><h2 id="profileName"></h2>
+   <div class="metrics">
+    <div><strong id="score"></strong><span>Xal</span></div>
+    <div><strong id="games"></strong><span>Oyun</span></div>
+    <div><strong id="correct"></strong><span>Düzgün cavab</span></div>
+   </div>
+  </section>
+  <section class="card"><h2>Nailiyyətlər</h2><ul id="badges" class="badges"></ul></section>
+  <section class="card" id="categorySection" hidden><h2>Kateqoriyalar</h2><ul id="categoryStats" class="scores"></ul></section>
+  <section class="card" id="modeSection" hidden><h2>Rejim üzrə xallar</h2><ul id="modeStats" class="scores"></ul></section>
+  <section class="card"><p class="eyebrow">ÜMUMİ REYTİNQ</p><h2>Ozan Liqası</h2>
+   <div class="selectors">
+    <label>Dövr<select id="period"><option value="week">Bu həftə</option><option value="month">Bu ay</option></select></label>
+    <label>Rejim<select id="mode"><option value="classic">Klassik</option><option value="easy">Asan</option><option value="expert">Ekspert</option></select></label>
+   </div>
+   <ol id="standings" class="scores"></ol><p id="empty" hidden>Bu dövrdə hələ xal qazanılmayıb.</p>
+  </section>
+ </div>
+</main>
+</body></html>

@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 ANSWER_WINDOW = 2
+MODES = {"easy": "🟢 Asan", "classic": "🟡 Klassik", "expert": "🔴 Ekspert"}
 
 CATEGORIES = {
     "film": "🎬 Film",

@@ -55,7 +55,7 @@ def test_commands_and_mixed(app):
     opts = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     assert {b["callback_data"].split(":")[-1] for row in opts for b in row} == set(
         CATEGORIES
-    ) | {"all", "custom"}
+    ) | {"all", "custom", "easy", "classic", "expert"}
     h(update(cb="go:1:all", uid=2))
     assert not app.state()
     h(update(cb="go:1:all"))
