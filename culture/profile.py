@@ -52,7 +52,7 @@ HELP = (
 def rules(cfg):
     return f"""🏆 <b>{BRAND}</b>
 
-İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. Təşkilatçı avtomatik qoşulur. Digər oyunçular «Qoşul» düyməsinə basır. Yarış yalnız təşkilatçı və ya qrup inzibatçısı «Başlat» düyməsinə basanda və ya /culturestart yazanda başlayır.
+İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. İştirak etmək istəyən hər kəs, o cümlədən təşkilatçı, «Qoşul» düyməsinə basmalıdır. Yarış yalnız təşkilatçı və ya qrup inzibatçısı «Başlat» düyməsinə basanda və ya /culturestart yazanda başlayır.
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Eyni anda yazanlar üçün ən çox {ANSWER_WINDOW} saniyə gözləyirik. Sonra cavab və qaliblər göstərilir.
 

@@ -161,6 +161,7 @@ def test_admin_link_and_audio_round(app, audio):
     assert app.bot.download_file.call_count == 1
     handle(private(button="go:10:listen", chat=-1))
     assert app.state()["listen"] and len(app.state()["questions"]) == 1
+    app.game.lobby(-1, None, Player(10, "A"), "join")
     app.game.lobby(-1, None, Player(10, "A"), "play")
     chat, file, opts = audio[-1]
     assert (chat, file) == (-1, "clip_id")
@@ -196,6 +197,7 @@ def test_auto_channel_and_timeout(app, audio):
         == 1
     )
     app.game.start(-1, 1, ["music"])
+    app.game.lobby(-1, None, Player(1, "A"), "join")
     app.game.lobby(-1, None, Player(1, "A"), "play")
     assert audio[0][0] == -1 and isinstance(audio[0][1], bytes)
     app.clock.advance(30)

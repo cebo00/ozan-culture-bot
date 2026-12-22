@@ -61,6 +61,7 @@ def test_commands_and_mixed(app):
     h(update(cb="go:1:all"))
     assert len(app.state()["categories"]) == 9
     assert app.state()["phase"] == "lobby"
+    h(update(cb=f"lobby:{app.state()['sid']}:join"))
     h(update(cb=f"lobby:{app.state()['sid']}:play"))
     h(update(primary(app.state()["questions"][0]), mid=201))
     assert app.state()["phase"] == "pause"
@@ -236,7 +237,7 @@ def test_join_leave_count_and_authority(app):
     send(update("/culture", uid=5))
     send(update(cb="go:5:book", uid=5))
     g = app.state()
-    assert g["phase"] == "lobby" and g["members"] == {"5": "Şəbnəm"}
+    assert g["phase"] == "lobby" and g["members"] == {}
     assert not app.bot.pictures
     keyboard = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     join = f"lobby:{g['sid']}:join"
@@ -248,20 +249,21 @@ def test_join_leave_count_and_authority(app):
         ]
     ]
     assert "san." not in app.bot.messages[-1][1]
-    assert len(join.encode()) <= 64 and "01  Şəbnəm" in app.bot.messages[-1][1]
+    assert len(join.encode()) <= 64 and "İştirakçılar · 0" in app.bot.messages[-1][1]
+    assert "Şəbnəm" not in app.bot.messages[-1][1]
     new = update(cb=join, uid=7)
     new.callback_query.from_user.first_name = "Günel <&>"
     send(new)
     assert not app.bot.pictures and len(app.bot.edits) == 1
     kind, chat, mid, caption, buttons = app.bot.edits[-1]
     assert (kind, chat, mid) == ("text", -1, g["invite_id"])
-    assert "02  Günel &lt;&amp;&gt;" in caption
+    assert "01  Günel &lt;&amp;&gt;" in caption
     assert buttons.to_dict()["inline_keyboard"] == keyboard
     send(update(cb=join, uid=7))
     assert "Artıq" in app.bot.answers[-1]
     assert len(app.bot.edits) == 1
     send(update("/culturelist", uid=7))
-    assert "İştirakçılar · 2" in app.bot.messages[-1][1]
+    assert "İştirakçılar · 1" in app.bot.messages[-1][1]
     assert "Günel &lt;&amp;&gt;" in app.bot.messages[-1][1]
     send(update(cb=play, uid=7))
     assert "yalnız təşkilatçı" in app.bot.answers[-1]
@@ -269,7 +271,7 @@ def test_join_leave_count_and_authority(app):
     send(update("/culturestart", uid=7))
     assert app.state()["phase"] == "lobby"
     send(update("/cultureleave", uid=7))
-    assert set(app.state()["members"]) == {"5"}
+    assert not app.state()["members"]
     app.clock.advance(2)
     app.game.tick(-1)
     assert "Günel" not in app.bot.edits[-1][3]
@@ -283,6 +285,8 @@ def test_join_leave_count_and_authority(app):
     send(update("/culturestop", uid=5))
     send(update(cb="go:7:book", mid=77, uid=7))
     send(update(cb=join, uid=5))
+    assert not app.state()["members"]
+    send(update(cb=f"lobby:{app.state()['sid']}:join", uid=7))
     assert set(app.state()["members"]) == {"7"}
     send(update("/culturestart@ozanculture_bot", uid=10))
     assert app.state()["phase"] == "question"
@@ -295,7 +299,7 @@ def test_text_invite_and_coalesced_edits(app, monkeypatch):
     assert not g["invite_photo"]
     keyboard = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     assert [button["text"] for button in keyboard[0]] == ["Qoşul", "Başlat"]
-    for uid in (2, 3, 4, 5):
+    for uid in (1, 2, 3, 4, 5):
         app.handlers.handle(update(cb=keyboard[0][0]["callback_data"], uid=uid))
     assert len(app.bot.edits) == 1
     app.clock.advance(2)
@@ -337,7 +341,7 @@ def test_transient_lobby_edit_failure_keeps_registration(app, monkeypatch):
     assert "2" in app.state()["members"] and "Qoşuldunuz" in app.bot.answers[-1]
     app.clock.advance(3)
     app.game.tick(-1)
-    assert "02  Şəbnəm" in app.bot.edits[-1][3]
+    assert "01  Şəbnəm" in app.bot.edits[-1][3]
     assert "due" not in app.state()
 
 
@@ -345,6 +349,7 @@ def test_private_route_and_stale_reply(app):
     h = app.handlers.handle
     for c in (-1, -2):
         h(update(cb="go:1:book", chat=c))
+        h(update(cb=f"lobby:{app.state(c)['sid']}:join", chat=c))
     for c in (-1, -2):
         h(update("/culturestart", chat=c))
     keyboard = app.bot.messages[-2][2].to_dict()["inline_keyboard"]
@@ -389,7 +394,9 @@ def test_only_fact_command_and_button(app):
 
 def test_old_signup_recovers_with_manual_start(app):
     app.game.start(-1, 1, ["film"])
-    app.db.cultural_games.update_one({"_id": -1}, {"$set": {"due": app.clock() + 30}})
+    app.db.cultural_games.update_one(
+        {"_id": -1}, {"$set": {"due": app.clock() + 30, "members": {"1": "Şəbnəm"}}}
+    )
     app.clock.advance(3600)
     app.game.recover()
     assert app.state()["phase"] == "lobby" and "due" not in app.state()
@@ -400,3 +407,43 @@ def test_old_signup_recovers_with_manual_start(app):
     assert app.state()["phase"] == "question"
     app.handlers.handle(update(cb=play, uid=10))
     assert app.state()["index"] == 0 and len(app.bot.messages) == 2
+
+
+def test_organizer_can_host_without_playing(app):
+    send = app.handlers.handle
+    send(update(cb="go:1:book"))
+    sid = app.state()["sid"]
+    send(update(cb=f"lobby:{sid}:play"))
+    assert "ən azı bir nəfər" in app.bot.answers[-1]
+    send(update("/culturestart", uid=10))
+    assert "ən azı bir nəfər" in app.bot.messages[-1][1]
+    app.game.recover()
+    assert app.state()["phase"] == "lobby" and app.state()["members"] == {}
+    send(update(cb=f"lobby:{sid}:join", uid=2))
+    app.game.recover()
+    send(update("/culturestart"))
+    assert app.state()["phase"] == "question"
+    assert set(app.state()["members"]) == {"2"}
+    answer = primary(app.state()["questions"][0])
+    send(update(answer, uid=1, mid=204))
+    assert not app.state()["players"] and not app.state().get("pending")
+    send(update(answer, uid=2, mid=205))
+    assert app.state()["phase"] == "pause"
+    assert set(app.state()["awards"]) == {"main:2"}
+    assert not app.db.cultural_scores.find_one({"user": 1})
+    send(update("/culturestop"))
+    assert app.state()["phase"] == "stopped"
+
+
+def test_organizer_can_leave_roster_without_losing_control(app):
+    send = app.handlers.handle
+    send(update(cb="go:1:film"))
+    sid = app.state()["sid"]
+    send(update(cb=f"lobby:{sid}:join"))
+    assert app.state()["members"] == {"1": "Şəbnəm"}
+    send(update("/cultureleave"))
+    assert app.state()["members"] == {} and app.state()["host"] == 1
+    send(update(cb=f"lobby:{sid}:join", uid=2))
+    send(update(cb=f"lobby:{sid}:play"))
+    assert app.state()["phase"] == "question"
+    assert set(app.state()["members"]) == {"2"}

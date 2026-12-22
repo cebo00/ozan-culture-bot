@@ -25,6 +25,7 @@ P = Player(1, "Aysel <&>")
 
 def first(app, cat="book"):
     assert not app.game.start(-1, 1, [cat])
+    app.game.lobby(-1, None, P, "join")
     app.game.lobby(-1, None, P, "play")
     del app.bot.messages[0]
     return app.state()["questions"][0]
@@ -185,6 +186,7 @@ def test_scores_replay_and_global(app):
     scoring.sync(app.db, g)
     assert scoring.totals(app.db)[0]["score"] == 10
     app.game.start(-2, 1, ["book"])
+    app.game.lobby(-2, None, P, "join")
     app.game.lobby(-2, None, P, "play")
     app.game.answer(-2, P, primary(app.state(-2)["questions"][0]))
     app.clock.advance(30)
@@ -380,7 +382,7 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     app.db.group_settings.insert_one({"_id": -1, "rounds": 1})
     app.game.start(-1, 1, ["film"], "A")
     sid = app.state()["sid"]
-    for uid in (2, 3, 4, 5):
+    for uid in (1, 2, 3, 4, 5):
         app.game.lobby(-1, sid, Player(uid, str(uid)), "join")
     app.game.lobby(-1, None, P, "play")
     q = primary(app.state()["questions"][0])
@@ -429,7 +431,7 @@ def test_concurrent_joined_players_and_replay(app):
         list(
             pool.map(
                 lambda i: app.game.lobby(-1, sid, Player(i, str(i)), "join"),
-                range(2, 17),
+                range(1, 17),
             )
         )
     app.game.lobby(-1, None, P, "play")
@@ -530,6 +532,7 @@ def test_retired_content_is_not_played_after_upgrade(app):
     assert db.cultural_questions.count_documents({"enabled": True}) == 380
     assert db.cultural_content.count_documents({"enabled": True}) == 48
     app.game.start(-1, 1, ["history"])
+    app.game.lobby(-1, None, P, "join")
     db.cultural_games.update_one({"_id": -1}, {"$set": {"questions.0": old}})
     app.game.recover()
     app.game.lobby(-1, None, P, "play")
@@ -545,6 +548,7 @@ def test_retired_content_is_not_played_after_upgrade(app):
 @pytest.mark.parametrize("action", ["stop", "restart", "deadline"])
 def test_closing_window_cannot_lose_extend_or_duplicate_scores(app, action):
     app.game.start(-1, 1, ["film"])
+    app.game.lobby(-1, None, P, "join")
     app.game.lobby(-1, app.state()["sid"], Player(2, "B"), "join")
     app.game.lobby(-1, None, P, "play")
     question = primary(app.state()["questions"][0])

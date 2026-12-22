@@ -49,7 +49,7 @@ class Engine:
                 "sid": uuid4().hex,
                 "rev": 0,
                 "phase": "lobby",
-                "members": {str(host): name},
+                "members": {},
                 "categories": list(categories),
                 "listen": listen,
                 "questions": questions,
@@ -98,6 +98,8 @@ class Engine:
                     return (
                         "Yarışı yalnız təşkilatçı və ya qrup inzibatçısı başlada bilər."
                     )
+                if not members:
+                    return "Yarışa başlamaq üçün ən azı bir nəfər «Qoşul» düyməsinə basmalıdır."
                 self.begin(g)
                 return "Yarış başlayır!" if sid is not None else ""
             if action == "join":
@@ -106,8 +108,6 @@ class Engine:
                 members[uid] = player.name
                 notice = f"Qoşuldunuz! İştirakçı sayı · {len(members)}"
             elif action == "leave":
-                if player.uid == g["host"]:
-                    return "Yarışı dayandırmaq üçün /culturestop yazın."
                 if uid not in members:
                     return "Bu yarışa qoşulmamısınız."
                 del members[uid]
@@ -372,7 +372,7 @@ class Engine:
                     or not isinstance(g["host"], int)
                 ):
                     raise ValueError
-                if g["phase"] == "lobby" and str(g["host"]) not in g["members"]:
+                if g["phase"] == "lobby" and not isinstance(g.get("members"), dict):
                     raise ValueError
                 if g["phase"] in ("question", "bonus") and not (
                     isinstance(g["started"], (float, int))
