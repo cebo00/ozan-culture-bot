@@ -26,6 +26,8 @@ def prepare(db):
     db.cultural_games.create_index("sid")
     db.cultural_scores.create_index("session")
     db.cultural_scores.create_index([("at", -1), ("mode", 1), ("chat", 1)])
+    db.mini_quizzes.create_index([("user", 1), ("day", -1)])
+    db.mini_quizzes.create_index([("user", 1), ("dirty", 1), ("day", 1)])
     db.group_settings.create_index("daily")
     db.media_cache.create_index("song_id", sparse=True)
     db.music_imports.create_index("due", sparse=True)

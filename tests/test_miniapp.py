@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 import health
 from culture import miniapp
 
-TOKEN = "test-token"
+TOKEN = "123:test-token"
 USER = {"id": 4294967297, "first_name": "Göyçək"}
 
 
@@ -72,5 +72,4 @@ def test_dashboard_with_real_scoring_functions():
     result = miniapp.dashboard(db, USER)
     assert result["profile"]["name"] == USER["first_name"]
     assert result["profile"]["achievements"] == ["İlk düzgün cavab"]
-    assert result["mode_scores"]["classic"] == 10
-    assert result["league"]["week"]["classic"] == [{"name": "Köhnə ad", "score": 10}]
+    assert result["league"]["week"] == [{"name": "Köhnə ad", "score": 10}]

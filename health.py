@@ -9,6 +9,7 @@ _last_poll = None
 _channel = "checking"
 _profile = "checking"
 _automatic = "checking"
+_app_channel = "checking"
 _archive = ("checking", 0, 0, "checking", 0, 0)
 
 
@@ -26,6 +27,12 @@ def record_profile(ready):
 def record_channel(ready):
     global _channel
     _channel = "ready" if ready else "unavailable"
+
+
+def record_app_channel(state):
+    global _app_channel
+    if state in {"ready", "admin_required", "unavailable", "unconfigured"}:
+        _app_channel = state
 
 
 def record_automatic(enabled):
@@ -56,6 +63,7 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Older", str(older))
             self.send_header("X-Culture-Music", _channel)
             self.send_header("X-Culture-Profile", _profile)
+            self.send_header("X-Culture-App-Channel", _app_channel)
             self.send_header("X-Culture-Auto", _automatic)
             self.send_header("X-Culture-Poll", "recent" if recent else "waiting")
         self.send_header("Content-Type", "text/plain")

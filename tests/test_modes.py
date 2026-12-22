@@ -2,6 +2,7 @@ from time import time
 from types import SimpleNamespace as NS
 
 from games.cultural_game.models import Player, primary
+from games.cultural_game.questions import choice_options
 
 P = Player(1, "Aysel")
 Q = Player(2, "Rəna")
@@ -27,11 +28,13 @@ def test_easy_menu_votes_private_and_once(app):
     g = app.state()
     q = g["questions"][0]
     keyboard = app.bot.messages[-1][2].keyboard
-    assert len(keyboard) == 4
+    assert [len(row) for row in keyboard] == [2, 2]
+    options = [button for row in keyboard for button in row]
+    assert [button.text for button in options] == q["choices"]
     assert len(set(q["choices"])) == 4
     assert q["choices"][q["correct_choice"]] == primary(q)
-    correct = keyboard[q["correct_choice"]][0].callback_data
-    wrong = keyboard[(q["correct_choice"] + 1) % 4][0].callback_data
+    correct = options[q["correct_choice"]].callback_data
+    wrong = options[(q["correct_choice"] + 1) % 4].callback_data
 
     app.game.answer(-1, P, primary(q))
     assert app.state()["players"] == {}
@@ -83,3 +86,23 @@ def test_easy_has_four_distinct_choices_across_categories(db):
         for q in questions:
             assert len({normalize(a) for a in q["choices"]}) == 4
             assert q["choices"][q["correct_choice"]] == primary(q)
+
+
+def test_related_choices_prefer_similar_works_and_reject_aliases():
+    def work(title, *, category="music", genre="Opera", creator="Müəllif", year="1910", alias=None):
+        return {
+            "_id": title, "category": category, "question_type": "clue",
+            "answers": {"title": [title] + ([alias] if alias else []), "creator": [creator]},
+            "bonus": {"year": [year], "genre": [genre]},
+        }
+
+    correct = work("Birinci opera", alias="Məlum əsər")
+    siblings = [work("İkinci opera"), work("Üçüncü opera"), work("Dördüncü opera")]
+    options, selected = choice_options(correct, [
+        work("Məlum əsər"),
+        work("Eyni adda film", category="film"),
+        work("Müasir mahnı", genre="Pop", creator="İfaçı", year="2020"),
+        *siblings,
+    ])
+    assert options[selected] == "Birinci opera"
+    assert set(options) == {"Birinci opera", *(primary(x) for x in siblings)}

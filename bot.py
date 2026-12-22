@@ -22,7 +22,7 @@ from database import acquire, connect, prepare
 from games.cultural_game.engine import Engine
 from games.cultural_game.handlers import Handlers
 from games.cultural_game.questions import seed
-from health import record_poll, serve
+from health import record_app_channel, record_poll, serve
 from scheduler import Dispatcher, Scheduler
 
 log = logging.getLogger(__name__)
@@ -97,9 +97,17 @@ def poll(bot, db, cfg, stop):
                 )
                 music_thread.start()
             try:
-                sync_profile(bot, db)
+                sync_profile(bot, db, cfg.mini_app_url)
             except (ApiException, OSError, ValueError, PyMongoError) as exc:
                 log.warning("Profile synchronization %s", type(exc).__name__)
+            if not cfg.app_channel:
+                record_app_channel("unconfigured")
+            elif getattr(identity, "id", None):
+                try:
+                    member = bot.get_chat_member(cfg.app_channel, identity.id)
+                    record_app_channel("ready" if member.status in ("creator", "administrator") else "admin_required")
+                except (ApiException, OSError, ValueError):
+                    record_app_channel("unavailable")
             offset = (db.bot_runtime.find_one({"_id": "offset"}) or {}).get("next")
             log.info("Polling ready")
             while not stop.is_set() and not scheduler.stop.is_set():
@@ -195,6 +203,7 @@ def main():
             ) from None
         try:
             server.mini_app = (cfg.token, db)
+            server.play_app = (bot, db, cfg.app_channel, cfg.app_channel_url)
             poll(bot, db, cfg, stop)
         finally:
             db.client.close()

@@ -160,6 +160,98 @@ def seed(db, directory=ROOT / "data", replace=False):
     )
 
 
+_ENTITY_RULES = {
+    "history": (
+        ("person", r"\b(kim|hansi (hokmdar|sah|xan|sair|alim|siyasetci|seliqdar|serkerde|yazici|sexs))\b"),
+        ("state", r"\b(respublika|imperiya|dovlet|xanliq|sulale)\w*\b"),
+        ("battle", r"\b(doyus|muharibe|muhasire|qiyam|usyan)\w*\b"),
+        ("treaty", r"\b(muqavile|sazis|sulh|pakt)\w*\b"),
+    ),
+    "architecture": (
+        ("bridge", r"\b(korpu|viaduk)\w*\b"),
+        ("religious", r"\b(mescid|kilse|kafedral|katedral|bazilika|mebed|sinaqoq)\w*\b"),
+        ("palace", r"\b(saray|qasr)\w*\b"),
+        ("tomb", r"\b(turbe|movzoley|meqbere)\w*\b"),
+        ("museum", r"\b(muzey|qalereya)\w*\b"),
+        ("tower", r"\b(qulle|minare|qala)\w*\b"),
+    ),
+}
+_NEUTRAL = {
+    "hansi", "tapin", "edilen", "eser", "adi", "kimi", "olan", "gosterilir",
+    "tesvir", "ferqli", "taninan", "sonra", "evvel", "biri", "haqqinda",
+}
+
+
+def _related_features(q):
+    fields = q.get("answers", {}) | q.get("bonus", {})
+    context = normalize(" ".join([q.get("text", ""), *q.get("hints", ())]))
+    title = normalize(primary(q))
+    entity = "track" if q.get("audio_post") else ""
+    if q["category"] == "philosophy":
+        entity = answer_key(q["category"])
+    for label, pattern in _ENTITY_RULES.get(q["category"], ()):
+        if re.search(pattern, title) or re.search(pattern, context):
+            entity = label
+            break
+    tags = {
+        key: {normalize(value) for value in fields.get(key, ()) if value}
+        for key in ("creator", "actor", "genre", "style", "place", "period", "language")
+        if key != answer_key(q["category"])
+    }
+    years = [int(value) for value in fields.get("year", ()) if value.isdecimal() and len(value) <= 4]
+    tokens = set(re.findall(r"[a-z]{4,}", title + " " + context)) - _NEUTRAL
+    return entity, tags, years, tokens
+
+
+def _related_score(q, q_features, other, features):
+    entity, tags, years, tokens = q_features
+    kind, other_tags, other_years, other_tokens = features
+    score = 16 if entity and entity == kind else (-9 if entity and kind else 0)
+    for key, weight in (("creator", 15), ("genre", 14), ("style", 13), ("place", 9),
+                        ("period", 8), ("actor", 6), ("language", 2)):
+        if tags.get(key, set()) & other_tags.get(key, set()):
+            score += weight
+    if years and other_years:
+        delta = min(abs(a - b) for a in years for b in other_years)
+        score += max(0, 8 - delta // 10)
+    if tokens and other_tokens:
+        score += 25 * len(tokens & other_tokens) / len(tokens | other_tokens)
+    if q.get("question_type") == other.get("question_type"):
+        score += 1
+    return score
+
+
+def choice_options(q, candidates):
+    """Return one unambiguous correct answer and three related options, or None."""
+    correct = primary(q)
+    if not correct or len(correct) > 60 or "\n" in correct:
+        return None
+    wanted = _related_features(q)
+    ranked = []
+    for other in candidates:
+        if other.get("category") != q.get("category") or other.get("_id") in RETIRED_IDS:
+            continue
+        if other.get("_id") is not None and other["_id"] == q.get("_id"):
+            continue
+        label = primary(other)
+        if not label or len(label) > 60 or "\n" in label:
+            continue
+        names = {normalize(a) for a in aliases(other)}
+        ranked.append((_related_score(q, wanted, other, _related_features(other)), random.random(), label, names))
+    ranked.sort(key=lambda row: row[:2], reverse=True)
+    used = {normalize(a) for a in aliases(q)}
+    options = [correct]
+    for _, _, label, names in ranked:
+        if not names or names & used:
+            continue
+        options.append(label)
+        used.update(names)
+        if len(options) == 4:
+            random.shuffle(options)
+            return options, options.index(correct)
+    return None
+
+
 def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="classic"):
     pool = list(
         db.cultural_questions.find(
@@ -192,37 +284,27 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
     if set(categories) == {"music"}:
         pool.sort(key=lambda q: "audio_post" not in q)
     if mode == "easy":
-        # Prefer approachable clues; same-category alternatives cannot share aliases.
-        distractors = {}
-        for q in db.cultural_questions.find({"enabled": True, "category": {"$in": list(categories)}, "_id": {"$nin": list(RETIRED_IDS)}}):
-            distractors.setdefault(q["category"], []).append(q)
-        eligible = []
-        for q in pool:
-            candidates = list(distractors.get(q["category"], []))
-            random.shuffle(candidates)
-            used = {normalize(a) for a in aliases(q)}
-            options = [primary(q)]
-            for other in candidates:
-                names = {normalize(a) for a in aliases(other)}
-                label = primary(other)
-                # Leave room for the Telegram media caption and readable buttons.
-                if names & used or len(label) > 60 or "\n" in label:
-                    continue
-                options.append(label)
-                used.update(names)
-                if len(options) == 4:
-                    break
-            if len(options) != 4 or len(options[0]) > 60 or "\n" in options[0]:
-                continue
-            correct = options[0]
-            random.shuffle(options)
-            eligible.append(q | {"choices": options, "correct_choice": options.index(correct)})
-        pool = eligible
         pool.sort(key=lambda q: q.get("difficulty") not in ("easy", "medium"))
     elif mode == "expert":
         pool.sort(key=lambda q: q.get("difficulty") != "hard")
     pool.sort(key=lambda q: recent.get(q["_id"], -1))
-    chosen = pool[:count]
+    if mode == "easy":
+        distractors = {}
+        for q in db.cultural_questions.find({
+            "enabled": True, "category": {"$in": list(categories)},
+            "_id": {"$nin": list(RETIRED_IDS)},
+        }):
+            distractors.setdefault(q["category"], []).append(q)
+        chosen = []
+        for q in pool:
+            result = choice_options(q, distractors.get(q["category"], ()))
+            if result is not None:
+                options, correct_choice = result
+                chosen.append(q | {"choices": options, "correct_choice": correct_choice})
+                if len(chosen) == count:
+                    break
+    else:
+        chosen = pool[:count]
     # Keep unseen questions first even when only a few are left. Shuffle
     # repeated questions within the batch so full games get a new order.
     unseen = [q for q in chosen if q["_id"] not in recent]

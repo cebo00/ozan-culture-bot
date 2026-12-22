@@ -11,7 +11,7 @@ DESCRIPTION = f"""📜 {BRAND} · {COMMUNITY}
 
 🎭 /culture ilə dostlarınla mədəniyyət yarışına qoşul.
 🏅 /cultureleague ilə mövsümün liderlərini gör.
-🌐 /cultureapp ilə şəxsi kabinetini aç.
+🌐 /cultureapp ilə şəxsi kabineti aç və Mini App-də yarış.
 🎧 /culturemusic ilə arxivdən təsadüfi bir mahnı dinlə.
 📚 /fakt ilə hər gün yeni bir məlumat öyrən."""
 START = f"""<b>{BRAND}</b> · {COMMUNITY}
@@ -19,13 +19,13 @@ START = f"""<b>{BRAND}</b> · {COMMUNITY}
 Xoş gəlmisən, sənətsevər!
 
 Qrupda yarış açmaq üçün /culture yaz.
-Şəxsi kabinetin üçün /cultureapp, Ozan Liqası üçün /cultureleague yaz.
+Mini App-də oynamaq və şəxsi kabinetin üçün /cultureapp, Ozan Liqası üçün /cultureleague yaz.
 Arxivdən bir mahnı dinləmək üçün /culturemusic yaz."""
 PRIVACY = """<b>Məxfilik</b>
 
 Telegram mesaj və düymə kliklərində IP ünvanını bota göndərmir. Oyun üçün Telegram ID-si, görünən ad, qrup ID-si, iştirak və xal qeydləri saxlanılır. Adın qoşulma panelində və reytinqdə görünə bilər. Yazdığın cavabın mətni bazada saxlanılmır.
 
-Mini App profil və liqa məlumatlarını göstərmək üçün Telegram-ın imzalı giriş məlumatını yoxlayır. Veb bağlantısında hostinq xidməti IP ünvanını görə bilər. Xarici mənbə linkini açsan, həmin sayt da bağlantının IP ünvanını görə bilər."""
+Mini App Telegram-ın imzalı giriş məlumatını və yarışa başlamazdan əvvəl kanal üzvlüyünü yoxlayır. Mini App-də edilən seçimlər və nəticələr xal hesablanması üçün saxlanılır. Veb bağlantısında hostinq xidməti IP ünvanını görə bilər. Xarici mənbə linkini açsan, həmin sayt da bağlantının IP ünvanını görə bilər."""
 COMMANDS = {
     "start": "Botu başlat",
     "help": "İstifadə qaydaları",
@@ -39,11 +39,11 @@ COMMANDS = {
     "culturelist": "İştirakçı siyahısı",
     "privacy": "Məxfilik",
     "culturestop": "Oyunu dayandır",
-    "culturetop": "Qrup liderləri · rejim seçimi",
-    "cultureglobal": "Ümumi liderlər · rejim seçimi",
+    "culturetop": "Qrup liderləri · ümumi xal",
+    "cultureglobal": "Ümumi liderlər · cəmi xal",
     "cultureme": "Şəxsi statistikam",
     "cultureleague": "Ozan Liqası · həftəlik və aylıq",
-    "cultureapp": "Şəxsi kabinet · Mini App",
+    "cultureapp": "App-də oyna və profilinə bax",
     "culturehelp": "Oyunun qaydaları",
     "ayarlar": "Qrup və paylaşım ayarları",
 }
@@ -57,12 +57,12 @@ HELP = (
 def rules(cfg):
     return f"""🏆 <b>{BRAND}</b>
 
-İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. İştirak etmək istəyən hər kəs, o cümlədən təşkilatçı, «Qoşul» düyməsinə basmalıdır. Yarış yalnız təşkilatçı və ya qrup inzibatçısı «Başlat» düyməsinə basanda və ya /culturestart yazanda başlayır.
+İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. İştirak etmək istəyən hər kəs, o cümlədən təşkilatçı, «Qoşul» düyməsinə basmalıdır. Ən azı bir nəfər qoşulduqdan sonra istənilən qrup üzvü «Başlat» düyməsi və ya /culturestart ilə yarışı başlada bilər.
 
 🟢 <b>Asan:</b> Dörd variantdan birini seç. Seçimlər digər iştirakçılara göstərilmir.
 🟡 <b>Klassik:</b> Cavabı özün yaz, ipuclarından istifadə et.
 🔴 <b>Ekspert:</b> Cavabı özün yaz, ipucu verilmir.
-Ozan Liqasında hər rejim ayrı hesablanır.
+Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Mini App-də təkbaşına da oynamaq mümkündür; bunun üçün Ozanlar kanalına abunə olmaq lazımdır.
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Eyni anda yazanlar üçün ən çox {ANSWER_WINDOW} saniyə gözləyirik. Sonra cavab və qaliblər göstərilir.
 
@@ -75,7 +75,7 @@ Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavab�
 /cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
 
 
-def sync_profile(bot, db):
+def sync_profile(bot, db, mini_app_url=""):
     record_profile(False)
     path = ROOT / "assets/avatar.jpg"
     avatar = sha256(path.read_bytes()).hexdigest()
@@ -99,5 +99,12 @@ def sync_profile(bot, db):
                 return
             db.bot_runtime.update_one(
                 {"_id": "profile"}, {"$set": {"avatar": avatar}}, upsert=True
+            )
+    if mini_app_url and previous.get("menu_url") != mini_app_url:
+        if bot.set_chat_menu_button(menu_button=types.MenuButtonWebApp(
+            text="App-də oyna", web_app=types.WebAppInfo(url=mini_app_url)
+        )):
+            db.bot_runtime.update_one(
+                {"_id": "profile"}, {"$set": {"menu_url": mini_app_url}}, upsert=True
             )
     record_profile(True)

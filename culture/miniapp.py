@@ -1,4 +1,4 @@
-"""Read-only Telegram Mini App using bot-token validation per Telegram Bot API."""
+"""Telegram Mini App routes using bot-token validation per Telegram Bot API."""
 import hmac
 import json
 import re
@@ -49,23 +49,11 @@ def dashboard(db, user):
     name = " ".join(str(user.get(field) or "").strip() for field in ("first_name", "last_name")).strip()
     profile = profile_data(db, user["id"], display_name=name or None)
     league = {
-        period: {
-            mode: [
-                {"name": row["name"], "score": row["score"]}
-                for row in standings(db, period=period, mode=mode)
-            ]
-            for mode in ("easy", "classic", "expert")
-        }
+        period: [{"name": row.get("name") or "Oyunçu", "score": row["score"]}
+                 for row in standings(db, period=period)]
         for period in ("week", "month")
     }
-    mode_scores = {mode: 0 for mode in ("easy", "classic", "expert")}
-    for row in db.cultural_scores.aggregate([
-        {"$match": {"user": user["id"], "award": "main"}},
-        {"$group": {"_id": {"$ifNull": ["$mode", "classic"]}, "total": {"$sum": "$points"}}},
-    ]):
-        if row["_id"] in mode_scores:
-            mode_scores[row["_id"]] = row["total"]
-    return {"profile": profile, "league": league, "mode_scores": mode_scores}
+    return {"profile": profile, "league": league}
 
 
 def send(handler, status, body=b"", mime="text/plain", *, head=False):
@@ -98,6 +86,8 @@ def get(handler, path, *, head=False):
 
 
 def post(handler, path):
+    if path == "/app/api/play":
+        return play_post(handler)
     if path != "/app/api/dashboard":
         return False
     app = getattr(handler.server, "mini_app", None)
@@ -124,11 +114,65 @@ def post(handler, path):
         return True
     try:
         payload = json.dumps(dashboard(db, user), ensure_ascii=False).encode()
-    except Exception:
+    except Exception as exc:
         # No credentials, init data, or player details in the HTTP response.
         import logging
-        logging.getLogger(__name__).exception("Mini App dashboard unavailable")
+        logging.getLogger(__name__).warning("Mini App dashboard unavailable (%s)", type(exc).__name__)
         send(handler, 503)
         return True
     send(handler, 200, payload, "application/json")
     return True
+
+
+def play_post(handler):
+    from culture.mini_game import play
+    from health import record_app_channel
+
+    def reply(status, payload):
+        send(handler, status, json.dumps(payload, ensure_ascii=False).encode(), "application/json")
+        return True
+
+    app = getattr(handler.server, "play_app", None)
+    identity = getattr(handler.server, "mini_app", None)
+    if not app or not identity:
+        return reply(503, {"error": "unavailable"})
+    if handler.headers.get_content_type() != "application/json":
+        return reply(415, {"error": "invalid_type"})
+    try:
+        size = int(handler.headers.get("Content-Length", "0"))
+        if not 0 < size <= MAX_INIT_DATA * 2:
+            return reply(400, {"error": "invalid_size"})
+        handler.connection.settimeout(5)
+        data = json.loads(handler.rfile.read(size))
+        if not isinstance(data, dict):
+            return reply(400, {"error": "invalid_payload"})
+    except (ValueError, TimeoutError, RecursionError):
+        return reply(400, {"error": "invalid_payload"})
+    user = verified_user(data.get("init_data"), identity[0])
+    if user is None:
+        return reply(401, {"error": "unauthenticated"})
+    bot, db, channel, channel_url = app
+    if not channel or not channel_url:
+        record_app_channel("unconfigured")
+        return reply(503, {"error": "unavailable"})
+    try:
+        bot_uid = int(identity[0].split(":", 1)[0])
+        if bot.get_chat_member(channel, bot_uid).status not in {"administrator", "creator"}:
+            record_app_channel("admin_required")
+            return reply(503, {"error": "membership_unavailable"})
+        record_app_channel("ready")
+        member = bot.get_chat_member(channel, user["id"])
+    except Exception:
+        record_app_channel("unavailable")
+        return reply(503, {"error": "membership_unavailable"})
+    if getattr(member, "status", None) not in {"member", "administrator", "creator"} and not (
+        getattr(member, "status", None) == "restricted" and getattr(member, "is_member", False)
+    ):
+        return reply(403, {"error": "subscription_required", "channel_url": channel_url})
+    try:
+        status, payload = play(db, user, data)
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).warning("Mini App game unavailable (%s)", type(exc).__name__)
+        return reply(503, {"error": "unavailable"})
+    return reply(status, payload)
