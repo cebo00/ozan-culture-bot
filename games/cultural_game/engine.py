@@ -97,10 +97,6 @@ class Engine:
                     + ", ".join(members.values())[:145]
                 )
             if action == "play":
-                if player.uid != g["host"] and not admin:
-                    return (
-                        "Yarışı yalnız təşkilatçı və ya qrup inzibatçısı başlada bilər."
-                    )
                 if not members:
                     return "Yarışa başlamaq üçün ən azı bir nəfər «Qoşul» düyməsinə basmalıdır."
                 self.begin(g)

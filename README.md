@@ -30,40 +30,40 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 | /sitat, /tovsiye | Sitat və tövsiyə |
 | /culture, /culturehelp | Oyun menyusu və qaydalar |
 | /culturemusic | Arxivdən təsadüfi tam mahnı · şəxsi çat və qrup |
-| /culturestart | Yarışı başlatmaq üçün təşkilatçı və ya inzibatçı əmri |
+| /culturestart | Qrupun istənilən üzvü yarışı başlada bilər |
 | /cultureleave, /culturelist | Qeydiyyatdan çıxmaq və iştirakçı siyahısını görmək |
 | /privacy | Məlumatların istifadəsi və məxfilik |
 | /culturestop | Oyunu başladan şəxs və ya inzibatçı üçün dayandırma |
 | /culturetop, /cultureglobal | Qrup və ümumi liderlər |
 | /cultureme | Şəxsi profil, ad, statistika və nailiyyətlər |
-| /cultureleague | Ozan Liqası — həftəlik/aylıq, qrup/ümumi, rejim üzrə |
-| /cultureapp | Telegram Mini App — şəxsi kabinet |
+| /cultureleague | Ozan Liqası — həftəlik/aylıq, qrup/ümumi xal |
+| /cultureapp | Telegram Mini App — təkbaşına oyna və profilinə bax |
 | /ayarlar | İnzibatçılar üçün gündəlik paylaşım, ipucları və tur sayı |
 
 Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı 09.00 paylaşımı aynı 30 bilgilik sırayı kullanır. `/fakt` her çağrıda sıradaki kartı getirir. Bulmacalar ana menüde “Sənət dünyası” bölümündedir.
 
 ### OzanCulture — yeni versiya
 
-- **Asan:** hər turda eyni kateqoriyadan dörd qarışdırılmış cavab variantı görünür. Qeydiyyatdan keçmiş hər oyunçu yalnız bir dəfə seçim edir; seçimlər və düzgünlük tur bitənədək digər oyunçulara göstərilmir. Hamı cavab verdikdə və ya vaxt bitdikdə nəticə açıqlanır.
+- **Asan:** hər turda eyni kateqoriyadan dörd mövzuya yaxın, qarışdırılmış cavab variantı 2×2 görünür; A/B/C/D etiketləri yoxdur. Qeydiyyatdan keçmiş hər oyunçu yalnız bir dəfə seçim edir; seçimlər və düzgünlük tur bitənədək digər oyunçulara göstərilmir. Hamı cavab verdikdə və ya vaxt bitdikdə nəticə açıqlanır.
 - **Klassik:** əvvəlki sərbəst yazılı cavab, gizli cavab və ipucu mexanikası qorunur. Standart rejimdir.
 - **Ekspert:** yazılı cavab, ipucu yoxdur. Çətin suallara üstünlük verilir. Mövcud sual təkrarı tarixçəsi işləməyə davam edir.
-- **Ozan Liqası:** `/cultureleague` düymələrindən həftəlik və aylıq reytinqi, oyun rejimini, qrup və ümumi sıralamanı seçin. Həftə Bakı vaxtı ilə bazar ertəsi, ay təqvim ayının ilk günü başlayır. Birbaşa `/cultureleague month expert global` da mümkündür. Əvvəlki xallar Klassik rejimində saxlanılır. `/culturetop easy` və `/cultureglobal expert` bütün dövrlər üzrə xüsusi rejimi, `all` bütün rejimlərin toplamını göstərir.
+- **Ozan Liqası:** `/cultureleague` düymələrindən həftəlik və aylıq reytinqi, qrup və ümumi sıralamanı seçin. Həftə Bakı vaxtı ilə bazar ertəsi, ay təqvim ayının ilk günü başlayır. Birbaşa `/cultureleague month global` da mümkündür. `/culturetop` və `/cultureglobal` bütün rejimlərin xallarını birlikdə hesablayır. Mini App-in xalları ümumi reytinqə daxildir.
 - **Profil və nailiyyətlər:** `/cultureme` Telegram-da görünən cari adı, oyun və düzgün cavab sayını, xalları, kateqoriya statistikalarını və qazanılan titulları göstərir. Mövcud xal qeydlərindən hesablanır; köhnə məlumatlar silinmir.
 - Hər kateqoriya üçün 20 yeni sual daxil edilib. Yeni mətn əsaslı rəsm və memarlıq sualları şəkil tələb etmir; əvvəlki 80 şəkil qorunur.
 
 ### Telegram Mini App
 
-Mini App brauzer deyil, Telegram daxilində şəxsi kabinet kimi açılır. Profil, nailiyyətlər, kateqoriya və rejim statistikası, həftəlik/aylıq ümumi liqa orada görünür. `/cultureapp` əmrini şəxsi çatda açın; qrupda həmin əmr şəxsi çata keçid verir.
+Mini App Telegram daxilində açılır. 10 suallıq fərdi viktorina, hər sual üçün 30 saniyə və düzgün cavaba 10 xal, profil, nailiyyətlər, kateqoriya statistikası və həftəlik/aylıq ümumi liqa mövcuddur. Hər Bakı təqvim günündə ilk yarış reytinqə hesablanır; sonra məhdudiyyətsiz məşq oyunları mümkündür. Yalnız Ozanlar kanalının abunəçiləri oynaya bilər. Bot kanalda administrator olmalıdır. `APP_CHANNEL` standart `@ozanlaraz`-dır; `APP_CHANNEL_URL` ayrıca abunə keçidini təyin edə bilər. `/cultureapp` əmrini şəxsi çatda açın; qrupda həmin əmr şəxsi çata keçid verir.
 
-Render eyni HTTPS xidmətində `/app/` səhifəsini təqdim edir. `RENDER_EXTERNAL_URL` mövcuddursa açılış ünvanı avtomatik qurulur; başqa HTTPS domeni üçün `MINI_APP_URL=https://your-host.example/app/` təyin edin. İstəyə görə BotFather-də eyni ünvanı botun Menu Button-u kimi qura bilərsiniz; şəxsi çatdakı düymə üçün bu ayrıca addım vacib deyil. Mini App yalnız Telegram-ın imzaladığı, müddəti bitməmiş `initData` ilə verilənlərə giriş verir. Bot tokeni brauzerə göndərilmir.
+Render eyni HTTPS xidmətində `/app/` səhifəsini təqdim edir. `RENDER_EXTERNAL_URL` mövcuddursa açılış ünvanı avtomatik qurulur; başqa HTTPS domeni üçün `MINI_APP_URL=https://your-host.example/app/` təyin edin. Bot avtomatik olaraq şəxsi çatın Menu Button-unu “App-də oyna” olaraq qurur. Bot profilindəki əsas “Open App / Launch App” düyməsi üçün bot sahibi ayrıca @BotFather → My Bots → @ozanculture_bot → Bot Settings → Main Mini App bölməsindən `https://ozan-culture-bot.onrender.com/app/` ünvanını aktiv etməlidir. Bu profil ayarı Bot API ilə dəyişdirilmir. Mini App yalnız Telegram-ın imzaladığı, müddəti bitməmiş `initData` ilə verilənlərə giriş verir. Bot tokeni brauzerə göndərilmir.
 
-Yayımdan sonra Android Telegram-da `/cultureapp` ilə açılıb adın, xalların və reytinqin düzgün göstərildiyini yoxlayın. URL-ni adi brauzerdə açanda şəxsi məlumatların əlçatan olmaması gözlənilir.
+Yayımdan sonra Android Telegram-da `/cultureapp` ilə açıb kanal abunəliyinin yoxlanmasını, oyun nəticəsini, adı və reytinqi sınaqdan keçirin. `/health` başlığında `X-Culture-App-Channel: ready` son admin yoxlamasının uğurunu göstərir. URL-ni adi brauzerdə açanda şəxsi məlumatların əlçatan olmaması gözlənilir.
 
 ### Oyun
 
 Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun olur. Farklı grupların oyunları ve ayarları ayrıdır. Varsayılan 10 turdur. Yönetici 5, 10, 15, 20 veya 30 tur seçebilir. Yeterli içerik yoksa oturum tekrarsız soru sayısında biter.
 
-- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen de dahil olmak üzere oynamak isteyen herkes **Qoşul** ile kaydolur. En az bir oyuncu katıldığında yarış başlatılabilir. Kayıt süresiz açıktır. Yarışı yalnızca düzenleyen veya grup yöneticisi **Başlat** düğmesiyle ya da `/culturestart` komutuyla başlatabilir. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir.
+- Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen de dahil olmak üzere oynamak isteyen herkes **Qoşul** ile kaydolur. En az bir oyuncu katıldığında yarış başlatılabilir. Kayıt süresiz açıktır. Her grup üyesi en az bir kayıtlı oyuncu varsa **Başlat** düğmesiyle veya `/culturestart` komutuyla yarışı başlatabilir. Durdurma yetkisi değişmemiştir. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir.
 - Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
 - Katılımcılar en fazla 30 saniye içinde gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
 - İlk doğru cevap ipuçlarını durdurur. Aynı anda yazanların da puan alabilmesi için tur en fazla 2 saniye daha açık kalır. Turun özgün süresi aşılmaz. Herkes bildiyse sonuç hemen açıklanır. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür. Bu kurallar Klassik rejim içindir.
@@ -108,6 +108,8 @@ python bot.py
 | HINT_SECONDS | 10,18,25 (artan sırada, boşsa kapalı) |
 | FUZZY_THRESHOLD | 90 (80–100) |
 | MINI_APP_URL | İsteğe bağlı HTTPS URL; Render otomatik |
+| APP_CHANNEL | @ozanlaraz |
+| APP_CHANNEL_URL | https://t.me/ozanlaraz |
 
 Önceki kurulumda 60 saniye ve varsayılan ipuçları kullanıldıysa otomatik olarak yeni sürelere geçilir. Gönderilmiş bir sorunun süresi değişmez.
 

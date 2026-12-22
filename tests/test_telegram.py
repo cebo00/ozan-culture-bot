@@ -265,11 +265,6 @@ def test_join_leave_count_and_authority(app):
     send(update("/culturelist", uid=7))
     assert "İştirakçılar · 1" in app.bot.messages[-1][1]
     assert "Günel &lt;&amp;&gt;" in app.bot.messages[-1][1]
-    send(update(cb=play, uid=7))
-    assert "yalnız təşkilatçı" in app.bot.answers[-1]
-    assert app.state()["phase"] == "lobby"
-    send(update("/culturestart", uid=7))
-    assert app.state()["phase"] == "lobby"
     send(update("/cultureleave", uid=7))
     assert not app.state()["members"]
     app.clock.advance(2)
@@ -277,18 +272,21 @@ def test_join_leave_count_and_authority(app):
     assert "Günel" not in app.bot.edits[-1][3]
     assert "due" not in app.state()
     send(update(cb=join, uid=7))
-    send(update(cb=play, uid=5))
+    send(update(cb=play, uid=6))
     assert app.state()["phase"] == "question"
+    assert set(app.state()["members"]) == {"7"}
     assert app.bot.edits[-1][-1] is None
     send(update(cb=join, uid=6))
     assert "6" not in app.state()["members"]
+    send(update("/culturestop", uid=6))
+    assert app.state()["phase"] == "question"
     send(update("/culturestop", uid=5))
     send(update(cb="go:7:book", mid=77, uid=7))
     send(update(cb=join, uid=5))
     assert not app.state()["members"]
     send(update(cb=f"lobby:{app.state()['sid']}:join", uid=7))
     assert set(app.state()["members"]) == {"7"}
-    send(update("/culturestart@ozanculture_bot", uid=10))
+    send(update("/culturestart@ozanculture_bot", uid=8))
     assert app.state()["phase"] == "question"
 
 

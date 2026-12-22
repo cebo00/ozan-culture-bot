@@ -114,9 +114,11 @@ class Telegram:
         keyboard = None
         if game and game.get("mode") == "easy":
             keyboard = Keyboard()
-            for i, option in enumerate(q["choices"]):
-                action = f"vote:{game['sid']}:{game['index']}:{i}"
-                keyboard.row(Button(f"{'ABCD'[i]}. {option}", callback_data=action))
+            options = [
+                Button(option, callback_data=f"vote:{game['sid']}:{game['index']}:{i}")
+                for i, option in enumerate(q["choices"])
+            ]
+            keyboard.row(*options[:2]).row(*options[2:])
         elif game and game.get("members"):
             url = f"https://t.me/{USERNAME}?start=q_{game['sid']}_{game['index']}"
             keyboard = Keyboard().row(Button("🔒 Gizli cavab yaz", url=url))

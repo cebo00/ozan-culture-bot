@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 BRAND = "OzanCulture"
 COMMUNITY = "Ozanlar Derneyi"
 USERNAME = "ozanculture_bot"
+DEFAULT_APP_CHANNEL = "@ozanlaraz"  # Confirmed public channel; may be overridden in Render.
 
 
 class StartupError(ValueError):
@@ -55,6 +56,20 @@ def mini_app_url():
     return value
 
 
+def app_channel_settings():
+    channel = env("APP_CHANNEL", DEFAULT_APP_CHANNEL)
+    link = env("APP_CHANNEL_URL")
+    if not channel:
+        return "", ""
+    if re.fullmatch(r"@[A-Za-z0-9_]{4,32}", channel):
+        link = link or "https://t.me/" + channel[1:]
+    elif not re.fullmatch(r"-100[0-9]{5,16}", channel):
+        raise StartupError("APP_CHANNEL üçün @istifadəçi_adı və ya -100 ilə başlayan kanal ID-si daxil edin.")
+    if not re.fullmatch(r"https://t\.me/(?:[A-Za-z0-9_]{4,32}|\+[A-Za-z0-9_-]+|joinchat/[A-Za-z0-9_-]+)", link):
+        raise StartupError("APP_CHANNEL_URL üçün etibarlı Telegram kanal keçidi daxil edin.")
+    return channel, link
+
+
 @dataclass(frozen=True)
 class Settings:
     token: str = field(repr=False, default="")
@@ -66,6 +81,8 @@ class Settings:
     hints: tuple[int, ...] = (10, 18, 25)
     threshold: int = 90
     mini_app_url: str = ""
+    app_channel: str = ""
+    app_channel_url: str = ""
 
     @classmethod
     def read(cls, *, bot=True):
@@ -118,6 +135,7 @@ class Settings:
             raise StartupError(
                 "HINT_SECONDS artan sıra ilə ən çox üç dəyər alır. Hər biri ROUND_SECONDS-dən kiçik olmalıdır."
             )
+        app_channel, app_channel_url = app_channel_settings()
         return cls(
             token=token,
             uri=uri,
@@ -128,4 +146,6 @@ class Settings:
             hints=hints,
             threshold=integer("FUZZY_THRESHOLD", 90, 80, 100),
             mini_app_url=mini_app_url(),
+            app_channel=app_channel,
+            app_channel_url=app_channel_url,
         )

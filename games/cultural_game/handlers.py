@@ -62,22 +62,21 @@ def home():
                 ("🏆 Liderlər cədvəli", "cmd:culturetop"),
                 ("👤 Statistikam", "cmd:cultureme"),
             ],
-            [("🏅 Ozan Liqası", "cmd:cultureleague"), ("🌐 Şəxsi kabinet", "cmd:cultureapp")],
+            [("🏅 Ozan Liqası", "cmd:cultureleague"), ("🎮 App-də oyna", "cmd:cultureapp")],
             [("📖 Qaydalar", "cmd:culturehelp")],
         ]
     )
 
 
-def league_keyboard(period, mode, scope, group):
-    def option(label, p, m, s, selected):
-        return (("✓ " if selected else "") + label, f"league:{p}:{m}:{s}")
+def league_keyboard(period, scope, group):
+    def option(label, p, s, selected):
+        return (("✓ " if selected else "") + label, f"league:{p}:{s}")
 
     rows = [
-        [option(label, p, mode, scope, period == p) for p, label in league.PERIODS.items()],
-        [option(label, period, m, scope, mode == m) for m, label in league.MODES.items()],
+        [option(label, p, scope, period == p) for p, label in league.PERIODS.items()],
     ]
     if group:
-        rows.append([option(label, period, mode, s, scope == s)
+        rows.append([option(label, period, s, scope == s)
                      for s, label in (("group", "Qrup"), ("global", "Ümumi"))])
     return buttons(rows)
 
@@ -189,14 +188,14 @@ class Handlers:
                     alert = self.music.click(uid, cb.data, m.message_id)
                 elif cb.data.startswith("league:"):
                     parts = cb.data.split(":")
-                    if len(parts) == 4:
-                        _, period, mode, scope = parts
-                        if period in league.PERIODS and mode in league.MODES and scope in ("group", "global") and (group or scope == "global"):
+                    if len(parts) == 3 or (len(parts) == 4 and parts[2] in league.LEGACY_MODES):
+                        period, scope = parts[1], parts[-1]
+                        if period in league.PERIODS and scope in ("group", "global") and (group or scope == "global"):
                             body = league.board(self.db, chat=chat if scope == "group" else None,
-                                                period=period, mode=mode, now=self.game.clock())
+                                                period=period, now=self.game.clock())
                             try:
                                 self.bot.edit_message_text(body, chat, m.message_id,
-                                    reply_markup=league_keyboard(period, mode, scope, group), parse_mode="HTML")
+                                    reply_markup=league_keyboard(period, scope, group), parse_mode="HTML")
                             except ApiException:
                                 pass  # Selecting the current filter can be a Telegram no-op.
                 elif group:
@@ -300,10 +299,10 @@ class Handlers:
                 return send("Şəxsi kabinet hələ aktiv deyil. /cultureme ilə statistikana baxa bilərsən.")
             keyboard = Keyboard()
             if group:
-                keyboard.row(Button("🌐 Şəxsi kabineti aç", url=f"https://t.me/{USERNAME}?start=app"))
+                keyboard.row(Button("🎮 App-də oyna", url=f"https://t.me/{USERNAME}?start=app"))
             else:
-                keyboard.row(Button("🌐 Şəxsi kabineti aç", web_app=WebAppInfo(url=url)))
-            return send("<b>OzanCulture</b> · Profilin, nailiyyətlərin və liqa nəticələrin bir yerdə.", keyboard)
+                keyboard.row(Button("🎮 App-də oyna", web_app=WebAppInfo(url=url)))
+            return send("<b>OzanCulture</b> · Təkbaşına yarış, profilin, nailiyyətlərin və liqa nəticələrin bir yerdə.", keyboard)
         if cmd == "culturemusic":
             return self.music.random_track(chat)
         # Keep old audio-only links working without a second music menu item.
@@ -337,23 +336,16 @@ class Handlers:
         if cmd in ("sitat", "fakt", "tovsiye", "tapmaca"):
             return self.culture.send(chat, cmd)
         if cmd in ("cultureglobal", "culturetop") and (group or cmd == "cultureglobal"):
-            mode = args[0].casefold() if len(args) == 1 else "classic"
-            if len(args) > 1 or mode not in (*league.MODES, "all"):
-                return send(f"İstifadə: /{cmd} [easy|classic|expert|all]")
             filters = {"chat": chat} if cmd == "culturetop" else {}
-            if mode != "all":
-                filters["mode"] = {"$in": ["classic", None]} if mode == "classic" else mode
-            return send(scoring.board(self.db, **filters) + "\n\nRejim: " + league.MODES.get(mode, "Hamısı"))
+            return send(scoring.board(self.db, **filters))
         if cmd == "cultureme":
             return send(scoring.stats(self.db, uid, display_name))
         if cmd == "cultureleague":
             body = league.from_command(
                 self.db, args, chat=chat if group else None, now=self.game.clock()
             )
-            period = args[0].casefold() if args else "week"
-            mode = args[1].casefold() if len(args) > 1 else "classic"
-            scope = "global" if not group or len(args) == 3 else "group"
-            markup = league_keyboard(period, mode, scope, group) if not body.startswith("İstifadə:") else None
+            filters = league.command_filters(args, group=group)
+            markup = league_keyboard(*filters, group) if filters else None
             return send(body, markup)
         if cmd not in (
             "culture",
@@ -376,7 +368,6 @@ class Handlers:
                 None,
                 Player(uid, ""),
                 action,
-                admin=action == "play" and self.admin(chat, uid),
             )
             return send(notice) if notice else None
         if cmd == "culturelist":
@@ -435,7 +426,6 @@ class Handlers:
                 sid,
                 player_for(cb.from_user),
                 action,
-                admin=action == "play" and self.admin(chat, uid),
             )
         if len(parts) == 2 and parts[0] == "set":
             if not self.admin(chat, uid):

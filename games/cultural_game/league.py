@@ -8,7 +8,7 @@ from .scoring import totals
 
 BAKU = ZoneInfo("Asia/Baku")
 PERIODS = {"week": "Həftəlik", "month": "Aylıq"}
-MODES = {"easy": "Asan", "classic": "Klassik", "expert": "Ekspert"}
+LEGACY_MODES = ("easy", "classic", "expert")
 
 
 def window(period, now=None):
@@ -25,19 +25,16 @@ def window(period, now=None):
     return start, end
 
 
-def standings(db, *, chat=None, period="week", mode="classic", now=None):
-    if mode not in MODES:
-        raise ValueError("Bilinməyən oyun rejimi.")
+def standings(db, *, chat=None, period="week", now=None):
     start, end = window(period, now)
     filters = {"at": {"$gte": start.timestamp(), "$lt": end.timestamp()}}
-    filters["mode"] = {"$in": ["classic", None]} if mode == "classic" else mode
     if chat is not None:
         filters["chat"] = chat
     return totals(db, **filters)
 
 
-def board(db, *, chat=None, period="week", mode="classic", now=None):
-    rows = standings(db, chat=chat, period=period, mode=mode, now=now)
+def board(db, *, chat=None, period="week", now=None):
+    rows = standings(db, chat=chat, period=period, now=now)
     start, end = window(period, now)
     label = "Qrup" if chat is not None else "Ümumi"
     body = "\n".join(
@@ -45,22 +42,26 @@ def board(db, *, chat=None, period="week", mode="classic", now=None):
         for idx, row in enumerate(rows, 1)
     ) or "Bu dövrdə hələ xal qazanan yoxdur."
     dates = f"{start:%d.%m}–{end - timedelta(days=1):%d.%m.%Y}"
-    return f"🏆 <b>Ozan Liqası</b>\n{label} · {PERIODS[period]} · {MODES[mode]}\n{dates}\n\n{body}"
+    return f"🏆 <b>Ozan Liqası</b>\n{label} · {PERIODS[period]}\n{dates}\n\n{body}"
 
 
-def from_command(db, args=(), *, chat=None, now=None):
+def command_filters(args=(), *, group=False):
     if not isinstance(args, (tuple, list)):
         args = args.split()
     args = [part.casefold() for part in args]
-    if (
-        len(args) > 3
-        or (len(args) >= 1 and args[0] not in PERIODS)
-        or (len(args) >= 2 and args[1] not in MODES)
-        or (len(args) == 3 and args[2] != "global")
-    ):
-        return "İstifadə: /cultureleague [week|month] [easy|classic|expert] [global]"
-    period = args[0] if args else "week"
-    mode = args[1] if len(args) >= 2 else "classic"
-    return board(
-        db, chat=None if len(args) == 3 else chat, period=period, mode=mode, now=now
-    )
+    # Older command links still select the requested period and scope.
+    if len(args) >= 2 and args[1] in LEGACY_MODES:
+        del args[1]
+    if len(args) > 2 or (args and args[0] not in PERIODS):
+        return None
+    if len(args) == 2 and args[1] != "global":
+        return None
+    return (args[0] if args else "week", "global" if not group or len(args) == 2 else "group")
+
+
+def from_command(db, args=(), *, chat=None, now=None):
+    filters = command_filters(args, group=chat is not None)
+    if not filters:
+        return "İstifadə: /cultureleague [week|month] [global]"
+    period, scope = filters
+    return board(db, chat=None if scope == "global" else chat, period=period, now=now)

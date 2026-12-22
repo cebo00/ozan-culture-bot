@@ -21,7 +21,7 @@ def test_computed_profile_and_telegram_name(app):
     assert "Şəbnəm" in app.bot.messages[-1][1]
 
 
-def test_league_telegram_mode_scope_and_dates(app):
+def test_league_combined_scope_and_dates(app):
     app.clock.now = datetime(2026, 1, 1, 0, 0, tzinfo=league.BAKU).timestamp()
     week, _ = league.window("week", app.clock())
     month, next_month = league.window("month", app.clock())
@@ -32,15 +32,24 @@ def test_league_telegram_mode_scope_and_dates(app):
         base | {"user": 1, "name": "Klassik", "chat": -1, "at": week.timestamp()},
         base | {"user": 2, "name": "Asan", "chat": -1, "at": month.timestamp(), "mode": "easy"},
         base | {"user": 3, "name": "Başqa qrup", "chat": -2, "at": month.timestamp(), "mode": "easy"},
+        base | {"user": 1, "name": "Klassik", "chat": 1, "at": month.timestamp(), "mode": "app"},
+        base | {"user": 1, "name": "Klassik", "chat": -1, "at": month.timestamp(), "mode": "expert"},
         base | {"user": 4, "name": "Dövr xarici", "chat": -1, "at": next_month.timestamp(), "mode": "easy"},
     ])
     app.handlers.handle(update("/cultureleague"))
     assert "Klassik •" in app.bot.messages[-1][1]
-    assert "Asan •" not in app.bot.messages[-1][1]
-    app.handlers.handle(update("/cultureleague month easy"))
+    assert "Asan •" in app.bot.messages[-1][1]
+    assert "Klassik • 20 xal" in app.bot.messages[-1][1]
+    app.handlers.handle(update("/cultureleague month"))
     msg = app.bot.messages[-1][1]
     assert "Asan •" in msg and "Başqa qrup" not in msg and "Dövr xarici" not in msg
-    app.handlers.handle(update("/cultureleague month easy global"))
+    app.handlers.handle(update("/cultureleague month global"))
     assert "Başqa qrup" in app.bot.messages[-1][1]
+    assert "Klassik • 20 xal" in app.bot.messages[-1][1]
+    app.handlers.handle(update("/cultureglobal"))
+    assert "Klassik • 30 xal" in app.bot.messages[-1][1]
+    app.handlers.handle(update("/culturetop"))
+    assert "Klassik • 20 xal" in app.bot.messages[-1][1]
+    assert "Asan •" in app.bot.messages[-1][1]
     app.handlers.handle(update("/cultureleague year"))
     assert "İstifadə:" in app.bot.messages[-1][1]
