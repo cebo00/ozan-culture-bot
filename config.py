@@ -2,6 +2,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent
@@ -33,6 +34,27 @@ def integer(key: str, default: int, minimum: int, maximum: int) -> int:
     return result
 
 
+def mini_app_url():
+    explicit = env("MINI_APP_URL")
+    base = env("RENDER_EXTERNAL_URL")
+    value = explicit or (base.rstrip("/") + "/app/" if base else "")
+    if not value:
+        return ""
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme == "https" and bool(parts.hostname)
+                 and not parts.username and not parts.password
+                 and not parts.query and not parts.fragment
+                 and not any(c.isspace() for c in value))
+    except ValueError:
+        valid = False
+    if not valid:
+        if explicit:
+            raise StartupError("MINI_APP_URL üçün HTTPS ünvanı daxil edin.")
+        return ""
+    return value
+
+
 @dataclass(frozen=True)
 class Settings:
     token: str = field(repr=False, default="")
@@ -43,6 +65,7 @@ class Settings:
     duration: int = 30
     hints: tuple[int, ...] = (10, 18, 25)
     threshold: int = 90
+    mini_app_url: str = ""
 
     @classmethod
     def read(cls, *, bot=True):
@@ -104,4 +127,5 @@ class Settings:
             duration=duration,
             hints=hints,
             threshold=integer("FUZZY_THRESHOLD", 90, 80, 100),
+            mini_app_url=mini_app_url(),
         )

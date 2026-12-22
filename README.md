@@ -2,7 +2,7 @@
 
 [**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Derneyi
 
-Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 380 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
+Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 560 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
 <p>
   <img src="assets/avatar.jpg" width="150" alt="OzanCulture">
@@ -35,10 +35,29 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 | /privacy | Məlumatların istifadəsi və məxfilik |
 | /culturestop | Oyunu başladan şəxs və ya inzibatçı üçün dayandırma |
 | /culturetop, /cultureglobal | Qrup və ümumi liderlər |
-| /cultureme | Şəxsi statistika |
+| /cultureme | Şəxsi profil, ad, statistika və nailiyyətlər |
+| /cultureleague | Ozan Liqası — həftəlik/aylıq, qrup/ümumi, rejim üzrə |
+| /cultureapp | Telegram Mini App — şəxsi kabinet |
 | /ayarlar | İnzibatçılar üçün gündəlik paylaşım, ipucları və tur sayı |
 
 Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı 09.00 paylaşımı aynı 30 bilgilik sırayı kullanır. `/fakt` her çağrıda sıradaki kartı getirir. Bulmacalar ana menüde “Sənət dünyası” bölümündedir.
+
+### OzanCulture — yeni versiya
+
+- **Asan:** hər turda eyni kateqoriyadan dörd qarışdırılmış cavab variantı görünür. Qeydiyyatdan keçmiş hər oyunçu yalnız bir dəfə seçim edir; seçimlər və düzgünlük tur bitənədək digər oyunçulara göstərilmir. Hamı cavab verdikdə və ya vaxt bitdikdə nəticə açıqlanır.
+- **Klassik:** əvvəlki sərbəst yazılı cavab, gizli cavab və ipucu mexanikası qorunur. Standart rejimdir.
+- **Ekspert:** yazılı cavab, ipucu yoxdur. Çətin suallara üstünlük verilir. Mövcud sual təkrarı tarixçəsi işləməyə davam edir.
+- **Ozan Liqası:** `/cultureleague` düymələrindən həftəlik və aylıq reytinqi, oyun rejimini, qrup və ümumi sıralamanı seçin. Həftə Bakı vaxtı ilə bazar ertəsi, ay təqvim ayının ilk günü başlayır. Birbaşa `/cultureleague month expert global` da mümkündür. Əvvəlki xallar Klassik rejimində saxlanılır. `/culturetop easy` və `/cultureglobal expert` bütün dövrlər üzrə xüsusi rejimi, `all` bütün rejimlərin toplamını göstərir.
+- **Profil və nailiyyətlər:** `/cultureme` Telegram-da görünən cari adı, oyun və düzgün cavab sayını, xalları, kateqoriya statistikalarını və qazanılan titulları göstərir. Mövcud xal qeydlərindən hesablanır; köhnə məlumatlar silinmir.
+- Hər kateqoriya üçün 20 yeni sual daxil edilib. Yeni mətn əsaslı rəsm və memarlıq sualları şəkil tələb etmir; əvvəlki 80 şəkil qorunur.
+
+### Telegram Mini App
+
+Mini App brauzer deyil, Telegram daxilində şəxsi kabinet kimi açılır. Profil, nailiyyətlər, kateqoriya və rejim statistikası, həftəlik/aylıq ümumi liqa orada görünür. `/cultureapp` əmrini şəxsi çatda açın; qrupda həmin əmr şəxsi çata keçid verir.
+
+Render eyni HTTPS xidmətində `/app/` səhifəsini təqdim edir. `RENDER_EXTERNAL_URL` mövcuddursa açılış ünvanı avtomatik qurulur; başqa HTTPS domeni üçün `MINI_APP_URL=https://your-host.example/app/` təyin edin. İstəyə görə BotFather-də eyni ünvanı botun Menu Button-u kimi qura bilərsiniz; şəxsi çatdakı düymə üçün bu ayrıca addım vacib deyil. Mini App yalnız Telegram-ın imzaladığı, müddəti bitməmiş `initData` ilə verilənlərə giriş verir. Bot tokeni brauzerə göndərilmir.
+
+Yayımdan sonra Android Telegram-da `/cultureapp` ilə açılıb adın, xalların və reytinqin düzgün göstərildiyini yoxlayın. URL-ni adi brauzerdə açanda şəxsi məlumatların əlçatan olmaması gözlənilir.
 
 ### Oyun
 
@@ -47,9 +66,9 @@ Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun o
 - Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen de dahil olmak üzere oynamak isteyen herkes **Qoşul** ile kaydolur. En az bir oyuncu katıldığında yarış başlatılabilir. Kayıt süresiz açıktır. Yarışı yalnızca düzenleyen veya grup yöneticisi **Başlat** düğmesiyle ya da `/culturestart` komutuyla başlatabilir. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir.
 - Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
 - Katılımcılar en fazla 30 saniye içinde gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
-- İlk doğru cevap ipuçlarını durdurur. Aynı anda yazanların da puan alabilmesi için tur en fazla 2 saniye daha açık kalır. Turun özgün süresi aşılmaz. Herkes bildiyse sonuç hemen açıklanır. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür.
+- İlk doğru cevap ipuçlarını durdurur. Aynı anda yazanların da puan alabilmesi için tur en fazla 2 saniye daha açık kalır. Turun özgün süresi aşılmaz. Herkes bildiyse sonuç hemen açıklanır. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür. Bu kurallar Klassik rejim içindir.
 - Sonuçta cevap, doğru cevaplayanların sayısı ve en fazla altı isim görünür. Sonraki soru veya final tablosu doğru cevaptan 3 saniye, zaman aşımından 5 saniye sonra gelir. Finalde ilk 10 ve en yüksek puanı paylaşan herkes gösterilir. Sıfır puanla kazanan ilan edilmez.
-- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Tarihte 60, diğer sekiz konunun her birinde 40, karma havuzda 380 farklı soru bulunur. Eski mitoloji soruları ve iki ilgili bilmece ilk açılışta devre dışı bırakılır. Açık oturumlarda henüz sorulmamış eski sorular yeni tarih sorularıyla değiştirilir. Önceki puanlar korunur.
+- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Tarihte 80, diğer sekiz konunun her birinde 60, karma havuzda 560 farklı soru bulunur. Eski mitoloji soruları ve iki ilgili bilmece ilk açılışta devre dışı bırakılır. Açık oturumlarda henüz sorulmamış eski sorular yeni tarih sorularıyla değiştirilir. Önceki puanlar korunur.
 - Yanıt metinleri kaydedilmez. Üye kimliği, görünen ad, zaman, grup, tur ve puan bilgileri saklanır. Kişisel istatistikte ilk tur oynandığında kayıtlı katılımcılar sayılır. Kategori istatistikleri katılımcının o konuda bir mesaj göndermesine bağlıdır. Özel cevapların geçici yönlendirme kayıtları bir saat sonra temizlenir. Global tabloda görünen adlar gruplar arasında görünür.
 
 ### Mahnılar kanalından sesli sorular
@@ -88,6 +107,7 @@ python bot.py
 | ROUND_SECONDS | 30 |
 | HINT_SECONDS | 10,18,25 (artan sırada, boşsa kapalı) |
 | FUZZY_THRESHOLD | 90 (80–100) |
+| MINI_APP_URL | İsteğe bağlı HTTPS URL; Render otomatik |
 
 Önceki kurulumda 60 saniye ve varsayılan ipuçları kullanıldıysa otomatik olarak yeni sürelere geçilir. Gönderilmiş bir sorunun süresi değişmez.
 

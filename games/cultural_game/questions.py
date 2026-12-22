@@ -8,7 +8,7 @@ from config import ROOT
 from database import insert_missing
 
 from .answer_validator import normalize
-from .models import CATEGORIES, PROMPTS, answer_key
+from .models import CATEGORIES, PROMPTS, aliases, answer_key, primary
 
 # Original mythology and epic-character IDs stay reserved so old imports and
 # snapshots cannot restore them or reassign an existing player's score history.
@@ -79,7 +79,7 @@ def validate(rows, questions=True):
         ):
             raise ValueError(key)
         media = q.get("media")
-        if q["category"] in ("art", "architecture") and not media:
+        if q["category"] in ("art", "architecture") and not media and q.get("question_type") != "clue":
             raise ValueError(key)
         if media and (
             not all(
@@ -160,7 +160,7 @@ def seed(db, directory=ROOT / "data", replace=False):
     )
 
 
-def choose(db, chat, categories, count, *, exclude=(), listen=False):
+def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="classic"):
     pool = list(
         db.cultural_questions.find(
             {
@@ -191,6 +191,36 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False):
     # Let new channel tracks appear first when the user picks Music.
     if set(categories) == {"music"}:
         pool.sort(key=lambda q: "audio_post" not in q)
+    if mode == "easy":
+        # Prefer approachable clues; same-category alternatives cannot share aliases.
+        distractors = {}
+        for q in db.cultural_questions.find({"enabled": True, "category": {"$in": list(categories)}, "_id": {"$nin": list(RETIRED_IDS)}}):
+            distractors.setdefault(q["category"], []).append(q)
+        eligible = []
+        for q in pool:
+            candidates = list(distractors.get(q["category"], []))
+            random.shuffle(candidates)
+            used = {normalize(a) for a in aliases(q)}
+            options = [primary(q)]
+            for other in candidates:
+                names = {normalize(a) for a in aliases(other)}
+                label = primary(other)
+                # Leave room for the Telegram media caption and readable buttons.
+                if names & used or len(label) > 60 or "\n" in label:
+                    continue
+                options.append(label)
+                used.update(names)
+                if len(options) == 4:
+                    break
+            if len(options) != 4 or len(options[0]) > 60 or "\n" in options[0]:
+                continue
+            correct = options[0]
+            random.shuffle(options)
+            eligible.append(q | {"choices": options, "correct_choice": options.index(correct)})
+        pool = eligible
+        pool.sort(key=lambda q: q.get("difficulty") not in ("easy", "medium"))
+    elif mode == "expert":
+        pool.sort(key=lambda q: q.get("difficulty") != "hard")
     pool.sort(key=lambda q: recent.get(q["_id"], -1))
     chosen = pool[:count]
     # Keep unseen questions first even when only a few are left. Shuffle

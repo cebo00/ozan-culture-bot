@@ -11,7 +11,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import BRAND, USERNAME
 from culture.clips import post_url
-from games.cultural_game.models import CATEGORIES, primary
+from games.cultural_game.models import CATEGORIES, MODES, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,8 @@ class Telegram:
         )
         if g.get("listen"):
             subjects = "🎧 Dinlə və tap"
+        if g.get("mode") in ("easy", "expert"):
+            subjects += " · " + MODES[g["mode"]]
         status = "Qeydiyyat bağlandı" if closed else "Qeydiyyat açıqdır"
         members = g["members"]
         head = (
@@ -110,7 +112,12 @@ class Telegram:
 
     def prompt(self, chat, q, caption, game=None):
         keyboard = None
-        if game and game.get("members"):
+        if game and game.get("mode") == "easy":
+            keyboard = Keyboard()
+            for i, option in enumerate(q["choices"]):
+                action = f"vote:{game['sid']}:{game['index']}:{i}"
+                keyboard.row(Button(f"{'ABCD'[i]}. {option}", callback_data=action))
+        elif game and game.get("members"):
             url = f"https://t.me/{USERNAME}?start=q_{game['sid']}_{game['index']}"
             keyboard = Keyboard().row(Button("🔒 Gizli cavab yaz", url=url))
         if post := q.get("audio_post"):
@@ -121,7 +128,10 @@ class Telegram:
             return self.text(
                 chat,
                 caption.replace(
-                    escape(q["text"]), "Səs açılmadı. " + escape(" ".join(q["hints"]))
+                    escape(q["text"]), "Səs açılmadı. " + escape(
+                        q["text"] if game and game.get("mode") in ("easy", "expert")
+                        else " ".join(q["hints"])
+                    )
                 ),
                 keyboard,
             )

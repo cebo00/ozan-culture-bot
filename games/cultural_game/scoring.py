@@ -15,6 +15,7 @@ def sync(db, g):
     q = g["questions"][g["index"]]
     base = {
         "session": g["sid"],
+        "mode": g.get("mode", "classic"),
         "chat": g["_id"],
         "category": q["category"],
         "round": g["index"],
@@ -91,7 +92,7 @@ def board(db, **filters):
     return f"🏆 <b>{title}</b>\n" + ("\n".join(lines) or "Hələ xal qazanan yoxdur.")
 
 
-def stats(db, uid):
+def profile_data(db, uid, display_name=None):
     rows = list(
         db.cultural_scores.aggregate(
             [
@@ -110,14 +111,56 @@ def stats(db, uid):
             ]
         )
     )
+    recent_name = display_name or (
+        db.cultural_scores.find_one({"user": uid}, sort=[("at", -1)]) or {}
+    ).get("name")
+    name = " ".join((recent_name or "").split())[:80] or "Oyunçu"
     played = len({g for r in rows for g in r["games"]})
-    text = [
-        f"👤 <b>Statistikam</b>\nOyun sayı · {played}\nDüzgün cavablar · {sum(r['correct'] for r in rows)}\nXal · {sum(r['score'] for r in rows)}"
+    correct = sum(r["correct"] for r in rows)
+    points = sum(r["score"] for r in rows)
+    achievements = []
+    if correct >= 1:
+        achievements.append("İlk düzgün cavab")
+    if played >= 10:
+        achievements.append("Daimi iştirakçı")
+    if points >= 100:
+        achievements.append("100 xal")
+    categories = [
+        {
+            "id": r["_id"], "name": CATEGORIES.get(r["_id"], "Digər"),
+            "games": len(r["games"]), "correct": r["correct"], "score": r["score"],
+        }
+        for r in rows if r["_id"] is not None
     ]
-    for r in rows:
-        if r["_id"] is None:
-            continue
+    titles = {
+        "film": "Kino bilicisi", "book": "Kitab qurdu", "art": "Sənətşünas",
+        "poetry": "Poeziya bilicisi", "theatre": "Teatr bilicisi",
+        "music": "Musiqi bilicisi", "architecture": "Memarlıq bilicisi",
+        "philosophy": "Filosof", "history": "Tarixçi",
+    }
+    achievements.extend(
+        titles[row["id"]] for row in categories
+        if row["correct"] >= 20 and row["id"] in titles
+    )
+    return {
+        "name": name, "games": played, "correct": correct, "score": points,
+        "categories": categories, "achievements": achievements,
+    }
+
+
+def stats(db, uid, display_name=None):
+    profile = profile_data(db, uid, display_name)
+    text = [
+        f"👤 <b>Statistikam</b> · {escape(profile['name'])}\n"
+        f"Oyun sayı · {profile['games']}\nDüzgün cavablar · {profile['correct']}\n"
+        f"Xal · {profile['score']}"
+    ]
+    for row in profile["categories"]:
         text.append(
-            f"{CATEGORIES.get(r['_id'], 'Digər')} · {len(r['games'])} oyun · {r['correct']} cavab · {r['score']} xal"
+            f"{row['name']} · {row['games']} oyun · {row['correct']} cavab · {row['score']} xal"
         )
+    text.append(
+        "\n🎖 <b>Nailiyyətlər</b>\n"
+        + (" • ".join(profile["achievements"]) or "Hələ nailiyyət yoxdur.")
+    )
     return "\n".join(text)

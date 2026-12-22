@@ -39,12 +39,12 @@ def finish_round(app):
 
 def test_data(data):
     questions, daily = data
-    assert len(questions) == 380 and len(daily) == 48
+    assert len(questions) == 560 and len(daily) == 48
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions}) == 380
+    assert len({q["text"] for q in questions}) == 560
     assert len({q["media"]["file"] for q in questions if q["media"]}) == 80
     assert Counter(q["category"] for q in questions) == {
-        k: 60 if k == "history" else 40 for k in CATEGORIES
+        k: 80 if k == "history" else 60 for k in CATEGORIES
     }
     for q in questions:
         key = "creator" if q["category"] == "philosophy" else "title"
@@ -303,7 +303,7 @@ def test_db_import_export(db, tmp_path, monkeypatch):
     from games.cultural_game.questions import seed, validate
 
     seed(db)
-    assert db.cultural_questions.count_documents({"enabled": True}) == 379
+    assert db.cultural_questions.count_documents({"enabled": True}) == 559
     rows[0]["hints"][0] = next(iter(rows[0]["bonus"].values()))[0]
     with pytest.raises(ValueError):
         validate(rows)
@@ -450,6 +450,8 @@ def test_concurrent_joined_players_and_replay(app):
 
 
 def test_lobby_restart_and_stop(app):
+    # Exercise the original image prompt path even with new textual art clues.
+    app.db.cultural_questions.update_many({"category": "art", "media": None}, {"$set": {"enabled": False}})
     app.game.start(-1, 1, ["art"])
     app.clock.advance(20)
     new = Engine(app.db, app.io, app.cfg, app.clock)
@@ -475,7 +477,7 @@ def test_full_rotation_past_90_history_rows(db):
     from games.cultural_game.questions import choose
 
     played = []
-    for i in range(38):
+    for i in range(56):
         batch = choose(db, -1, CATEGORIES, 10)
         played.extend(q["_id"] for q in batch)
         db.cultural_history.insert_many(
@@ -484,7 +486,7 @@ def test_full_rotation_past_90_history_rows(db):
                 for n, q in enumerate(batch)
             ]
         )
-    assert len(set(played)) == 380
+    assert len(set(played)) == 560
     assert {q["_id"] for q in choose(db, -1, CATEGORIES, 10)} == set(played[:10])
     assert len(choose(db, -2, ["book"], 30)) == 30
 
@@ -494,7 +496,7 @@ def test_full_category_rotation(app):
 
     for category in CATEGORIES:
         seen = set()
-        size = 60 if category == "history" else 40
+        size = 80 if category == "history" else 60
         for i in range(size // 10):
             batch = choose(app.db, -1, [category], 10)
             assert not seen.intersection(q["_id"] for q in batch)
@@ -529,7 +531,7 @@ def test_retired_content_is_not_played_after_upgrade(app):
     assert not db.cultural_content.count_documents(
         {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True}
     )
-    assert db.cultural_questions.count_documents({"enabled": True}) == 380
+    assert db.cultural_questions.count_documents({"enabled": True}) == 560
     assert db.cultural_content.count_documents({"enabled": True}) == 48
     app.game.start(-1, 1, ["history"])
     app.game.lobby(-1, None, P, "join")

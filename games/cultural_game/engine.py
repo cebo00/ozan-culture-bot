@@ -10,7 +10,7 @@ from pymongo.errors import DuplicateKeyError
 
 from . import hints, scoring
 from .answer_validator import match
-from .models import ANSWER_WINDOW, CATEGORIES, PROMPTS, Match, aliases
+from .models import ANSWER_WINDOW, CATEGORIES, MODES, PROMPTS, Match, aliases
 from .questions import RETIRED_IDS, choose, refresh_clue
 
 log = logging.getLogger(__name__)
@@ -32,15 +32,17 @@ class Engine:
     def lock(self, chat):
         return self.locks[chat % len(self.locks)]
 
-    def start(self, chat, host, categories, name="Oyunçu", *, listen=False):
+    def start(self, chat, host, categories, name="Oyunçu", *, listen=False, mode="classic"):
         with self.lock(chat):
             if self.games.find_one(
                 {"_id": chat, "phase": {"$in": list(ACTIVE)}}, {"_id": 1}
             ):
                 return "Qrupda artıq oyun gedir."
+            if mode not in MODES:
+                return "Yanlış oyun rejimi."
             opts = self.db.group_settings.find_one({"_id": chat}) or {}
             count = max(1, min(int(opts.get("rounds", 10)), 30))
-            questions = choose(self.db, chat, categories, count, listen=listen)
+            questions = choose(self.db, chat, categories, count, listen=listen, mode=mode)
             if not questions:
                 return "Bu mövzuda hələ sual yoxdur."
             g = {
@@ -52,10 +54,11 @@ class Engine:
                 "members": {},
                 "categories": list(categories),
                 "listen": listen,
+                "mode": mode,
                 "questions": questions,
                 "index": 0,
                 "duration": self.cfg.duration,
-                "schedule": list(self.cfg.hints) if opts.get("hints", True) else [],
+                "schedule": list(self.cfg.hints) if mode == "classic" and opts.get("hints", True) else [],
                 "awards": {},
                 "players": {},
             }
@@ -192,6 +195,42 @@ class Engine:
                 return "Oyun dayandırıldı.\n" + scoring.board(self.db, session=g["sid"])
             return "Oyun dəyişdi. Yenidən cəhd edin."
 
+    def vote(self, chat, player, sid, index, choice, message_id):
+        with self.lock(chat):
+            uid = str(player.uid)
+            now = self.clock()
+            query = {
+                "_id": chat, "phase": "question", "mode": "easy",
+                "sid": sid, "index": index, "last_id": message_id,
+                "deadline": {"$gt": now},
+            }
+            g = self.games.find_one(query)
+            if not g:
+                return "Bu sual artıq aktiv deyil."
+            if uid not in g.get("members", {}):
+                return "Bu yarışda qeydiyyatdan keçməmisiniz."
+            if uid in g.get("players", {}):
+                return "Bu suala artıq cavab vermisiniz."
+            q = g["questions"][index]
+            if not 0 <= choice < len(q.get("choices", [])):
+                return "Yanlış variant."
+            changes = {f"players.{uid}": {"name": player.name, "at": now}}
+            if choice == q["correct_choice"]:
+                changes[f"pending.{uid}"] = {
+                    "user": player.uid, "name": player.name,
+                    "points": scoring.main_points(0), "at": now,
+                }
+            all_voted = len(g.get("players", {})) + 1 == len(g["members"])
+            if all_voted:
+                changes.update(due=now)
+            query[f"players.{uid}"] = {"$exists": False}
+            result = self.games.update_one(query, {"$set": changes, "$inc": {"rev": 1}})
+            if not result.matched_count:
+                return "Cavab qəbul edilmədi."
+            if all_voted:
+                self.tick(chat)
+            return "Cavabınız qəbul edildi."
+
     def answer(self, chat, player, text, message_id=None, sent=None, *, route=None):
         """The first correct reply closes hints and starts a short, fixed tie window."""
         with self.lock(chat):
@@ -208,7 +247,7 @@ class Engine:
             if route is not None:
                 query.update(sid=route["sid"], index=route["index"])
             g = self.games.find_one(query)
-            if not g:
+            if not g or g.get("mode") == "easy":
                 return
             now = self.clock()
             if route is None and message_id is not None and message_id <= g["last_id"]:
@@ -301,7 +340,7 @@ class Engine:
             # Saved sessions contain snapshots, including old questions not yet shown.
             if q["_id"] in RETIRED_IDS:
                 used = {row["_id"] for row in g["questions"]}
-                replacement = choose(self.db, chat, ["history"], 1, exclude=used)
+                replacement = choose(self.db, chat, ["history"], 1, exclude=used, mode=g.get("mode", "classic"))
                 if not replacement:
                     self.save(g, phase="stopped")
                     self.io.text(
@@ -316,6 +355,10 @@ class Engine:
             title = f"{CATEGORIES[q['category']]} · {g['index'] + 1}/{len(g['questions'])} · {g['duration']} san."
             ask = PROMPTS[q["category"]]
             prompt = f"<b>{title}</b>\n\n{escape(q['text'])}\n\n✍️ {ask}"
+            if g.get("mode") == "easy":
+                # Keep caption under Telegram's media limit, while the options
+                # are available on their respective buttons.
+                prompt = f"<b>{title}</b>\n\n{escape(q['text'][:700])}\n\n👇 Variantı seçin."
             if not self.save(g, due=now + 15):
                 return
             msg = self.io.prompt(chat, q, prompt, game=g)
@@ -335,7 +378,7 @@ class Engine:
             )
             self.save(g, phase="question", due=hints.next_due(g))
             return
-        if phase == "question" and not g.get("pending") and now < g["deadline"]:
+        if phase == "question" and g.get("mode") != "easy" and not g.get("pending") and now < g["deadline"]:
             n = hints.level(g["schedule"], now - g["started"])
             if n > g["hint"]:
                 if self.io.text(chat, f"💡 İpucu {n} · {escape(q['hints'][n - 1])}"):
@@ -383,7 +426,7 @@ class Engine:
                     and 0 <= g["hint"] <= len(g["schedule"]) <= 3
                 ):
                     raise ValueError
-                if g["phase"] == "question" and g.get("pending"):
+                if g["phase"] == "question" and g.get("mode") != "easy" and g.get("pending"):
                     # Older rounds could still have a scheduled hint after a correct answer.
                     first = min(event["at"] for event in g["pending"].values())
                     ends = min(g["deadline"], first + ANSWER_WINDOW)
