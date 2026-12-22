@@ -19,7 +19,7 @@ START = f"""<b>{BRAND}</b> · {COMMUNITY}
 Xoş gəlmisən, sənətsevər!
 
 Qrupda yarış açmaq üçün /culture yaz.
-Mini App-də oynamaq və şəxsi kabinetin üçün /cultureapp, Ozan Liqası üçün /cultureleague yaz.
+Mini App-də oynamaq üçün «App-də oyna» düyməsinə bas. Ozan Liqası üçün /cultureleague yaz.
 Arxivdən bir mahnı dinləmək üçün /culturemusic yaz."""
 PRIVACY = """<b>Məxfilik</b>
 
@@ -43,7 +43,6 @@ COMMANDS = {
     "cultureglobal": "Ümumi liderlər · cəmi xal",
     "cultureme": "Şəxsi statistikam",
     "cultureleague": "Ozan Liqası · həftəlik və aylıq",
-    "cultureapp": "App-də oyna və profilinə bax",
     "culturehelp": "Oyunun qaydaları",
     "ayarlar": "Qrup və paylaşım ayarları",
 }
@@ -79,14 +78,13 @@ def sync_profile(bot, db, mini_app_url=""):
     record_profile(False)
     path = ROOT / "assets/avatar.jpg"
     avatar = sha256(path.read_bytes()).hexdigest()
-    meta = sha256(str((ABOUT, DESCRIPTION, COMMANDS, BRAND)).encode()).hexdigest()
+    meta = sha256(str((COMMANDS, BRAND)).encode()).hexdigest()
     previous = db.bot_runtime.find_one({"_id": "profile"}) or {}
     if previous.get("meta") != meta:
         commands = [types.BotCommand(k, v) for k, v in COMMANDS.items()]
+        # About and Description are managed manually by the bot owner.
         if not (
             bot.set_my_name(BRAND)
-            and bot.set_my_description(DESCRIPTION)
-            and bot.set_my_short_description(ABOUT)
             and bot.set_my_commands(commands)
         ):
             return

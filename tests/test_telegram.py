@@ -171,8 +171,6 @@ def test_actual_telegram_serialization(app, monkeypatch):
     sync_profile(telebot.TeleBot("1:dummy", threaded=False), app.db)
     assert [k for k, _ in calls] == [
         "setMyName",
-        "setMyDescription",
-        "setMyShortDescription",
         "setMyCommands",
         "setMyProfilePhoto",
     ]

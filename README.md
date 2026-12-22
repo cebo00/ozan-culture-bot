@@ -37,7 +37,6 @@ Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oy
 | /culturetop, /cultureglobal | Qrup və ümumi liderlər |
 | /cultureme | Şəxsi profil, ad, statistika və nailiyyətlər |
 | /cultureleague | Ozan Liqası — həftəlik/aylıq, qrup/ümumi xal |
-| /cultureapp | Telegram Mini App — təkbaşına oyna və profilinə bax |
 | /ayarlar | İnzibatçılar üçün gündəlik paylaşım, ipucları və tur sayı |
 
 Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı 09.00 paylaşımı aynı 30 bilgilik sırayı kullanır. `/fakt` her çağrıda sıradaki kartı getirir. Bulmacalar ana menüde “Sənət dünyası” bölümündedir.
@@ -53,11 +52,11 @@ Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı
 
 ### Telegram Mini App
 
-Mini App Telegram daxilində açılır. 10 suallıq fərdi viktorina, hər sual üçün 30 saniyə və düzgün cavaba 10 xal, profil, nailiyyətlər, kateqoriya statistikası və həftəlik/aylıq ümumi liqa mövcuddur. Hər Bakı təqvim günündə ilk yarış reytinqə hesablanır; sonra məhdudiyyətsiz məşq oyunları mümkündür. Yalnız Ozanlar kanalının abunəçiləri oynaya bilər. Bot kanalda administrator olmalıdır. `APP_CHANNEL` standart `@ozanlaraz`-dır; `APP_CHANNEL_URL` ayrıca abunə keçidini təyin edə bilər. `/cultureapp` əmrini şəxsi çatda açın; qrupda həmin əmr şəxsi çata keçid verir.
+Mini App Telegram daxilində açılır. 10 suallıq fərdi viktorina, hər sual üçün 30 saniyə və düzgün cavaba 10 xal, profil, nailiyyətlər, kateqoriya statistikası və həftəlik/aylıq ümumi liqa mövcuddur. Hər Bakı təqvim günündə ilk yarış reytinqə hesablanır; sonra məhdudiyyətsiz məşq oyunları mümkündür. Yalnız Ozanlar kanalının abunəçiləri oynaya bilər. Bot kanalda administrator olmalıdır. `APP_CHANNEL` standart `@ozanlaraz`-dır; `APP_CHANNEL_URL` ayrıca abunə keçidini təyin edə bilər. Botun profilindən və ya şəxsi çatın «App-də oyna» düyməsindən açın. Əvvəlki giriş linkləri uyğunluq üçün işləyir.
 
 Render eyni HTTPS xidmətində `/app/` səhifəsini təqdim edir. `RENDER_EXTERNAL_URL` mövcuddursa açılış ünvanı avtomatik qurulur; başqa HTTPS domeni üçün `MINI_APP_URL=https://your-host.example/app/` təyin edin. Bot avtomatik olaraq şəxsi çatın Menu Button-unu “App-də oyna” olaraq qurur. Bot profilindəki əsas “Open App / Launch App” düyməsi üçün bot sahibi ayrıca @BotFather → My Bots → @ozanculture_bot → Bot Settings → Main Mini App bölməsindən `https://ozan-culture-bot.onrender.com/app/` ünvanını aktiv etməlidir. Bu profil ayarı Bot API ilə dəyişdirilmir. Mini App yalnız Telegram-ın imzaladığı, müddəti bitməmiş `initData` ilə verilənlərə giriş verir. Bot tokeni brauzerə göndərilmir.
 
-Yayımdan sonra Android Telegram-da `/cultureapp` ilə açıb kanal abunəliyinin yoxlanmasını, oyun nəticəsini, adı və reytinqi sınaqdan keçirin. `/health` başlığında `X-Culture-App-Channel: ready` son admin yoxlamasının uğurunu göstərir. URL-ni adi brauzerdə açanda şəxsi məlumatların əlçatan olmaması gözlənilir.
+Yayımdan sonra Android Telegram-da «App-də oyna» düyməsi ilə açıb kanal abunəliyinin yoxlanmasını, oyun nəticəsini, adı və reytinqi sınaqdan keçirin. `/health` başlığında `X-Culture-App-Channel: ready` son admin yoxlamasının uğurunu göstərir. URL-ni adi brauzerdə açanda şəxsi məlumatların əlçatan olmaması gözlənilir.
 
 ### Oyun
 

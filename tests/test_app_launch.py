@@ -61,3 +61,29 @@ def test_league_inline_filters(app):
     assert "Ekspert" not in app.bot.edits[-1][3]
     app.handlers.handle(update(cb="league:week:group"))
     assert "Həftəlik" in app.bot.edits[-1][3] and "Qrup" in app.bot.edits[-1][3]
+
+
+def test_app_command_hidden_and_manual_profile_texts_preserved(db):
+    from unittest.mock import Mock
+    from culture.profile import COMMANDS, HELP, START, sync_profile
+
+    assert "cultureapp" not in COMMANDS
+    assert all("/cultureapp" not in text for text in (HELP, START))
+    bot = Mock()
+    sync_profile(bot, db)
+    bot.set_my_short_description.assert_not_called()
+    bot.set_my_description.assert_not_called()
+    bot.set_my_commands.assert_called_once()
+    assert "cultureapp" not in [c.command for c in bot.set_my_commands.call_args.args[0]]
+
+
+def test_existing_profile_texts_never_overwritten(db):
+    from unittest.mock import Mock
+    from culture.profile import sync_profile
+
+    db.bot_runtime.insert_one({"_id": "profile", "meta": "old"})
+    bot = Mock()
+    sync_profile(bot, db)
+    bot.set_my_description.assert_not_called()
+    bot.set_my_short_description.assert_not_called()
+    bot.set_my_commands.assert_called_once()
