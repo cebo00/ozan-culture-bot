@@ -13,10 +13,12 @@ from games.cultural_game.engine import Engine
 from games.cultural_game.models import (
     CATEGORIES,
     PROMPTS,
+    QUESTION_CATEGORIES,
     Match,
     Player,
     aliases,
     primary,
+    public_category,
 )
 from games.cultural_game.visuals import daily_card, media_path, result_card
 
@@ -41,17 +43,17 @@ def finish_round(app):
 
 def test_data(data):
     questions, daily = data
-    assert len(questions) == 1219 and len(daily) == 48
+    assert len(questions) == 1489 and len(daily) == 48
     assert sum(q["enabled"] for q in questions) == 960
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions}) == 1219
+    assert len({q["text"] for q in questions}) == 1489
     assert len({q["media"]["file"] for q in questions if q["media"]}) == 80
     assert Counter(q["category"] for q in questions) == {
-        k: 319 if k == "film" else 130 if k == "history" else 110 for k in CATEGORIES
+        k: 589 if k == "film" else 130 if k == "history" else 110 for k in QUESTION_CATEGORIES
     }
     films = [q for q in questions if q["category"] == "film"]
-    assert sum("AZ" not in q["film_tags"]["country"] for q in films) == 289
-    assert sum(not q["enabled"] for q in films) == 259
+    assert sum("AZ" not in q["film_tags"]["country"] for q in films if q["film_lookup"].get("media_type", "movie") == "movie") == 289
+    assert sum(not q["enabled"] for q in films) == 529
     assert all(q["film_lookup"]["title"] and q["film_lookup"]["year"] for q in films)
     for q in questions:
         key = "creator" if q["category"] == "philosophy" else "title"
@@ -95,9 +97,9 @@ def test_categories(app, cat):
     assert g["phase"] == "question"
     assert len({x["_id"] for x in g["questions"]}) == 10
     assert g["deadline"] - g["started"] == 30
-    assert all(x["category"] == cat for x in g["questions"])
+    assert all(public_category(x["category"]) == cat for x in g["questions"])
     prompt = app.bot.pictures[-1][2] if q["media"] else app.bot.messages[-1][1]
-    assert "30 san." in prompt and prompt.endswith("✍️ " + PROMPTS[cat])
+    assert "30 san." in prompt and prompt.endswith("✍️ " + PROMPTS[q["category"]])
     assert " + " not in prompt
     app.game.answer(-1, P, "uyğun deyil")
     assert not app.state()["awards"]
@@ -503,7 +505,7 @@ def test_full_category_rotation(app):
 
     for category in CATEGORIES:
         seen = set()
-        size = 130 if category == "history" else 60 if category == "film" else 110
+        size = 330 if category == "literature" else 130 if category == "history" else 60 if category == "film" else 110
         for i in range(size // 10):
             batch = choose(app.db, -1, [category], 10)
             assert not seen.intersection(q["_id"] for q in batch)

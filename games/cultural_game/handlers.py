@@ -16,7 +16,7 @@ from culture.archive import counts
 from culture.music import Music
 
 from . import league, scoring
-from .models import CATEGORIES, NEW_MODES, Player
+from .models import CATEGORIES, NEW_MODES, Player, public_category
 
 log = logging.getLogger(__name__)
 GROUPS = {"group", "supergroup"}
@@ -110,7 +110,9 @@ def options(db, chat):
 
 
 def menu(db, uid, selected=None, mode="classic"):
-    enabled = set(db.cultural_questions.distinct("category", {"enabled": True}))
+    enabled = {public_category(k) for k in db.cultural_questions.distinct("category", {"enabled": True})}
+    if selected is not None:
+        selected = {public_category(k) for k in selected}
     custom = selected is not None
     prefix = "pick" if custom else "go"
     labels = CATEGORIES.copy()
@@ -260,7 +262,12 @@ class Handlers:
         if not g:
             return self.io.text(chat, "Bu tur bitib və ya yarışa qoşulmamısınız.")
         q = g["questions"][g["index"]]
-        clue = "Qrupdakı film afişasına bax və filmin adını yaz." if q.get("film_poster") else q["text"]
+        if q.get("film_poster"):
+            from .models import media_kind
+            clue = ("Qrupdakı serial afişasına bax və serialın adını yaz."
+                    if media_kind(q) == "tv" else "Qrupdakı film afişasına bax və filmin adını yaz.")
+        else:
+            clue = q["text"]
         prompt = self.io.text(
             chat,
             f"🔒 <b>{g['index'] + 1}-ci tur</b>\n{escape(clue)}\n\nHər cəhddə bu mesaja cavab yazın. Hamı cavab verdikdə və ya vaxt bitdikdə nəticə qrupda göstərilir.",
@@ -459,7 +466,9 @@ class Handlers:
         record = self.db.bot_runtime.find_one({"_id": menu_id}) or {}
         if record.get("used"):
             return "Bu seçim artıq istifadə edilib."
-        chosen = set(record.get("chosen", []))
+        chosen = {public_category(k) for k in record.get("chosen", []) if public_category(k) in CATEGORIES}
+        if action in ("go", "pick"):
+            key = public_category(key)
         mode = record.get("mode", "classic")
         if mode not in NEW_MODES:
             mode = "classic"

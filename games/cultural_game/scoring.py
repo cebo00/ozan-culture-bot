@@ -4,7 +4,7 @@ from html import escape
 
 from database import insert_missing
 
-from .models import CATEGORIES
+from .models import LITERATURE_KINDS, category_label, public_category
 
 
 def main_points(hint: int) -> int:
@@ -58,6 +58,8 @@ def sync(db, g):
 
 
 def totals(db, *, limit=10, **filters):
+    if filters.get("category") == "literature":
+        filters["category"] = {"$in": ["literature", *sorted(LITERATURE_KINDS)]}
     pipeline = [
         {"$match": filters},
         {"$sort": {"at": 1}},
@@ -125,22 +127,38 @@ def profile_data(db, uid, display_name=None):
         achievements.append("Daimi iştirakçı")
     if points >= 100:
         achievements.append("100 xal")
+    # Merge only at presentation time. The underlying score events and
+    # original specialist achievements remain intact. A mixed literary game
+    # counts once even if it contains books, poems and plays.
+    grouped = {}
+    for row in rows:
+        if row["_id"] is None:
+            continue
+        category = public_category(row["_id"])
+        item = grouped.setdefault(category, {"games": set(), "score": 0, "correct": 0})
+        item["games"].update(row["games"])
+        item["score"] += row["score"]
+        item["correct"] += row["correct"]
     categories = [
-        {
-            "id": r["_id"], "name": CATEGORIES.get(r["_id"], "Digər"),
-            "games": len(r["games"]), "correct": r["correct"], "score": r["score"],
-        }
-        for r in rows if r["_id"] is not None
+        {"id": category, "name": category_label(category), "games": len(item["games"]),
+         "correct": item["correct"], "score": item["score"]}
+        for category, item in sorted(grouped.items())
     ]
     titles = {
-        "film": "Kino bilicisi", "book": "Kitab qurdu", "art": "Sənətşünas",
-        "poetry": "Poeziya bilicisi", "theatre": "Teatr bilicisi",
+        "film": "Kino bilicisi", "literature": "Ədəbiyyat bilicisi", "art": "Sənətşünas",
         "music": "Musiqi bilicisi", "architecture": "Memarlıq bilicisi",
         "philosophy": "Filosof", "history": "Tarixçi",
     }
     achievements.extend(
         titles[row["id"]] for row in categories
         if row["correct"] >= 20 and row["id"] in titles
+    )
+    legacy_titles = {
+        "book": "Kitab qurdu", "poetry": "Poeziya bilicisi", "theatre": "Teatr bilicisi",
+    }
+    achievements.extend(
+        legacy_titles[row["_id"]] for row in rows
+        if row["correct"] >= 20 and row["_id"] in legacy_titles
     )
     return {
         "name": name, "games": played, "correct": correct, "score": points,

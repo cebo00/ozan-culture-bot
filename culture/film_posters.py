@@ -8,6 +8,7 @@ from functools import lru_cache
 from io import BytesIO
 
 import requests
+from games.cultural_game.models import media_kind
 from PIL import Image
 from pathlib import Path
 
@@ -20,6 +21,7 @@ FILE_PATH = re.compile(r"/[A-Za-z0-9_-]{5,100}\.jpg")
 QUESTION_ID = re.compile(r"[a-z0-9_-]{1,48}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 CAPTION = "Bu film hansıdır?"
+TV_CAPTION = "Bu serial hansıdır?"
 IMAGE_HOST = "https://image.tmdb.org/t/p/w500"
 LIMIT = 4 * 1024 * 1024
 log = logging.getLogger(__name__)
@@ -49,17 +51,40 @@ def same_movie(row, titles, year):
     )
 
 
+def poster_caption(q):
+    return TV_CAPTION if media_kind(q) == "tv" else CAPTION
+
+
+def poster_identity(entry):
+    kind = entry.get("media_type", "movie")
+    return kind, entry.get("tv_id" if kind == "tv" else "movie_id")
+
+
+def same_tv(row, titles, year):
+    keys = {title_key(x) for x in titles}
+    return (
+        type(row.get("id")) is int and row["id"] > 0
+        and str(row.get("first_air_date") or "")[:4] == year
+        and any(isinstance(row.get(k), str) and title_key(row[k]) in keys
+                for k in ("name", "original_name"))
+    )
+
+
 def valid(entry, q):
     if not isinstance(entry, dict):
         return False
     titles, year = identity(q)
+    kind, tmdb_id = poster_identity(entry)
+    lookup = q.get("film_lookup") or {}
     return (
         q.get("category") == "film"
+        and kind in {"movie", "tv"} and kind == media_kind(q)
+        and type(tmdb_id) is int and tmdb_id > 0
+        and (kind != "tv" or lookup.get("tmdb_id") == tmdb_id)
         and entry.get("language") is None and "language" in entry
         and entry.get("title_free_reviewed") is True
         and isinstance(entry.get("title"), str) and title_key(entry["title"]) in {title_key(x) for x in titles}
         and entry.get("year") == year
-        and type(entry.get("movie_id")) is int and entry["movie_id"] > 0
         and isinstance(entry.get("poster_path"), str) and FILE_PATH.fullmatch(entry["poster_path"])
         and isinstance(entry.get("sha256"), str) and DIGEST.fullmatch(entry["sha256"])
     )
@@ -120,7 +145,7 @@ def read_media(media):
 
 def global_film(q):
     countries = (q.get("film_tags") or {}).get("country", [])
-    return bool(countries) and "AZ" not in countries
+    return media_kind(q) == "movie" and bool(countries) and "AZ" not in countries
 
 
 def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
@@ -138,9 +163,9 @@ def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
     accepted = {}
     used_films, used_images = set(), set()
     global_count = 0
-    for q in sorted(bank, key=lambda x: x["_id"] not in existing):
+    for q in sorted(bank, key=lambda x: (media_kind(x) != "movie", x["_id"] not in existing)):
         entry = rows.get(q["_id"])
-        if not valid(entry, q) or entry["movie_id"] in used_films or entry["sha256"] in used_images:
+        if not valid(entry, q) or poster_identity(entry) in used_films or entry["sha256"] in used_images:
             continue
         file = filename(entry["sha256"])
         if entry.get("store") != "cdn":
@@ -149,15 +174,16 @@ def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
                     continue
             except OSError:
                 continue
+        kind, tmdb_id = poster_identity(entry)
         accepted[q["_id"]] = {
-            "file": file, "clue": True, "source": f"https://www.themoviedb.org/movie/{entry['movie_id']}",
+            "file": file, "clue": True, "source": f"https://www.themoviedb.org/{kind}/{tmdb_id}",
             "attribution": "TMDB", "license": "TMDB API",
         }
         if entry.get("store") == "cdn":
             accepted[q["_id"]]["poster_path"] = entry["poster_path"]
             accepted[q["_id"]]["sha256"] = entry["sha256"]
         global_count += int(global_film(q))
-        used_films.add(entry["movie_id"])
+        used_films.add(poster_identity(entry))
         used_images.add(entry["sha256"])
     if global_count < 200:
         accepted.clear()
