@@ -30,6 +30,7 @@
     <div class="roundMeta"><span id="roundCount"></span><span id="roundScore"></span><span class="timer" id="timer" aria-label="Qalan vaxt"></span></div>
     <progress id="gameProgress" max="10" aria-label="Oyun irəliləyişi"></progress>
     <p class="question" id="question"></p>
+    <img id="filmPoster" class="filmPoster" alt="Film posteri" hidden>
     <div class="options" id="options" role="group" aria-label="Cavab variantları"></div>
   </div>
   <div id="feedback" class="feedback" role="status" hidden><strong id="feedbackTitle"></strong><p id="feedbackDetail"></p></div>
@@ -56,5 +57,10 @@
     <ol id="standings" class="scores"></ol><p id="empty" hidden>Bu dövrdə hələ xal qazanılmayıb.</p>
   </section>
 </div>
+<section id="posterCredits" class="card" hidden aria-label="Poster mənbələri">
+  <h2>Poster mənbələri</h2>
+  <a href="https://www.themoviedb.org" rel="noopener noreferrer"><img class="creditLogo" id="creditLogo" alt="TMDB"></a>
+  <p id="creditNotice"></p>
+</section>
 </main></body>
 </html>

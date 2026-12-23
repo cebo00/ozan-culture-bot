@@ -53,7 +53,19 @@ def dashboard(db, user):
                  for row in standings(db, period=period)]
         for period in ("week", "month")
     }
-    return {"profile": profile, "league": league}
+    result = {"profile": profile, "league": league}
+    from base64 import b64encode
+    from culture.film_posters import LOGO, NOTICE
+    if db.cultural_questions.find_one({"film_poster": {"$exists": True}}, {"_id": 1}):
+        try:
+            if LOGO.stat().st_size <= 256 * 1024:
+                result["poster_credits"] = {
+                    "notice": NOTICE,
+                    "logo_data": "data:image/png;base64," + b64encode(LOGO.read_bytes()).decode("ascii"),
+                }
+        except OSError:
+            pass
+    return result
 
 
 def send(handler, status, body=b"", mime="text/plain", *, head=False):
@@ -65,7 +77,7 @@ def send(handler, status, body=b"", mime="text/plain", *, head=False):
     handler.send_header("Referrer-Policy", "no-referrer")
     handler.send_header("Content-Security-Policy", "default-src 'none'; "
                         "script-src 'self' https://telegram.org; style-src 'self'; "
-                        "connect-src 'self'; base-uri 'none'; form-action 'none'")
+                        "img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'")
     handler.end_headers()
     if not head:
         handler.wfile.write(body)

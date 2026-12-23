@@ -23,9 +23,11 @@ from games.cultural_game.visuals import daily_card, media_path, result_card
 P = Player(1, "Aysel <&>")
 
 
-def first(app, cat="book"):
+def first(app, cat="book", *, extra=False):
     assert not app.game.start(-1, 1, [cat])
     app.game.lobby(-1, None, P, "join")
+    if extra:
+        app.game.lobby(-1, None, Player(2, "B"), "join")
     app.game.lobby(-1, None, P, "play")
     del app.bot.messages[0]
     return app.state()["questions"][0]
@@ -39,13 +41,18 @@ def finish_round(app):
 
 def test_data(data):
     questions, daily = data
-    assert len(questions) == 560 and len(daily) == 48
+    assert len(questions) == 730 and len(daily) == 48
+    assert sum(q["enabled"] for q in questions) == 560
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions}) == 560
+    assert len({q["text"] for q in questions}) == 730
     assert len({q["media"]["file"] for q in questions if q["media"]}) == 80
     assert Counter(q["category"] for q in questions) == {
-        k: 80 if k == "history" else 60 for k in CATEGORIES
+        k: 230 if k == "film" else 80 if k == "history" else 60 for k in CATEGORIES
     }
+    films = [q for q in questions if q["category"] == "film"]
+    assert sum("AZ" not in q["film_tags"]["country"] for q in films) == 200
+    assert sum(not q["enabled"] for q in films) == 170
+    assert all(q["film_lookup"]["title"] and q["film_lookup"]["year"] for q in films)
     for q in questions:
         key = "creator" if q["category"] == "philosophy" else "title"
         assert primary(q) == q["answers"][key][0]
@@ -83,7 +90,7 @@ def test_matching():
 
 @pytest.mark.parametrize("cat", CATEGORIES)
 def test_categories(app, cat):
-    q = first(app, cat)
+    q = first(app, cat, extra=True)
     g = app.state()
     assert g["phase"] == "question"
     assert len({x["_id"] for x in g["questions"]}) == 10
@@ -313,7 +320,7 @@ def test_only_philosopher_is_needed(app):
     app.db.cultural_questions.update_many(
         {"_id": {"$ne": "philosophy_004"}}, {"$set": {"enabled": False}}
     )
-    q = first(app, "philosophy")
+    q = first(app, "philosophy", extra=True)
     app.game.answer(-1, P, q["answers"]["title"][0])
     assert app.state()["awards"] == {}
     app.game.answer(-1, P, "Kant")
@@ -391,7 +398,7 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     app.game.answer(-1, P, "Yanlış")
     assert app.state()["deadline"] == app.clock() + 21
     app.game.answer(-1, P, q)
-    cutoff = app.clock() + 2
+    cutoff = app.clock() + 21
     assert app.state()["due"] == app.state()["deadline"] == cutoff
     app.game.answer(-1, Player(2, "B"), q)
     app.clock.advance(1)
@@ -403,7 +410,7 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     assert not scoring.totals(app.db)
     assert app.state()["phase"] == "question" and app.state()["hint"] == 0
     assert app.state()["due"] == cutoff and "66" not in app.state()["players"]
-    app.clock.advance(1)
+    app.clock.advance(cutoff - app.clock())
     other.answer(-1, Player(4, "D"), q)
     other.answer(-1, Player(5, "Late"), q)
     other.tick(-1)
@@ -570,7 +577,7 @@ def test_closing_window_cannot_lose_extend_or_duplicate_scores(app, action):
             {"_id": -1},
             {"$set": {"deadline": app.clock() + 30, "due": app.clock() + 10}},
         )
-        app.clock.advance(12)
+        app.clock.advance(30)
     app.game.recover()
     app.game.recover()
     assert app.state()["phase"] == ("stopped" if action == "stop" else "pause")

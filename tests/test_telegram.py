@@ -55,7 +55,7 @@ def test_commands_and_mixed(app):
     opts = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
     assert {b["callback_data"].split(":")[-1] for row in opts for b in row} == set(
         CATEGORIES
-    ) | {"all", "custom", "easy", "classic", "expert"}
+    ) | {"all", "custom", "easy", "classic"}
     h(update(cb="go:1:all", uid=2))
     assert not app.state()
     h(update(cb="go:1:all"))
@@ -443,3 +443,42 @@ def test_organizer_can_leave_roster_without_losing_control(app):
     send(update(cb=f"lobby:{sid}:play"))
     assert app.state()["phase"] == "question"
     assert set(app.state()["members"]) == {"2"}
+
+
+def test_classic_progresses_when_all_registered_players_attempt(app):
+    send = app.handlers.handle
+    send(update(cb="go:1:book"))
+    sid = app.state()["sid"]
+    for uid in (1, 2):
+        send(update(cb=f"lobby:{sid}:join", uid=uid))
+    send(update(cb=f"lobby:{sid}:play"))
+    g = app.state()
+    wrong = "Bu, düzgün cavab deyil"
+    send(update(wrong, uid=3, mid=g["last_id"] + 1))
+    send(update("...", uid=2, mid=g["last_id"] + 2))
+    assert app.state()["players"] == {}
+    send(update(wrong, uid=1, mid=g["last_id"] + 3))
+    send(update(wrong, uid=1, mid=g["last_id"] + 4))
+    assert app.state()["phase"] == "question"
+    send(update(wrong, uid=2, mid=g["last_id"] + 5))
+    assert app.state()["phase"] == "pause"
+    assert app.state()["awards"] == {}
+    assert primary(g["questions"][0]) in app.bot.messages[-1][1]
+
+
+def test_classic_first_correct_does_not_cut_other_players_time(app):
+    send = app.handlers.handle
+    send(update(cb="go:1:book"))
+    sid = app.state()["sid"]
+    for uid in (1, 2):
+        send(update(cb=f"lobby:{sid}:join", uid=uid))
+    send(update(cb=f"lobby:{sid}:play"))
+    g = app.state()
+    answer = primary(g["questions"][0])
+    send(update(answer, uid=1, mid=g["last_id"] + 1))
+    app.clock.advance(5)
+    app.game.recover()
+    assert app.state()["deadline"] == g["deadline"]
+    send(update(answer, uid=2, mid=g["last_id"] + 2))
+    assert app.state()["phase"] == "pause"
+    assert set(app.state()["awards"]) == {"main:1", "main:2"}

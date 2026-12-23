@@ -16,7 +16,7 @@ from culture.archive import counts
 from culture.music import Music
 
 from . import league, scoring
-from .models import CATEGORIES, MODES, Player
+from .models import CATEGORIES, NEW_MODES, Player
 
 log = logging.getLogger(__name__)
 GROUPS = {"group", "supergroup"}
@@ -137,7 +137,7 @@ def menu(db, uid, selected=None, mode="classic"):
         )
     rows.append([
         ((("✓ " if mode == key else "") + label), f"mode:{uid}:{key}")
-        for key, label in MODES.items()
+        for key, label in NEW_MODES.items()
     ])
     return buttons(rows)
 
@@ -260,9 +260,10 @@ class Handlers:
         if not g:
             return self.io.text(chat, "Bu tur bitib və ya yarışa qoşulmamısınız.")
         q = g["questions"][g["index"]]
+        clue = "Qrupdakı film afişasına bax və filmin adını yaz." if q.get("film_poster") else q["text"]
         prompt = self.io.text(
             chat,
-            f"🔒 <b>{g['index'] + 1}-ci tur</b>\n{escape(q['text'])}\n\nHər cəhddə bu mesaja cavab yazın. Düzgün cavab tapılan kimi tur bağlanır və nəticə qrupda göstərilir.",
+            f"🔒 <b>{g['index'] + 1}-ci tur</b>\n{escape(clue)}\n\nHər cəhddə bu mesaja cavab yazın. Hamı cavab verdikdə və ya vaxt bitdikdə nəticə qrupda göstərilir.",
             ForceReply(),
         )
         if prompt:
@@ -284,6 +285,10 @@ class Handlers:
 
         def send(text, markup=None):
             return self.io.text(chat, text, markup)
+
+        if cmd == "credits":
+            from culture.film_posters import credits
+            return credits(self.bot, self.db, chat)
 
         if cmd == "start":
             return send(profile.START, home())
@@ -456,8 +461,10 @@ class Handlers:
             return "Bu seçim artıq istifadə edilib."
         chosen = set(record.get("chosen", []))
         mode = record.get("mode", "classic")
+        if mode not in NEW_MODES:
+            mode = "classic"
         if action == "mode":
-            if key not in MODES:
+            if key not in NEW_MODES:
                 return "Yanlış oyun rejimi."
             self.db.bot_runtime.update_one(
                 {"_id": menu_id},

@@ -3,7 +3,6 @@ from hashlib import sha256
 from telebot import types
 
 from config import BRAND, COMMUNITY, ROOT
-from games.cultural_game.models import ANSWER_WINDOW
 from health import record_profile
 
 ABOUT = f"{BRAND} · {COMMUNITY} — Mədəniyyət yarışları, musiqi və günün faktı."
@@ -60,10 +59,9 @@ def rules(cfg):
 
 🟢 <b>Asan:</b> Dörd variantdan birini seç. Seçimlər digər iştirakçılara göstərilmir.
 🟡 <b>Klassik:</b> Cavabı özün yaz, ipuclarından istifadə et.
-🔴 <b>Ekspert:</b> Cavabı özün yaz, ipucu verilmir.
 Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Mini App-də təkbaşına da oynamaq mümkündür; bunun üçün Ozanlar kanalına abunə olmaq lazımdır.
 
-<b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Eyni anda yazanlar üçün ən çox {ANSWER_WINDOW} saniyə gözləyirik. Sonra cavab və qaliblər göstərilir.
+<b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
 
 Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 

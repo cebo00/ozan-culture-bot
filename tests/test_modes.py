@@ -61,8 +61,13 @@ def test_easy_recovery_does_not_end_vote_window(app):
     assert app.state()["deadline"] == g["deadline"]
 
 
-def test_expert_no_hints_and_text_scoring(app):
-    assert not app.game.start(-1, 1, ["book"], mode="expert")
+def test_expert_cannot_start_new_game_but_old_game_scores(app):
+    click(app, "mode:1:expert", 50)
+    assert "Yanlış oyun rejimi" in app.bot.answers[-1]
+    assert app.state() is None
+    assert app.game.start(-1, 1, ["book"], mode="expert")
+    assert not app.game.start(-1, 1, ["book"])
+    app.db.cultural_games.update_one({"_id": -1}, {"$set": {"mode": "expert", "schedule": []}})
     app.game.lobby(-1, None, P, "join")
     app.game.lobby(-1, None, P, "play")
     g = app.state()

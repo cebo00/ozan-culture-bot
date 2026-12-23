@@ -53,6 +53,14 @@ async function dashboard() {
       add(el("categoryStats"), category.name + " · " + category.correct + " düzgün · " + category.score + " xal");
     }
     show("categorySection", Boolean(profile.categories?.length));
+    const credits = data.poster_credits;
+    if (credits && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(credits.logo_data || "")) {
+      el("creditLogo").src = credits.logo_data;
+      text("creditNotice", credits.notice || "");
+      show("posterCredits", true);
+    } else {
+      show("posterCredits", false);
+    }
     league = data.league || {};
     renderLeague();
     show("dashboard", true);
@@ -93,6 +101,14 @@ function renderState(data, elapsed) {
   text("roundCount", "Sual " + (data.round + 1) + "/" + data.total);
   text("roundScore", data.score + " xal" + (data.ranked === false ? " · Məşq" : ""));
   text("question", q.text);
+  const poster = el("filmPoster");
+  if (typeof q.poster_data === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(q.poster_data)) {
+    poster.src = q.poster_data;
+    show("filmPoster", true);
+  } else {
+    poster.removeAttribute("src");
+    show("filmPoster", false);
+  }
   const progress = el("gameProgress");
   progress.max = data.total;
   progress.value = data.round + 1;

@@ -8,9 +8,11 @@ from uuid import uuid4
 
 from pymongo.errors import DuplicateKeyError
 
+from culture.film_posters import CAPTION
+
 from . import hints, scoring
-from .answer_validator import match
-from .models import ANSWER_WINDOW, CATEGORIES, MODES, PROMPTS, Match, aliases
+from .answer_validator import match, normalize
+from .models import ANSWER_WINDOW, CATEGORIES, NEW_MODES, PROMPTS, Match, aliases
 from .questions import RETIRED_IDS, choose, refresh_clue
 
 log = logging.getLogger(__name__)
@@ -38,7 +40,7 @@ class Engine:
                 {"_id": chat, "phase": {"$in": list(ACTIVE)}}, {"_id": 1}
             ):
                 return "Qrupda artıq oyun gedir."
-            if mode not in MODES:
+            if mode not in NEW_MODES:
                 return "Yanlış oyun rejimi."
             opts = self.db.group_settings.find_one({"_id": chat}) or {}
             count = max(1, min(int(opts.get("rounds", 10)), 30))
@@ -191,6 +193,12 @@ class Engine:
                 return "Oyun dayandırıldı.\n" + scoring.board(self.db, session=g["sid"])
             return "Oyun dəyişdi. Yenidən cəhd edin."
 
+    @staticmethod
+    def all_answered(g, uid=None):
+        roster = g.get("members", {})
+        players = set(g.get("players", {}))
+        return bool(roster) and set(roster) <= (players | ({uid} if uid is not None else set()))
+
     def vote(self, chat, player, sid, index, choice, message_id):
         with self.lock(chat):
             uid = str(player.uid)
@@ -216,7 +224,7 @@ class Engine:
                     "user": player.uid, "name": player.name,
                     "points": scoring.main_points(0), "at": now,
                 }
-            all_voted = len(g.get("players", {})) + 1 == len(g["members"])
+            all_voted = self.all_answered(g, uid)
             if all_voted:
                 changes.update(due=now)
             query[f"players.{uid}"] = {"$exists": False}
@@ -228,7 +236,7 @@ class Engine:
             return "Cavabınız qəbul edildi."
 
     def answer(self, chat, player, text, message_id=None, sent=None, *, route=None):
-        """The first correct reply closes hints and starts a short, fixed tie window."""
+        """Record one participation per player, retaining valid retries until settlement."""
         with self.lock(chat):
             uid = str(player.uid)
             query = {
@@ -253,18 +261,25 @@ class Engine:
             if now >= g["deadline"]:
                 self.tick(chat)
                 return
+            if not text or len(text) > 300 or not normalize(text):
+                return
             q = g["questions"][g["index"]]
             result = match(text, aliases(q), self.cfg.threshold)
             changes = {}
             if uid not in g["players"]:
                 changes[f"players.{uid}"] = {"name": player.name, "at": now}
-            close_now = False
+            roster_classic = g.get("mode", "classic") == "classic" and bool(g.get("members"))
+            close_now = roster_classic and self.all_answered(g, uid)
+            if close_now:
+                changes["due"] = now
             if result == Match.CORRECT:
                 pending = g.get("pending", {})
-                if not pending:
-                    ends = min(g["deadline"], now + ANSWER_WINDOW)
+                if not pending and not close_now:
+                    # Preserve time for registered players who have not tried yet.
+                    # Legacy Expert and old rosterless rounds keep the tie window.
+                    ends = g["deadline"] if roster_classic else min(g["deadline"], now + ANSWER_WINDOW)
                     changes.update(deadline=ends, due=ends)
-                if g.get("members") and len(pending) + 1 == len(g["members"]):
+                if not roster_classic and g.get("members") and len(pending) + 1 == len(g["members"]):
                     close_now = True
                     changes["due"] = now
                 changes[f"pending.{uid}"] = {
@@ -355,6 +370,8 @@ class Engine:
                 # Keep caption under Telegram's media limit, while the options
                 # are available on their respective buttons.
                 prompt = f"<b>{title}</b>\n\n{escape(q['text'][:700])}\n\n👇 Variantı seçin."
+            if q.get("film_poster"):
+                prompt = CAPTION
             if not self.save(g, due=now + 15):
                 return
             msg = self.io.prompt(chat, q, prompt, game=g)
@@ -372,10 +389,16 @@ class Engine:
                 last_id=msg.message_id,
                 retry=0,
             )
-            self.save(g, phase="question", due=hints.next_due(g))
+            self.save(g, phase="question", due=g["deadline"] if q.get("film_poster") else hints.next_due(g))
             return
-        if phase == "question" and g.get("mode") != "easy" and not g.get("pending") and now < g["deadline"]:
-            n = hints.level(g["schedule"], now - g["started"])
+        if (
+            phase == "question"
+            and g.get("mode") != "easy"
+            and not g.get("pending")
+            and now < g["deadline"]
+            and not (g.get("mode", "classic") == "classic" and self.all_answered(g))
+        ):
+            n = 0 if q.get("film_poster") else hints.level(g["schedule"], now - g["started"])
             if n > g["hint"]:
                 if self.io.text(chat, f"💡 İpucu {n} · {escape(q['hints'][n - 1])}"):
                     g["hint"] = n
@@ -425,8 +448,9 @@ class Engine:
                 if g["phase"] == "question" and g.get("mode") != "easy" and g.get("pending"):
                     # Older rounds could still have a scheduled hint after a correct answer.
                     first = min(event["at"] for event in g["pending"].values())
-                    ends = min(g["deadline"], first + ANSWER_WINDOW)
-                    complete = len(g["pending"]) == len(g.get("members", {}))
+                    roster_classic = g.get("mode", "classic") == "classic" and bool(g.get("members"))
+                    ends = g["deadline"] if roster_classic else min(g["deadline"], first + ANSWER_WINDOW)
+                    complete = self.all_answered(g) if roster_classic else len(g["pending"]) == len(g.get("members", {}))
                     due = min(ends, self.clock()) if complete else ends
                     if not self.save(g, deadline=ends, due=due):
                         continue

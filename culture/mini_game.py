@@ -1,4 +1,5 @@
 """Server-authoritative solo quiz; one ranked session per Baku day."""
+from base64 import b64encode
 from datetime import datetime
 from random import SystemRandom
 from secrets import token_urlsafe
@@ -7,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from pymongo.errors import DuplicateKeyError
 
+from culture.film_posters import CAPTION, read_media
 from games.cultural_game.models import CATEGORIES, primary
 from games.cultural_game import questions
 
@@ -23,9 +25,10 @@ def rounds(db, category, uid):
         query["category"] = category
     pool = [
         q for q in db.cultural_questions.find(query)
-        if q.get("question_type") == "clue"
-        and q.get("text", "").strip()
-        and (not q.get("media") or not q["media"].get("clue", True))
+        if q.get("film_poster") or (
+            q.get("question_type") == "clue" and q.get("text", "").strip()
+            and (not q.get("media") or not q["media"].get("clue", True))
+        )
     ]
     recent = set()
     for previous in db.mini_quizzes.find({"user": uid}, {"rounds.id": 1}).sort("day", -1).limit(7):
@@ -43,9 +46,11 @@ def rounds(db, category, uid):
         opts, correct = usable
         if len(opts) != 4:
             continue
-        out.append({"id": q["_id"], "text": q["text"], "category": q["category"],
+        out.append({"id": q["_id"], "text": CAPTION if q.get("film_poster") else q["text"], "category": q["category"],
                     "options": opts, "correct": correct, "answer": primary(q),
                     "explanation": q["explanation"]})
+        if q.get("film_poster"):
+            out[-1]["film_poster"] = q["film_poster"]
         if len(out) == TOTAL:
             return out
     return None
@@ -87,6 +92,10 @@ def visible(doc, feedback=None):
         q = doc["rounds"][index]
         state["question"] = {k: q[k] for k in ("text", "options", "category")}
         state["question"]["deadline"] = doc["deadline"]
+        if q.get("film_poster"):
+            data = read_media(q["film_poster"])
+            state["question"]["poster_data"] = "data:image/jpeg;base64," + b64encode(data).decode("ascii")
+        state["server_time"] = time()
     if feedback is not None:
         state["feedback"] = feedback
     return state

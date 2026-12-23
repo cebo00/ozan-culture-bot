@@ -11,6 +11,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import BRAND, USERNAME
 from culture.clips import post_url
+from culture.film_posters import read_remote, filename
 from games.cultural_game.models import CATEGORIES, MODES, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
@@ -137,11 +138,14 @@ class Telegram:
                 ),
                 keyboard,
             )
-        media = q.get("media")
+        media = q.get("film_poster") or q.get("media")
         if media and media.get("clue", True):
             try:
                 return self.photo(chat, media, caption, keyboard)
             except (ApiException, OSError, ValueError, PyMongoError) as e:
+                if q.get("film_poster"):
+                    log.warning("Film poster unavailable: %s", type(e).__name__)
+                    return None
                 log.warning("Using text clue %s", type(e).__name__)
         return self.text(chat, caption, keyboard)
 
@@ -184,7 +188,17 @@ class Telegram:
 
     def photo(self, chat, media, caption, keyboard=None):
         path = media_path(media)
-        key = sha256(path.read_bytes()).hexdigest()
+        remote = media.get("poster_path")
+        data = None
+        if remote:
+            key = media.get("sha256")
+            if path.name != filename(key):
+                raise ValueError("Reviewed poster filename mismatch")
+            data = read_remote(remote, key)
+        else:
+            key = sha256(path.read_bytes()).hexdigest()
+            if path.name.startswith("tmdb-") and path.name != f"tmdb-{key}.jpg":
+                raise ValueError("Reviewed film poster did not match its stored digest")
         with self.locks[int(key[:6], 16) % len(self.locks)]:
             stored = self.cache.find_one({"_id": key})
             if stored:
@@ -203,7 +217,10 @@ class Telegram:
                         )
                     ):
                         raise
-            with path.open("rb") as f:
+            f = BytesIO(data) if data is not None else path.open("rb")
+            if data is not None:
+                f.name = path.name
+            with f:
                 msg = self.bot.send_photo(
                     chat, f, caption=caption, reply_markup=keyboard
                 )
@@ -225,7 +242,7 @@ class Telegram:
         heading = (
             f"✦ Düzgün cavab verənlər · {len(winners)}"
             if winners
-            else "⏳ Vaxt bitdi. Düzgün cavab olmadı."
+            else "Düzgün cavab olmadı."
         )
         parts = [heading, f"<b>{escape(primary(q))}</b>"]
         for event in winners[:6]:
@@ -233,7 +250,7 @@ class Telegram:
         if len(winners) > 6:
             parts.append(f"və daha {len(winners) - 6} iştirakçı")
         parts.append("\n" + escape(q["explanation"]))
-        media = q.get("media")
+        media = q.get("film_poster") or q.get("media")
         if media:
             parts.append(
                 f'<a href="{escape(media["source"])}">{escape(media["attribution"])}</a> · {escape(media["license"])}'
@@ -242,6 +259,8 @@ class Telegram:
                 parts.append(
                     f'<a href="{escape(media["license_url"])}">Lisenziya</a> · ölçü dəyişdirilib'
                 )
+        if q.get("film_poster"):
+            parts.append("Poster məlumatı · /credits")
         if q.get("source_url"):
             parts.append(f'<a href="{escape(q["source_url"])}">Mənbə</a>')
         caption = "\n".join(parts)
