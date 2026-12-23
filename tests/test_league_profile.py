@@ -12,13 +12,13 @@ def test_computed_profile_and_telegram_name(app):
          "at": app.clock(), "points": 0, "award": "player"},
     ])
     app.handlers.handle(update("/cultureme"))
-    reply = app.bot.messages[-1][1]
+    reply = app.bot.pictures[-1][2]
     assert "Şəbnəm" in reply and "Köhnə ad" not in reply
     assert "İlk düzgün cavab" in reply
     assert "Oyun sayı · 1" in reply and "Düzgün cavablar · 1" in reply
     assert "&lt;ad&gt;" in scoring.stats(app.db, 1, "<ad>")
     app.handlers.handle(update(cb="cmd:cultureme", uid=2))
-    assert "Şəbnəm" in app.bot.messages[-1][1]
+    assert "Şəbnəm" in app.bot.pictures[-1][2]
 
 
 def test_league_combined_scope_and_dates(app):

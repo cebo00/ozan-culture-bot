@@ -1,0 +1,314 @@
+[
+  {
+    "qid": "film_006",
+    "body": "Məktəb qaydalarının arxasında insana nəyin öyrədildiyini sorğulayan film ədəbiyyatı təkcə dərs mövzusu kimi deyil, öz səsini tapmağın bir yolu kimi təqdim edir. Gənclərin seçim azadlığı və böyüklərin gözləntiləri arasındakı gərginlik bu hekayəni bu gün də aktual saxlayır.",
+    "expected_title": "Dead Poets Society",
+    "expected_year": "1989"
+  },
+  {
+    "qid": "film_008",
+    "body": "Bir ailənin başqa bir ailənin həyatına yaxınlaşması ilə başlayan hekayə sosial bərabərsizliyi məkanın dili ilə göstərir. Evlərin pilləkənləri, işıqlandırılması və yerləşməsi dialoqdan kənarda da sinfi fərqlər haqqında danışır; film həm komik, həm narahatedici olmağı bacarır.",
+    "expected_title": "Parasite",
+    "expected_year": "2019"
+  },
+  {
+    "qid": "film_009",
+    "body": "Çaplin sözlərə ehtiyac duymadan sevgi, yoxsulluq və insan ləyaqətindən danışır. Yumorun arxasında dərin bir həssaslıq var; jestlər və baxışlar səssiz kinonun ifadə imkanlarının nə qədər geniş olduğunu göstərir.",
+    "expected_title": "City Lights",
+    "expected_year": "1931"
+  },
+  {
+    "qid": "film_010",
+    "body": "Bir kəndin müdafiəsi ətrafında qurulan hekayə fərqli xarakterlərin ortaq məqsəd uğrunda necə birləşdiyini araşdırır. Kurosavanın ritmi, qrup kompozisiyaları və mənəvi seçimlərə diqqəti filmi macəradan daha böyük bir insan hekayəsinə çevirir.",
+    "expected_title": "Seven Samurai",
+    "expected_year": "1954"
+  },
+  {
+    "qid": "film_020",
+    "body": "Müharibə illərinin Azərbaycan kəndində keçən film cəbhə arxasındakı insanların gündəlik qayğılarına və itkilərlə yaşamaq təcrübəsinə baxır. Musiqi, kənd mənzərələri və susqunluqlar vətən, gözləmə və insanın daxili dözümü haqqında səmimi bir təsir yaradır.",
+    "expected_title": "Tütək səsi",
+    "expected_year": "1975"
+  },
+  {
+    "qid": "film_022",
+    "body": "Virtual gerçəklik və azad iradə mövzularını aksiyonun dili ilə birləşdirən film insanın gördüyü dünyaya nə qədər etibar edə biləcəyi sualını verir. Yaşıl rəng palitrası, elektron musiqi və xoreoqrafiya ideyanı vizual təcrübəyə çevirir.",
+    "expected_title": "The Matrix",
+    "expected_year": "1999"
+  },
+  {
+    "qid": "film_023",
+    "body": "Ailə sədaqəti, hakimiyyət və mənəvi məsuliyyət arasında mürəkkəb bir münasibət quran filmin sakit səhnələri çox vaxt ən gərgin anlar qədər ifadəlidir. Kopolla kriminal dünyanı cazibəli görüntülərlə deyil, seçimlərin insanı necə dəyişdirməsi ilə maraqlı edir.",
+    "expected_title": "The Godfather",
+    "expected_year": "1972"
+  },
+  {
+    "qid": "film_025",
+    "body": "Kosmos səyahəti və zaman anlayışı filmdə ailə bağlarının emosional ölçüsü ilə yanaşı inkişaf edir. Nolan elmi ideyaları musiqi və nəhəng vizuallarla birləşdirərək insanın bilmədiyi qarşısında hiss etdiyi heyrəti və qorxunu eyni anda çatdırır.",
+    "expected_title": "Interstellar",
+    "expected_year": "2014"
+  },
+  {
+    "qid": "film_027",
+    "body": "Miyazakinin fantastik dünyasında gündəlik həyatın qaydaları bir an içində qeyri-adi məna qazanır. Uşağın məsuliyyət öyrənməsi, təbiətlə insan arasındakı münasibət və xəsisliyin tənqidi filmin rəngarəng simvollarında hiss olunur.",
+    "expected_title": "Spirited Away",
+    "expected_year": "2001"
+  },
+  {
+    "qid": "film_030",
+    "body": "Simmetrik kadrlar, pastel rənglər və sürətli dialoqlar filmin özünəməxsus dünyasını qurur. Bununla belə, dekorativ görünüşün arxasında dostluq, yaddaş və yox olmaqda olan bir həyat tərzinə duyulan nostalji dayanır.",
+    "expected_title": "The Grand Budapest Hotel",
+    "expected_year": "2014"
+  },
+  {
+    "qid": "film_036",
+    "body": "Qapalı bir məkanda ümidin nə demək olduğunu insan münasibətləri üzərindən araşdıran film səbir və ləyaqət məsələlərini önə çəkir. Hekayənin sakit ritmi dostluğun zaman içində necə dəyər qazandığını hiss etdirir.",
+    "expected_title": "The Shawshank Redemption",
+    "expected_year": "1994"
+  },
+  {
+    "qid": "film_037",
+    "body": "Qapalı həbsxana mühitində insanlığın və ədalətin mənası haqqında düşünməyə çağıran film fantastik çalarları real mənəvi suallarla birləşdirir. Aktyorların təmkinli oyunu tamaşaçını hadisələrə sadə yaxşı-pis bölgüsündən daha mürəkkəb baxmağa vadar edir.",
+    "expected_title": "The Green Mile",
+    "expected_year": "1999"
+  },
+  {
+    "qid": "film_038",
+    "body": "Müharibənin absurdluğu bir musiqiçinin gündəlik sağ qalma mübarizəsi üzərindən göstərilir. Piano səsi ilə dağıntıların səssizliyi arasındakı ziddiyyət sənətin insanın ləyaqətini qorumaqda oynadığı rolu vurğulayır.",
+    "expected_title": "The Pianist",
+    "expected_year": "2002"
+  },
+  {
+    "qid": "film_039",
+    "body": "Benigninin filmi yumorla ağır tarixi təcrübə arasındakı incə sərhəddə dayanır. Atanın uşağı qorumaq üçün yaratdığı təsəvvür dünyası filmin mərkəzindədir; komediya burada ağrını inkar edən deyil, ona qarşı müqavimət göstərən bir vasitədir.",
+    "expected_title": "Life Is Beautiful",
+    "expected_year": "1997"
+  },
+  {
+    "qid": "film_040",
+    "body": "Zaman səyahəti ideyasını ailə və şəxsiyyət mövzuları ilə birləşdirən filmin gücü detallardadır: eyni məkanlar müxtəlif dövrlərdə fərqli mənalar qazanır. Enerjili ritm və yumor fantastik konsepsiyanı hərtərəfli əyləncəli edir.",
+    "expected_title": "Back to the Future",
+    "expected_year": "1985"
+  },
+  {
+    "qid": "film_046",
+    "body": "Təhminə sevgi və şəxsi azadlıq məsələlərini ictimai gözləntilərlə üz-üzə gətirən Azərbaycan filmidir. Şəhər mühiti, səmimi dialoqlar və personajların tərəddüdləri münasibətlərə sadə hökm vermək əvəzinə onları anlamağa çağırır.",
+    "expected_title": "Təhminə",
+    "expected_year": "1993"
+  },
+  {
+    "qid": "film_052",
+    "body": "Müharibədən sonrakı Romanın küçələrində çəkilən film bir ailənin dolanışıq qayğısını həyatın bütün çətinlikləri ilə göstərir. De Sikanın neorealist yanaşması adi insanların həyatını kinonun əsas mövzusuna çevirərək empatiyanı melodramdan daha güclü edir.",
+    "expected_title": "Bicycle Thieves",
+    "expected_year": "1948"
+  },
+  {
+    "qid": "film_053",
+    "body": "Kurosava bir hadisəyə müxtəlif baxışları göstərməklə həqiqətin necə subyektiv yaşandığını sorğulayır. Meşə səhnələri, işıq və montaj bu fəlsəfi ideyanın ifadəsinə xidmət edir; tamaşaçı hər deyilənə şübhə ilə baxmağa başlayır.",
+    "expected_title": "Rashomon",
+    "expected_year": "1950"
+  },
+  {
+    "qid": "film_056",
+    "body": "Sözlərin çox az olduğu bir animasiya olmasına baxmayaraq, film tənhalıq, istehlak və ekoloji məsuliyyət barədə aydın danışır. Kiçik hərəkətlər, səs dizaynı və əşyalarla qurulan münasibətlər emosiyanı izahdan daha təsirli çatdırır.",
+    "expected_title": "WALL·E",
+    "expected_year": "2008"
+  },
+  {
+    "qid": "film_059",
+    "body": "Bir otaqda keçən bu film dialoqun nə qədər güclü dramatik vasitə ola biləcəyini göstərir. Müxtəlif mövqelərin toqquşması, ön mühakimələr və şübhəyə yer ayırmaq məsələsi tamaşaçını ədalət haqqında düşünməyə dəvət edir.",
+    "expected_title": "12 Angry Men",
+    "expected_year": "1957"
+  },
+  {
+    "qid": "film_060",
+    "body": "Parisin mətbəxlərində qurulan animasiya istedadın sosial gözləntilərlə toqquşmasını şən və həssas şəkildə göstərir. Yemək bişirmək burada yaradıcılıq, zəhmət və özünə inamın simvoluna çevrilir.",
+    "expected_title": "Ratatouille",
+    "expected_year": "2007"
+  },
+  {
+    "qid": "film_064",
+    "body": "İnsanla sənayeləşmiş dünyanın qarşıdurmasını Çaplin fiziki komediya vasitəsilə təsvir edir. Maşınların ritmi və qəhrəmanın hərəkətləri müasir əmək həyatının sürətini tənqid edərkən, sadə insan münasibətləri ümidin mənbəyi olaraq qalır.",
+    "expected_title": "Modern Times",
+    "expected_year": "1936"
+  },
+  {
+    "qid": "film_067",
+    "body": "Səssiz kinodan səsli kinoya keçid dövrünü işıqlandıran müzikal, ekran arxasındakı yaradıcılıq problemlərini musiqi və rəqslə təqdim edir. Rənglər və xoreoqrafiya filmlərin necə hazırlanmasına dair yumorlu bir sevgi məktubu təsiri bağışlayır.",
+    "expected_title": "Singin' in the Rain",
+    "expected_year": "1952"
+  },
+  {
+    "qid": "film_068",
+    "body": "Roma küçələrinin gözəlliyi iki insanın fərqli həyatları arasındakı ziddiyyəti tamamlayır. Film azadlıq, məsuliyyət və qısa bir vaxt dilimində yaranan səmimi bağın dəyərinə diqqət çəkir.",
+    "expected_title": "Roman Holiday",
+    "expected_year": "1953"
+  },
+  {
+    "qid": "film_072",
+    "body": "Yaşadığı məkandan qonşularını müşahidə edən qəhrəman vasitəsilə Hiçkok maraq və şəxsi məkanın sərhədlərini araşdırır. Pəncərələrdən qurulan vizual perspektiv tamaşaçını da müşahidəçinin mövqeyinə qoyur.",
+    "expected_title": "Rear Window",
+    "expected_year": "1954"
+  },
+  {
+    "qid": "film_078",
+    "body": "Gələcəyin şəhəri, süni varlıqlar və yaddaş anlayışı filmi insan olmağın nə demək olduğunu sorğulayan bir əsərə çevirir. Yağışlı küçələr, neon işıqlar və Vangelisin musiqisi onun fəlsəfi atmosferini tamamlayır.",
+    "expected_title": "Blade Runner",
+    "expected_year": "1982"
+  },
+  {
+    "qid": "film_083",
+    "body": "Kubrik insanlığın kainatdakı yerini minimal dialoq, monumental vizuallar və klassik musiqi ilə araşdırır. Uzun, sakit planlar tamaşaçını tələsmədən müşahidə etməyə və texnologiya ilə təkamül arasındakı əlaqəni düşünməyə çağırır.",
+    "expected_title": "2001: A Space Odyssey",
+    "expected_year": "1968"
+  },
+  {
+    "qid": "film_090",
+    "body": "Motsartın musiqisi ətrafında qurulan film istedad, həsəd və yaradıcı şöhrətin mənası üzərində dayanır. Tarixi hadisələrdən ilhamlanan dramatik yanaşma musiqinin yalnız fon deyil, personajların daxili aləminin bir hissəsi olduğunu göstərir.",
+    "expected_title": "Amadeus",
+    "expected_year": "1984"
+  },
+  {
+    "qid": "film_108",
+    "body": "Kiçik bir şəhərdə kinoteatrla qurulan bağ yaddaş, uşaqlıq və sənətin insan həyatında tutduğu yer haqqında düşünməyə imkan verir. Morriconenin musiqisi ekrandakı nostaljini gücləndirir, film kinoya olan sevgisini hər kadrda hiss etdirir.",
+    "expected_title": "Cinema Paradiso",
+    "expected_year": "1988"
+  },
+  {
+    "qid": "film_109",
+    "body": "Fellininin yaradıcılıq böhranı yaşayan rejissor haqqındakı filmi xəyal, yaddaş və gerçəkliyi bir-birindən qəti ayırmır. Ağ-qara təsvirlər və sərbəst montaj yaradıcı insanın daxili qarışıqlığını tamaşaçıya hiss etdirir.",
+    "expected_title": "8½",
+    "expected_year": "1963"
+  },
+  {
+    "qid": "film_111",
+    "body": "Orta əsrlərin simvolik mənzərələri üzərindən ölüm, inam və həyatın mənası kimi suallar araşdırılır. Berqmanın sadə, lakin təsirli kompozisiyaları fəlsəfi dialoqlara vizual dərinlik verir.",
+    "expected_title": "The Seventh Seal",
+    "expected_year": "1957"
+  },
+  {
+    "qid": "film_116",
+    "body": "Bir yeniyetmənin ailə və məktəblə münasibətləri vasitəsilə film böyüməyin anlaşılmayan tərəflərinə diqqət ayırır. Trüffonun kamera işi və şəhər məkanlarından istifadəsi gənc qəhrəmanın azadlıq istəyini hiss etdirir.",
+    "expected_title": "The 400 Blows",
+    "expected_year": "1959"
+  },
+  {
+    "qid": "film_127",
+    "body": "Valideynlərlə övladların dəyişən münasibətlərindən bəhs edən Ozu filmi gündəlik həyatın xırda anlarına böyük məna verir. Sakit kamera, məişət səhnələri və təmkinli dialoqlar nəsillər arasındakı məsafəni incə şəkildə göstərir.",
+    "expected_title": "Tokyo Story",
+    "expected_year": "1953"
+  },
+  {
+    "qid": "film_129",
+    "body": "Miyazakinin təbiətlə dolu dünyasında uşaqların kəşf etmə sevinci və ailə qayğıları yanaşı dayanır. Film böyük qarşıdurmalardan çox, gündəlik həyatın kiçik möcüzələrinə diqqət yönəldir.",
+    "expected_title": "My Neighbor Totoro",
+    "expected_year": "1988"
+  },
+  {
+    "qid": "film_133",
+    "body": "Pekin operasının zəngin estetikası tarixi dəyişikliklər və şəxsi kimlik mövzuları ilə birləşir. Səhnə sənətinin intizamı və insanların həyatına təsir edən siyasi hadisələr filmi həm mədəni, həm emosional baxımdan düşündürücü edir.",
+    "expected_title": "Farewell My Concubine",
+    "expected_year": "1993"
+  },
+  {
+    "qid": "film_134",
+    "body": "Bir cüt ayaqqabı ətrafında qurulan sadə hekayə qardaş-bacı sevgisini, yoxsulluğu və uşaqlıq məsuliyyətini incə şəkildə göstərir. Məcidi gündəlik problemləri böyütmədən insan münasibətlərinin dəyərini hiss etdirir.",
+    "expected_title": "Children of Heaven",
+    "expected_year": "1997"
+  },
+  {
+    "qid": "film_135",
+    "body": "Real hadisəni sənədli və bədii kino arasındakı sərhəddə araşdıran Kiarostami filmi insanların nə üçün başqa bir həyat arzuladığı sualını qoyur. Kino burada yalnız təsvir edən vasitə deyil, hekayənin özünün də mövzusudur.",
+    "expected_title": "Close-Up",
+    "expected_year": "1990"
+  },
+  {
+    "qid": "film_151",
+    "body": "Yaddaş və münasibətlər haqqında qeyri-adi hekayə sevgidə yalnız xoş xatirələrin deyil, çətin təcrübələrin də rolunu araşdırır. Qeyri-xətti quruluş personajların daxili dünyasına fərqli yollarla yaxınlaşmağa imkan verir.",
+    "expected_title": "Eternal Sunshine of the Spotless Mind",
+    "expected_year": "2004"
+  },
+  {
+    "qid": "film_154",
+    "body": "Miyazakinin sehrli qəsri dəyişən məkanların, müharibənin və şəxsi kimliyin simvoluna çevrilir. Filmin yumşaq rəngləri və hərəkətli detalları mürəkkəb ideyaları səmimi bir nağıl atmosferində birləşdirir.",
+    "expected_title": "Howl's Moving Castle",
+    "expected_year": "2004"
+  },
+  {
+    "qid": "film_156",
+    "body": "Ceyn Ostinin romanından uyğunlaşdırılan film sevgi və sinfi gözləntilər arasındakı münasibətləri təbiət mənzərələri və incə dialoqlarla təqdim edir. Personajların ilk təəssüratları ilə sonrakı düşüncələri arasındakı məsafə filmi maraqlı edən əsas məsələlərdəndir.",
+    "expected_title": "Pride & Prejudice",
+    "expected_year": "2005"
+  },
+  {
+    "qid": "film_158",
+    "body": "Şərqi Almaniyada dövlət nəzarətinin şəxsi həyata müdaxiləsini öyrənən film sənət, güvən və mənəvi məsuliyyət barədə düşünməyə vadar edir. Kamera və səsin təmkinli istifadəsi müşahidə olunma hissini gücləndirir.",
+    "expected_title": "The Lives of Others",
+    "expected_year": "2006"
+  },
+  {
+    "qid": "film_159",
+    "body": "Tarixi gərginlik fonunda fantastik dünya yaradan del Toro uşağın təsəvvürü vasitəsilə qorxu, itaət və seçim azadlığı məsələlərini araşdırır. Gerçək və nağıl dünyalarının vizual ziddiyyəti filmin fərqli atmosferini yaradır.",
+    "expected_title": "Pan's Labyrinth",
+    "expected_year": "2006"
+  },
+  {
+    "qid": "film_175",
+    "body": "Bir ailənin münaqişəsindən başlayan Fərhadi filmi məsuliyyət, həqiqət və sosial şərtlərin insan seçimlərinə təsirini araşdırır. Personajların hər birinin öz arqumenti var; tamaşaçı kimin haqlı olduğuna tələsik qərar verməkdə çətinlik çəkir.",
+    "expected_title": "A Separation",
+    "expected_year": "2011"
+  },
+  {
+    "qid": "film_185",
+    "body": "Musiqi təhsili mühitində mükəmməllik istəyi ilə insani sərhədlər arasındakı gərginliyi araşdıran film sürətli montaj və ritmik səs dizaynı ilə diqqət çəkir. İstedadın inkişafında tələbkarlıqla təzyiq arasındakı incə xətt əsas sualdır.",
+    "expected_title": "Whiplash",
+    "expected_year": "2014"
+  },
+  {
+    "qid": "film_188",
+    "body": "Emosiyaları animasiya personajlarına çevirən film insanın daxili dünyasının mürəkkəbliyini sadə və yumorlu dillə göstərir. Həyatdakı dəyişikliklərə uyğunlaşmaq üçün yalnız sevincin deyil, digər hisslərin də dəyərli olduğunu düşünməyə imkan verir.",
+    "expected_title": "Inside Out",
+    "expected_year": "2015"
+  },
+  {
+    "qid": "film_192",
+    "body": "Musiqi, rəqs və Los-Anceles mənzərələri arzu ilə gündəlik reallıq arasındakı məsafəni ifadə edir. Müzikal ənənəsinə bağlı olan film yaradıcılıq ambisiyasının münasibətlərə təsirini özünəməxsus vizual dillə araşdırır.",
+    "expected_title": "La La Land",
+    "expected_year": "2016"
+  },
+  {
+    "qid": "film_195",
+    "body": "Ailə yaddaşı, musiqi və mədəni ənənələr üzərində qurulan animasiya rəngarəng simvollar vasitəsilə nəsillər arasındakı bağları göstərir. Hekayə insanın öz arzularını tapmaq istəyi ilə ailəsinə aid olmaq hissini yanaşı düşünür.",
+    "expected_title": "Coco",
+    "expected_year": "2017"
+  },
+  {
+    "qid": "film_199",
+    "body": "Kuaronun ağ-qara filmi gündəlik həyatın sadə anlarında həm şəxsi, həm ictimai dəyişikliklərin izlərini axtarır. Uzun planlar və detallı səs mühiti tamaşaçını bir ailənin həyatına sakit müşahidəçi kimi yaxınlaşdırır.",
+    "expected_title": "Roma",
+    "expected_year": "2018"
+  },
+  {
+    "qid": "film_203",
+    "body": "Amerikada yeni həyat qurmağa çalışan koreyalı ailənin hekayəsi aidiyyət, əmək və nəsillərarası münasibətləri təmkinli şəkildə araşdırır. Təbiət və əkin motivləri insanların yeni məkanda kök salmaq arzusunu incə şəkildə ifadə edir.",
+    "expected_title": "Minari",
+    "expected_year": "2020"
+  },
+  {
+    "qid": "film_206",
+    "body": "Sürücü və teatr rejissorunun qarşılıqlı münasibəti üzərindən film yaddaş, yas və insanın öz hissləri ilə üzləşməsi barədə düşünür. Uzun yol səhnələri və teatr məşqləri dialoqlara xüsusi ritm və mənəvi dərinlik verir.",
+    "expected_title": "Drive My Car",
+    "expected_year": "2021"
+  },
+  {
+    "qid": "film_208",
+    "body": "Elmi kəşfin mənəvi məsuliyyəti və siyasi hakimiyyətlə əlaqəsini araşdıran film hadisələri müxtəlif zaman xətlərində təqdim edir. Görüntü və səs dizaynı elmi düşüncənin gərginliyini tamaşaçıya hiss etdirir.",
+    "expected_title": "Oppenheimer",
+    "expected_year": "2023"
+  },
+  {
+    "qid": "film_224",
+    "body": "Tokionun gündəlik həyatına sakit nəzərlə baxan film adi işlərin, musiqinin və təbiətin gözəlliyinə diqqət yönəldir. Təkrarın içindəki kiçik fərqləri müşahidə etmək insanın öz həyatı ilə münasibəti barədə düşündürür.",
+    "expected_title": "Perfect Days",
+    "expected_year": "2023"
+  }
+]

@@ -336,6 +336,9 @@ class Engine:
             idx = g["index"] + 1
             if idx >= len(g["questions"]):
                 rows = scoring.totals(self.db, limit=None, session=g["sid"])
+                # The game is complete; record tied winners idempotently before
+                # the final state saves, so a restart cannot lose the achievement.
+                scoring.record_game_winners(self.db, g["sid"], rows)
                 if self.save(g, phase="done"):
                     self.io.final(chat, rows, len(g["questions"]))
                 return
@@ -346,6 +349,7 @@ class Engine:
                 players={},
                 pending={},
                 awards={},
+                levelups=None,
                 due=now,
             ):
                 self.tick(chat)
@@ -435,9 +439,13 @@ class Engine:
         # Archive before advancing. A crash can replay the same immutable award IDs.
         self.archive(g)
         pause = SOLVED_PAUSE if g["awards"] else 5
+        if g.get("levelups") is None:
+            from culture.levelup import crossings
+            from culture.passport import enabled
+            g["levelups"] = crossings(self.db, g) if enabled() else []
         if self.save(g, phase="pause", due=now + pause):
             try:
-                self.io.reveal(chat, q, g["awards"])
+                self.io.reveal(chat, q, g["awards"], levelups=g["levelups"])
             except PromptDeferred as exc:
                 from health import record_poster_retry
                 record_poster_retry(exc.reason)

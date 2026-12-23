@@ -6,6 +6,7 @@ from time import time
 from pymongo.errors import PyMongoError
 
 from database import acquire
+from culture.weekly_posts import WeeklyPosts
 from games.cultural_game.engine import ACTIVE
 
 log = logging.getLogger(__name__)
@@ -51,6 +52,8 @@ class Scheduler:
         self.db = game.db
         self.pending = {}
         self.daily_at = 0
+        self.weekly = WeeklyPosts(self.db, culture.io.bot)
+        self.weekly_future = None
         self.thread = Thread(target=self.run, daemon=True, name="schedule")
 
     def once(self):
@@ -71,6 +74,8 @@ class Scheduler:
         if now < self.daily_at:
             return
         self.daily_at = now + 30
+        if self.weekly_future is None or self.weekly_future.done():
+            self.weekly_future = self.queue.submit("weekly-channel", self.weekly.tick)
         self.db.bot_runtime.delete_many(
             {"created": {"$lt": now - 3600}, "_id": {"$regex": "^(menu|reply):"}}
         )

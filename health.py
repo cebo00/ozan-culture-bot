@@ -10,6 +10,8 @@ _channel = "checking"
 _profile = "checking"
 _automatic = "checking"
 _app_channel = "checking"
+_channel_posts = "checking"
+_weekly_status = {"film": "none", "top3": "none"}
 _posters = 0
 _poster_cache = (0, 0)
 _poster_retries = {"rate": 0, "image": 0, "telegram": 0}
@@ -41,6 +43,22 @@ def record_app_channel(state):
 def record_automatic(enabled):
     global _automatic
     _automatic = "on" if enabled else "off"
+
+
+def record_channel_posts(state):
+    global _channel_posts
+    _channel_posts = state
+
+
+def record_weekly_status(kind, day, state):
+    if kind in _weekly_status and state in {"ready", "sending", "photo_sent", "done", "skipped", "unknown"}:
+        # Values are generated from fixed Baku ISO-date slot keys.
+        from datetime import date
+        try:
+            day = date.fromisoformat(day).isoformat()
+        except ValueError:
+            return
+        _weekly_status[kind] = f"{day}; {state}"
 
 
 def record_posters(count):
@@ -84,6 +102,9 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-App-Channel", _app_channel)
             self.send_header("X-Culture-Auto", _automatic)
             self.send_header("X-Culture-Posters", str(_posters))
+            self.send_header("X-Culture-Channel-Posts", _channel_posts)
+            self.send_header("X-Culture-Weekly-Film", _weekly_status["film"])
+            self.send_header("X-Culture-Weekly-Top3", _weekly_status["top3"])
             self.send_header("X-Culture-Poster-Cache", f"{_poster_cache[0]}/{_poster_cache[1]}")
             for kind, count in _poster_retries.items():
                 self.send_header(f"X-Culture-Poster-Retry-{kind.title()}", str(count))

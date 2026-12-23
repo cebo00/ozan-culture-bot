@@ -182,3 +182,34 @@ def stats(db, uid, display_name=None):
         + (" • ".join(profile["achievements"]) or "Hələ nailiyyət yoxdur.")
     )
     return "\n".join(text)
+
+
+def record_game_winners(db, session, rows):
+    """Record all tied first-place winners in a completed Culture group game."""
+    best = max((row["score"] for row in rows), default=0)
+    if best <= 0:
+        return
+    for row in rows:
+        if row["score"] == best:
+            uid = row["_id"]
+            db.cultural_game_wins.update_one(
+                {"_id": f"{session}:{uid}"},
+                {"$setOnInsert": {"session": session, "user": uid}},
+                upsert=True,
+            )
+
+
+def backfill_completed_wins(db):
+    """Recover only games whose retained session and history prove completion.
+
+    Older overwritten session documents lack reliable finish status; never
+    invent historical group wins from a partially played or stopped session.
+    """
+    for game in db.cultural_games.find({"phase": "done"}, {"sid": 1, "index": 1, "questions._id": 1}):
+        sid = game.get("sid")
+        questions = game.get("questions") or []
+        if not sid or not questions or game.get("index") != len(questions) - 1:
+            continue
+        if db.cultural_history.count_documents({"session": sid}) != len(questions):
+            continue
+        record_game_winners(db, sid, totals(db, session=sid, limit=None))
