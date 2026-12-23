@@ -124,3 +124,28 @@ def test_mini_app_poster_response_keeps_answer_and_source_private(monkeypatch):
     assert q["poster_data"] == "data:image/jpeg;base64,ZmFrZSBKUEVH"
     assert q["text"] == "Bu film hansıdır?"
     assert "answer" not in q and "correct" not in q and "film_poster" not in q
+
+
+def test_reviewed_release_catalog_and_unreviewed_films_not_selected(monkeypatch):
+    from culture import mini_game
+    from culture.film_posters import MANIFEST, LOGO, global_film
+    from games.cultural_game.questions import load, choose
+    from config import ROOT
+
+    db = mongomock.MongoClient().film_release
+    bank = load(ROOT / 'data')['cultural_questions']
+    db.cultural_questions.insert_many(bank)
+    reviewed = json.loads(MANIFEST.read_text())
+    assert LOGO.is_file()
+    assert len(reviewed) == 220
+    assert apply(db) == 220
+    active = list(db.cultural_questions.find({'category': 'film', 'film_poster': {'$exists': True}}))
+    assert sum(global_film(q) for q in active) == 218
+    assert db.cultural_questions.find_one({'_id': 'film_001'})['enabled']  # preserve original
+    assert db.cultural_questions.count_documents({'category': 'film'}) == 269
+    assert all(q.get('film_poster') for q in choose(db, 1, ['film'], 10, mode='easy'))
+    # Excluding all reviewed films must not revive a text-only film.
+    assert not choose(db, 1, ['film'], 1, exclude=list(reviewed))
+    picks = mini_game.rounds(db, 'film', 1)
+    assert len(picks) == 10
+    assert all(q['text'] == 'Bu film hansıdır?' and q.get('film_poster') for q in picks)

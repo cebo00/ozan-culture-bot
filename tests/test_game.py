@@ -41,17 +41,17 @@ def finish_round(app):
 
 def test_data(data):
     questions, daily = data
-    assert len(questions) == 730 and len(daily) == 48
+    assert len(questions) == 769 and len(daily) == 48
     assert sum(q["enabled"] for q in questions) == 560
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions}) == 730
+    assert len({q["text"] for q in questions}) == 769
     assert len({q["media"]["file"] for q in questions if q["media"]}) == 80
     assert Counter(q["category"] for q in questions) == {
-        k: 230 if k == "film" else 80 if k == "history" else 60 for k in CATEGORIES
+        k: 269 if k == "film" else 80 if k == "history" else 60 for k in CATEGORIES
     }
     films = [q for q in questions if q["category"] == "film"]
-    assert sum("AZ" not in q["film_tags"]["country"] for q in films) == 200
-    assert sum(not q["enabled"] for q in films) == 170
+    assert sum("AZ" not in q["film_tags"]["country"] for q in films) == 239
+    assert sum(not q["enabled"] for q in films) == 209
     assert all(q["film_lookup"]["title"] and q["film_lookup"]["year"] for q in films)
     for q in questions:
         key = "creator" if q["category"] == "philosophy" else "title"

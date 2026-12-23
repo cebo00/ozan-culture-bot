@@ -23,7 +23,7 @@ from database import acquire, connect, prepare
 from games.cultural_game.engine import Engine
 from games.cultural_game.handlers import Handlers
 from games.cultural_game.questions import seed
-from health import record_app_channel, record_poll, serve
+from health import record_app_channel, record_poll, record_posters, serve
 from scheduler import Dispatcher, Scheduler
 
 log = logging.getLogger(__name__)
@@ -70,7 +70,7 @@ def poll(bot, db, cfg, stop):
                     )
                 try:
                     seed(db)
-                    apply_film_posters(db)
+                    record_posters(apply_film_posters(db))
                 except (ValueError, KeyError, TypeError):
                     raise StartupError(
                         "Məzmun xətası. python -m scripts.manage_content validate əmrini işlədin."

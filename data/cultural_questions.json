@@ -23580,5 +23580,1450 @@
       "title": "Flow",
       "year": 2024
     }
+  },
+  {
+    "_id": "film_231",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc Vito və oğlu Mayklın ayrı dövrlərdəki hekayəsi.",
+    "answers": {
+      "title": [
+        "The Godfather Part II"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1974.",
+      "Rejissor: Frensis Ford Koppola.",
+      "Janr: cinayət, dram."
+    ],
+    "explanation": "Buraxılış ili: 1974. Rejissor: Frensis Ford Koppola.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "cinayət",
+        "dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Frensis Ford Koppola"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Godfather Part II",
+      "year": 1974
+    }
+  },
+  {
+    "_id": "film_232",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ripli kosmik təhdidlə üzləşən yeni koloniyaya qayıdır.",
+    "answers": {
+      "title": [
+        "Aliens"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1986.",
+      "Rejissor: Ceyms Kemeron.",
+      "Janr: fantastika, döyüş."
+    ],
+    "explanation": "Buraxılış ili: 1986. Rejissor: Ceyms Kemeron.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "fantastika",
+        "döyüş"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ceyms Kemeron"
+      ]
+    },
+    "film_lookup": {
+      "title": "Aliens",
+      "year": 1986
+    }
+  },
+  {
+    "_id": "film_233",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir robot gələcəkdən gələn daha təhlükəli robotdan bir uşağı qoruyur.",
+    "answers": {
+      "title": [
+        "Terminator 2: Judgment Day"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1991.",
+      "Rejissor: Ceyms Kemeron.",
+      "Janr: fantastika, döyüş."
+    ],
+    "explanation": "Buraxılış ili: 1991. Rejissor: Ceyms Kemeron.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "fantastika",
+        "döyüş"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ceyms Kemeron"
+      ]
+    },
+    "film_lookup": {
+      "title": "Terminator 2: Judgment Day",
+      "year": 1991
+    }
+  },
+  {
+    "_id": "film_234",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İki hobbit təhlükəli yoluna davam edir, Rohan isə mühasirəyə düşür.",
+    "answers": {
+      "title": [
+        "The Lord of the Rings: The Two Towers"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2002.",
+      "Rejissor: Piter Cekson.",
+      "Janr: fantastika, macəra."
+    ],
+    "explanation": "Buraxılış ili: 2002. Rejissor: Piter Cekson.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "fantastika",
+        "macəra"
+      ],
+      "country": [
+        "Yeni Zelandiya",
+        "ABŞ"
+      ],
+      "director": [
+        "Piter Cekson"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Lord of the Rings: The Two Towers",
+      "year": 2002
+    }
+  },
+  {
+    "_id": "film_235",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Mordor qarşısında son döyüş və üzüyün taleyi.",
+    "answers": {
+      "title": [
+        "The Lord of the Rings: The Return of the King"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2003.",
+      "Rejissor: Piter Cekson.",
+      "Janr: fantastika, macəra."
+    ],
+    "explanation": "Buraxılış ili: 2003. Rejissor: Piter Cekson.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "fantastika",
+        "macəra"
+      ],
+      "country": [
+        "Yeni Zelandiya",
+        "ABŞ"
+      ],
+      "director": [
+        "Piter Cekson"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Lord of the Rings: The Return of the King",
+      "year": 2003
+    }
+  },
+  {
+    "_id": "film_236",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qəhrəman illər sonra maskalı düşmənə qarşı şəhərə qayıdır.",
+    "answers": {
+      "title": [
+        "The Dark Knight Rises"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2012.",
+      "Rejissor: Kristofer Nolan.",
+      "Janr: döyüş, cinayət."
+    ],
+    "explanation": "Buraxılış ili: 2012. Rejissor: Kristofer Nolan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "döyüş",
+        "cinayət"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Kristofer Nolan"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Dark Knight Rises",
+      "year": 2012
+    }
+  },
+  {
+    "_id": "film_237",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qara maskalı qəhrəman Qotemdə yaşıl saçlı cinayətkarla qarşılaşır.",
+    "answers": {
+      "title": [
+        "Batman"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1989.",
+      "Rejissor: Tim Börton.",
+      "Janr: döyüş, cinayət."
+    ],
+    "explanation": "Buraxılış ili: 1989. Rejissor: Tim Börton.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "döyüş",
+        "cinayət"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Tim Börton"
+      ]
+    },
+    "film_lookup": {
+      "title": "Batman",
+      "year": 1989
+    }
+  },
+  {
+    "_id": "film_238",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc şir atasının ölümündən sonra səltənətə qayıdır.",
+    "answers": {
+      "title": [
+        "The Lion King"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1994.",
+      "Rejissor: Rocer Allers və Rob Minkoff.",
+      "Janr: animasiya, macəra."
+    ],
+    "explanation": "Buraxılış ili: 1994. Rejissor: Rocer Allers və Rob Minkoff.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Rocer Allers və Rob Minkoff"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Lion King",
+      "year": 1994
+    }
+  },
+  {
+    "_id": "film_239",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Kovboy oyuncağı yeni kosmonavt oyuncağından qısqanır.",
+    "answers": {
+      "title": [
+        "Toy Story"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1995.",
+      "Rejissor: Con Lasseter.",
+      "Janr: animasiya, komediya."
+    ],
+    "explanation": "Buraxılış ili: 1995. Rejissor: Con Lasseter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Lasseter"
+      ]
+    },
+    "film_lookup": {
+      "title": "Toy Story",
+      "year": 1995
+    }
+  },
+  {
+    "_id": "film_240",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir uşaq nəhəng yadplanetli robotla dostlaşır.",
+    "answers": {
+      "title": [
+        "The Iron Giant"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1999.",
+      "Rejissor: Bred Börd.",
+      "Janr: animasiya, fantastika."
+    ],
+    "explanation": "Buraxılış ili: 1999. Rejissor: Bred Börd.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "fantastika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Bred Börd"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Iron Giant",
+      "year": 1999
+    }
+  },
+  {
+    "_id": "film_241",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Hellouin şəhərinin hökmdarı Milad bayramını kəşf edir.",
+    "answers": {
+      "title": [
+        "The Nightmare Before Christmas"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1993.",
+      "Rejissor: Henri Selik.",
+      "Janr: animasiya, musiqi."
+    ],
+    "explanation": "Buraxılış ili: 1993. Rejissor: Henri Selik.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "musiqi"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Henri Selik"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Nightmare Before Christmas",
+      "year": 1993
+    }
+  },
+  {
+    "_id": "film_242",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc qadını xilas etmək üçün nağılvari səyahət.",
+    "answers": {
+      "title": [
+        "The Princess Bride"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1987.",
+      "Rejissor: Rob Rayner.",
+      "Janr: macəra, romantika."
+    ],
+    "explanation": "Buraxılış ili: 1987. Rejissor: Rob Rayner.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "macəra",
+        "romantika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Rob Rayner"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Princess Bride",
+      "year": 1987
+    }
+  },
+  {
+    "_id": "film_243",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Boulinq həvəskarı ad qarışıqlığına görə qəribə hadisələrə düşür.",
+    "answers": {
+      "title": [
+        "The Big Lebowski"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1998.",
+      "Rejissor: Coel və İtan Koen.",
+      "Janr: komediya, cinayət."
+    ],
+    "explanation": "Buraxılış ili: 1998. Rejissor: Coel və İtan Koen.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "komediya",
+        "cinayət"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Coel və İtan Koen"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Big Lebowski",
+      "year": 1998
+    }
+  },
+  {
+    "_id": "film_244",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qarlı şəhərdə uğursuz adam oğurluğunu polis araşdırır.",
+    "answers": {
+      "title": [
+        "Fargo"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1996.",
+      "Rejissor: Coel Koen.",
+      "Janr: cinayət, dram."
+    ],
+    "explanation": "Buraxılış ili: 1996. Rejissor: Coel Koen.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "cinayət",
+        "dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Coel Koen"
+      ]
+    },
+    "film_lookup": {
+      "title": "Fargo",
+      "year": 1996
+    }
+  },
+  {
+    "_id": "film_245",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir cinayət şahidinin danışdıqları sirli kriminal fiqura aparır.",
+    "answers": {
+      "title": [
+        "The Usual Suspects"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1995.",
+      "Rejissor: Brayan Sinqer.",
+      "Janr: cinayət, triller."
+    ],
+    "explanation": "Buraxılış ili: 1995. Rejissor: Brayan Sinqer.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "cinayət",
+        "triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Brayan Sinqer"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Usual Suspects",
+      "year": 1995
+    }
+  },
+  {
+    "_id": "film_246",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Təcrübəli oğru ilə inadkar detektiv Los-Ancelesdə qarşılaşır.",
+    "answers": {
+      "title": [
+        "Heat"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1995.",
+      "Rejissor: Maykl Mann.",
+      "Janr: cinayət, döyüş."
+    ],
+    "explanation": "Buraxılış ili: 1995. Rejissor: Maykl Mann.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "cinayət",
+        "döyüş"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Maykl Mann"
+      ]
+    },
+    "film_lookup": {
+      "title": "Heat",
+      "year": 1995
+    }
+  },
+  {
+    "_id": "film_247",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Beş müxtəlif məktəbli şənbə günü cəza otağında tanış olur.",
+    "answers": {
+      "title": [
+        "The Breakfast Club"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1985.",
+      "Rejissor: Con Hyuz.",
+      "Janr: dram, komediya."
+    ],
+    "explanation": "Buraxılış ili: 1985. Rejissor: Con Hyuz.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Hyuz"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Breakfast Club",
+      "year": 1985
+    }
+  },
+  {
+    "_id": "film_248",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Lisey şagirdi dərsdən yayınaraq şəhərdə macəra yaşayır.",
+    "answers": {
+      "title": [
+        "Ferris Bueller's Day Off"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1986.",
+      "Rejissor: Con Hyuz.",
+      "Janr: komediya."
+    ],
+    "explanation": "Buraxılış ili: 1986. Rejissor: Con Hyuz.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Hyuz"
+      ]
+    },
+    "film_lookup": {
+      "title": "Ferris Bueller's Day Off",
+      "year": 1986
+    }
+  },
+  {
+    "_id": "film_249",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Polis məmuru göydələndə girovlarla bağlı böhrana düşür.",
+    "answers": {
+      "title": [
+        "Die Hard"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1988.",
+      "Rejissor: Con Maktirnan.",
+      "Janr: döyüş, triller."
+    ],
+    "explanation": "Buraxılış ili: 1988. Rejissor: Con Maktirnan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "döyüş",
+        "triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Maktirnan"
+      ]
+    },
+    "film_lookup": {
+      "title": "Die Hard",
+      "year": 1988
+    }
+  },
+  {
+    "_id": "film_250",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Filadelfiyalı boksçu dünya çempionuna qarşı döyüşmək şansı qazanır.",
+    "answers": {
+      "title": [
+        "Rocky"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1976.",
+      "Rejissor: Con G. Evildsen.",
+      "Janr: dram, idman."
+    ],
+    "explanation": "Buraxılış ili: 1976. Rejissor: Con G. Evildsen.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram",
+        "idman"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con G. Evildsen"
+      ]
+    },
+    "film_lookup": {
+      "title": "Rocky",
+      "year": 1976
+    }
+  },
+  {
+    "_id": "film_251",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Antarktidadakı tədqiqatçılar başqasının görünüşünü alan varlıqdan şübhələnirlər.",
+    "answers": {
+      "title": [
+        "The Thing"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1982.",
+      "Rejissor: Con Karpenter.",
+      "Janr: qorxu, fantastika."
+    ],
+    "explanation": "Buraxılış ili: 1982. Rejissor: Con Karpenter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "qorxu",
+        "fantastika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Karpenter"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Thing",
+      "year": 1982
+    }
+  },
+  {
+    "_id": "film_252",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Kiçik şəhərdə bayram gecəsi maskalı qatil qorxu yaradır.",
+    "answers": {
+      "title": [
+        "Halloween"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1978.",
+      "Rejissor: Con Karpenter.",
+      "Janr: qorxu, triller."
+    ],
+    "explanation": "Buraxılış ili: 1978. Rejissor: Con Karpenter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "qorxu",
+        "triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Karpenter"
+      ]
+    },
+    "film_lookup": {
+      "title": "Halloween",
+      "year": 1978
+    }
+  },
+  {
+    "_id": "film_253",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc qızın müəmmalı vəziyyəti iki keşişin müdaxiləsinə səbəb olur.",
+    "answers": {
+      "title": [
+        "The Exorcist"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1973.",
+      "Rejissor: Uilyam Fridkin.",
+      "Janr: qorxu, dram."
+    ],
+    "explanation": "Buraxılış ili: 1973. Rejissor: Uilyam Fridkin.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "qorxu",
+        "dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Uilyam Fridkin"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Exorcist",
+      "year": 1973
+    }
+  },
+  {
+    "_id": "film_254",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Paranormal hadisələri araşdıran cütlük tənha fermaya gedir.",
+    "answers": {
+      "title": [
+        "The Conjuring"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2013.",
+      "Rejissor: Ceyms Van.",
+      "Janr: qorxu, triller."
+    ],
+    "explanation": "Buraxılış ili: 2013. Rejissor: Ceyms Van.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "qorxu",
+        "triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ceyms Van"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Conjuring",
+      "year": 2013
+    }
+  },
+  {
+    "_id": "film_255",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc qadın sehrlənmiş qəsrdə gözlənilməz dostluq qurur.",
+    "answers": {
+      "title": [
+        "Beauty and the Beast"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1991.",
+      "Rejissor: Qari Truzdeyl və Kirk Vayz.",
+      "Janr: animasiya, romantika."
+    ],
+    "explanation": "Buraxılış ili: 1991. Rejissor: Qari Truzdeyl və Kirk Vayz.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "romantika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Qari Truzdeyl və Kirk Vayz"
+      ]
+    },
+    "film_lookup": {
+      "title": "Beauty and the Beast",
+      "year": 1991
+    }
+  },
+  {
+    "_id": "film_256",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Küçə uşağı sehrli çıraq və cin tapır.",
+    "answers": {
+      "title": [
+        "Aladdin"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1992.",
+      "Rejissor: Ron Klements və Con Masker.",
+      "Janr: animasiya, macəra."
+    ],
+    "explanation": "Buraxılış ili: 1992. Rejissor: Ron Klements və Con Masker.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ron Klements və Con Masker"
+      ]
+    },
+    "film_lookup": {
+      "title": "Aladdin",
+      "year": 1992
+    }
+  },
+  {
+    "_id": "film_257",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dəniz şahzadəsi insan dünyasına maraq göstərir.",
+    "answers": {
+      "title": [
+        "The Little Mermaid"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1989.",
+      "Rejissor: Ron Klements və Con Masker.",
+      "Janr: animasiya, musiqi."
+    ],
+    "explanation": "Buraxılış ili: 1989. Rejissor: Ron Klements və Con Masker.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "musiqi"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ron Klements və Con Masker"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Little Mermaid",
+      "year": 1989
+    }
+  },
+  {
+    "_id": "film_258",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Meşədə böyüyən uşaq ayı və panterlə səyahət edir.",
+    "answers": {
+      "title": [
+        "The Jungle Book"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1967.",
+      "Rejissor: Volfqanq Rayterman.",
+      "Janr: animasiya, macəra."
+    ],
+    "explanation": "Buraxılış ili: 1967. Rejissor: Volfqanq Rayterman.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "animasiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Volfqanq Rayterman"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Jungle Book",
+      "year": 1967
+    }
+  },
+  {
+    "_id": "film_259",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Avstriyalı ailənin yeni tərbiyəçisi uşaqları musiqi ilə yaxınlaşdırır.",
+    "answers": {
+      "title": [
+        "The Sound of Music"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1965.",
+      "Rejissor: Robert Uayz.",
+      "Janr: musiqi, dram."
+    ],
+    "explanation": "Buraxılış ili: 1965. Rejissor: Robert Uayz.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "musiqi",
+        "dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Robert Uayz"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Sound of Music",
+      "year": 1965
+    }
+  },
+  {
+    "_id": "film_260",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Müharibə əsirləri düşərgədən kütləvi qaçış planlaşdırır.",
+    "answers": {
+      "title": [
+        "The Great Escape"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1963.",
+      "Rejissor: Con Sturces.",
+      "Janr: macəra, müharibə."
+    ],
+    "explanation": "Buraxılış ili: 1963. Rejissor: Con Sturces.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "macəra",
+        "müharibə"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Sturces"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Great Escape",
+      "year": 1963
+    }
+  },
+  {
+    "_id": "film_261",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Vəhşi təbiətdə yaralı ovçu sağ qalmağa çalışır.",
+    "answers": {
+      "title": [
+        "The Revenant"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2015.",
+      "Rejissor: Alexandro Qonsales İnyarritu.",
+      "Janr: dram, macəra."
+    ],
+    "explanation": "Buraxılış ili: 2015. Rejissor: Alexandro Qonsales İnyarritu.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Alexandro Qonsales İnyarritu"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Revenant",
+      "year": 2015
+    }
+  },
+  {
+    "_id": "film_262",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Birja brokerinin varlanması və çöküşü.",
+    "answers": {
+      "title": [
+        "The Wolf of Wall Street"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2013.",
+      "Rejissor: Martin Skorseze.",
+      "Janr: cinayət, komediya."
+    ],
+    "explanation": "Buraxılış ili: 2013. Rejissor: Martin Skorseze.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "cinayət",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Martin Skorseze"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Wolf of Wall Street",
+      "year": 2013
+    }
+  },
+  {
+    "_id": "film_263",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Fransız əsirlər müharibə zamanı qaçmağa çalışırlar.",
+    "answers": {
+      "title": [
+        "The Grand Illusion"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1937.",
+      "Rejissor: Jan Renuar.",
+      "Janr: dram, müharibə."
+    ],
+    "explanation": "Buraxılış ili: 1937. Rejissor: Jan Renuar.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram",
+        "müharibə"
+      ],
+      "country": [
+        "Fransa"
+      ],
+      "director": [
+        "Jan Renuar"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Grand Illusion",
+      "year": 1937
+    }
+  },
+  {
+    "_id": "film_264",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Viktoriya dövründə fiziki görünüşünə görə ayrı-seçkilik görən adamın hekayəsi.",
+    "answers": {
+      "title": [
+        "The Elephant Man"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 1980.",
+      "Rejissor: Devid Linç.",
+      "Janr: dram, bioqrafiya."
+    ],
+    "explanation": "Buraxılış ili: 1980. Rejissor: Devid Linç.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram",
+        "bioqrafiya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Devid Linç"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Elephant Man",
+      "year": 1980
+    }
+  },
+  {
+    "_id": "film_265",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Müəllim haqqında əsassız ittiham kiçik cəmiyyətin münasibətini dəyişir.",
+    "answers": {
+      "title": [
+        "The Hunt"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2012.",
+      "Rejissor: Tomas Vinterberq.",
+      "Janr: dram."
+    ],
+    "explanation": "Buraxılış ili: 2012. Rejissor: Tomas Vinterberq.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram"
+      ],
+      "country": [
+        "Danimarka"
+      ],
+      "director": [
+        "Tomas Vinterberq"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Hunt",
+      "year": 2012
+    }
+  },
+  {
+    "_id": "film_266",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Təqaüdə çıxmış əməkdaş köhnə cinayət işini yenidən araşdırır.",
+    "answers": {
+      "title": [
+        "The Secret in Their Eyes"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2009.",
+      "Rejissor: Xuan Xose Kampanella.",
+      "Janr: cinayət, dram."
+    ],
+    "explanation": "Buraxılış ili: 2009. Rejissor: Xuan Xose Kampanella.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "cinayət",
+        "dram"
+      ],
+      "country": [
+        "Argentina",
+        "İspaniya"
+      ],
+      "director": [
+        "Xuan Xose Kampanella"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Secret in Their Eyes",
+      "year": 2009
+    }
+  },
+  {
+    "_id": "film_267",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Laboratoriyada çalışan qadın su canlısı ilə bağ qurur.",
+    "answers": {
+      "title": [
+        "The Shape of Water"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2017.",
+      "Rejissor: Gilyermo del Toro.",
+      "Janr: fantastika, romantika."
+    ],
+    "explanation": "Buraxılış ili: 2017. Rejissor: Gilyermo del Toro.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "fantastika",
+        "romantika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Gilyermo del Toro"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Shape of Water",
+      "year": 2017
+    }
+  },
+  {
+    "_id": "film_268",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Döyüş sənəti ustasının həyatı və rəqabəti.",
+    "answers": {
+      "title": [
+        "The Grandmaster"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2013.",
+      "Rejissor: Vonq Karvay.",
+      "Janr: döyüş, dram."
+    ],
+    "explanation": "Buraxılış ili: 2013. Rejissor: Vonq Karvay.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "döyüş",
+        "dram"
+      ],
+      "country": [
+        "Çin",
+        "Honkonq"
+      ],
+      "director": [
+        "Vonq Karvay"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Grandmaster",
+      "year": 2013
+    }
+  },
+  {
+    "_id": "film_269",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ailə nənənin xəstəliyini ondan gizlətmək üçün bir araya gəlir.",
+    "answers": {
+      "title": [
+        "The Farewell"
+      ]
+    },
+    "hints": [
+      "Buraxılış ili: 2019.",
+      "Rejissor: Lulu Vanq.",
+      "Janr: dram, komediya."
+    ],
+    "explanation": "Buraxılış ili: 2019. Rejissor: Lulu Vanq.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "dram",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Lulu Vanq"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Farewell",
+      "year": 2019
+    }
   }
 ]

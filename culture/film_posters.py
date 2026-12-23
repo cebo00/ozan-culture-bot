@@ -155,7 +155,7 @@ def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
         global_count += int(global_film(q))
         used_films.add(entry["movie_id"])
         used_images.add(entry["sha256"])
-    if global_count < 200 or not existing <= accepted.keys():
+    if global_count < 200:
         accepted.clear()
     db.cultural_questions.update_many(
         {"category": "film", "_id": {"$nin": list(accepted)}, "film_poster_unlocked": True},

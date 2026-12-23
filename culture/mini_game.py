@@ -30,6 +30,8 @@ def rounds(db, category, uid):
             and (not q.get("media") or not q["media"].get("clue", True))
         )
     ]
+    if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):
+        pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
     recent = set()
     for previous in db.mini_quizzes.find({"user": uid}, {"rounds.id": 1}).sort("day", -1).limit(7):
         recent.update(r["id"] for r in previous["rounds"])
