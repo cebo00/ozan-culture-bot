@@ -2,7 +2,7 @@
 
 [**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Derneyi
 
-Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 560 soru, 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
+Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 560 aktiv soru (730 kayıt; film poster incelemesi bekleyen 170 yeni film dahil), 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
 <p>
   <img src="assets/avatar.jpg" width="150" alt="OzanCulture">
@@ -44,8 +44,7 @@ Eski `/medeniyyet` komutları kullanılabilir. Günün kartı ve isteğe bağlı
 ### OzanCulture — yeni versiya
 
 - **Asan:** hər turda eyni kateqoriyadan dörd mövzuya yaxın, qarışdırılmış cavab variantı 2×2 görünür; A/B/C/D etiketləri yoxdur. Qeydiyyatdan keçmiş hər oyunçu yalnız bir dəfə seçim edir; seçimlər və düzgünlük tur bitənədək digər oyunçulara göstərilmir. Hamı cavab verdikdə və ya vaxt bitdikdə nəticə açıqlanır.
-- **Klassik:** əvvəlki sərbəst yazılı cavab, gizli cavab və ipucu mexanikası qorunur. Standart rejimdir.
-- **Ekspert:** yazılı cavab, ipucu yoxdur. Çətin suallara üstünlük verilir. Mövcud sual təkrarı tarixçəsi işləməyə davam edir.
+- **Klassik:** sərbəst yazılı cavab, gizli cavab və ipucu mexanikası qorunur. Bütün qeydiyyatlı oyunçular etibarlı cavab cəhdi etdikdə və ya vaxt bitdikdə nəticə avtomatik açıqlanır. Standart rejimdir. Ekspert yeni oyunlar üçün bağlanıb; köhnə xallar saxlanılır.
 - **Ozan Liqası:** `/cultureleague` düymələrindən həftəlik və aylıq reytinqi, qrup və ümumi sıralamanı seçin. Həftə Bakı vaxtı ilə bazar ertəsi, ay təqvim ayının ilk günü başlayır. Birbaşa `/cultureleague month global` da mümkündür. `/culturetop` və `/cultureglobal` bütün rejimlərin xallarını birlikdə hesablayır. Mini App-in xalları ümumi reytinqə daxildir.
 - **Profil və nailiyyətlər:** `/cultureme` Telegram-da görünən cari adı, oyun və düzgün cavab sayını, xalları, kateqoriya statistikalarını və qazanılan titulları göstərir. Mövcud xal qeydlərindən hesablanır; köhnə məlumatlar silinmir.
 - Hər kateqoriya üçün 20 yeni sual daxil edilib. Yeni mətn əsaslı rəsm və memarlıq sualları şəkil tələb etmir; əvvəlki 80 şəkil qorunur.
@@ -65,10 +64,19 @@ Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun o
 - Her üye `/culture` ile konu seçip bir yarış başlatabilir. Düzenleyen de dahil olmak üzere oynamak isteyen herkes **Qoşul** ile kaydolur. En az bir oyuncu katıldığında yarış başlatılabilir. Kayıt süresiz açıktır. Her grup üyesi en az bir kayıtlı oyuncu varsa **Başlat** düğmesiyle veya `/culturestart` komutuyla yarışı başlatabilir. Durdurma yetkisi değişmemiştir. İsimler aynı mesajda güncellenir. `/cultureleave` kaydı iptal eder. Liste mesaja sığmazsa `/culturelist` tüm katılımcıları gösterir.
 - Her soruda tek cevap yeterlidir. Felsefede filozofun adını veya soyadını, tarihte sorulan kişi, olay veya kavramı, diğer konularda eserin ya da yapının adını yazın. Örneğin **Kant** veya **Səfillər**.
 - Katılımcılar en fazla 30 saniye içinde gruba yazabilir veya **Gizli cavab yaz** bağlantısıyla özel sohbette botun tur mesajına yanıt verebilir. Telegram isterse önce “Başlat”a basın. Özel sohbette her denemeyi ilgili mesaja yanıt olarak gönderin. Gruptaki cevapları diğer oyuncular görebilir.
-- İlk doğru cevap ipuçlarını durdurur. Aynı anda yazanların da puan alabilmesi için tur en fazla 2 saniye daha açık kalır. Turun özgün süresi aşılmaz. Herkes bildiyse sonuç hemen açıklanır. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür. Bu kurallar Klassik rejim içindir.
+- İlk doğru cevap ipuçlarını durdurur. Kayıtlı herkes geçerli bir cevap verdiğinde veya turun özgün süresi dolduğunda sonuç hemen açıklanır. Diğer oyuncular özgün süre içinde cevap verebilir. Her oyuncunun ilk doğru cevabı bir kez puanlanır. İlk ipucundan önce 10 puan alınır. 10, 18 ve 25. saniyede gelen ipuçları puanı sırasıyla 7, 5 ve 3’e düşürür. Bu kurallar Klassik rejim içindir.
 - Sonuçta cevap, doğru cevaplayanların sayısı ve en fazla altı isim görünür. Sonraki soru veya final tablosu doğru cevaptan 3 saniye, zaman aşımından 5 saniye sonra gelir. Finalde ilk 10 ve en yüksek puanı paylaşan herkes gösterilir. Sıfır puanla kazanan ilan edilmez.
-- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Tarihte 80, diğer sekiz konunun her birinde 60, karma havuzda 560 farklı soru bulunur. Eski mitoloji soruları ve iki ilgili bilmece ilk açılışta devre dışı bırakılır. Açık oturumlarda henüz sorulmamış eski sorular yeni tarih sorularıyla değiştirilir. Önceki puanlar korunur.
+- Soru seçimi her grubun geçmişini kullanır. Önce görülmemiş sorular, sonra en uzun süredir sorulmayanlar seçilir. Poster arxivi aktivləşənədək tarixdə 80, digər səkkiz mövzuda hərəsində 60, qarışıq rejimdə 560 aktiv sual var. Film kataloqunda 200 dünya filmi və 30 Azərbaycan filmi üçün məlumat saxlanılır; 170 yeni film ancaq yoxlanmış afişalar hazır olduqda aktivləşəcək. Eski mitoloji soruları ve iki ilgili bilmece ilk açılışta devre dışı bırakılır. Açık oturumlarda henüz sorulmamış eski sorular yeni tarih sorularıyla değiştirilir. Önceki puanlar korunur.
 - Yanıt metinleri kaydedilmez. Üye kimliği, görünen ad, zaman, grup, tur ve puan bilgileri saklanır. Kişisel istatistikte ilk tur oynandığında kayıtlı katılımcılar sayılır. Kategori istatistikleri katılımcının o konuda bir mesaj göndermesine bağlıdır. Özel cevapların geçici yönlendirme kayıtları bir saat sonra temizlenir. Global tabloda görünen adlar gruplar arasında görünür.
+
+### Film afişaları (TMDB)
+
+Film kataloqu hazır 60 filmi (30 Azərbaycan və 30 dünya filmi) qoruyur; 170 yeni dünya filmi ilə 230 film, o cümlədən 200 dünya filmi üçün metadata hazırlanıb. Yeni filmlər afişa təsdiqi olmadan aktiv deyil. Poster rejimi yalnız ən azı 200 dünya filmi və bütün əvvəlki aktiv filmlər üçün düzgün, yazısız afişa əl ilə yoxlanıldıqda aktivləşir. O vaxta qədər mövcud mətn sualları işlək qalır.
+
+1. Qeyri-kommersiya istifadə üçün [TMDB developer API](https://developer.themoviedb.org/docs/faq) hesabında API Read Access Token yaradın. Tokeni heç vaxt söhbətdə və ya repoda paylaşmayın. GitHub → Settings → Secrets and variables → Actions → New repository secret: `TMDB_READ_TOKEN`. Render üçün token lazım deyil.
+2. Actions → **Discover film poster candidates** → Run workflow (limit 0 = bütün filmlər). `film-poster-candidates` artefaktında yalnız namizəd metadata olur; bu avtomatik təsdiq deyil. Alternativ yerli yol: `TMDB_READ_TOKEN` gizli mühit dəyişəni ilə `python -m scripts.film_posters discover`.
+3. `.poster-review/candidates.json` faylını götürün. Hər uyğun namizəd üçün `python -m scripts.film_posters preview film_001 1` (film ID və nömrəni dəyişin); filmin eyniliyini və afişada adın/yazının görünmədiyini vizual yoxlayın. Rəsmi, dəyişdirilməmiş TMDB kredit loqosunu `assets/tmdb-credit.png` yolunda saxlayın. Yalnız yoxlanmış namizədi `python -m scripts.film_posters approve film_001 1 --title-free-reviewed` ilə təsdiqləyin. Standart nəticə `data/film_posters.json` link və hash manifestidir, afişa faylları repoya kütləvi yüklənmir.
+4. Yetərli yoxlanmış manifest və rəsmi kredit loqosu olduqda ayrıca bake/release edin. Canlı bot yalnız təsdiqlənmiş, SHA-256 yoxlamasından keçən TMDB CDN afişasını göstərir; afişa dəyişibsə və ya açılmırsa, həmin sualı mətnlə əvəz etmir. Asan və Klassik rejimlərində və Mini App-də sual yalnız film afişası və ümumi “Bu film hansıdır?” yazısı olur. Şəkil kreditləri `/credits` və Mini App-in ayrıca kredit bölməsindədir, botun About/Description hissəsi dəyişdirilmir.
 
 ### Mahnılar kanalından sesli sorular
 

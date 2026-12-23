@@ -7,7 +7,7 @@ from pathlib import Path
 from config import ROOT
 from database import insert_missing
 
-from .answer_validator import normalize
+from .answer_validator import normalize, one
 from .models import CATEGORIES, PROMPTS, aliases, answer_key, primary
 
 # Original mythology and epic-character IDs stay reserved so old imports and
@@ -132,7 +132,8 @@ def refresh_clue(q):
 
 
 def seed(db, directory=ROOT / "data", replace=False):
-    for name, rows in load(directory).items():
+    content = load(directory)
+    for name, rows in content.items():
         if replace:
             for row in rows:
                 db[name].replace_one({"_id": row["_id"]}, row, upsert=True)
@@ -154,11 +155,173 @@ def seed(db, directory=ROOT / "data", replace=False):
         {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True},
         {"$set": {"enabled": False}},
     )
+    # Give pre-existing DB documents the editorial lookup/genre metadata
+    # without overriding local edits, activation state, or existing tags.
+    # Normal startup never revives a disabled film.
+    if not replace:
+        film_metadata = {q["_id"]: q for q in content["cultural_questions"]
+                         if q["category"] == "film" and (q.get("film_lookup") or q.get("film_tags"))}
+        if film_metadata:
+            for row in db.cultural_questions.find(
+                {"_id": {"$in": list(film_metadata)}, "category": "film"},
+                {"film_lookup": 1, "film_tags": 1},
+            ):
+                q = film_metadata[row["_id"]]
+                for key in ("film_lookup", "film_tags"):
+                    if key not in row and q.get(key):
+                        db.cultural_questions.update_one(
+                            {"_id": q["_id"], "category": "film", key: {"$exists": False}},
+                            {"$set": {key: q[key]}},
+                        )
+
     db.cultural_questions.update_many(
         {"_id": {"$in": list(RETIRED_IDS)}, "enabled": True},
         {"$set": {"enabled": False}},
     )
 
+
+# Editorial cohorts for the shipped bank. Membership can overlap: a title
+# from the same regional cinema AND genre beats a match on just one axis.
+_COHORTS = {
+    "film": """
+        az-classic: 001 002 003 004 005 011 012 013 014 015 016 017 018 019 020 031 033 034 035 041 042 043 044 045 047 048 049
+        wedding-social-comedy: 001 002 003 012 017 033 041 042 047
+        az-family-social-drama: 004 011 014 015 018 020 032 034 044 046 048 049 050
+        az-war: 004 005 011 019 020 035
+        az-period-epic: 005 016 019 031 035 043 045
+        family-fantasy: 013 027 031 050 051 056 060
+        world-war-drama: 021 038 039 005 011 035
+        speculative: 007 022 025 040 054 056 057
+        deception-perception: 007 022 026 053 055 058
+        world-social-drama: 006 008 009 024 026 028 030 052
+        crime-justice: 023 036 037 055 058 059
+        historical-action: 010 029 043 045 053
+    """,
+    "architecture": """
+        bridge: 022 031 035 053
+        cathedral: 003 007 018 020 025 032 045
+        mosque: 036 040 054 059 mosque_s1 mosque_s2
+        temple: 012 021 029 049 050 051
+        tomb: 016 019 030 048 052 060
+        palace: 008 009 011 015 024 046 047 055
+        fortress: 014 023 034 037
+        tower: 014 041 042 056 058
+        museum: 004 005 026 027 044
+        cultural-venue: 002 028 038 044
+        modern-landmark: 001 002 004 005 006 012 028 038 044 056 057 058
+        azerbaijan: 008 009 014 015 024 026 027 028 029 030 038 058 059 060
+        islamic-architecture: 015 016 030 036 039 040 047 052 054 055 059 060
+        europe-monument: 010 013 017 033 041 042 043
+    """,
+    "history": """
+        person: 002 003 004 006 011 012 013 014 015 019 020 023 024 029 034 035 036 037 038 039 043 044 045 050 051 052 053 054 055 058 059 060 061 062 069 070 075 076 077 078 079 080 081 082 083
+        battle: 010 022 033 056 065 084 085 086
+        document: 031 032 046 048 057 063 068 088 090
+        polity: 001 072 073 074
+        reform-revolution: 047 064 066 071 087
+        undertaking: 021 040 049 067 089 090 091
+        publication: 041 042 pub_s1 pub_s2 pub_s3
+        inscription: 030 inscription_s1 inscription_s2 inscription_s3
+        classical-ruler: 012 015 023 051 052 053 054 082 083
+        general: 011 014 024 034 045 050 052 053 058 060
+        regional-ruler: 004 014 015 034 035 036 037 038 039 075
+        azerbaijan-republic: 001 006 040 043 044 045 046 078 079
+        azerbaijan-literary-culture: 002 003 019 020 041 042 076 077 080
+        nineteenth-regional-treaty: 031 032 048
+        ancient-battle: 022 084 085 086
+        modern-europe: 056 057 063 064 065 068 071 088 089 090
+    """,
+    "music": """
+        az-opera: 001 002 011 012 013 057 058
+        az-ballet: 003 004 005 014 015 031 032
+        western-opera: 008 010 023 024 025 026 038 039 041 042 043 044 045 046 047 048 049 050 051 052
+        western-ballet: 006 021 022 028 053 054 055
+        symphonic: 007 009 016 027 029 030 036 037 040
+        mugham: 017 033 034 059 060
+        az-song: 018 019 020 035 056
+    """,
+    "art": """
+        portrait: 002 003 008 013 017 019 034 035 051 059
+        landscape: 001 009 012 015 016 018 021 032 037 049 054 056
+        daily-life: 010 011 020 024 028 029 030 031 036 039 040 055
+        war-political: 026 027 033 038 043 047
+        renaissance-sacred: 004 014 041 044 045 046
+        avant-garde: 005 025 042 043 050 053 057 058 059 060
+        post-impressionism: 001 020 021 022 029 031 039 052
+    """,
+    "book": """
+        az-social: 001 003 004 013 014 015 016 017 018 019 032 033 034
+        love-and-society: 002 005 011 025 029 043 044 045
+        dystopian: 008 023 039 055 056 060
+        crime-mystery: 007 012 027 041 051 052
+        adventure: 020 021 024 026 040 042 046
+        literary-fantasy: 009 010 022 028 031 035 036 047 053 054
+        social-realist: 006 007 029 037 038 043 048 049 050 057 058 059
+    """,
+    "poetry": """
+        az-homeland: 001 002 005 006 016 017 018 020 030 035 060
+        classical-eastern: 003 004 011 012 013 014 015 023 041 042 043
+        narrative-epic: 010 011 012 021 022 023 024 025 028 041 042 047 048 049 051 052
+        nature-and-reflection: 008 009 016 026 031 033 037 040 054 055 056 058
+        loss-and-memory: 007 034 036 046 057
+        social-satire: 019 032 044 045 050
+        english-romantic: 008 024 026 027 053 054 055 056
+    """,
+    "theatre": """
+        az-social-satire: 001 004 017 018 019 031 042 043
+        az-social-drama: 003 007 011 012 013 016 020 032 033 034
+        az-historical-tragedy: 002 005 014 015 035 041 044 045
+        shakespeare-tragedy: 006 021 022 023 024
+        shakespeare-comedy: 036 037 049 050
+        european-satire: 010 028 029 038 039 046 047 048
+        psychological-drama: 007 008 009 026 027 053 054 055 056 057 058 059
+        classical-tragedy: 025 051 052
+    """,
+    "philosophy": """
+        ancient-greek: 002 003 011 012 013 014 015 041 042 043 044 045 046
+        stoic-ethics: 012 013 031 032
+        medieval: 010 018 019 020 021 022 040 047 048 049 050
+        early-modern-knowledge: 001 008 023 024 033 051 052 053
+        political-ethics: 005 007 025 026 034 035 039 054
+        german-idealism: 004 006 027 028 057
+        existential: 006 009 029 030 055 056
+        analytic-pragmatic: 036 037 058 059 060
+    """,
+}
+
+_CURATED = {
+    f"{cat}_{num}": frozenset(label for label, nums in groups
+                              if num in nums.split())
+    for cat, raw in _COHORTS.items()
+    for groups in [[line.strip().split(":", 1) for line in raw.splitlines() if line.strip()]]
+    for num in {n for _, nums in groups for n in nums.split()}
+}
+
+# Extra verified name choices where the bank is sparse or two landmarks
+# share a common alias (e.g. both mosques called “Blue Mosque”).
+_SUPPLEMENTAL = (
+    {"_id": "architecture_mosque_s1", "category": "architecture",
+     "answers": {"title": ["Səlimiyyə məscidi", "Selimiye Camii"]},
+     "bonus": {"place": ["Ədirnə", "Türkiyə"]}},
+    {"_id": "architecture_mosque_s2", "category": "architecture",
+     "answers": {"title": ["Ortaköy məscidi", "Böyük Məcidiyyə məscidi", "Ortaköy Camii"]},
+     "bonus": {"place": ["İstanbul", "Türkiyə"]}},
+    *(
+        {"_id": f"history_{suffix}", "category": "history",
+         "answers": {"title": titles}}
+        for suffix, titles in (
+            ("pub_s1", ["Ziya", "Ziya qəzeti"]),
+            ("pub_s2", ["Kəşkül", "Kəşkül qəzeti"]),
+            ("pub_s3", ["Füyuzat", "Füyuzat jurnalı"]),
+            ("inscription_s1", ["Behistun kitabəsi", "Behistun yazısı"]),
+            ("inscription_s2", ["Moav daşı", "Meşa steli", "Mesha Stele"]),
+            ("inscription_s3", ["Kanopus fərmanı", "Canopus Decree"]),
+        )
+    ),
+)
+
+_HISTORY_KINDS = {"person", "battle", "document", "polity", "reform-revolution",
+                  "undertaking", "publication", "inscription"}
 
 _ENTITY_RULES = {
     "history": (
@@ -189,28 +352,63 @@ def _related_features(q):
     entity = "track" if q.get("audio_post") else ""
     if q["category"] == "philosophy":
         entity = answer_key(q["category"])
-    for label, pattern in _ENTITY_RULES.get(q["category"], ()):
-        if re.search(pattern, title) or re.search(pattern, context):
-            entity = label
-            break
+    curated = _CURATED.get(q.get("_id"), frozenset())
+    if q["category"] == "history":
+        entity = next(iter(curated & _HISTORY_KINDS), entity)
+    # The answer's own name is more reliable than a clue mentioning a
+    # neighboring landmark or a battle won by the person being asked for.
+    if not entity:
+        for value in (title, context):
+            entity = next(
+                (label for label, pattern in _ENTITY_RULES.get(q["category"], ())
+                 if re.search(pattern, value)), ""
+            )
+            if entity:
+                break
     tags = {
         key: {normalize(value) for value in fields.get(key, ()) if value}
         for key in ("creator", "actor", "genre", "style", "place", "period", "language")
         if key != answer_key(q["category"])
     }
+    for canonical, alternate in (("genre", "type"), ("style", "movement"),
+                                  ("place", "country"), ("place", "city")):
+        tags[canonical].update(normalize(x) for x in fields.get(alternate, ()))
+    if entity == "track":
+        artist = q.get("explanation", "").partition("·")[2].strip()
+        if artist:
+            tags["creator"].add(normalize(artist))
+    film_tags = q.get("film_tags") or {}
+    tags["genre"].update(normalize(x) for x in film_tags.get("genre", ()))
+    tags["place"].update(normalize(x) for x in film_tags.get("country", ()))
     years = [int(value) for value in fields.get("year", ()) if value.isdecimal() and len(value) <= 4]
+    film_year = (q.get("film_lookup") or {}).get("year")
+    if isinstance(film_year, int):
+        years.append(film_year)
     tokens = set(re.findall(r"[a-z]{4,}", title + " " + context)) - _NEUTRAL
-    return entity, tags, years, tokens
+    return entity, tags, years, tokens, curated
 
 
 def _related_score(q, q_features, other, features):
-    entity, tags, years, tokens = q_features
-    kind, other_tags, other_years, other_tokens = features
-    score = 16 if entity and entity == kind else (-9 if entity and kind else 0)
-    for key, weight in (("creator", 15), ("genre", 14), ("style", 13), ("place", 9),
+    entity, tags, years, tokens, curated = q_features
+    kind, other_tags, other_years, other_tokens, other_curated = features
+    if (entity == "track") != (kind == "track"):
+        return None  # A recording title should never be mixed with an opera or ballet.
+    if q["category"] == "history" and entity and kind and entity != kind:
+        return None  # Don't offer people for battles or states, and vice versa.
+    shared = curated & other_curated
+    same_architecture_kind = shared & {
+        "bridge", "cathedral", "mosque", "temple", "tomb",
+        "palace", "fortress", "tower", "museum", "cultural-venue",
+    } if q["category"] == "architecture" else ()
+    score = (33 * len(shared) + (80 if same_architecture_kind else 0)) + (12 if entity and entity == kind else (-12 if entity and kind else 0))
+    for key, weight in (("creator", 21), ("genre", 26), ("style", 19), ("place", 14),
                         ("period", 8), ("actor", 6), ("language", 2)):
         if tags.get(key, set()) & other_tags.get(key, set()):
-            score += weight
+            if key == "genre":
+                matched = tags[key] & other_tags[key]
+                score += weight + 8 * (len(matched) - 1)
+            else:
+                score += weight
     if years and other_years:
         delta = min(abs(a - b) for a in years for b in other_years)
         score += max(0, 8 - delta // 10)
@@ -228,7 +426,11 @@ def choice_options(q, candidates):
         return None
     wanted = _related_features(q)
     ranked = []
-    for other in candidates:
+    curated_choices = (
+        item for item in _SUPPLEMENTAL
+        if wanted[-1] & _CURATED[item["_id"]]
+    )
+    for other in (*candidates, *curated_choices):
         if other.get("category") != q.get("category") or other.get("_id") in RETIRED_IDS:
             continue
         if other.get("_id") is not None and other["_id"] == q.get("_id"):
@@ -237,12 +439,17 @@ def choice_options(q, candidates):
         if not label or len(label) > 60 or "\n" in label:
             continue
         names = {normalize(a) for a in aliases(other)}
-        ranked.append((_related_score(q, wanted, other, _related_features(other)), random.random(), label, names))
+        score = _related_score(q, wanted, other, _related_features(other))
+        if score is not None:
+            ranked.append((score, random.random(), label, names))
     ranked.sort(key=lambda row: row[:2], reverse=True)
     used = {normalize(a) for a in aliases(q)}
     options = [correct]
     for _, _, label, names in ranked:
-        if not names or names & used:
+        if not names or any(
+            one(name, list(used), 90) or any(one(previous, [name], 90) for previous in used)
+            for name in names
+        ):
             continue
         options.append(label)
         used.update(names)
@@ -263,6 +470,9 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
             }
         )
     )
+    poster_films = [q for q in pool if q["category"] == "film" and q.get("film_poster")]
+    if len(poster_films) >= count:
+        pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
     # Last appearance per question, including older sessions in other modes.
     # A fixed history window would forget questions in a larger collection.
     recent = {

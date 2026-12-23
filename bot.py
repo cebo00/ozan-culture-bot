@@ -16,6 +16,7 @@ from telebot.apihelper import ApiException, ApiTelegramException
 
 from config import USERNAME, Settings, StartupError
 from culture.daily import Culture
+from culture.film_posters import apply as apply_film_posters
 from culture.profile import sync_profile
 from culture.transport import Telegram
 from database import acquire, connect, prepare
@@ -69,6 +70,7 @@ def poll(bot, db, cfg, stop):
                     )
                 try:
                     seed(db)
+                    apply_film_posters(db)
                 except (ValueError, KeyError, TypeError):
                     raise StartupError(
                         "Məzmun xətası. python -m scripts.manage_content validate əmrini işlədin."

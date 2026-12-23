@@ -3,6 +3,7 @@ from enum import Enum
 
 ANSWER_WINDOW = 2
 MODES = {"easy": "🟢 Asan", "classic": "🟡 Klassik", "expert": "🔴 Ekspert"}
+NEW_MODES = {key: MODES[key] for key in ("easy", "classic")}
 
 CATEGORIES = {
     "film": "🎬 Film",

@@ -42,6 +42,21 @@
       "actor": "Baş rolun ifaçısı",
       "character": "Tacirin adı",
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Arşın mal alan",
+      "year": 1945
+    },
+    "film_tags": {
+      "genre": [
+        "music",
+        "romance",
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
     }
   },
   {
@@ -81,6 +96,21 @@
     "media": null,
     "bonus_labels": {
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "O olmasın, bu olsun",
+      "year": 1956
+    },
+    "film_tags": {
+      "genre": [
+        "music",
+        "romance",
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
     }
   },
   {
@@ -115,6 +145,19 @@
     "media": null,
     "bonus_labels": {
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Bəyin oğurlanması",
+      "year": 1985
+    },
+    "film_tags": {
+      "genre": [
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
     }
   },
   {
@@ -150,6 +193,20 @@
     "media": null,
     "bonus_labels": {
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Şərikli çörək",
+      "year": 1969
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "war"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
     }
   },
   {
@@ -190,6 +247,20 @@
     "bonus_labels": {
       "character": "Partizanın adı və ya ləqəbi",
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Uzaq sahillərdə",
+      "year": 1958
+    },
+    "film_tags": {
+      "genre": [
+        "war",
+        "adventure"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
     }
   },
   {
@@ -235,6 +306,18 @@
     "bonus_labels": {
       "character": "Müəllimin adı",
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Dead Poets Society",
+      "year": 1989
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "US"
+      ]
     }
   },
   {
@@ -278,6 +361,21 @@
     "bonus_labels": {
       "character": "Dəstə rəhbəri",
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Inception",
+      "year": 2010
+    },
+    "film_tags": {
+      "genre": [
+        "science fiction",
+        "action",
+        "adventure"
+      ],
+      "country": [
+        "US",
+        "GB"
+      ]
     }
   },
   {
@@ -318,6 +416,20 @@
     "media": null,
     "bonus_labels": {
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Parasite",
+      "year": 2019
+    },
+    "film_tags": {
+      "genre": [
+        "thriller",
+        "drama",
+        "comedy"
+      ],
+      "country": [
+        "KR"
+      ]
     }
   },
   {
@@ -353,6 +465,20 @@
     "media": null,
     "bonus_labels": {
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "City Lights",
+      "year": 1931
+    },
+    "film_tags": {
+      "genre": [
+        "comedy",
+        "romance",
+        "drama"
+      ],
+      "country": [
+        "US"
+      ]
     }
   },
   {
@@ -392,6 +518,19 @@
     "media": null,
     "bonus_labels": {
       "year": "Ekrana çıxma ili"
+    },
+    "film_lookup": {
+      "title": "Seven Samurai",
+      "year": 1954
+    },
+    "film_tags": {
+      "genre": [
+        "action",
+        "drama"
+      ],
+      "country": [
+        "JP"
+      ]
     }
   },
   {
@@ -3457,7 +3596,21 @@
       "Adında pedaqoqun adı var."
     ],
     "explanation": "Qəhrəman hazırladığı sabunu cəbhəyə göndərir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Bizim Cəbiş müəllim",
+      "year": 1969
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "war"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_012",
@@ -3482,7 +3635,21 @@
       "Nəsibə Zeynalova Cənnət xalanı oynayır."
     ],
     "explanation": "İki fərqli gəlin obrazı Cənnət xalaya öz davranışını göstərir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Qayınana",
+      "year": 1978
+    },
+    "film_tags": {
+      "genre": [
+        "comedy",
+        "music"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_013",
@@ -3506,7 +3673,22 @@
       "İo Kio adlı illüziyaçı var."
     ],
     "explanation": "Keçmişlə gələcək arasındakı yol qeyri-adi geyimdən keçir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Sehrli xalat",
+      "year": 1964
+    },
+    "film_tags": {
+      "genre": [
+        "fantasy",
+        "adventure",
+        "family"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_014",
@@ -3530,7 +3712,20 @@
       "Bakının dar küçələri hadisələrin mərkəzindədir."
     ],
     "explanation": "Muradın qərarı məhəllənin təzyiqini sual altına alır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Bir cənub şəhərində",
+      "year": 1969
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_015",
@@ -3554,7 +3749,21 @@
       "Dostların adları Oqtay və Əsmərdir."
     ],
     "explanation": "İçərişəhərdə gəzinti baş tutmamış sevginin xatirələrini oyadır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Gün keçdi",
+      "year": 1971
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "romance"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_016",
@@ -3579,7 +3788,21 @@
       "Şair Hələbdə edam edilir."
     ],
     "explanation": "Ekran əsəri İmadəddinin həyatından bəhs edir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Nəsimi",
+      "year": 1973
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "history"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_017",
@@ -3603,7 +3826,20 @@
       "Şahbaz bəy xaricə getmək istəyir."
     ],
     "explanation": "İnqilab xəbəri sehrbazın uğuru kimi yozulur.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Dərviş Parisi partladır",
+      "year": 1976
+    },
+    "film_tags": {
+      "genre": [
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_018",
@@ -3627,7 +3863,20 @@
       "Baş qəhrəman Muraddır."
     ],
     "explanation": "Murad ilk müstəqil qərarlarını iş həyatında verir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Uşaqlığın son gecəsi",
+      "year": 1968
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_019",
@@ -3652,7 +3901,21 @@
       "Kərbəlayı İsmayıl və Qəmlo əsas obrazlardır."
     ],
     "explanation": "Film «Qarlı aşırım» romanı əsasında çəkilib.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Axırıncı aşırım",
+      "year": 1971
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "history"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_020",
@@ -3676,7 +3939,21 @@
       "Adında nəfəs aləti var."
     ],
     "explanation": "Sayalının qərarı kənd camaatının mühakiməsinə çevrilir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Tütək səsi",
+      "year": 1975
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "war"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_021",
@@ -3701,7 +3978,20 @@
       "Cek və Rouz Atlantik okeanında tanış olurlar."
     ],
     "explanation": "1912-ci il gəmi qəzası uydurma sevgi hekayəsi ilə birləşir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Titanic",
+      "year": 1997
+    },
+    "film_tags": {
+      "genre": [
+        "romance",
+        "drama"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_022",
@@ -3728,7 +4018,21 @@
       "Neo və Morfeus görüşürlər."
     ],
     "explanation": "Qırmızı həbi seçən Neo gerçək dünyaya oyanır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Matrix",
+      "year": 1999
+    },
+    "film_tags": {
+      "genre": [
+        "science fiction",
+        "action"
+      ],
+      "country": [
+        "US",
+        "AU"
+      ]
+    }
   },
   {
     "_id": "film_023",
@@ -3755,7 +4059,20 @@
       "Ailənin soyadı Korleonedir."
     ],
     "explanation": "Maykl tədricən ailənin yeni başçısına çevrilir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Godfather",
+      "year": 1972
+    },
+    "film_tags": {
+      "genre": [
+        "crime",
+        "drama"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_024",
@@ -3782,7 +4099,21 @@
       "Şokolad qutusu ilə bağlı bənzətmə məşhurdur."
     ],
     "explanation": "Ağ lələk hekayənin əvvəlində və sonunda görünür.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Forrest Gump",
+      "year": 1994
+    },
+    "film_tags": {
+      "genre": [
+        "comedy",
+        "drama",
+        "romance"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_025",
@@ -3808,7 +4139,22 @@
       "Murfin kitab rəfi ilə bağlı sirr var."
     ],
     "explanation": "Kuper qızına məlumatı saatın əqrəbi vasitəsilə çatdırır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Interstellar",
+      "year": 2014
+    },
+    "film_tags": {
+      "genre": [
+        "science fiction",
+        "adventure",
+        "drama"
+      ],
+      "country": [
+        "US",
+        "GB"
+      ]
+    }
   },
   {
     "_id": "film_026",
@@ -3835,7 +4181,20 @@
       "Qəhrəmanın həyatı anbaan yayımlanır."
     ],
     "explanation": "Dənizin sonundakı divar studiyanın sərhədidir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Truman Show",
+      "year": 1998
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "comedy"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_027",
@@ -3864,7 +4223,21 @@
       "Çihiroya Sen adı verilir."
     ],
     "explanation": "Qızın öz adını unutmaması azadlığı üçün vacibdir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Spirited Away",
+      "year": 2001
+    },
+    "film_tags": {
+      "genre": [
+        "animation",
+        "fantasy",
+        "adventure"
+      ],
+      "country": [
+        "JP"
+      ]
+    }
   },
   {
     "_id": "film_028",
@@ -3890,7 +4263,21 @@
       "Baş rolda Odri Totudur."
     ],
     "explanation": "Foto kabinələrində unudulmuş şəkillər qızı Nino ilə yaxınlaşdırır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Amélie",
+      "year": 2001
+    },
+    "film_tags": {
+      "genre": [
+        "comedy",
+        "romance"
+      ],
+      "country": [
+        "FR",
+        "DE"
+      ]
+    }
   },
   {
     "_id": "film_029",
@@ -3915,7 +4302,23 @@
       "Qəhrəmanın adı Maksimusdur."
     ],
     "explanation": "Maksimus imperator Kommodla üz-üzə gəlir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Gladiator",
+      "year": 2000
+    },
+    "film_tags": {
+      "genre": [
+        "action",
+        "adventure",
+        "drama",
+        "history"
+      ],
+      "country": [
+        "US",
+        "GB"
+      ]
+    }
   },
   {
     "_id": "film_030",
@@ -3942,7 +4345,21 @@
       "Konsyerj Qustavın köməkçisi Zerodur."
     ],
     "explanation": "Çəhrayı bina müxtəlif dövrlərdə eyni hekayənin mərkəzindədir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Grand Budapest Hotel",
+      "year": 2014
+    },
+    "film_tags": {
+      "genre": [
+        "comedy",
+        "drama"
+      ],
+      "country": [
+        "US",
+        "DE"
+      ]
+    }
   },
   {
     "_id": "book_011",
@@ -8305,7 +8722,22 @@
       "Elşən və Simnar xan qarşı-qarşıya gəlirlər."
     ],
     "explanation": "Elşən xalqına su qaytarmaq üçün biliyin və zəhmətin gücünə arxalanır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Bir qalanın sirri",
+      "year": 1959
+    },
+    "film_tags": {
+      "genre": [
+        "fantasy",
+        "adventure",
+        "family"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_032",
@@ -8329,7 +8761,20 @@
       "Adı məktəbdə zənglə başlayan məşğələni bildirir."
     ],
     "explanation": "Film sinifdə qəbul edilmək istəyini uşağın gözü ilə göstərir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Dərs",
+      "year": 2015
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "family"
+      ],
+      "country": [
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_033",
@@ -8354,7 +8799,20 @@
       "Adı oğlanın yerini soruşan bir cümlədir."
     ],
     "explanation": "Şirin kişi və Nərgiz xala oğullarının izinə düşürlər.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Əhməd haradadır?",
+      "year": 1963
+    },
+    "film_tags": {
+      "genre": [
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_034",
@@ -8378,7 +8836,21 @@
       "İsmayıl əvvəlcə atasının yeni həyat yoldaşını qəbul etmir."
     ],
     "explanation": "Dilarənin qayğısı İsmayılla münasibətindəki soyuqluğu aradan qaldırır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Ögey ana",
+      "year": 1958
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "family"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_035",
@@ -8402,7 +8874,21 @@
       "Adında paytaxtımızın adı ilə təbiət hadisəsi yanaşıdır."
     ],
     "explanation": "Film müharibə dövründə neft sənayesinə qarşı təxribat təhlükəsindən bəhs edir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Bakıda küləklər əsir",
+      "year": 1974
+    },
+    "film_tags": {
+      "genre": [
+        "war",
+        "adventure"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_036",
@@ -8430,7 +8916,20 @@
       "Divardakı afişa tunelin girişini gizlədir."
     ],
     "explanation": "Endi Düfreyn illərlə kiçik çəkiclə divarı oyur.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Shawshank Redemption",
+      "year": 1994
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "crime"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_037",
@@ -8457,7 +8956,21 @@
       "Məhbusun adı Con Koffidir."
     ],
     "explanation": "Filmin adı məhbusların son dəfə keçdikləri dəhlizlə bağlıdır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Green Mile",
+      "year": 1999
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "crime",
+        "fantasy"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_038",
@@ -8484,7 +8997,24 @@
       "Vladislav Şpilmanın xatirələrinə əsaslanır."
     ],
     "explanation": "Şpilman müharibədən əvvəl Polşa radiosunda çıxış edirdi.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "The Pianist",
+      "year": 2002
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "war",
+        "history"
+      ],
+      "country": [
+        "FR",
+        "PL",
+        "GB",
+        "DE"
+      ]
+    }
   },
   {
     "_id": "film_039",
@@ -8511,7 +9041,21 @@
       "Uşağın arzuladığı böyük mükafat tankdır."
     ],
     "explanation": "Qvido oğlunu qorumaq üçün dəhşətli gerçəkliyi oyuna çevirir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Life Is Beautiful",
+      "year": 1997
+    },
+    "film_tags": {
+      "genre": [
+        "comedy",
+        "drama",
+        "war"
+      ],
+      "country": [
+        "IT"
+      ]
+    }
   },
   {
     "_id": "film_040",
@@ -8537,7 +9081,21 @@
       "Marti Makflay və Dok Braun əsas qəhrəmanlardır."
     ],
     "explanation": "Marti 1955-ci ildə öz ailəsinin gələcəyini təhlükəyə atır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Back to the Future",
+      "year": 1985
+    },
+    "film_tags": {
+      "genre": [
+        "science fiction",
+        "adventure",
+        "comedy"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "book_031",
@@ -11591,7 +12149,20 @@
       "Sürücülərdən birinin adı Qurban, digərinin adı Mustafadır."
     ],
     "explanation": "Sürücülərin başına gələn hadisələr süjetin mərkəzindədir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Yol əhvalatı",
+      "year": 1980
+    },
+    "film_tags": {
+      "genre": [
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_042",
@@ -11615,7 +12186,20 @@
       "Moşu və Söylü əsas obrazlardandır."
     ],
     "explanation": "İtki ailələr arasındakı münasibətləri üzə çıxarır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Bəxt üzüyü",
+      "year": 1991
+    },
+    "film_tags": {
+      "genre": [
+        "comedy"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_043",
@@ -11639,7 +12223,23 @@
       "Dostların adları Rüstəm və San Sanıçdır."
     ],
     "explanation": "Musiqi və döyüş səhnələri süjeti birləşdirir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Qorxma, mən səninləyəm",
+      "year": 1981
+    },
+    "film_tags": {
+      "genre": [
+        "adventure",
+        "action",
+        "comedy",
+        "music"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_044",
@@ -11663,7 +12263,20 @@
       "Sara obrazını Nəcibə Məlikova oynayır."
     ],
     "explanation": "Film qəhrəmanın cəmiyyətdə yer tapmaq problemini göstərir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Onu bağışlamaq olarmı?",
+      "year": 1959
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_045",
@@ -11687,7 +12300,22 @@
       "Baş rolda Rasim Balayev oynayır."
     ],
     "explanation": "Film Xürrəmilər hərəkatına həsr olunub.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Babək",
+      "year": 1979
+    },
+    "film_tags": {
+      "genre": [
+        "history",
+        "drama",
+        "adventure"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_046",
@@ -11711,7 +12339,20 @@
       "Baş qadın rolunu Meral Konrat oynayır."
     ],
     "explanation": "Filmdə sevgi və ailə təzyiqi qarşı-qarşıya gəlir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Təhminə",
+      "year": 1993
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "romance"
+      ],
+      "country": [
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_047",
@@ -11735,7 +12376,20 @@
       "Hadisələrin mühüm hissəsi İstanbul səfəri ilə bağlıdır."
     ],
     "explanation": "Səfərin dini və maddi tərəfləri başlıqda yanaşı gətirilir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Həm ziyarət, həm ticarət",
+      "year": 1995
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "comedy"
+      ],
+      "country": [
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_048",
@@ -11759,7 +12413,20 @@
       "Məclis bir doğum ildönümü münasibətilə qurulur."
     ],
     "explanation": "Film adi adamların dostluğunu və tənhalığını göstərir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Ad günü",
+      "year": 1977
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_049",
@@ -11783,7 +12450,20 @@
       "Baş rollardan birini Fəxrəddin Manafov oynayır."
     ],
     "explanation": "Filmdə mənəvi seçim və şəxsi məsuliyyət əsas mövzudur.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Özgə ömür",
+      "year": 1987
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "SU",
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_050",
@@ -11807,7 +12487,20 @@
       "Filmin adı xalçalardakı ənənəvi damla formalı naxışla eynidir."
     ],
     "explanation": "Naxış uşaq dünyasını və yaddaşı birləşdirən rəmzdir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Buta",
+      "year": 2011
+    },
+    "film_tags": {
+      "genre": [
+        "drama",
+        "family"
+      ],
+      "country": [
+        "AZ"
+      ]
+    }
   },
   {
     "_id": "film_051",
@@ -11832,7 +12525,23 @@
       "Rokki adlı xoruz uçuş planına qoşulur."
     ],
     "explanation": "Film məhbəsdən qaçış süjetini komik şəkildə dəyişir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Chicken Run",
+      "year": 2000
+    },
+    "film_tags": {
+      "genre": [
+        "animation",
+        "comedy",
+        "adventure",
+        "family"
+      ],
+      "country": [
+        "GB",
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_052",
@@ -11857,7 +12566,19 @@
       "Uşağın adı Brunodur."
     ],
     "explanation": "Əşyanın itməsi ailənin güzəranını təhlükəyə salır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Bicycle Thieves",
+      "year": 1948
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "IT"
+      ]
+    }
   },
   {
     "_id": "film_053",
@@ -11882,7 +12603,21 @@
       "Əhvalat xaraba şəhər darvazasında müzakirə edilir."
     ],
     "explanation": "Bir hadisənin ziddiyyətli izahlarına filmin adı ilə bağlı effekt deyilir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Rashomon",
+      "year": 1950
+    },
+    "film_tags": {
+      "genre": [
+        "crime",
+        "drama",
+        "mystery"
+      ],
+      "country": [
+        "JP"
+      ]
+    }
   },
   {
     "_id": "film_054",
@@ -11906,7 +12641,20 @@
       "Süjetdə Mariyanın robot bənzəri var."
     ],
     "explanation": "Elmi fantastika sinfi bölünməni memarlıqla görünən edir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Metropolis",
+      "year": 1927
+    },
+    "film_tags": {
+      "genre": [
+        "science fiction",
+        "drama"
+      ],
+      "country": [
+        "DE"
+      ]
+    }
   },
   {
     "_id": "film_055",
@@ -11932,7 +12680,20 @@
       "Federal agent onu illərlə izləyir."
     ],
     "explanation": "Frank Abiqneylin hekayəsindən ilhamlanıb.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Catch Me If You Can",
+      "year": 2002
+    },
+    "film_tags": {
+      "genre": [
+        "crime",
+        "drama"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_056",
@@ -11957,7 +12718,21 @@
       "EVA bitki izi axtarmağa göndərilib."
     ],
     "explanation": "Bitkinin tapılması insanların geri dönüşünə ümid yaradır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "WALL·E",
+      "year": 2008
+    },
+    "film_tags": {
+      "genre": [
+        "animation",
+        "science fiction",
+        "family"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_057",
@@ -11982,7 +12757,20 @@
       "Başlıca təhlükələrdən biri tirannozavrdır."
     ],
     "explanation": "Alimlər adada qurulan parkın təhlükəsizliyini qiymətləndirmək üçün dəvət olunurlar.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Jurassic Park",
+      "year": 1993
+    },
+    "film_tags": {
+      "genre": [
+        "adventure",
+        "science fiction"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_058",
@@ -12007,7 +12795,20 @@
       "Rəngli səhnələrin əsas hissəsi tərs vaxt sırası ilə gedir."
     ],
     "explanation": "Quruluş tamaşaçıya qəhrəmanın yaddaş çətinliyini hiss etdirir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Memento",
+      "year": 2000
+    },
+    "film_tags": {
+      "genre": [
+        "mystery",
+        "thriller"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_059",
@@ -12033,7 +12834,19 @@
       "Səkkizinci münsifi Henri Fonda oynayır."
     ],
     "explanation": "Müzakirə ilkin yekdil görünən mövqeləri dəyişir.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "12 Angry Men",
+      "year": 1957
+    },
+    "film_tags": {
+      "genre": [
+        "drama"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "film_060",
@@ -12058,7 +12871,21 @@
       "Kulinariya tənqidçisi Anton Eqo rol oynayır."
     ],
     "explanation": "Başlığın adı filmin sonundakı məşhur tərəvəz yeməyinə bağlıdır.",
-    "media": null
+    "media": null,
+    "film_lookup": {
+      "title": "Ratatouille",
+      "year": 2007
+    },
+    "film_tags": {
+      "genre": [
+        "animation",
+        "comedy",
+        "family"
+      ],
+      "country": [
+        "US"
+      ]
+    }
   },
   {
     "_id": "book_041",
@@ -15792,5 +16619,6966 @@
     ],
     "explanation": "Missiya ekipajı Ayda nümunə topladıqdan sonra Yerə qayıtdı.",
     "media": null
+  },
+  {
+    "_id": "film_061",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Casablanca",
+        "Kasablanka",
+        "Kazablanka"
+      ],
+      "creator": [
+        "Maykl Körtiz"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1942"
+      ]
+    },
+    "text": "Mərakeşdə gecə klubunun sahibi keçmiş sevgilisi ilə təsadüfən qarşılaşır.",
+    "hints": [
+      "Romantik dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Rik və İlza müharibənin ayırdığı cütlükdür."
+    ],
+    "explanation": "Maykl Körtiz bu filmi 1942-ci ildə çəkib. Rik və İlza müharibənin ayırdığı cütlükdür.",
+    "film_lookup": {
+      "title": "Casablanca",
+      "year": 1942
+    },
+    "film_tags": {
+      "genre": [
+        "Romantik dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_062",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Citizen Kane",
+        "Vətəndaş Keyn",
+        "Yurttaş Kane"
+      ],
+      "creator": [
+        "Orson Uells"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1941"
+      ]
+    },
+    "text": "Müxbir vəfat etmiş media maqnatının son sözünün mənasını araşdırır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "O, maqnatı tanıyan insanlarla ayrı-ayrılıqda danışır."
+    ],
+    "explanation": "Orson Uells bu filmi 1941-ci ildə çəkib. O, maqnatı tanıyan insanlarla ayrı-ayrılıqda danışır.",
+    "film_lookup": {
+      "title": "Citizen Kane",
+      "year": 1941
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_063",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Wizard of Oz",
+        "Oz sehrbazı",
+        "Oz Büyücüsü"
+      ],
+      "creator": [
+        "Viktor Fleminq"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1939"
+      ]
+    },
+    "text": "Kanzaslı Doroti qasırğadan sonra rəngli bir diyara düşür.",
+    "hints": [
+      "Musiqili fentezi janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Qorxaq şir, müqəvva və tənəkə adamı sarı yolda ona qoşulur."
+    ],
+    "explanation": "Viktor Fleminq bu filmi 1939-ci ildə çəkib. Qorxaq şir, müqəvva və tənəkə adamı sarı yolda ona qoşulur.",
+    "film_lookup": {
+      "title": "The Wizard of Oz",
+      "year": 1939
+    },
+    "film_tags": {
+      "genre": [
+        "Musiqili fentezi"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_064",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Modern Times",
+        "Müasir zamanlar",
+        "Modern Zamanlar"
+      ],
+      "creator": [
+        "Çarli Çaplin"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1936"
+      ]
+    },
+    "text": "Konveyer lentinin sürətinə çatmağa çalışan fəhlənin hərəkətləri işdən çıxandan sonra da dəyişmir.",
+    "hints": [
+      "Komediya janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Balaca avara obrazı iri dişli çarxların arasına düşür."
+    ],
+    "explanation": "Çarli Çaplin bu filmi 1936-ci ildə çəkib. Balaca avara obrazı iri dişli çarxların arasına düşür.",
+    "film_lookup": {
+      "title": "Modern Times",
+      "year": 1936
+    },
+    "film_tags": {
+      "genre": [
+        "Komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_065",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Kid",
+        "Uşaq",
+        "Yumurcak"
+      ],
+      "creator": [
+        "Çarli Çaplin"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1921"
+      ]
+    },
+    "text": "Avara küçədə tapdığı körpəni böyüdür; illər sonra onların ayrılmaq təhlükəsi yaranır.",
+    "hints": [
+      "Komediya-dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Balaca oğlanı Ceki Kuqan canlandırır."
+    ],
+    "explanation": "Çarli Çaplin bu filmi 1921-ci ildə çəkib. Balaca oğlanı Ceki Kuqan canlandırır.",
+    "film_lookup": {
+      "title": "The Kid",
+      "year": 1921
+    },
+    "film_tags": {
+      "genre": [
+        "Komediya-dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_066",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Gold Rush",
+        "Qızıl hərisliyi",
+        "Altına Hücum"
+      ],
+      "creator": [
+        "Çarli Çaplin"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1925"
+      ]
+    },
+    "text": "Qarlı Klondaykda sərvət axtaran ac qəhrəman çəkməsini bişirib yeməyə çalışır.",
+    "hints": [
+      "Komediya janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Çörək bulkalı rəqs filmin ən məşhur səhnələrindəndir."
+    ],
+    "explanation": "Çarli Çaplin bu filmi 1925-ci ildə çəkib. Çörək bulkalı rəqs filmin ən məşhur səhnələrindəndir.",
+    "film_lookup": {
+      "title": "The Gold Rush",
+      "year": 1925
+    },
+    "film_tags": {
+      "genre": [
+        "Komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_067",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Singin' in the Rain",
+        "Yağış altında mahnı",
+        "Yağmur Altında"
+      ],
+      "creator": [
+        "Cin Kelli və Stenli Donen"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1952"
+      ]
+    },
+    "text": "Səssiz kino ulduzları filmlərə səs gələndə yeni qaydalara uyğunlaşmalı olurlar.",
+    "hints": [
+      "Musiqili komediya janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Aktyor küçədə çətirlə rəqs edir."
+    ],
+    "explanation": "Cin Kelli və Stenli Donen bu filmi 1952-ci ildə çəkib. Aktyor küçədə çətirlə rəqs edir.",
+    "film_lookup": {
+      "title": "Singin' in the Rain",
+      "year": 1952
+    },
+    "film_tags": {
+      "genre": [
+        "Musiqili komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_068",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Roman Holiday",
+        "Roma tətili",
+        "Roma Tatili"
+      ],
+      "creator": [
+        "Uilyam Uayler"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1953"
+      ]
+    },
+    "text": "Şahzadə rəsmi səfərin qaydalarından qaçır və kimliyini gizlədərək şəhəri gəzir.",
+    "hints": [
+      "Romantik komediya janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Jurnalistlə birlikdə Vespa sürür."
+    ],
+    "explanation": "Uilyam Uayler bu filmi 1953-ci ildə çəkib. Jurnalistlə birlikdə Vespa sürür.",
+    "film_lookup": {
+      "title": "Roman Holiday",
+      "year": 1953
+    },
+    "film_tags": {
+      "genre": [
+        "Romantik komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_069",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Some Like It Hot",
+        "Bəziləri istini sevir",
+        "Bazıları Sıcak Sever"
+      ],
+      "creator": [
+        "Billi Uaylder"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1959"
+      ]
+    },
+    "text": "Cinayətə şahid olan iki musiqiçi qadın orkestrinə qoşulub qaçır.",
+    "hints": [
+      "Komediya janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Merilin Monronun canlandırdığı müğənni ilə eyni qatara minirlər."
+    ],
+    "explanation": "Billi Uaylder bu filmi 1959-ci ildə çəkib. Merilin Monronun canlandırdığı müğənni ilə eyni qatara minirlər.",
+    "film_lookup": {
+      "title": "Some Like It Hot",
+      "year": 1959
+    },
+    "film_tags": {
+      "genre": [
+        "Komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_070",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Sunset Boulevard",
+        "Günbatımı bulvarı",
+        "Sunset Bulvarı"
+      ],
+      "creator": [
+        "Billi Uaylder"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1950"
+      ]
+    },
+    "text": "Borclu ssenarist köhnə malikanədə səssiz kino ulduzunun ekranlara qayıtmaq arzusuna qarışır.",
+    "hints": [
+      "Film-nuar janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Norma Desmond bu arzudan vaz keçmir."
+    ],
+    "explanation": "Billi Uaylder bu filmi 1950-ci ildə çəkib. Norma Desmond bu arzudan vaz keçmir.",
+    "film_lookup": {
+      "title": "Sunset Boulevard",
+      "year": 1950
+    },
+    "film_tags": {
+      "genre": [
+        "Film-nuar"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_071",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Psycho",
+        "Psixo",
+        "Sapık"
+      ],
+      "creator": [
+        "Alfred Hiçkok"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1960"
+      ]
+    },
+    "text": "Pul götürüb qaçan qadın yoldakı kiçik moteldə gecələmək qərarına gəlir.",
+    "hints": [
+      "Psixoloji triller janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Moteli Norman Beyts idarə edir."
+    ],
+    "explanation": "Alfred Hiçkok bu filmi 1960-ci ildə çəkib. Moteli Norman Beyts idarə edir.",
+    "film_lookup": {
+      "title": "Psycho",
+      "year": 1960
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji triller"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_072",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Rear Window",
+        "Arxa pəncərə",
+        "Arka Pencere"
+      ],
+      "creator": [
+        "Alfred Hiçkok"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1954"
+      ]
+    },
+    "text": "Ayağı sınmış fotoqraf evindən qonşuları müşahidə edir və bir nəfərin yoxa çıxmasından şübhələnir.",
+    "hints": [
+      "Triller janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Hadisələri əsasən həyətə baxan mənzildən görürük."
+    ],
+    "explanation": "Alfred Hiçkok bu filmi 1954-ci ildə çəkib. Hadisələri əsasən həyətə baxan mənzildən görürük.",
+    "film_lookup": {
+      "title": "Rear Window",
+      "year": 1954
+    },
+    "film_tags": {
+      "genre": [
+        "Triller"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_073",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Vertigo",
+        "Baş gicəllənməsi"
+      ],
+      "creator": [
+        "Alfred Hiçkok"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1958"
+      ]
+    },
+    "text": "Hündürlükdən qorxan keçmiş polis bir qadını izləməyə razılaşır və ona bağlanır.",
+    "hints": [
+      "Psixoloji triller janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Müxtəlif saç rənglərinə malik iki qadın obrazını Kim Novak oynayır."
+    ],
+    "explanation": "Alfred Hiçkok bu filmi 1958-ci ildə çəkib. Müxtəlif saç rənglərinə malik iki qadın obrazını Kim Novak oynayır.",
+    "film_lookup": {
+      "title": "Vertigo",
+      "year": 1958
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji triller"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_074",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "North by Northwest",
+        "Gizli Teşkilat"
+      ],
+      "creator": [
+        "Alfred Hiçkok"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1959"
+      ]
+    },
+    "text": "Reklamçı səhvən başqa biri hesab edilir və ölkə boyunca təqib olunur.",
+    "hints": [
+      "Casus trilleri janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Qəhrəmanı açıq sahədə alçaqdan uçan təyyarə təqib edir."
+    ],
+    "explanation": "Alfred Hiçkok bu filmi 1959-ci ildə çəkib. Qəhrəmanı açıq sahədə alçaqdan uçan təyyarə təqib edir.",
+    "film_lookup": {
+      "title": "North by Northwest",
+      "year": 1959
+    },
+    "film_tags": {
+      "genre": [
+        "Casus trilleri"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_075",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Birds",
+        "Quşlar",
+        "Kuşlar"
+      ],
+      "creator": [
+        "Alfred Hiçkok"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1963"
+      ]
+    },
+    "text": "Sahildəki sakit qəsəbənin sakinləri qanadlı canlıların getdikcə artan hücumlarına məruz qalır.",
+    "hints": [
+      "Qorxu janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Hadisələr Kaliforniyanın Bodega Bey ərazisində baş verir."
+    ],
+    "explanation": "Alfred Hiçkok bu filmi 1963-ci ildə çəkib. Hadisələr Kaliforniyanın Bodega Bey ərazisində baş verir.",
+    "film_lookup": {
+      "title": "The Birds",
+      "year": 1963
+    },
+    "film_tags": {
+      "genre": [
+        "Qorxu"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_076",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Jaws",
+        "Çənələr"
+      ],
+      "creator": [
+        "Stiven Spilberq"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1975"
+      ]
+    },
+    "text": "Dənizkənarı istirahət yerində polis rəisi yay mövsümünü təhlükəyə atan yırtıcını dayandırmaq istəyir.",
+    "hints": [
+      "Triller janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Qəhrəmanlar Orka adlı qayıqla dənizə çıxırlar."
+    ],
+    "explanation": "Stiven Spilberq bu filmi 1975-ci ildə çəkib. Qəhrəmanlar Orka adlı qayıqla dənizə çıxırlar.",
+    "film_lookup": {
+      "title": "Jaws",
+      "year": 1975
+    },
+    "film_tags": {
+      "genre": [
+        "Triller"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_077",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Alien",
+        "Yadplanetli",
+        "Yaratık"
+      ],
+      "creator": [
+        "Ridli Skott"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1979"
+      ]
+    },
+    "text": "Ticarət kosmik gəmisinin ekipajı naməlum siqnala cavab verəndən sonra öz gəmisində ovlanır.",
+    "hints": [
+      "Elmi-fantastik qorxu janrındadır.",
+      "İstehsal ölkəsi: ABŞ və Birləşmiş Krallıq.",
+      "Ripli sağ qalmaq üçün Nostromoda mübarizə aparır."
+    ],
+    "explanation": "Ridli Skott bu filmi 1979-ci ildə çəkib. Ripli sağ qalmaq üçün Nostromoda mübarizə aparır.",
+    "film_lookup": {
+      "title": "Alien",
+      "year": 1979
+    },
+    "film_tags": {
+      "genre": [
+        "Elmi-fantastik qorxu"
+      ],
+      "country": [
+        "ABŞ və Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_078",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Blade Runner",
+        "Ülgüc üzərində qaçan",
+        "Bıçak Sırtı"
+      ],
+      "creator": [
+        "Ridli Skott"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1982"
+      ]
+    },
+    "text": "Təqaüdə çıxmış ovçu Los-Ancelesdə insanabənzər replikantları tapmaq üçün işə qaytarılır.",
+    "hints": [
+      "Elmi fantastika janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Harrison Ford Dekkard obrazını canlandırır."
+    ],
+    "explanation": "Ridli Skott bu filmi 1982-ci ildə çəkib. Harrison Ford Dekkard obrazını canlandırır.",
+    "film_lookup": {
+      "title": "Blade Runner",
+      "year": 1982
+    },
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_079",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Terminator",
+        "Terminator"
+      ],
+      "creator": [
+        "Ceyms Kemeron"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1984"
+      ]
+    },
+    "text": "Gələcəkdən göndərilən kiborqun hədəfi gənc ofisiant Sara Konnordur.",
+    "hints": [
+      "Elmi-fantastik döyüş janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Kayl Riz onun qorunması üçün eyni dövrə gəlir."
+    ],
+    "explanation": "Ceyms Kemeron bu filmi 1984-ci ildə çəkib. Kayl Riz onun qorunması üçün eyni dövrə gəlir.",
+    "film_lookup": {
+      "title": "The Terminator",
+      "year": 1984
+    },
+    "film_tags": {
+      "genre": [
+        "Elmi-fantastik döyüş"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_080",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "E.T. the Extra-Terrestrial",
+        "ET",
+        "E.T."
+      ],
+      "creator": [
+        "Stiven Spilberq"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1982"
+      ]
+    },
+    "text": "Elliot adlı oğlan evlərinin yanında tək qalmış başqa aləmdən gələn canlı ilə dostlaşır.",
+    "hints": [
+      "Ailə fantastikası janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Velosiped ayın qarşısından keçir."
+    ],
+    "explanation": "Stiven Spilberq bu filmi 1982-ci ildə çəkib. Velosiped ayın qarşısından keçir.",
+    "film_lookup": {
+      "title": "E.T. the Extra-Terrestrial",
+      "year": 1982
+    },
+    "film_tags": {
+      "genre": [
+        "Ailə fantastikası"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_081",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Star Wars",
+        "Star Wars Episode IV A New Hope",
+        "A New Hope",
+        "Ulduz müharibələri",
+        "Yeni ümid",
+        "Yıldız Savaşları"
+      ],
+      "creator": [
+        "Corc Lukas"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1977"
+      ]
+    },
+    "text": "Gənc fermer iki robotdan birində gizli müraciət görür və qalaktik üsyana qoşulur.",
+    "hints": [
+      "Kosmik macəra janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Leya xilas edilməli, Ölüm ulduzu isə məhv edilməlidir."
+    ],
+    "explanation": "Corc Lukas bu filmi 1977-ci ildə çəkib. Leya xilas edilməli, Ölüm ulduzu isə məhv edilməlidir.",
+    "film_lookup": {
+      "title": "Star Wars",
+      "year": 1977
+    },
+    "film_tags": {
+      "genre": [
+        "Kosmik macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_082",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Raiders of the Lost Ark",
+        "İtirilmiş sandığın axtarışında",
+        "Kutsal Hazine Avcıları"
+      ],
+      "creator": [
+        "Stiven Spilberq"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1981"
+      ]
+    },
+    "text": "Arxeoloq dini əhəmiyyət daşıyan qədim əşyanı rəqiblərindən əvvəl tapmağa çalışır.",
+    "hints": [
+      "Macəra janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Baş qəhrəman İndiana Consdur."
+    ],
+    "explanation": "Stiven Spilberq bu filmi 1981-ci ildə çəkib. Baş qəhrəman İndiana Consdur.",
+    "film_lookup": {
+      "title": "Raiders of the Lost Ark",
+      "year": 1981
+    },
+    "film_tags": {
+      "genre": [
+        "Macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_083",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "2001: A Space Odyssey",
+        "2001 Kosmik Odisseyası",
+        "2001 Bir Uzay Destanı"
+      ],
+      "creator": [
+        "Stenli Kubrik"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1968"
+      ]
+    },
+    "text": "Müəmmalı monolitin izi kosmos araşdırmasına gətirib çıxarır; gəmidəki kompüter əmrlərə qarşı çıxır.",
+    "hints": [
+      "Elmi fantastika janrındadır.",
+      "İstehsal ölkəsi: ABŞ və Birləşmiş Krallıq.",
+      "Kompüterin adı HAL 9000-dır."
+    ],
+    "explanation": "Stenli Kubrik bu filmi 1968-ci ildə çəkib. Kompüterin adı HAL 9000-dır.",
+    "film_lookup": {
+      "title": "2001: A Space Odyssey",
+      "year": 1968
+    },
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika"
+      ],
+      "country": [
+        "ABŞ və Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_084",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "A Clockwork Orange",
+        "Mexaniki portağal",
+        "Otomatik Portakal"
+      ],
+      "creator": [
+        "Stenli Kubrik"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1971"
+      ]
+    },
+    "text": "Zorakı dəstənin başçısı həbsdən çıxmaq ümidi ilə davranışı dəyişdirən proqramla razılaşır.",
+    "hints": [
+      "Distopik dram janrındadır.",
+      "İstehsal ölkəsi: Birləşmiş Krallıq və ABŞ.",
+      "Baş qəhrəman Aleksin Bethoven musiqisinə marağı var."
+    ],
+    "explanation": "Stenli Kubrik bu filmi 1971-ci ildə çəkib. Baş qəhrəman Aleksin Bethoven musiqisinə marağı var.",
+    "film_lookup": {
+      "title": "A Clockwork Orange",
+      "year": 1971
+    },
+    "film_tags": {
+      "genre": [
+        "Distopik dram"
+      ],
+      "country": [
+        "Birləşmiş Krallıq və ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_085",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Shining",
+        "Parıltı",
+        "Cinnet"
+      ],
+      "creator": [
+        "Stenli Kubrik"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1980"
+      ]
+    },
+    "text": "Qış boyu ucqar otelə nəzarət edən yazıçı ailəsi üçün təhlükəyə çevrilir.",
+    "hints": [
+      "Psixoloji qorxu janrındadır.",
+      "İstehsal ölkəsi: ABŞ və Birləşmiş Krallıq.",
+      "Qarlı otelin adı Overlukdur."
+    ],
+    "explanation": "Stenli Kubrik bu filmi 1980-ci ildə çəkib. Qarlı otelin adı Overlukdur.",
+    "film_lookup": {
+      "title": "The Shining",
+      "year": 1980
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji qorxu"
+      ],
+      "country": [
+        "ABŞ və Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_086",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Apocalypse Now",
+        "Bu gün apokalipsis",
+        "Kıyamet"
+      ],
+      "creator": [
+        "Frensis Ford Koppola"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1979"
+      ]
+    },
+    "text": "Kapitan Vyetnam müharibəsi zamanı əmrlərə tabe olmayan polkovniki tapmaq üçün çay boyunca gedir.",
+    "hints": [
+      "Müharibə dramı janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Uillardın axtardığı adam Kurtsdur."
+    ],
+    "explanation": "Frensis Ford Koppola bu filmi 1979-ci ildə çəkib. Uillardın axtardığı adam Kurtsdur.",
+    "film_lookup": {
+      "title": "Apocalypse Now",
+      "year": 1979
+    },
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_087",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Deer Hunter",
+        "Maral ovçusu",
+        "Avcı"
+      ],
+      "creator": [
+        "Maykl Çimino"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1978"
+      ]
+    },
+    "text": "Pensilvaniyada yaşayan dostlar Vyetnamdan sonra əvvəlki həyatlarına qayıtmaqda çətinlik çəkirlər.",
+    "hints": [
+      "Müharibə dramı janrındadır.",
+      "İstehsal ölkəsi: ABŞ və Birləşmiş Krallıq.",
+      "İlk hissədə toy və zavod şəhərinin gündəlik həyatı görünür."
+    ],
+    "explanation": "Maykl Çimino bu filmi 1978-ci ildə çəkib. İlk hissədə toy və zavod şəhərinin gündəlik həyatı görünür.",
+    "film_lookup": {
+      "title": "The Deer Hunter",
+      "year": 1978
+    },
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "ABŞ və Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_088",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Schindler's List",
+        "Şindlerin siyahısı",
+        "Schindler'in Listesi"
+      ],
+      "creator": [
+        "Stiven Spilberq"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1993"
+      ]
+    },
+    "text": "Krakovda bir fabrik sahibi nasist təqibindən yüzlərlə insanı qorumağa çalışır.",
+    "hints": [
+      "Tarixi dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Liam Nison və Ben Kinqsli baş rollardadır."
+    ],
+    "explanation": "Stiven Spilberq bu filmi 1993-ci ildə çəkib. Liam Nison və Ben Kinqsli baş rollardadır.",
+    "film_lookup": {
+      "title": "Schindler's List",
+      "year": 1993
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_089",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "One Flew Over the Cuckoo's Nest",
+        "Ququ quşunun yuvası üzərindən uçuş",
+        "Guguk Kuşu"
+      ],
+      "creator": [
+        "Miloş Forman"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1975"
+      ]
+    },
+    "text": "Psixiatriya şöbəsinə gətirilən Makmerfi sərt baş tibb bacısının qaydalarına qarşı çıxır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Baş rolu Cek Nikolson canlandırır."
+    ],
+    "explanation": "Miloş Forman bu filmi 1975-ci ildə çəkib. Baş rolu Cek Nikolson canlandırır.",
+    "film_lookup": {
+      "title": "One Flew Over the Cuckoo's Nest",
+      "year": 1975
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_090",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Amadeus"
+      ],
+      "creator": [
+        "Miloş Forman"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1984"
+      ]
+    },
+    "text": "Yaşlı Salieri Vyanada gənc bəstəkara necə paxıllıq etdiyini danışır.",
+    "hints": [
+      "Bioqrafik dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Filmin mərkəzində Motsartın musiqisi dayanır."
+    ],
+    "explanation": "Miloş Forman bu filmi 1984-ci ildə çəkib. Filmin mərkəzində Motsartın musiqisi dayanır.",
+    "film_lookup": {
+      "title": "Amadeus",
+      "year": 1984
+    },
+    "film_tags": {
+      "genre": [
+        "Bioqrafik dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_091",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Chinatown",
+        "Çin məhəlləsi",
+        "Çin Mahallesi"
+      ],
+      "creator": [
+        "Roman Polanski"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1974"
+      ]
+    },
+    "text": "Los-Ancelesdə ailə işi kimi başlayan araşdırma su ehtiyatları ilə bağlı böyük bir sövdələşməni üzə çıxarır.",
+    "hints": [
+      "Neo-nuar janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Xüsusi detektivin adı Ceyk Gittesdir."
+    ],
+    "explanation": "Roman Polanski bu filmi 1974-ci ildə çəkib. Xüsusi detektivin adı Ceyk Gittesdir.",
+    "film_lookup": {
+      "title": "Chinatown",
+      "year": 1974
+    },
+    "film_tags": {
+      "genre": [
+        "Neo-nuar"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_092",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Taxi Driver",
+        "Taksi sürücüsü",
+        "Taksi Şoförü"
+      ],
+      "creator": [
+        "Martin Skorseze"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1976"
+      ]
+    },
+    "text": "Gecələr Nyu-York küçələrində sərnişin daşıyan Travis getdikcə daha çox təcrid olunur.",
+    "hints": [
+      "Psixoloji dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Robert De Niro Vyetnam veteranını canlandırır."
+    ],
+    "explanation": "Martin Skorseze bu filmi 1976-ci ildə çəkib. Robert De Niro Vyetnam veteranını canlandırır.",
+    "film_lookup": {
+      "title": "Taxi Driver",
+      "year": 1976
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_093",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Raging Bull",
+        "Qızğın öküz",
+        "Kızgın Boğa"
+      ],
+      "creator": [
+        "Martin Skorseze"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1980"
+      ]
+    },
+    "text": "Boks rinqində uğur qazanan Ceyk LaMotta qısqanclığı və aqressiyası ilə yaxınlarını itələyir.",
+    "hints": [
+      "İdman dramı janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Boksçunu Robert De Niro oynayır."
+    ],
+    "explanation": "Martin Skorseze bu filmi 1980-ci ildə çəkib. Boksçunu Robert De Niro oynayır.",
+    "film_lookup": {
+      "title": "Raging Bull",
+      "year": 1980
+    },
+    "film_tags": {
+      "genre": [
+        "İdman dramı"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_094",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "GoodFellas",
+        "Yaxşı oğlanlar",
+        "Sıkı Dostlar"
+      ],
+      "creator": [
+        "Martin Skorseze"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1990"
+      ]
+    },
+    "text": "Henri Hill yeniyetməlikdə yerli cinayət şəbəkəsinə qoşulur və sonradan həmin dünyanın bədəlini ödəyir.",
+    "hints": [
+      "Cinayət dramı janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Rey Liotta Henrini, Co Peşi isə Tommini canlandırır."
+    ],
+    "explanation": "Martin Skorseze bu filmi 1990-ci ildə çəkib. Rey Liotta Henrini, Co Peşi isə Tommini canlandırır.",
+    "film_lookup": {
+      "title": "GoodFellas",
+      "year": 1990
+    },
+    "film_tags": {
+      "genre": [
+        "Cinayət dramı"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_095",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Pulp Fiction",
+        "Ucuz bədii ədəbiyyat",
+        "Ucuz Roman"
+      ],
+      "creator": [
+        "Kventin Tarantino"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1994"
+      ]
+    },
+    "text": "İki muzdlu adam, bir boksçu və bir restoran soyğunu Los-Ancelesdə bir-birinə bağlanır.",
+    "hints": [
+      "Cinayət komediyası janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Hadisələr xronoloji ardıcıllıqla göstərilmir."
+    ],
+    "explanation": "Kventin Tarantino bu filmi 1994-ci ildə çəkib. Hadisələr xronoloji ardıcıllıqla göstərilmir.",
+    "film_lookup": {
+      "title": "Pulp Fiction",
+      "year": 1994
+    },
+    "film_tags": {
+      "genre": [
+        "Cinayət komediyası"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_096",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Reservoir Dogs",
+        "Rezervuar itləri",
+        "Rezervuar Köpekleri"
+      ],
+      "creator": [
+        "Kventin Tarantino"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1992"
+      ]
+    },
+    "text": "Uğursuz soyğundan sonra dəstə üzvləri anbarda toplaşır və aralarında xəbərçi axtarırlar.",
+    "hints": [
+      "Cinayət trilleri janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Personajların ləqəbləri rəng adlarından ibarətdir."
+    ],
+    "explanation": "Kventin Tarantino bu filmi 1992-ci ildə çəkib. Personajların ləqəbləri rəng adlarından ibarətdir.",
+    "film_lookup": {
+      "title": "Reservoir Dogs",
+      "year": 1992
+    },
+    "film_tags": {
+      "genre": [
+        "Cinayət trilleri"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_097",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Silence of the Lambs",
+        "Quzuların səssizliyi",
+        "Kuzuların Sessizliği"
+      ],
+      "creator": [
+        "Conatan Demmi"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1991"
+      ]
+    },
+    "text": "FBI təcrübəçisi istintaqa kömək etmək üçün həbsdəki keçmiş psixiatrla görüşür.",
+    "hints": [
+      "Psixoloji triller janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Klaris Starlinq Hannibal Lekterlə söhbət edir."
+    ],
+    "explanation": "Conatan Demmi bu filmi 1991-ci ildə çəkib. Klaris Starlinq Hannibal Lekterlə söhbət edir.",
+    "film_lookup": {
+      "title": "The Silence of the Lambs",
+      "year": 1991
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji triller"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_098",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Se7en",
+        "Seven",
+        "Yeddi",
+        "Yedi"
+      ],
+      "creator": [
+        "Devid Finçer"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1995"
+      ]
+    },
+    "text": "Təqaüdə hazırlaşan detektivlə gənc həmkarı dini bir motivə bağlı cinayətləri araşdırırlar.",
+    "hints": [
+      "Cinayət trilleri janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Somerset və Mills istintaqa birlikdə çıxırlar."
+    ],
+    "explanation": "Devid Finçer bu filmi 1995-ci ildə çəkib. Somerset və Mills istintaqa birlikdə çıxırlar.",
+    "film_lookup": {
+      "title": "Se7en",
+      "year": 1995
+    },
+    "film_tags": {
+      "genre": [
+        "Cinayət trilleri"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_099",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Fight Club",
+        "Döyüş klubu",
+        "Dövüş Kulübü"
+      ],
+      "creator": [
+        "Devid Finçer"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1999"
+      ]
+    },
+    "text": "Yuxusuz ofis işçisi Tayler Dördenlə tanış olur və gizli görüşlər tədricən təhlükəli hərəkata çevrilir.",
+    "hints": [
+      "Psixoloji dram janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Baş qəhrəmanı Edvard Norton canlandırır."
+    ],
+    "explanation": "Devid Finçer bu filmi 1999-ci ildə çəkib. Baş qəhrəmanı Edvard Norton canlandırır.",
+    "film_lookup": {
+      "title": "Fight Club",
+      "year": 1999
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji dram"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_100",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Sixth Sense",
+        "Altıncı hiss",
+        "Altıncı His"
+      ],
+      "creator": [
+        "M. Nayt Şyamalan"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1999"
+      ]
+    },
+    "text": "Uşaq psixoloqu başqalarının görmədiyi insanları gördüyünü deyən bir oğlana kömək edir.",
+    "hints": [
+      "Fövqəltəbii triller janrındadır.",
+      "İstehsal ölkəsi: ABŞ.",
+      "Oğlanın adı Kouldur; psixoloqu Brüs Uillis canlandırır."
+    ],
+    "explanation": "M. Nayt Şyamalan bu filmi 1999-ci ildə çəkib. Oğlanın adı Kouldur; psixoloqu Brüs Uillis canlandırır.",
+    "film_lookup": {
+      "title": "The Sixth Sense",
+      "year": 1999
+    },
+    "film_tags": {
+      "genre": [
+        "Fövqəltəbii triller"
+      ],
+      "country": [
+        "ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_101",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Good, the Bad and the Ugly",
+        "Yaxşı, pis və çirkin",
+        "İyi, Kötü ve Çirkin"
+      ],
+      "creator": [
+        "Sercio Leone"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1966"
+      ]
+    },
+    "text": "Vətəndaş müharibəsi fonunda üç rəqib qəbiristanlıqda gizlədilmiş xəzinəni axtarır.",
+    "hints": [
+      "Vestern janrındadır.",
+      "İstehsal ölkəsi: İtaliya, İspaniya və Qərbi Almaniya.",
+      "Tuko və Sarışın zərurətdən bir-biri ilə əməkdaşlıq edirlər."
+    ],
+    "explanation": "Sercio Leone bu filmi 1966-ci ildə çəkib. Tuko və Sarışın zərurətdən bir-biri ilə əməkdaşlıq edirlər.",
+    "film_lookup": {
+      "title": "The Good, the Bad and the Ugly",
+      "year": 1966
+    },
+    "film_tags": {
+      "genre": [
+        "Vestern"
+      ],
+      "country": [
+        "İtaliya, İspaniya və Qərbi Almaniya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_102",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Once Upon a Time in the West",
+        "Bir zamanlar Qərbdə",
+        "Batıda Kan Var"
+      ],
+      "creator": [
+        "Sercio Leone"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1968"
+      ]
+    },
+    "text": "Dəmir yolunun keçəcəyi əraziyə sahib olan qadın silahlı adamların hədəfinə çevrilir.",
+    "hints": [
+      "Vestern janrındadır.",
+      "İstehsal ölkəsi: İtaliya və ABŞ.",
+      "Ağız qarmonunun melodiyası sirli qəhrəmanı müşayiət edir."
+    ],
+    "explanation": "Sercio Leone bu filmi 1968-ci ildə çəkib. Ağız qarmonunun melodiyası sirli qəhrəmanı müşayiət edir.",
+    "film_lookup": {
+      "title": "Once Upon a Time in the West",
+      "year": 1968
+    },
+    "film_tags": {
+      "genre": [
+        "Vestern"
+      ],
+      "country": [
+        "İtaliya və ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_103",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Third Man",
+        "Üçüncü adam"
+      ],
+      "creator": [
+        "Kerol Rid"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1949"
+      ]
+    },
+    "text": "Yazıçı müharibədən sonrakı Vyanaya gəlib dostunun ölümünü araşdırır.",
+    "hints": [
+      "Film-nuar janrındadır.",
+      "İstehsal ölkəsi: Birləşmiş Krallıq.",
+      "Harri Laymın taleyinə dair iz şəhərin kanalizasiyasına aparır."
+    ],
+    "explanation": "Kerol Rid bu filmi 1949-ci ildə çəkib. Harri Laymın taleyinə dair iz şəhərin kanalizasiyasına aparır.",
+    "film_lookup": {
+      "title": "The Third Man",
+      "year": 1949
+    },
+    "film_tags": {
+      "genre": [
+        "Film-nuar"
+      ],
+      "country": [
+        "Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_104",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Lawrence of Arabia",
+        "Ərəbistanlı Lourens",
+        "Arabistanlı Lawrence"
+      ],
+      "creator": [
+        "Devid Lin"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1962"
+      ]
+    },
+    "text": "Britaniyalı zabit Birinci Dünya müharibəsində ərəb üsyançıları ilə birgə səhradan keçir.",
+    "hints": [
+      "Tarixi macəra janrındadır.",
+      "İstehsal ölkəsi: Birləşmiş Krallıq.",
+      "Peter O’Tul T. E. Lourensi canlandırır."
+    ],
+    "explanation": "Devid Lin bu filmi 1962-ci ildə çəkib. Peter O’Tul T. E. Lourensi canlandırır.",
+    "film_lookup": {
+      "title": "Lawrence of Arabia",
+      "year": 1962
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi macəra"
+      ],
+      "country": [
+        "Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_105",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Bridge on the River Kwai",
+        "Kvai çayı üzərində körpü",
+        "Kwai Köprüsü"
+      ],
+      "creator": [
+        "Devid Lin"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1957"
+      ]
+    },
+    "text": "Yapon əsir düşərgəsində britaniyalı zabitlər dəmir yolu üçün tikinti aparmağa məcbur edilirlər.",
+    "hints": [
+      "Müharibə dramı janrındadır.",
+      "İstehsal ölkəsi: Birləşmiş Krallıq və ABŞ.",
+      "Polkovnik Nikolson əsirlərin əməyini təşkil edir."
+    ],
+    "explanation": "Devid Lin bu filmi 1957-ci ildə çəkib. Polkovnik Nikolson əsirlərin əməyini təşkil edir.",
+    "film_lookup": {
+      "title": "The Bridge on the River Kwai",
+      "year": 1957
+    },
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "Birləşmiş Krallıq və ABŞ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_106",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Monty Python and the Holy Grail",
+        "Monti Payton və müqəddəs qədəh",
+        "Monty Python ve Kutsal Kase"
+      ],
+      "creator": [
+        "Terri Gilliam və Terri Cons"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1975"
+      ]
+    },
+    "text": "Kral Artur döyüşçüləri ilə qədim dini əşyanı axtarır, amma hər addımda qəribə maneələr çıxır.",
+    "hints": [
+      "Absurd komediya janrındadır.",
+      "İstehsal ölkəsi: Birləşmiş Krallıq.",
+      "At ayaqlarının səsini kokos qabıqları ilə çıxarırlar."
+    ],
+    "explanation": "Terri Gilliam və Terri Cons bu filmi 1975-ci ildə çəkib. At ayaqlarının səsini kokos qabıqları ilə çıxarırlar.",
+    "film_lookup": {
+      "title": "Monty Python and the Holy Grail",
+      "year": 1975
+    },
+    "film_tags": {
+      "genre": [
+        "Absurd komediya"
+      ],
+      "country": [
+        "Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_107",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Red Shoes",
+        "Qırmızı ayaqqabılar",
+        "Kırmızı Pabuçlar"
+      ],
+      "creator": [
+        "Maykl Pauell və Emerik Pressburger"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1948"
+      ]
+    },
+    "text": "İstedadlı balerina rəqs karyerası ilə gənc bəstəkara sevgisi arasında qalır.",
+    "hints": [
+      "Musiqili dram janrındadır.",
+      "İstehsal ölkəsi: Birləşmiş Krallıq.",
+      "Balet tamaşası Andersenin nağılı əsasında qurulub."
+    ],
+    "explanation": "Maykl Pauell və Emerik Pressburger bu filmi 1948-ci ildə çəkib. Balet tamaşası Andersenin nağılı əsasında qurulub.",
+    "film_lookup": {
+      "title": "The Red Shoes",
+      "year": 1948
+    },
+    "film_tags": {
+      "genre": [
+        "Musiqili dram"
+      ],
+      "country": [
+        "Birləşmiş Krallıq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_108",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Cinema Paradiso",
+        "Cənnət kinoteatrı",
+        "Nuovo Cinema Paradiso",
+        "Cennet Sineması"
+      ],
+      "creator": [
+        "Cüzeppe Tornatore"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1988"
+      ]
+    },
+    "text": "Uğur qazanmış rejissor Siciliyadakı uşaqlığını və kino göstərən ustasını xatırlayır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: İtaliya və Fransa.",
+      "Alfredo balaca Totoya proyektorla işləməyi öyrədir."
+    ],
+    "explanation": "Cüzeppe Tornatore bu filmi 1988-ci ildə çəkib. Alfredo balaca Totoya proyektorla işləməyi öyrədir.",
+    "film_lookup": {
+      "title": "Cinema Paradiso",
+      "year": 1988
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "İtaliya və Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_109",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "8½",
+        "8 1/2",
+        "8.5",
+        "Otto e mezzo",
+        "Səkkiz yarım"
+      ],
+      "creator": [
+        "Federiko Fellini"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1963"
+      ]
+    },
+    "text": "Yeni film çəkə bilməyən rejissor xatirələrə və xəyallara sığınır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: İtaliya və Fransa.",
+      "Marsello Mastroyanni Quido obrazındadır."
+    ],
+    "explanation": "Federiko Fellini bu filmi 1963-ci ildə çəkib. Marsello Mastroyanni Quido obrazındadır.",
+    "film_lookup": {
+      "title": "8½",
+      "year": 1963
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "İtaliya və Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_110",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "La Dolce Vita",
+        "Şirin həyat",
+        "Tatlı Hayat"
+      ],
+      "creator": [
+        "Federiko Fellini"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1960"
+      ]
+    },
+    "text": "Romada şöhrət xəbərləri yazan müxbir bir neçə gecə ərzində şəhərin varlı çevrələrini dolaşır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: İtaliya və Fransa.",
+      "Trevi fəvvarəsindəki səhnədə Anita Ekberq görünür."
+    ],
+    "explanation": "Federiko Fellini bu filmi 1960-ci ildə çəkib. Trevi fəvvarəsindəki səhnədə Anita Ekberq görünür.",
+    "film_lookup": {
+      "title": "La Dolce Vita",
+      "year": 1960
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "İtaliya və Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_111",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Seventh Seal",
+        "Yeddinci möhür",
+        "Det sjunde inseglet",
+        "Yedinci Mühür"
+      ],
+      "creator": [
+        "İnqmar Berqman"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1957"
+      ]
+    },
+    "text": "Səlib yürüşündən qayıdan cəngavər vəba fonunda Ölümü bir oyuna çağırır.",
+    "hints": [
+      "Fəlsəfi dram janrındadır.",
+      "İstehsal ölkəsi: İsveç.",
+      "Onların qarşılaşması şahmat taxtası üzərində qurulur."
+    ],
+    "explanation": "İnqmar Berqman bu filmi 1957-ci ildə çəkib. Onların qarşılaşması şahmat taxtası üzərində qurulur.",
+    "film_lookup": {
+      "title": "The Seventh Seal",
+      "year": 1957
+    },
+    "film_tags": {
+      "genre": [
+        "Fəlsəfi dram"
+      ],
+      "country": [
+        "İsveç"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_112",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Wild Strawberries",
+        "Yabanı çiyələklər",
+        "Smultronstället",
+        "Yaban Çilekleri"
+      ],
+      "creator": [
+        "İnqmar Berqman"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1957"
+      ]
+    },
+    "text": "Yaşlı professor mükafat almaq üçün avtomobillə səfər edir və keçmiş həyatını xatırlayır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: İsveç.",
+      "Səfərdə onu gəlini Marianna müşayiət edir."
+    ],
+    "explanation": "İnqmar Berqman bu filmi 1957-ci ildə çəkib. Səfərdə onu gəlini Marianna müşayiət edir.",
+    "film_lookup": {
+      "title": "Wild Strawberries",
+      "year": 1957
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "İsveç"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_113",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Persona"
+      ],
+      "creator": [
+        "İnqmar Berqman"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1966"
+      ]
+    },
+    "text": "Danışmağı dayandıran aktrisa ilə ona baxan tibb bacısı sahil evində təcrid olunur.",
+    "hints": [
+      "Psixoloji dram janrındadır.",
+      "İstehsal ölkəsi: İsveç.",
+      "İki əsas obrazı Liv Ullmann və Bibi Andersson canlandırır."
+    ],
+    "explanation": "İnqmar Berqman bu filmi 1966-ci ildə çəkib. İki əsas obrazı Liv Ullmann və Bibi Andersson canlandırır.",
+    "film_lookup": {
+      "title": "Persona",
+      "year": 1966
+    },
+    "film_tags": {
+      "genre": [
+        "Psixoloji dram"
+      ],
+      "country": [
+        "İsveç"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_114",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Wings of Desire",
+        "Arzu qanadları",
+        "Der Himmel über Berlin",
+        "Berlin Üzerindeki Gökyüzü"
+      ],
+      "creator": [
+        "Vim Venders"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1987"
+      ]
+    },
+    "text": "Berlində insanları müşahidə edən görünməz mələk sirk artistinə vurulur.",
+    "hints": [
+      "Fantastik dram janrındadır.",
+      "İstehsal ölkəsi: Qərbi Almaniya və Fransa.",
+      "Mələk dünyanı insan kimi hiss etmək üçün ölümsüzlükdən vaz keçməyə hazırdır."
+    ],
+    "explanation": "Vim Venders bu filmi 1987-ci ildə çəkib. Mələk dünyanı insan kimi hiss etmək üçün ölümsüzlükdən vaz keçməyə hazırdır.",
+    "film_lookup": {
+      "title": "Wings of Desire",
+      "year": 1987
+    },
+    "film_tags": {
+      "genre": [
+        "Fantastik dram"
+      ],
+      "country": [
+        "Qərbi Almaniya və Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_115",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Das Boot",
+        "Qayıq",
+        "The Boat"
+      ],
+      "creator": [
+        "Volfqanq Petersen"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1981"
+      ]
+    },
+    "text": "Atlantikdə xidmət edən alman heyəti uzun patrul zamanı dar sualtı gəmidə səbir və qorxu ilə üzləşir.",
+    "hints": [
+      "Müharibə dramı janrındadır.",
+      "İstehsal ölkəsi: Qərbi Almaniya.",
+      "Tamaşaçı səfəri gəmidəki müharibə müxbiri ilə birlikdə izləyir."
+    ],
+    "explanation": "Volfqanq Petersen bu filmi 1981-ci ildə çəkib. Tamaşaçı səfəri gəmidəki müharibə müxbiri ilə birlikdə izləyir.",
+    "film_lookup": {
+      "title": "Das Boot",
+      "year": 1981
+    },
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "Qərbi Almaniya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_116",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The 400 Blows",
+        "Dörd yüz zərbə",
+        "Les Quatre Cents Coups",
+        "400 Darbe"
+      ],
+      "creator": [
+        "Fransua Trüffo"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1959"
+      ]
+    },
+    "text": "Evdə və məktəbdə anlaşılmayan yeniyetmə Antuan qaydalardan qaçmağa çalışır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: Fransa.",
+      "Son səhnə dəniz sahilində donmuş kadrla bitir."
+    ],
+    "explanation": "Fransua Trüffo bu filmi 1959-ci ildə çəkib. Son səhnə dəniz sahilində donmuş kadrla bitir.",
+    "film_lookup": {
+      "title": "The 400 Blows",
+      "year": 1959
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_117",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Breathless",
+        "Nəfəssiz",
+        "À bout de souffle",
+        "Serseri Aşıklar"
+      ],
+      "creator": [
+        "Jan-Lük Qodar"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1960"
+      ]
+    },
+    "text": "Parisdə qaçaq gənc amerikalı jurnalistika tələbəsini özü ilə getməyə razı salmağa çalışır.",
+    "hints": [
+      "Cinayət dramı janrındadır.",
+      "İstehsal ölkəsi: Fransa.",
+      "Mişel və Patrisiyanı Belmondo ilə Cin Ciberq canlandırır."
+    ],
+    "explanation": "Jan-Lük Qodar bu filmi 1960-ci ildə çəkib. Mişel və Patrisiyanı Belmondo ilə Cin Ciberq canlandırır.",
+    "film_lookup": {
+      "title": "Breathless",
+      "year": 1960
+    },
+    "film_tags": {
+      "genre": [
+        "Cinayət dramı"
+      ],
+      "country": [
+        "Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_118",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Cléo from 5 to 7",
+        "Cléo de 5 à 7",
+        "Kleo saat 5-dən 7-dək"
+      ],
+      "creator": [
+        "Anyes Varda"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1962"
+      ]
+    },
+    "text": "Gənc müğənni tibbi müayinənin cavabını narahatlıqla gözləyərkən Parisdə dolaşır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: Fransa və İtaliya.",
+      "Süjet qısa zaman kəsiyini demək olar ki, real vaxtda göstərir."
+    ],
+    "explanation": "Anyes Varda bu filmi 1962-ci ildə çəkib. Süjet qısa zaman kəsiyini demək olar ki, real vaxtda göstərir.",
+    "film_lookup": {
+      "title": "Cléo from 5 to 7",
+      "year": 1962
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Fransa və İtaliya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_119",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Le Samouraï",
+        "Samuray",
+        "The Samurai"
+      ],
+      "creator": [
+        "Jan-Pyer Melvil"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1967"
+      ]
+    },
+    "text": "Peşəkar qatil bir gecə klubundakı hadisədən sonra həm polis, həm də sifarişçiləri tərəfindən izlənilir.",
+    "hints": [
+      "Cinayət trilleri janrındadır.",
+      "İstehsal ölkəsi: Fransa və İtaliya.",
+      "Alen Delon həmişə şlyapa taxan Cef Kostellonu oynayır."
+    ],
+    "explanation": "Jan-Pyer Melvil bu filmi 1967-ci ildə çəkib. Alen Delon həmişə şlyapa taxan Cef Kostellonu oynayır.",
+    "film_lookup": {
+      "title": "Le Samouraï",
+      "year": 1967
+    },
+    "film_tags": {
+      "genre": [
+        "Cinayət trilleri"
+      ],
+      "country": [
+        "Fransa və İtaliya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_120",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Three Colors: Blue",
+        "Üç rəng: Mavi",
+        "Trois couleurs : Bleu",
+        "Üç Renk: Mavi"
+      ],
+      "creator": [
+        "Kşiştof Keslyovski"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1993"
+      ]
+    },
+    "text": "Qəzadan sonra ailəsini itirən qadın əvvəlki həyatla əlaqəsini kəsmək istəyir.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: Fransa, Polşa və İsveçrə.",
+      "Cülyet Binoş yarımçıq qalmış musiqi əsərinin kölgəsində yaşayan Jülini canlandırır."
+    ],
+    "explanation": "Kşiştof Keslyovski bu filmi 1993-ci ildə çəkib. Cülyet Binoş yarımçıq qalmış musiqi əsərinin kölgəsində yaşayan Jülini canlandırır.",
+    "film_lookup": {
+      "title": "Three Colors: Blue",
+      "year": 1993
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Fransa, Polşa və İsveçrə"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_121",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Battle of Algiers",
+        "Əlcəzair uğrunda döyüş",
+        "La battaglia di Algeri",
+        "Cezayir Savaşı"
+      ],
+      "creator": [
+        "Cillo Pontekorvo"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1966"
+      ]
+    },
+    "text": "Müstəqillik uğrunda mübarizə aparan şəhərin sakinləri və müstəmləkə hakimiyyəti qarşı-qarşıya gəlir.",
+    "hints": [
+      "Tarixi dram janrındadır.",
+      "İstehsal ölkəsi: İtaliya və Əlcəzair.",
+      "Bədii film ağ-qara sənədli xəbər görüntülərini xatırladır."
+    ],
+    "explanation": "Cillo Pontekorvo bu filmi 1966-ci ildə çəkib. Bədii film ağ-qara sənədli xəbər görüntülərini xatırladır.",
+    "film_lookup": {
+      "title": "The Battle of Algiers",
+      "year": 1966
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "İtaliya və Əlcəzair"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_122",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Black Girl",
+        "Qara qız",
+        "La Noire de…"
+      ],
+      "creator": [
+        "Usman Semben"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1966"
+      ]
+    },
+    "text": "Dakardan Fransaya gedən gənc qadın özünü işlədiyi evdə tədricən təcrid olunmuş hiss edir.",
+    "hints": [
+      "Sosial dram janrındadır.",
+      "İstehsal ölkəsi: Seneqal və Fransa.",
+      "Diuananın əvvəlki həyatı geriyə dönüşlərlə göstərilir."
+    ],
+    "explanation": "Usman Semben bu filmi 1966-ci ildə çəkib. Diuananın əvvəlki həyatı geriyə dönüşlərlə göstərilir.",
+    "film_lookup": {
+      "title": "Black Girl",
+      "year": 1966
+    },
+    "film_tags": {
+      "genre": [
+        "Sosial dram"
+      ],
+      "country": [
+        "Seneqal və Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_123",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Touki Bouki",
+        "Tuki Buki"
+      ],
+      "creator": [
+        "Cibril Diop Mambeti"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1973"
+      ]
+    },
+    "text": "Dakarın iki gənc sakini Parisə getmək üçün pul tapmağa çalışır.",
+    "hints": [
+      "Macəra dramı janrındadır.",
+      "İstehsal ölkəsi: Seneqal.",
+      "Mori və Antanın səfər arzusunu təkrarlanan Paris nəğməsi müşayiət edir."
+    ],
+    "explanation": "Cibril Diop Mambeti bu filmi 1973-ci ildə çəkib. Mori və Antanın səfər arzusunu təkrarlanan Paris nəğməsi müşayiət edir.",
+    "film_lookup": {
+      "title": "Touki Bouki",
+      "year": 1973
+    },
+    "film_tags": {
+      "genre": [
+        "Macəra dramı"
+      ],
+      "country": [
+        "Seneqal"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_124",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Pather Panchali",
+        "Song of the Little Road",
+        "Kiçik yolun nəğməsi"
+      ],
+      "creator": [
+        "Satyacit Ray"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1955"
+      ]
+    },
+    "text": "Benqal kəndində böyüyən bacı-qardaş kasıblığa baxmayaraq gündəlik həyatda kiçik sevinclər tapırlar.",
+    "hints": [
+      "Ailə dramı janrındadır.",
+      "İstehsal ölkəsi: Hindistan.",
+      "Apu ilə Durqa açıq çöllükdə qatara baxırlar."
+    ],
+    "explanation": "Satyacit Ray bu filmi 1955-ci ildə çəkib. Apu ilə Durqa açıq çöllükdə qatara baxırlar.",
+    "film_lookup": {
+      "title": "Pather Panchali",
+      "year": 1955
+    },
+    "film_tags": {
+      "genre": [
+        "Ailə dramı"
+      ],
+      "country": [
+        "Hindistan"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_125",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Sholay"
+      ],
+      "creator": [
+        "Rameş Sippi"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1975"
+      ]
+    },
+    "text": "Keçmiş polis kəndi qorumaq üçün iki dostun köməyini istəyir.",
+    "hints": [
+      "Macəra janrındadır.",
+      "İstehsal ölkəsi: Hindistan.",
+      "Cay və Viru quldur başçısı Qabbar Sinqhə qarşı çıxırlar."
+    ],
+    "explanation": "Rameş Sippi bu filmi 1975-ci ildə çəkib. Cay və Viru quldur başçısı Qabbar Sinqhə qarşı çıxırlar.",
+    "film_lookup": {
+      "title": "Sholay",
+      "year": 1975
+    },
+    "film_tags": {
+      "genre": [
+        "Macəra"
+      ],
+      "country": [
+        "Hindistan"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_126",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Mother India",
+        "Ana Hindistan",
+        "Hindistan Ana"
+      ],
+      "creator": [
+        "Mehbub Xan"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1957"
+      ]
+    },
+    "text": "Radha borc, aclıq və ailə çətinlikləri qarşısında torpağını və övladlarını qorumağa çalışır.",
+    "hints": [
+      "Sosial dram janrındadır.",
+      "İstehsal ölkəsi: Hindistan.",
+      "Ana obrazını Nərgiz canlandırır."
+    ],
+    "explanation": "Mehbub Xan bu filmi 1957-ci ildə çəkib. Ana obrazını Nərgiz canlandırır.",
+    "film_lookup": {
+      "title": "Mother India",
+      "year": 1957
+    },
+    "film_tags": {
+      "genre": [
+        "Sosial dram"
+      ],
+      "country": [
+        "Hindistan"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_127",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Tokyo Story",
+        "Tokio hekayəsi",
+        "Tōkyō Monogatari",
+        "Tokyo Hikayesi"
+      ],
+      "creator": [
+        "Yasuciro Ozu"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1953"
+      ]
+    },
+    "text": "Yaşlı valideynlər şəhərdəki övladlarına baş çəkir, amma onların gündəlik həyatında özlərinə az yer tapırlar.",
+    "hints": [
+      "Ailə dramı janrındadır.",
+      "İstehsal ölkəsi: Yaponiya.",
+      "Gəlin Noriko ailənin digər üzvlərindən daha çox diqqət göstərir."
+    ],
+    "explanation": "Yasuciro Ozu bu filmi 1953-ci ildə çəkib. Gəlin Noriko ailənin digər üzvlərindən daha çox diqqət göstərir.",
+    "film_lookup": {
+      "title": "Tokyo Story",
+      "year": 1953
+    },
+    "film_tags": {
+      "genre": [
+        "Ailə dramı"
+      ],
+      "country": [
+        "Yaponiya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_128",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Throne of Blood",
+        "Qan taxtı",
+        "Kumonosu-jō",
+        "Kanlı Taht"
+      ],
+      "creator": [
+        "Akira Kurosava"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1957"
+      ]
+    },
+    "text": "Sərkərdə meşədə hakimiyyətə yüksələcəyini eşidəndən sonra xanımının təsiri ilə xəyanət yolunu tutur.",
+    "hints": [
+      "Tarixi dram janrındadır.",
+      "İstehsal ölkəsi: Yaponiya.",
+      "Şekspirin Makbeti feodal yapon mühitinə köçürülüb."
+    ],
+    "explanation": "Akira Kurosava bu filmi 1957-ci ildə çəkib. Şekspirin Makbeti feodal yapon mühitinə köçürülüb.",
+    "film_lookup": {
+      "title": "Throne of Blood",
+      "year": 1957
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "Yaponiya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_129",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "My Neighbor Totoro",
+        "Qonşum Totoro",
+        "Tonari no Totoro",
+        "Komşum Totoro"
+      ],
+      "creator": [
+        "Hayao Miyazaki"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1988"
+      ]
+    },
+    "text": "Kəndə köçən iki bacı anaları xəstəxanada olarkən meşənin mehriban varlıqları ilə tanış olur.",
+    "hints": [
+      "Animasiya janrındadır.",
+      "İstehsal ölkəsi: Yaponiya.",
+      "Məşhur səhnədə yağışın altında pişik formalı avtobus gəlir."
+    ],
+    "explanation": "Hayao Miyazaki bu filmi 1988-ci ildə çəkib. Məşhur səhnədə yağışın altında pişik formalı avtobus gəlir.",
+    "film_lookup": {
+      "title": "My Neighbor Totoro",
+      "year": 1988
+    },
+    "film_tags": {
+      "genre": [
+        "Animasiya"
+      ],
+      "country": [
+        "Yaponiya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_130",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Grave of the Fireflies",
+        "Atəşböcəklərinin məzarı",
+        "Hotaru no Haka"
+      ],
+      "creator": [
+        "İsao Takahata"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1988"
+      ]
+    },
+    "text": "Müharibənin son aylarında yeniyetmə oğlan kiçik bacısını qoruyub doyurmağa çalışır.",
+    "hints": [
+      "Animasiya dramı janrındadır.",
+      "İstehsal ölkəsi: Yaponiya.",
+      "Seita və Setsuko sığınacağı özlərinə ev etməyə çalışırlar."
+    ],
+    "explanation": "İsao Takahata bu filmi 1988-ci ildə çəkib. Seita və Setsuko sığınacağı özlərinə ev etməyə çalışırlar.",
+    "film_lookup": {
+      "title": "Grave of the Fireflies",
+      "year": 1988
+    },
+    "film_tags": {
+      "genre": [
+        "Animasiya dramı"
+      ],
+      "country": [
+        "Yaponiya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_131",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Princess Mononoke",
+        "Şahzadə Mononoke",
+        "Mononoke Hime",
+        "Prenses Mononoke"
+      ],
+      "creator": [
+        "Hayao Miyazaki"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1997"
+      ]
+    },
+    "text": "Lənətlənmiş gənc dəmir istehsal edən şəhərlə meşənin sakinləri arasındakı münaqişəyə qarışır.",
+    "hints": [
+      "Fantastik animasiya janrındadır.",
+      "İstehsal ölkəsi: Yaponiya.",
+      "San adlı qızı canavarlar böyüdüblər."
+    ],
+    "explanation": "Hayao Miyazaki bu filmi 1997-ci ildə çəkib. San adlı qızı canavarlar böyüdüblər.",
+    "film_lookup": {
+      "title": "Princess Mononoke",
+      "year": 1997
+    },
+    "film_tags": {
+      "genre": [
+        "Fantastik animasiya"
+      ],
+      "country": [
+        "Yaponiya"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_132",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Chungking Express",
+        "Chung Hing Sam Lam",
+        "Chungking Ekspresi"
+      ],
+      "creator": [
+        "Vonq Karvay"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1994"
+      ]
+    },
+    "text": "Honkonqda iki polis ayrı hekayələrdə ayrılıqdan sonra yeni və təsadüfi tanışlıqlar yaşayır.",
+    "hints": [
+      "Romantik dram janrındadır.",
+      "İstehsal ölkəsi: Honkonq.",
+      "Bir hekayədə ananas konservləri, digərində kiçik yemək köşkü yadda qalır."
+    ],
+    "explanation": "Vonq Karvay bu filmi 1994-ci ildə çəkib. Bir hekayədə ananas konservləri, digərində kiçik yemək köşkü yadda qalır.",
+    "film_lookup": {
+      "title": "Chungking Express",
+      "year": 1994
+    },
+    "film_tags": {
+      "genre": [
+        "Romantik dram"
+      ],
+      "country": [
+        "Honkonq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_133",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Farewell My Concubine",
+        "Əlvida, cariyəm",
+        "Ba Wang Bie Ji",
+        "Elveda Cariyem"
+      ],
+      "creator": [
+        "Çen Kayqe"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1993"
+      ]
+    },
+    "text": "İki Pekin opera ifaçısının uşaqlıqda yaranan əlaqəsi siyasi və şəxsi dəyişikliklərdən keçir.",
+    "hints": [
+      "Tarixi dram janrındadır.",
+      "İstehsal ölkəsi: Çin və Honkonq.",
+      "Onların eyni səhnə əsərindəki rolları şəxsi həyatlarına da təsir edir."
+    ],
+    "explanation": "Çen Kayqe bu filmi 1993-ci ildə çəkib. Onların eyni səhnə əsərindəki rolları şəxsi həyatlarına da təsir edir.",
+    "film_lookup": {
+      "title": "Farewell My Concubine",
+      "year": 1993
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "Çin və Honkonq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_134",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Children of Heaven",
+        "Cənnət uşaqları",
+        "Bacheha-ye Aseman",
+        "Cennetin Çocukları"
+      ],
+      "creator": [
+        "Məcid Məcidi"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1997"
+      ]
+    },
+    "text": "Bacısının ayaqqabısını itirən oğlan baş verəni gizlətmək üçün onunla öz cütünü növbə ilə geyinir.",
+    "hints": [
+      "Ailə dramı janrındadır.",
+      "İstehsal ölkəsi: İran.",
+      "Qaçış yarışında üçüncü yerin mükafatı onlara lazım olan əşyadır."
+    ],
+    "explanation": "Məcid Məcidi bu filmi 1997-ci ildə çəkib. Qaçış yarışında üçüncü yerin mükafatı onlara lazım olan əşyadır.",
+    "film_lookup": {
+      "title": "Children of Heaven",
+      "year": 1997
+    },
+    "film_tags": {
+      "genre": [
+        "Ailə dramı"
+      ],
+      "country": [
+        "İran"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_135",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Close-Up",
+        "Nema-ye Nazdik",
+        "Yaxın plan",
+        "Yakın Plan"
+      ],
+      "creator": [
+        "Abbas Kiarüstəmi"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1990"
+      ]
+    },
+    "text": "Kino həvəskarı özünü tanınmış rejissor kimi təqdim etdiyinə görə məhkəməyə çıxarılır.",
+    "hints": [
+      "Sənədli dram janrındadır.",
+      "İstehsal ölkəsi: İran.",
+      "Hadisənin gerçək iştirakçıları filmdə özlərini canlandırırlar."
+    ],
+    "explanation": "Abbas Kiarüstəmi bu filmi 1990-ci ildə çəkib. Hadisənin gerçək iştirakçıları filmdə özlərini canlandırırlar.",
+    "film_lookup": {
+      "title": "Close-Up",
+      "year": 1990
+    },
+    "film_tags": {
+      "genre": [
+        "Sənədli dram"
+      ],
+      "country": [
+        "İran"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_211",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Taste of Cherry",
+        "Albalı dadı",
+        "Ta'm e guilass",
+        "Kirazın Tadı"
+      ],
+      "creator": [
+        "Abbas Kiarüstəmi"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1997"
+      ]
+    },
+    "text": "Tehranın kənarında avtomobil sürən kişi qarşısına çıxan insanlardan gözlənilməz bir xahişi yerinə yetirmələrini istəyir.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: İran və Fransa.",
+      "Badii səfəri zamanı əsgər, tələbə və muzey işçisi ilə danışır."
+    ],
+    "explanation": "Abbas Kiarüstəmi bu filmi 1997-ci ildə çəkib. Badii səfəri zamanı əsgər, tələbə və muzey işçisi ilə danışır.",
+    "film_lookup": {
+      "title": "Taste of Cherry",
+      "year": 1997
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "İran və Fransa"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_212",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Color of Pomegranates",
+        "Narın rəngi",
+        "Sayat Nova"
+      ],
+      "creator": [
+        "Sergey Paracanov"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1969"
+      ]
+    },
+    "text": "Şairin ömrü dialoqdan çox rəng, geyim və əşyalarla düzülmüş səhnələrdə göstərilir.",
+    "hints": [
+      "Poetik bioqrafiya janrındadır.",
+      "İstehsal ölkəsi: SSRİ.",
+      "Kitabların qurudulması və meyvə şirəsinin ağ parça üzərində yayılması yadda qalan təsvirlərdəndir."
+    ],
+    "explanation": "Sergey Paracanov bu filmi 1969-ci ildə çəkib. Kitabların qurudulması və meyvə şirəsinin ağ parça üzərində yayılması yadda qalan təsvirlərdəndir.",
+    "film_lookup": {
+      "title": "The Color of Pomegranates",
+      "year": 1969
+    },
+    "film_tags": {
+      "genre": [
+        "Poetik bioqrafiya"
+      ],
+      "country": [
+        "SSRİ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_213",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Solaris",
+        "Solyaris"
+      ],
+      "creator": [
+        "Andrey Tarkovski"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1972"
+      ]
+    },
+    "text": "Psixoloq uzaq stansiyaya gələndə ekipajın keçmişindən gələn insanların orada göründüyünü öyrənir.",
+    "hints": [
+      "Elmi fantastika janrındadır.",
+      "İstehsal ölkəsi: SSRİ.",
+      "Nəhəng okean yaddaşdakı obrazlara bədən verir."
+    ],
+    "explanation": "Andrey Tarkovski bu filmi 1972-ci ildə çəkib. Nəhəng okean yaddaşdakı obrazlara bədən verir.",
+    "film_lookup": {
+      "title": "Solaris",
+      "year": 1972
+    },
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika"
+      ],
+      "country": [
+        "SSRİ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_214",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Stalker"
+      ],
+      "creator": [
+        "Andrey Tarkovski"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1979"
+      ]
+    },
+    "text": "Bələdçi yazıçı ilə alimi qadağan olunmuş əraziyə aparır; onların məqsədi arzuları gerçəkləşdirdiyi deyilən otaqdır.",
+    "hints": [
+      "Elmi fantastika janrındadır.",
+      "İstehsal ölkəsi: SSRİ.",
+      "Qəhrəmanlar ərazidə düz yolun həmişə təhlükəsiz olmadığını öyrənirlər."
+    ],
+    "explanation": "Andrey Tarkovski bu filmi 1979-ci ildə çəkib. Qəhrəmanlar ərazidə düz yolun həmişə təhlükəsiz olmadığını öyrənirlər.",
+    "film_lookup": {
+      "title": "Stalker",
+      "year": 1979
+    },
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika"
+      ],
+      "country": [
+        "SSRİ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_215",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Come and See",
+        "Gəl və gör",
+        "Idi i smotri"
+      ],
+      "creator": [
+        "Elem Klimov"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1985"
+      ]
+    },
+    "text": "Belaruslu yeniyetmə işğal dövründə partizanlara qoşulur və kəndlərin məhv edildiyini görür.",
+    "hints": [
+      "Müharibə dramı janrındadır.",
+      "İstehsal ölkəsi: SSRİ.",
+      "Gənc Flyoranın üzündəki dəyişiklik onun yaşadıqlarını göstərir."
+    ],
+    "explanation": "Elem Klimov bu filmi 1985-ci ildə çəkib. Gənc Flyoranın üzündəki dəyişiklik onun yaşadıqlarını göstərir.",
+    "film_lookup": {
+      "title": "Come and See",
+      "year": 1985
+    },
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "SSRİ"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_216",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Once Upon a Time in China",
+        "Bir zamanlar Çində",
+        "Wong Fei Hung",
+        "Çin'de Bir Zamanlar"
+      ],
+      "creator": [
+        "Tsui Hark"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1991"
+      ]
+    },
+    "text": "Döyüş məktəbinin ustası XIX əsrin sonunda liman şəhərində yerli sakinləri müdafiə edir.",
+    "hints": [
+      "Döyüş sənətləri janrındadır.",
+      "İstehsal ölkəsi: Honkonq.",
+      "Cet Li Vonq Fey-Hunqu oynayır."
+    ],
+    "explanation": "Tsui Hark bu filmi 1991-ci ildə çəkib. Cet Li Vonq Fey-Hunqu oynayır.",
+    "film_lookup": {
+      "title": "Once Upon a Time in China",
+      "year": 1991
+    },
+    "film_tags": {
+      "genre": [
+        "Döyüş sənətləri"
+      ],
+      "country": [
+        "Honkonq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_217",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Police Story",
+        "Polis əhvalatı",
+        "Ging chaat goo si",
+        "Polis Hikayesi"
+      ],
+      "creator": [
+        "Ceki Çan"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1985"
+      ]
+    },
+    "text": "Honkonqlu detektiv cinayət başçısının əleyhinə ifadə verəcək şahidi qorumağa çalışır.",
+    "hints": [
+      "Döyüş komediyası janrındadır.",
+      "İstehsal ölkəsi: Honkonq.",
+      "Finalın məşhur kaskadyor səhnəsi ticarət mərkəzində baş verir."
+    ],
+    "explanation": "Ceki Çan bu filmi 1985-ci ildə çəkib. Finalın məşhur kaskadyor səhnəsi ticarət mərkəzində baş verir.",
+    "film_lookup": {
+      "title": "Police Story",
+      "year": 1985
+    },
+    "film_tags": {
+      "genre": [
+        "Döyüş komediyası"
+      ],
+      "country": [
+        "Honkonq"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_218",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "Raise the Red Lantern",
+        "Qırmızı fənəri as",
+        "Da hong denglong gaogao gua",
+        "Kırmızı Fenerler"
+      ],
+      "creator": [
+        "Canq Yimou"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1991"
+      ]
+    },
+    "text": "Varlı kişinin evinə dördüncü arvad kimi köçən gənc qadın saray qaydaları ilə üzləşir.",
+    "hints": [
+      "Tarixi dram janrındadır.",
+      "İstehsal ölkəsi: Çin, Honkonq və Tayvan.",
+      "Hansı qadının seçildiyini onun həyətində yandırılan işıqlar bildirir."
+    ],
+    "explanation": "Canq Yimou bu filmi 1991-ci ildə çəkib. Hansı qadının seçildiyini onun həyətində yandırılan işıqlar bildirir.",
+    "film_lookup": {
+      "title": "Raise the Red Lantern",
+      "year": 1991
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "Çin, Honkonq və Tayvan"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_219",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Sweet Hereafter",
+        "Şirin axirət"
+      ],
+      "creator": [
+        "Atom Eqoyan"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1997"
+      ]
+    },
+    "text": "Məktəb avtobusu faciəsindən sonra vəkil kiçik şəhərin sakinlərini məhkəməyə müraciət etməyə razı salmağa çalışır.",
+    "hints": [
+      "Dram janrındadır.",
+      "İstehsal ölkəsi: Kanada.",
+      "Nikolun ifadəsi istintaqın gedişinə təsir edir."
+    ],
+    "explanation": "Atom Eqoyan bu filmi 1997-ci ildə çəkib. Nikolun ifadəsi istintaqın gedişinə təsir edir.",
+    "film_lookup": {
+      "title": "The Sweet Hereafter",
+      "year": 1997
+    },
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Kanada"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_220",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "answers": {
+      "title": [
+        "The Official Story",
+        "Rəsmi hekayə",
+        "La historia oficial",
+        "Resmi Tarih"
+      ],
+      "creator": [
+        "Luis Puenso"
+      ]
+    },
+    "bonus": {
+      "year": [
+        "1985"
+      ]
+    },
+    "text": "Tarix müəlliməsi övladlığa götürdüyü qızın mənşəyini araşdıranda ölkəsinin gizlədilmiş keçmişi ilə qarşılaşır.",
+    "hints": [
+      "Tarixi dram janrındadır.",
+      "İstehsal ölkəsi: Argentina.",
+      "Hadisələr Argentina diktaturasının son dövründə cərəyan edir."
+    ],
+    "explanation": "Luis Puenso bu filmi 1985-ci ildə çəkib. Hadisələr Argentina diktaturasının son dövründə cərəyan edir.",
+    "film_lookup": {
+      "title": "The Official Story",
+      "year": 1985
+    },
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "Argentina"
+      ]
+    },
+    "media": null
+  },
+  {
+    "_id": "film_136",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Əfsanəvi qılınc oğurlananda iki döyüş ustası onun izinə düşür.",
+    "answers": {
+      "title": [
+        "Crouching Tiger, Hidden Dragon",
+        "Wo hu cang long"
+      ]
+    },
+    "hints": [
+      "Hadisələr Çin imperiyası dövründə baş verir.",
+      "Qılınc Yaşıl Tale adlanır.",
+      "Bambukların başında döyüş səhnəsi var."
+    ],
+    "explanation": "Buraxılış ili: 2000. Rejissor: Enq Li.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Döyüş",
+        "romantika"
+      ],
+      "country": [
+        "Tayvan",
+        "Honkonq",
+        "Çin",
+        "ABŞ"
+      ],
+      "director": [
+        "Enq Li"
+      ]
+    },
+    "film_lookup": {
+      "title": "Crouching Tiger, Hidden Dragon",
+      "year": 2000
+    }
+  },
+  {
+    "_id": "film_137",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dörd insanın arzuları müxtəlif asılılıqların təsiri ilə puç olur.",
+    "answers": {
+      "title": [
+        "Requiem for a Dream",
+        "Bir yuxu üçün rekviyem"
+      ]
+    },
+    "hints": [
+      "Sara televiziya proqramına çıxmaq istəyir.",
+      "Hadisələr Nyu-Yorkun Bruklin rayonunda keçir.",
+      "Film Hubert Selbinin romanına əsaslanır."
+    ],
+    "explanation": "Buraxılış ili: 2000. Rejissor: Darren Aronofski.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Darren Aronofski"
+      ]
+    },
+    "film_lookup": {
+      "title": "Requiem for a Dream",
+      "year": 2000
+    }
+  },
+  {
+    "_id": "film_138",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Bataqlığını geri almaq istəyən yaşıl div bir şahzadəni qaladan çıxarmalıdır.",
+    "answers": {
+      "title": [
+        "Shrek",
+        "Şrek"
+      ]
+    },
+    "hints": [
+      "Nağıl qəhrəmanları bataqlığa köçürülür.",
+      "Danışan eşşək onun yol yoldaşıdır.",
+      "Şahzadənin adı Fionadır."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Endryu Adamson, Viki Censon.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Endryu Adamson",
+        "Viki Censon"
+      ]
+    },
+    "film_lookup": {
+      "title": "Shrek",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_139",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Özünün sehrbaz olduğunu öyrənən oğlan ilk tədris ilində gizli bir əsəri qorumağa çalışır.",
+    "answers": {
+      "title": [
+        "Harry Potter and the Sorcerer's Stone",
+        "Harry Potter and the Philosopher's Stone",
+        "Harri Potter və fəlsəfə daşı"
+      ]
+    },
+    "hints": [
+      "Hadisələr Hoqvarts məktəbində keçir.",
+      "Ron və Hermiona onun dostlarıdır.",
+      "Üçbaşlı it gizli keçidi qoruyur."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Kris Kolambus.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Fantastika",
+        "macəra"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Kris Kolambus"
+      ]
+    },
+    "film_lookup": {
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_140",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Kiçikboylu qəhrəman təhlükəli üzüyü məhv etmək üçün müxtəlif xalqlardan ibarət dəstə ilə yola çıxır.",
+    "answers": {
+      "title": [
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "Üzüklərin hökmdarı: Üzük qardaşlığı"
+      ]
+    },
+    "hints": [
+      "Hadisələr Orta Dünyada keçir.",
+      "Qandalf səyyahların arasındadır.",
+      "Dəstə Moriya mədənlərindən keçməli olur."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Piter Cekson.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Fantastika",
+        "macəra"
+      ],
+      "country": [
+        "Yeni Zelandiya",
+        "ABŞ"
+      ],
+      "director": [
+        "Piter Cekson"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_141",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gənc riyaziyyatçı böyük elmi uğurlar qazanarkən reallıq qavrayışına təsir edən xəstəliklə üzləşir.",
+    "answers": {
+      "title": [
+        "A Beautiful Mind",
+        "Ağıl oyunları"
+      ]
+    },
+    "hints": [
+      "Prinston Universiteti süjetdə mühüm yer tutur.",
+      "Baş rolu Rassel Krou oynayır.",
+      "Qəhrəman oyun nəzəriyyəsi üzrə Con Neşdir."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Ron Hovard.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Bioqrafik dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ron Hovard"
+      ]
+    },
+    "film_lookup": {
+      "title": "A Beautiful Mind",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_142",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Parisdə gənc yazıçı ilə kabare ulduzunun məhəbbəti varlı himayəçinin planları ilə toqquşur.",
+    "answers": {
+      "title": [
+        "Moulin Rouge!",
+        "Mulen Ruj"
+      ]
+    },
+    "hints": [
+      "Hadisələr Monmartrda keçir.",
+      "Qadın obrazının adı Satindir.",
+      "Nikole Kidman və Evan Makqreqor baş rollardadır."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Baz Lurman.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Müzikl",
+        "romantika"
+      ],
+      "country": [
+        "Avstraliya",
+        "ABŞ"
+      ],
+      "director": [
+        "Baz Lurman"
+      ]
+    },
+    "film_lookup": {
+      "title": "Moulin Rouge!",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_143",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gizli polis yük maşını soyğunlarını araşdırmaq üçün qeyri-rəsmi küçə yarışlarına qatılır.",
+    "answers": {
+      "title": [
+        "The Fast and the Furious",
+        "Sürətli və qəzəbli",
+        "Hızlı ve Öfkeli"
+      ]
+    },
+    "hints": [
+      "Hadisələr Los-Ancelesdə keçir.",
+      "Biri polis, digəri mexanik olan iki sürücü arasında dostluq yaranır.",
+      "Baş obrazlar Brayan və Dominikdir."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Rob Koen.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Aksiyon",
+        "kriminal"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Rob Koen"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Fast and the Furious",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_144",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Uşaq qışqırıqlarından enerji alan şəhərə balaca qız girəndə iki işçi onu evinə qaytarmağa çalışır.",
+    "answers": {
+      "title": [
+        "Monsters, Inc.",
+        "Canavarlar korporasiyası",
+        "Sevimli Canavarlar"
+      ]
+    },
+    "hints": [
+      "Qapılar insan dünyasına keçid rolunu oynayır.",
+      "Qızın ləqəbi Budur.",
+      "Mayk və Salli əsas obrazlardır."
+    ],
+    "explanation": "Buraxılış ili: 2001. Rejissor: Pit Dokter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Pit Dokter"
+      ]
+    },
+    "film_lookup": {
+      "title": "Monsters, Inc.",
+      "year": 2001
+    }
+  },
+  {
+    "_id": "film_145",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Rio-de-Janeyronun kasıb məhəlləsində böyüyən oğlan fotoqrafiya vasitəsilə zorakılıqdan uzaqlaşmağa çalışır.",
+    "answers": {
+      "title": [
+        "City of God",
+        "Cidade de Deus",
+        "Tanrının şəhəri"
+      ]
+    },
+    "hints": [
+      "Hekayə müxtəlif illər arasında keçir.",
+      "Gəncin ingiliscə ləqəbi Rocket-dir.",
+      "Paulu Linsin romanı əsasında çəkilib."
+    ],
+    "explanation": "Buraxılış ili: 2002. Rejissor: Fernandu Meyrellis, Katya Lund.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Kriminal dram"
+      ],
+      "country": [
+        "Braziliya"
+      ],
+      "director": [
+        "Fernandu Meyrellis",
+        "Katya Lund"
+      ]
+    },
+    "film_lookup": {
+      "title": "City of God",
+      "year": 2002
+    }
+  },
+  {
+    "_id": "film_146",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Adsız qılınc ustası üç sui-qəsdçini necə məğlub etdiyini Çin hökmdarına danışır.",
+    "answers": {
+      "title": [
+        "Hero",
+        "Ying xiong",
+        "Qəhrəman"
+      ]
+    },
+    "hints": [
+      "Fərqli hekayə versiyaları müxtəlif rənglərlə göstərilir.",
+      "Baş rolda Cet Li oynayır.",
+      "Hökmdar Çin dövlətlərini birləşdirmək istəyir."
+    ],
+    "explanation": "Buraxılış ili: 2002. Rejissor: Can İmou.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Döyüş",
+        "dram"
+      ],
+      "country": [
+        "Çin",
+        "Honkonq"
+      ],
+      "director": [
+        "Can İmou"
+      ]
+    },
+    "film_lookup": {
+      "title": "Hero",
+      "year": 2002
+    }
+  },
+  {
+    "_id": "film_147",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Oğlu akvariuma düşən kloun balığı okeanı keçərək onu axtarır.",
+    "answers": {
+      "title": [
+        "Finding Nemo",
+        "Nemonun axtarışında",
+        "Kayıp Balık Nemo"
+      ]
+    },
+    "hints": [
+      "Hadisələr Avstraliya sahilləri yaxınlığında başlayır.",
+      "Ataya yaddaş problemi olan mavi balıq Dori kömək edir.",
+      "Akvarium diş həkiminin kabinetindədir."
+    ],
+    "explanation": "Buraxılış ili: 2003. Rejissor: Endryu Stenton.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Endryu Stenton"
+      ]
+    },
+    "film_lookup": {
+      "title": "Finding Nemo",
+      "year": 2003
+    }
+  },
+  {
+    "_id": "film_148",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Gənc dəmirçi quldur kapitanla birgə qaçırılmış qadını ölümsüz dənizçilərin əlindən qurtarmağa çalışır.",
+    "answers": {
+      "title": [
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "Karib dənizinin quldurları: Qara mirvarinin lənəti"
+      ]
+    },
+    "hints": [
+      "Lənət oğurlanmış astek qızılı ilə bağlıdır.",
+      "Ay işığında ekipaj skeletə çevrilir.",
+      "Quldur kapitan Cek Sperroudur."
+    ],
+    "explanation": "Buraxılış ili: 2003. Rejissor: Qor Verbinski.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Macəra",
+        "fantastika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Qor Verbinski"
+      ]
+    },
+    "film_lookup": {
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "year": 2003
+    }
+  },
+  {
+    "_id": "film_149",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "On beş il səbəbsiz həbsdə saxlanılan kişi azad ediləndə bunu kimin etdiyini araşdırır.",
+    "answers": {
+      "title": [
+        "Oldboy",
+        "Old Boy"
+      ]
+    },
+    "hints": [
+      "Qəhrəman qapalı otaqda televizora baxaraq illəri izləyir.",
+      "Dəhlizdə çəkilmiş uzun döyüş səhnəsi məşhurdur.",
+      "Rejissorun İntiqam trilogiyasının ikinci filmidir."
+    ],
+    "explanation": "Buraxılış ili: 2003. Rejissor: Pak Çan-uk.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Triller",
+        "dram"
+      ],
+      "country": [
+        "Cənubi Koreya"
+      ],
+      "director": [
+        "Pak Çan-uk"
+      ]
+    },
+    "film_lookup": {
+      "title": "Oldboy",
+      "year": 2003
+    }
+  },
+  {
+    "_id": "film_150",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Milad ərəfəsində Londonda bir neçə bir-biri ilə bağlı sevgi hekayəsi açılır.",
+    "answers": {
+      "title": [
+        "Love Actually",
+        "Həqiqi sevgi",
+        "Aşk Her Yerde"
+      ]
+    },
+    "hints": [
+      "Baş nazir də süjet xətlərindən birinin qəhrəmanıdır.",
+      "Bir yeniyetmə məktəb konsertinə hazırlaşır.",
+      "Film Hitrou hava limanındakı görüşlərlə çərçivələnir."
+    ],
+    "explanation": "Buraxılış ili: 2003. Rejissor: Riçard Körtis.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Romantik komediya"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Riçard Körtis"
+      ]
+    },
+    "film_lookup": {
+      "title": "Love Actually",
+      "year": 2003
+    }
+  },
+  {
+    "_id": "film_151",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ayrılmış sevgililər bir-birlərini yaddaşlarından sildirmək üçün tibbi prosedura müraciət edirlər.",
+    "answers": {
+      "title": [
+        "Eternal Sunshine of the Spotless Mind",
+        "Sil Baştan"
+      ]
+    },
+    "hints": [
+      "Xatirələrin bəzisi geriyə doğru göstərilir.",
+      "Klementina tez-tez saç rəngini dəyişir.",
+      "Baş rollarda Cim Kerri və Keyt Uinslet oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2004. Rejissor: Mişel Qondri.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "romantika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Mişel Qondri"
+      ]
+    },
+    "film_lookup": {
+      "title": "Eternal Sunshine of the Spotless Mind",
+      "year": 2004
+    }
+  },
+  {
+    "_id": "film_152",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Yeni məktəbə gələn şagird nüfuzlu qız dəstəsinə qoşulub sürətlə onların münaqişələrinə qarışır.",
+    "answers": {
+      "title": [
+        "Mean Girls",
+        "Pis qızlar",
+        "Kötü Kızlar"
+      ]
+    },
+    "hints": [
+      "Qəhrəman əvvəllər evdə təhsil alıb.",
+      "Qrup üzvləri çərşənbə günləri çəhrayı geyinir.",
+      "Ssenarini Tina Fey yazıb."
+    ],
+    "explanation": "Buraxılış ili: 2004. Rejissor: Mark Uoters.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Mark Uoters"
+      ]
+    },
+    "film_lookup": {
+      "title": "Mean Girls",
+      "year": 2004
+    }
+  },
+  {
+    "_id": "film_153",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gizli həyat sürən superqəhrəman ailəsi köhnə pərəstişkarın planını dayandırmaq üçün güclərini birləşdirir.",
+    "answers": {
+      "title": [
+        "The Incredibles",
+        "İnanılmaz ailə",
+        "İnanılmaz Aile"
+      ]
+    },
+    "hints": [
+      "Ailənin soyadı Parrdır.",
+      "Uşaqlardan biri çox sürətli qaçır.",
+      "Edna Mod qəhrəman kostyumları dizayn edir."
+    ],
+    "explanation": "Buraxılış ili: 2004. Rejissor: Bred Börd.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "superqəhrəman"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Bred Börd"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Incredibles",
+      "year": 2004
+    }
+  },
+  {
+    "_id": "film_154",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Cadugərin qoca qadına çevirdiyi gənc papaqçı qeyri-adi bir sehrbazın evinə sığınır.",
+    "answers": {
+      "title": [
+        "Howl's Moving Castle",
+        "Haurunun gəzən qəsri",
+        "Yürüyen Şato"
+      ]
+    },
+    "hints": [
+      "Film Diana Uinn Consun romanından uyğunlaşdırılıb.",
+      "Kalsifer adlı od iblisi var.",
+      "Ev mexaniki ayaqlar üzərində hərəkət edir."
+    ],
+    "explanation": "Buraxılış ili: 2004. Rejissor: Hayao Miyazaki.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "fantastika"
+      ],
+      "country": [
+        "Yaponiya"
+      ],
+      "director": [
+        "Hayao Miyazaki"
+      ]
+    },
+    "film_lookup": {
+      "title": "Howl's Moving Castle",
+      "year": 2004
+    }
+  },
+  {
+    "_id": "film_155",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Valideynlərinin ölümündən sonra qorxuya qalib gəlməyi öyrənən Brüs Ueyn cinayətkarlarla mübarizə üçün Qotemə qayıdır.",
+    "answers": {
+      "title": [
+        "Batman Begins",
+        "Betmen başlayır"
+      ]
+    },
+    "hints": [
+      "Düsard ona döyüş sənəti öyrədir.",
+      "Qorxu qazı şəhəri təhlükəyə atır.",
+      "Qəhrəmanın ilk zireh və avtomobilini Lusius Foks hazırlayır."
+    ],
+    "explanation": "Buraxılış ili: 2005. Rejissor: Kristofer Nolan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Superqəhrəman",
+        "triller"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Kristofer Nolan"
+      ]
+    },
+    "film_lookup": {
+      "title": "Batman Begins",
+      "year": 2005
+    }
+  },
+  {
+    "_id": "film_156",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Beş bacıdan biri ilk təəssüratı xoş olmayan varlı zadəganı sonradan başqa cür tanıyır.",
+    "answers": {
+      "title": [
+        "Pride & Prejudice",
+        "Qürur və qərəz",
+        "Aşk ve Gurur"
+      ]
+    },
+    "hints": [
+      "Hadisələr İngiltərədə baş verir.",
+      "Baş qadın qəhrəmanı Elizabet Bennettir.",
+      "Ceyn Ostinin romanı ekranlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2005. Rejissor: Co Rayt.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Romantik dram"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "Fransa",
+        "ABŞ"
+      ],
+      "director": [
+        "Co Rayt"
+      ]
+    },
+    "film_lookup": {
+      "title": "Pride & Prejudice",
+      "year": 2005
+    }
+  },
+  {
+    "_id": "film_157",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Boston mafiyası və polis bir-birinin içinə casus yerləşdirir və hər iki gizli agent ifşa olunmamağa çalışır.",
+    "answers": {
+      "title": [
+        "The Departed",
+        "Çıxışsız",
+        "Köstebek"
+      ]
+    },
+    "hints": [
+      "Hadisələr Massaçusetsdə keçir.",
+      "Cek Nikolson dəstə başçısı rolundadır.",
+      "Honkonqun Infernal Affairs filmi əsasında yenidən çəkilib."
+    ],
+    "explanation": "Buraxılış ili: 2006. Rejissor: Martin Skorseze.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Kriminal triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Martin Skorseze"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Departed",
+      "year": 2006
+    }
+  },
+  {
+    "_id": "film_158",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Şərqi Berlində dramaturqu dinləmək tapşırılan təhlükəsizlik zabiti izlədiyi insanların taleyinə qarışır.",
+    "answers": {
+      "title": [
+        "The Lives of Others",
+        "Das Leben der Anderen",
+        "Başqalarının həyatı"
+      ]
+    },
+    "hints": [
+      "Hadisələr Berlin divarı yıxılmazdan əvvəl başlayır.",
+      "Agent Ştazi üçün çalışır.",
+      "Hadisələrin gedişinə «Yaxşı insan üçün sonata» təsir edir."
+    ],
+    "explanation": "Buraxılış ili: 2006. Rejissor: Florian Henkel fon Donnersmark.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram",
+        "triller"
+      ],
+      "country": [
+        "Almaniya"
+      ],
+      "director": [
+        "Florian Henkel fon Donnersmark"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Lives of Others",
+      "year": 2006
+    }
+  },
+  {
+    "_id": "film_159",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Müharibədən sonrakı İspaniyada ögey atasından qorxan qız bir mifoloji varlığın üç tapşırığını yerinə yetirir.",
+    "answers": {
+      "title": [
+        "Pan's Labyrinth",
+        "El laberinto del fauno",
+        "Panın labirinti"
+      ]
+    },
+    "hints": [
+      "Qızın adı Ofeliyadır.",
+      "Əhvalat 1944-cü ildə keçir.",
+      "Tapşırıqlardan biri ziyafət masasındakı yeməyə toxunmamağı tələb edir."
+    ],
+    "explanation": "Buraxılış ili: 2006. Rejissor: Gilyermo del Toro.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Fantastika",
+        "dram"
+      ],
+      "country": [
+        "İspaniya",
+        "Meksika"
+      ],
+      "director": [
+        "Gilyermo del Toro"
+      ]
+    },
+    "film_lookup": {
+      "title": "Pan's Labyrinth",
+      "year": 2006
+    }
+  },
+  {
+    "_id": "film_160",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "İki səhnə sehrbazı rəqibinin nümayiş etdirdiyi qeyri-mümkün nömrənin sirrini öyrənmək üçün hər şeyi riskə atır.",
+    "answers": {
+      "title": [
+        "The Prestige",
+        "Prestij"
+      ]
+    },
+    "hints": [
+      "Hadisələr əsasən Viktoriya dövrü Londonunda keçir.",
+      "Təsvir edilən alimlərdən biri Nikola Tesladır.",
+      "İllüziyaçıların soyadları Encier və Bordendir."
+    ],
+    "explanation": "Buraxılış ili: 2006. Rejissor: Kristofer Nolan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Sirli dram"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Kristofer Nolan"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Prestige",
+      "year": 2006
+    }
+  },
+  {
+    "_id": "film_161",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İnsanların uşaq sahibi ola bilmədiyi gələcəkdə bir nəfər hamilə qadını təhlükəsiz yerə çatdırmağa çalışır.",
+    "answers": {
+      "title": [
+        "Children of Men",
+        "Bəşəriyyətin övladları",
+        "Son Umut"
+      ]
+    },
+    "hints": [
+      "Hadisələrin əsas hissəsi Britaniyada keçir.",
+      "Baş qəhrəmanın adı Teodur.",
+      "P. D. Ceymsin romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2006. Rejissor: Alfonso Kuaron.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "triller"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Alfonso Kuaron"
+      ]
+    },
+    "film_lookup": {
+      "title": "Children of Men",
+      "year": 2006
+    }
+  },
+  {
+    "_id": "film_162",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Mübahisəli ailə balaca qızın gözəllik müsabiqəsinə çatması üçün uzun maşın səfərinə çıxır.",
+    "answers": {
+      "title": [
+        "Little Miss Sunshine",
+        "Kiçik miss Günəş",
+        "Küçük Gün Işığım"
+      ]
+    },
+    "hints": [
+      "Sarı Volkswagen mikroavtobusu tez-tez xarab olur.",
+      "Müsabiqə Kaliforniyada keçirilir.",
+      "Qızın adı Olivdir."
+    ],
+    "explanation": "Buraxılış ili: 2006. Rejissor: Conatan Deyton, Valeri Faris.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Komediya-dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Conatan Deyton",
+        "Valeri Faris"
+      ]
+    },
+    "film_lookup": {
+      "title": "Little Miss Sunshine",
+      "year": 2006
+    }
+  },
+  {
+    "_id": "film_163",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Təksasda uğursuz narkotik sövdələşməsindən qalan pul çantasını götürən ovçunun arxasınca muzdlu qatil düşür.",
+    "answers": {
+      "title": [
+        "No Country for Old Men",
+        "Qocalara burada yer yoxdur",
+        "İhtiyarlara Yer Yok"
+      ]
+    },
+    "hints": [
+      "Qoca şerif də hadisələri araşdırır.",
+      "Qatilin adı Anton Çiqurdur.",
+      "Kormak Makkartinin romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2007. Rejissor: Coen qardaşları.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Kriminal triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Coen qardaşları"
+      ]
+    },
+    "film_lookup": {
+      "title": "No Country for Old Men",
+      "year": 2007
+    }
+  },
+  {
+    "_id": "film_164",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Neft axtaran sahibkar kiçik yaşayış məntəqəsində torpaq əldə edərkən gənc vaizlə qarşıdurmaya girir.",
+    "answers": {
+      "title": [
+        "There Will Be Blood",
+        "Qan töküləcək",
+        "Kan Dökülecek"
+      ]
+    },
+    "hints": [
+      "Hadisələr XX əsrin əvvəlində keçir.",
+      "Baş rolda Deniel Dey-Lüisdir.",
+      "Epton Sinklerin Oil! romanından ilhamlanıb."
+    ],
+    "explanation": "Buraxılış ili: 2007. Rejissor: Pol Tomas Anderson.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Pol Tomas Anderson"
+      ]
+    },
+    "film_lookup": {
+      "title": "There Will Be Blood",
+      "year": 2007
+    }
+  },
+  {
+    "_id": "film_165",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Betmen, polis və prokuror Qotemə xaos gətirən cinayətkarla üzləşirlər.",
+    "answers": {
+      "title": [
+        "The Dark Knight",
+        "Qara cəngavər",
+        "Kara Şövalye"
+      ]
+    },
+    "hints": [
+      "Prokuror Harvi Dent əsas obrazdır.",
+      "İki bərədə əxlaqi seçim səhnəsi var.",
+      "Cokeri Hit Lecər canlandırır."
+    ],
+    "explanation": "Buraxılış ili: 2008. Rejissor: Kristofer Nolan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Superqəhrəman",
+        "triller"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Kristofer Nolan"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Dark Knight",
+      "year": 2008
+    }
+  },
+  {
+    "_id": "film_166",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Mumbayda böyümüş gəncin televiziya viktorinasındakı düzgün cavabları onun keçmişi ilə izah olunur.",
+    "answers": {
+      "title": [
+        "Slumdog Millionaire",
+        "Xarabalıq milyonçusu",
+        "Milyoner"
+      ]
+    },
+    "hints": [
+      "Polis gəncin fırıldaq etdiyindən şübhələnir.",
+      "Dostunun adı Latikadır.",
+      "Film Vikas Svarupun romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2008. Rejissor: Denni Boyl.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram",
+        "romantika"
+      ],
+      "country": [
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Denni Boyl"
+      ]
+    },
+    "film_lookup": {
+      "title": "Slumdog Millionaire",
+      "year": 2008
+    }
+  },
+  {
+    "_id": "film_167",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Silah istehsalçısı əsirlikdən çıxmaq üçün metal zireh düzəldir və sonra şirkətinin fəaliyyətini dəyişməyə çalışır.",
+    "answers": {
+      "title": [
+        "Iron Man",
+        "Dəmir adam",
+        "Demir Adam"
+      ]
+    },
+    "hints": [
+      "Qəhrəmanın köməkçisi Pepper Pottsdur.",
+      "Sinəsində enerjiyə bağlı qurğu var.",
+      "Toni Starkı Robert Dauni canlandırır."
+    ],
+    "explanation": "Buraxılış ili: 2008. Rejissor: Con Favro.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Superqəhrəman",
+        "aksiyon"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Con Favro"
+      ]
+    },
+    "film_lookup": {
+      "title": "Iron Man",
+      "year": 2008
+    }
+  },
+  {
+    "_id": "film_168",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Keçmiş dəniz piyadası yad planet sakinləri arasına qarışır və onların meşəsini dağıtmaq istəyən qüvvələrlə üzləşir.",
+    "answers": {
+      "title": [
+        "Avatar"
+      ]
+    },
+    "hints": [
+      "Hadisələr Pandora ərazisində keçir.",
+      "Yerli xalq Na’vi adlanır.",
+      "Ceyk Salli şüuru ilə başqa bir bədəni idarə edir."
+    ],
+    "explanation": "Buraxılış ili: 2009. Rejissor: Ceyms Kemeron.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Ceyms Kemeron"
+      ]
+    },
+    "film_lookup": {
+      "title": "Avatar",
+      "year": 2009
+    }
+  },
+  {
+    "_id": "film_169",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yaşlı adam evini şarlarla havaya qaldırır və təsadüfən yanında balaca skautla səfərə çıxır.",
+    "answers": {
+      "title": [
+        "Up",
+        "Yuxarı",
+        "Yukarı Bak"
+      ]
+    },
+    "hints": [
+      "Yaşlı kişinin adı Karldır.",
+      "Hədəf Cənubi Amerikadakı şəlalədir.",
+      "Danışan it Daq onlara qoşulur."
+    ],
+    "explanation": "Buraxılış ili: 2009. Rejissor: Pit Dokter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Pit Dokter"
+      ]
+    },
+    "film_lookup": {
+      "title": "Up",
+      "year": 2009
+    }
+  },
+  {
+    "_id": "film_170",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Nasistlərin işğal etdiyi Fransada kinoteatr sahibi və müttəfiq dəstə eyni tədbirdə ayrı planlar qururlar.",
+    "answers": {
+      "title": [
+        "Inglourious Basterds",
+        "Şərəfsiz alçaqlar",
+        "Soysuzlar Çetesi"
+      ]
+    },
+    "hints": [
+      "Kristof Valts Hans Landa rolundadır.",
+      "Şoşanna öz keçmişini gizlədir.",
+      "Filmin son hissəsi kinopremyerada baş verir."
+    ],
+    "explanation": "Buraxılış ili: 2009. Rejissor: Kventin Tarantino.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Alternativ tarix",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ",
+        "Almaniya"
+      ],
+      "director": [
+        "Kventin Tarantino"
+      ]
+    },
+    "film_lookup": {
+      "title": "Inglourious Basterds",
+      "year": 2009
+    }
+  },
+  {
+    "_id": "film_171",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "İki federal marşal uzaq adadakı psixiatriya xəstəxanasından yoxa çıxan pasiyenti axtarır.",
+    "answers": {
+      "title": [
+        "Shutter Island",
+        "Zindan adası",
+        "Zindan Adası"
+      ]
+    },
+    "hints": [
+      "Hadisələr 1954-cü ildə baş verir.",
+      "Baş qəhrəman Teddi Denielsdir.",
+      "Dennis Liheynin romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2010. Rejissor: Martin Skorseze.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Psixoloji triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Martin Skorseze"
+      ]
+    },
+    "film_lookup": {
+      "title": "Shutter Island",
+      "year": 2010
+    }
+  },
+  {
+    "_id": "film_172",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Balet truppasında əsas rolu alan Nina iki zidd obrazı oynamaq təzyiqi ilə reallıq hissini itirməyə başlayır.",
+    "answers": {
+      "title": [
+        "Black Swan",
+        "Qara qu",
+        "Siyah Kuğu"
+      ]
+    },
+    "hints": [
+      "Əsas balet Çaykovskinin əsəridir.",
+      "Lili həm rəqib, həm də ilham mənbəyi kimi görünür.",
+      "Baş rolu Natali Portman oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2010. Rejissor: Darren Aronofski.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Psixoloji dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Darren Aronofski"
+      ]
+    },
+    "film_lookup": {
+      "title": "Black Swan",
+      "year": 2010
+    }
+  },
+  {
+    "_id": "film_173",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Harvard tələbəsinin yaratdığı sayt böyüdükcə dostluq və mülkiyyət mübahisələri məhkəməyə daşınır.",
+    "answers": {
+      "title": [
+        "The Social Network",
+        "Sosial şəbəkə",
+        "Sosyal Ağ"
+      ]
+    },
+    "hints": [
+      "Ssenarini Aaron Sorkin yazıb.",
+      "Eduardo Saverin əsas obrazlardandır.",
+      "Süjet Facebook-un qurulması ilə bağlıdır."
+    ],
+    "explanation": "Buraxılış ili: 2010. Rejissor: Devid Finçer.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Bioqrafik dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Devid Finçer"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Social Network",
+      "year": 2010
+    }
+  },
+  {
+    "_id": "film_174",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Sahibi universitetə gedən oyuncaqlar səhvən uşaq bağçasına verilir və oradan qaçış planı qururlar.",
+    "answers": {
+      "title": [
+        "Toy Story 3",
+        "Oyuncaq hekayəsi 3",
+        "Oyuncak Hikayesi 3"
+      ]
+    },
+    "hints": [
+      "Bağça Sunnyside adlanır.",
+      "Çəhrayı ayı oyuncaqların düşməninə çevrilir.",
+      "Vudi və Bazz əvvəlki filmlərdə də baş qəhrəmandır."
+    ],
+    "explanation": "Buraxılış ili: 2010. Rejissor: Li Ankriç.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Li Ankriç"
+      ]
+    },
+    "film_lookup": {
+      "title": "Toy Story 3",
+      "year": 2010
+    }
+  },
+  {
+    "_id": "film_175",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ölkədən getmək istəyən qadınla xəstə atasına qulluq edən ərinin ixtilafı iki ailəni məhkəmədə üz-üzə qoyur.",
+    "answers": {
+      "title": [
+        "A Separation",
+        "Jodaeiye Nader az Simin",
+        "Bir ayrılıq"
+      ]
+    },
+    "hints": [
+      "Hadisələr Tehranda keçir.",
+      "Qəhrəmanlardan birinin atası yaddaş xəstəliyindən əziyyət çəkir.",
+      "İranın xarici dildə film üzrə ilk Oskarını qazanıb."
+    ],
+    "explanation": "Buraxılış ili: 2011. Rejissor: Əsgər Fərhadi.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Ailə dramı"
+      ],
+      "country": [
+        "İran"
+      ],
+      "director": [
+        "Əsgər Fərhadi"
+      ]
+    },
+    "film_lookup": {
+      "title": "A Separation",
+      "year": 2011
+    }
+  },
+  {
+    "_id": "film_176",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Varlı iflic kişi ona qulluq üçün təcrübəsiz gənci işə götürür və iki fərqli dünya arasında dostluq yaranır.",
+    "answers": {
+      "title": [
+        "The Intouchables",
+        "Intouchables",
+        "Toxunulmazlar",
+        "Can Dostum"
+      ]
+    },
+    "hints": [
+      "Baş obrazların adları Filip və Drissdir.",
+      "Gənc müsahibəyə ilkin olaraq iş istəmədiyini təsdiqlətmək üçün gəlir.",
+      "Baş rollardan birini Omar Si oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2011. Rejissor: Olivye Nakaş, Erik Toledano.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Komediya-dram"
+      ],
+      "country": [
+        "Fransa"
+      ],
+      "director": [
+        "Olivye Nakaş",
+        "Erik Toledano"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Intouchables",
+      "year": 2011
+    }
+  },
+  {
+    "_id": "film_177",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Gündüz kinoda kaskadyor, gecə qaçış sürücüsü olan adam qonşusunun ailəsinə kömək edərkən soyğun planına qoşulur.",
+    "answers": {
+      "title": [
+        "Drive",
+        "Sürücü"
+      ]
+    },
+    "hints": [
+      "Hadisələr Los-Ancelesdə keçir.",
+      "Baş qəhrəmanın adı deyilmir.",
+      "Rayan Qoslinqin geyindiyi gödəkçədə əqrəb təsviri var."
+    ],
+    "explanation": "Buraxılış ili: 2011. Rejissor: Nikolas Vindinq Refn.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Kriminal triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Nikolas Vindinq Refn"
+      ]
+    },
+    "film_lookup": {
+      "title": "Drive",
+      "year": 2011
+    }
+  },
+  {
+    "_id": "film_178",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Gəmi batandan sonra hindistanlı yeniyetmə xilasetmə qayığını bir Benqal pələngi ilə bölüşür.",
+    "answers": {
+      "title": [
+        "Life of Pi",
+        "Pinin həyatı",
+        "Pi'nin Yaşamı"
+      ]
+    },
+    "hints": [
+      "Ailə heyvanat bağçası idarə edir.",
+      "Pələngin adı Riçard Parkerdir.",
+      "Yann Martelin romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2012. Rejissor: Enq Li.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Macəra",
+        "dram"
+      ],
+      "country": [
+        "ABŞ",
+        "Tayvan",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Enq Li"
+      ]
+    },
+    "film_lookup": {
+      "title": "Life of Pi",
+      "year": 2012
+    }
+  },
+  {
+    "_id": "film_179",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Nik Fyuri bir neçə qəhrəmanı toplayır ki, Loki Yerə çağırdığı ordunu dayandırsınlar.",
+    "answers": {
+      "title": [
+        "The Avengers",
+        "Qisasçılar",
+        "Yenilmezler"
+      ]
+    },
+    "hints": [
+      "Tesserakt süjetin mərkəzindədir.",
+      "Final Nyu-Yorkda keçir.",
+      "Komandada Tor, Halk və Kapitan Amerika var."
+    ],
+    "explanation": "Buraxılış ili: 2012. Rejissor: Coss Uidon.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Superqəhrəman",
+        "aksiyon"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Coss Uidon"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Avengers",
+      "year": 2012
+    }
+  },
+  {
+    "_id": "film_180",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Azad edilmiş kölə alman mükafat ovçusu ilə birləşərək həyat yoldaşını plantasiyadan qurtarmağa çalışır.",
+    "answers": {
+      "title": [
+        "Django Unchained",
+        "Zəncirsiz Canqo",
+        "Zincirsiz"
+      ]
+    },
+    "hints": [
+      "Hadisələr ABŞ vətəndaş müharibəsindən əvvəl keçir.",
+      "Mükafat ovçusunun adı doktor Şultsdur.",
+      "Plantasiya sahibini Leonardo Di Kaprio oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2012. Rejissor: Kventin Tarantino.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Vestern",
+        "dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Kventin Tarantino"
+      ]
+    },
+    "film_lookup": {
+      "title": "Django Unchained",
+      "year": 2012
+    }
+  },
+  {
+    "_id": "film_181",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bir qız bacısının yerinə dövlətin hər il yayımladığı ölümcül yarışa könüllü gedir.",
+    "answers": {
+      "title": [
+        "The Hunger Games",
+        "Aclıq oyunları",
+        "Açlık Oyunları"
+      ]
+    },
+    "hints": [
+      "Ölkə Panem adlanır.",
+      "Qız ox və kamanla bacarıqlıdır.",
+      "Baş qəhrəman Katniss Everdindir."
+    ],
+    "explanation": "Buraxılış ili: 2012. Rejissor: Qeri Ross.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Distopiya",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Qeri Ross"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Hunger Games",
+      "year": 2012
+    }
+  },
+  {
+    "_id": "film_182",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Orbitdə qırıntı yağışı kosmik gəmini sıradan çıxaranda iki astronavt Yerə dönmək üçün çıxış axtarır.",
+    "answers": {
+      "title": [
+        "Gravity",
+        "Cazibə qüvvəsi",
+        "Yerçekimi"
+      ]
+    },
+    "hints": [
+      "Sandra Bullok tibbi mühəndis rolundadır.",
+      "Hadisələrin böyük hissəsi kosmosda keçir.",
+      "İlk səhnədə astronavtlar Habbl teleskopunda işləyirlər."
+    ],
+    "explanation": "Buraxılış ili: 2013. Rejissor: Alfonso Kuaron.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Kosmik triller"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Alfonso Kuaron"
+      ]
+    },
+    "film_lookup": {
+      "title": "Gravity",
+      "year": 2013
+    }
+  },
+  {
+    "_id": "film_183",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Azad qaradərili musiqiçi qaçırılıb ABŞ-nin cənubunda kölə kimi satılır və uzun müddət ailəsindən ayrı qalır.",
+    "answers": {
+      "title": [
+        "12 Years a Slave",
+        "12 il köləlik",
+        "12 Yıllık Esaret"
+      ]
+    },
+    "hints": [
+      "Baş qəhrəman Solomon Nortapdır.",
+      "Hadisələr XIX əsrdə keçir.",
+      "Film həmin şəxsin xatirələrinə əsaslanır."
+    ],
+    "explanation": "Buraxılış ili: 2013. Rejissor: Stiv Makkuin.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Stiv Makkuin"
+      ]
+    },
+    "film_lookup": {
+      "title": "12 Years a Slave",
+      "year": 2013
+    }
+  },
+  {
+    "_id": "film_184",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Bacısının sehri krallığı qışa qərq edəndə gənc şahzadə onu axtarmağa yollanır.",
+    "answers": {
+      "title": [
+        "Frozen",
+        "Buzlar ölkəsi",
+        "Karlar Ülkesi"
+      ]
+    },
+    "hints": [
+      "Hadisələr Arendell krallığında keçir.",
+      "Olaf adlı danışan qar adamı var.",
+      "İki bacının adları Anna və Elzadır."
+    ],
+    "explanation": "Buraxılış ili: 2013. Rejissor: Kris Bak, Cennifer Li.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "müzikl"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Kris Bak",
+        "Cennifer Li"
+      ]
+    },
+    "film_lookup": {
+      "title": "Frozen",
+      "year": 2013
+    }
+  },
+  {
+    "_id": "film_185",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Caz zərbçisi olmaq istəyən tələbə musiqi məktəbində amansız müəllimin qrupuna qəbul edilir.",
+    "answers": {
+      "title": [
+        "Whiplash"
+      ]
+    },
+    "hints": [
+      "Tələbənin adı Endryu Neymandır.",
+      "Müəllimi Cey Key Simmons oynayır.",
+      "Finalda «Caravan» ifa edilir."
+    ],
+    "explanation": "Buraxılış ili: 2014. Rejissor: Demyen Şazell.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Musiqili dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Demyen Şazell"
+      ]
+    },
+    "film_lookup": {
+      "title": "Whiplash",
+      "year": 2014
+    }
+  },
+  {
+    "_id": "film_186",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Evlilik ildönümündə qadın itkin düşür və televiziya xəbərləri ərini əsas şübhəliyə çevirir.",
+    "answers": {
+      "title": [
+        "Gone Girl",
+        "İtkin qız",
+        "Kayıp Kız"
+      ]
+    },
+    "hints": [
+      "Hadisələr Missuridə keçir.",
+      "Qadının gündəliyi süjetdə əhəmiyyətlidir.",
+      "Cillian Flinn öz romanını ekran üçün uyğunlaşdırıb."
+    ],
+    "explanation": "Buraxılış ili: 2014. Rejissor: Devid Finçer.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Psixoloji triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Devid Finçer"
+      ]
+    },
+    "film_lookup": {
+      "title": "Gone Girl",
+      "year": 2014
+    }
+  },
+  {
+    "_id": "film_187",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Səhra diktatorunun əlindən qaçan döyüşçü və əsirlər zirehli maşınla təhlükəsiz torpaq axtarırlar.",
+    "answers": {
+      "title": [
+        "Mad Max: Fury Road",
+        "Dəli Maks: Qəzəb yolu"
+      ]
+    },
+    "hints": [
+      "Su hökmdarın əsas güc mənbəyidir.",
+      "Qaçışa Furiosa rəhbərlik edir.",
+      "Baş kişi obrazını Tom Hardi oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2015. Rejissor: Corc Miller.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Postapokaliptik aksiyon"
+      ],
+      "country": [
+        "Avstraliya",
+        "ABŞ"
+      ],
+      "director": [
+        "Corc Miller"
+      ]
+    },
+    "film_lookup": {
+      "title": "Mad Max: Fury Road",
+      "year": 2015
+    }
+  },
+  {
+    "_id": "film_188",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Yeni şəhərə köçən qızın hissləri onun beynində idarəetmə mərkəzində bir-birilə mübahisə edir.",
+    "answers": {
+      "title": [
+        "Inside Out",
+        "Tərsinə",
+        "Ters Yüz"
+      ]
+    },
+    "hints": [
+      "Qızın adı Raylidir.",
+      "Əsas xatirələr fərqli rənglərdə göstərilir.",
+      "Sevinc və Kədər idarəetmə mərkəzindən uzaq düşür."
+    ],
+    "explanation": "Buraxılış ili: 2015. Rejissor: Pit Dokter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "komediya-dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Pit Dokter"
+      ]
+    },
+    "film_lookup": {
+      "title": "Inside Out",
+      "year": 2015
+    }
+  },
+  {
+    "_id": "film_189",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Qum fırtınasından sonra ölü hesab edilən astronavt yad planetdə sağ qalmaq üçün botanika biliyini işə salır.",
+    "answers": {
+      "title": [
+        "The Martian",
+        "Marslı"
+      ]
+    },
+    "hints": [
+      "Baş qəhrəman Mark Uotnidir.",
+      "O, məhdud şəraitdə kartof yetişdirir.",
+      "Endi Uirin romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2015. Rejissor: Ridli Skott.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Ridli Skott"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Martian",
+      "year": 2015
+    }
+  },
+  {
+    "_id": "film_190",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Gənc ana illərlə qapalı yerdə saxlandıqdan sonra balaca oğluna çölə çıxmağın yolunu öyrədir.",
+    "answers": {
+      "title": [
+        "Room",
+        "Otaq"
+      ]
+    },
+    "hints": [
+      "Oğlanın adı Cekdir.",
+      "Hekayənin böyük hissəsini oğlanın baxışı ilə görürük.",
+      "Emma Donohyunun romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2015. Rejissor: Lenni Abrahamson.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "İrlandiya",
+        "Kanada"
+      ],
+      "director": [
+        "Lenni Abrahamson"
+      ]
+    },
+    "film_lookup": {
+      "title": "Room",
+      "year": 2015
+    }
+  },
+  {
+    "_id": "film_191",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yadplanetlilər Yerə enəndə dilçi onların dairəvi işarələrinin mənasını çözməyə çalışır.",
+    "answers": {
+      "title": [
+        "Arrival",
+        "Gəliş",
+        "Geliş"
+      ]
+    },
+    "hints": [
+      "Dilçinin adı Luiza Benksdir.",
+      "Əlaqə qurulan varlıqların yeddi ətrafı var.",
+      "Ted Çanın qısa hekayəsindən uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2016. Rejissor: Deni Vilnöv.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Deni Vilnöv"
+      ]
+    },
+    "film_lookup": {
+      "title": "Arrival",
+      "year": 2016
+    }
+  },
+  {
+    "_id": "film_192",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Los-Ancelesdə gənc aktrisa ilə caz pianoçusu karyera arzuları və münasibətləri arasında seçimlə üzləşirlər.",
+    "answers": {
+      "title": [
+        "La La Land",
+        "Aşiqlər şəhəri",
+        "Aşıklar Şehri"
+      ]
+    },
+    "hints": [
+      "Qəhrəmanların adları Mia və Sebastyandır.",
+      "Filmin ilk musiqi nömrəsi yol tıxacında keçir.",
+      "Emma Stoun və Rayan Qoslinq baş rollardadır."
+    ],
+    "explanation": "Buraxılış ili: 2016. Rejissor: Demyen Şazell.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Müzikl",
+        "romantika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Demyen Şazell"
+      ]
+    },
+    "film_lookup": {
+      "title": "La La Land",
+      "year": 2016
+    }
+  },
+  {
+    "_id": "film_193",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ata və kiçik qızı sürətli qatarda epidemiya nəticəsində hücum edən yoluxmuş sərnişinlərdən qaçırlar.",
+    "answers": {
+      "title": [
+        "Train to Busan",
+        "Busanhaeng",
+        "Busana gedən qatar"
+      ]
+    },
+    "hints": [
+      "Səfər Seuldan başlayır.",
+      "Vağzallardakı dayanacaqlar da təhlükəlidir.",
+      "Qon Yu ata rolunu oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2016. Rejissor: Yon San-ho.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Qorxu",
+        "triller"
+      ],
+      "country": [
+        "Cənubi Koreya"
+      ],
+      "director": [
+        "Yon San-ho"
+      ]
+    },
+    "film_lookup": {
+      "title": "Train to Busan",
+      "year": 2016
+    }
+  },
+  {
+    "_id": "film_194",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Qaradərili fotoqraf sevgilisinin ailəsini ziyarət edərkən onların qonaqlarının qəribə davranışından şübhələnir.",
+    "answers": {
+      "title": [
+        "Get Out",
+        "Rədd ol",
+        "Kapan"
+      ]
+    },
+    "hints": [
+      "Qəhrəmanın adı Krisdir.",
+      "Çay fincanının səsi hipnoz vasitəsidir.",
+      "Film rejissorun ilk tammetrajlı işidir."
+    ],
+    "explanation": "Buraxılış ili: 2017. Rejissor: Cordan Pil.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Qorxu",
+        "triller"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Cordan Pil"
+      ]
+    },
+    "film_lookup": {
+      "title": "Get Out",
+      "year": 2017
+    }
+  },
+  {
+    "_id": "film_195",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Ailəsinin musiqi qadağasına qarşı çıxan meksikalı oğlan ölülər dünyasında əcdadlarını axtarır.",
+    "answers": {
+      "title": [
+        "Coco",
+        "Koko"
+      ]
+    },
+    "hints": [
+      "Oğlanın adı Migeldir.",
+      "Bayram zamanı ailə qurbangahına şəkillər qoyulur.",
+      "Hektor adlı skelet ona kömək edir."
+    ],
+    "explanation": "Buraxılış ili: 2017. Rejissor: Li Ankriç, Adrian Molina.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "fantastika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Li Ankriç",
+        "Adrian Molina"
+      ]
+    },
+    "film_lookup": {
+      "title": "Coco",
+      "year": 2017
+    }
+  },
+  {
+    "_id": "film_196",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "1940-cı ildə sahildə qalan müttəfiq əsgərlərini xilas etmək üçün hərbi və mülki gəmilər səfərbər olunur.",
+    "answers": {
+      "title": [
+        "Dunkirk",
+        "Dünkerk"
+      ]
+    },
+    "hints": [
+      "Süjet quruda, dənizdə və havada paralel gedir.",
+      "Üç hadisə xətti müxtəlif vaxt aralıqlarını əhatə edir.",
+      "Mülki qayıqlardan birinin kapitanını Mark Raylens oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2017. Rejissor: Kristofer Nolan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "ABŞ",
+        "Fransa",
+        "Niderland"
+      ],
+      "director": [
+        "Kristofer Nolan"
+      ]
+    },
+    "film_lookup": {
+      "title": "Dunkirk",
+      "year": 2017
+    }
+  },
+  {
+    "_id": "film_197",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Bruklinli şagird xüsusi güc əldə edəndən sonra başqa kainatlardan gələn qəhrəmanlarla birlikdə şəhəri müdafiə edir.",
+    "answers": {
+      "title": [
+        "Spider-Man: Into the Spider-Verse",
+        "Hörümçək adam: Hörümçək kainatına doğru"
+      ]
+    },
+    "hints": [
+      "Baş qəhrəmanın adı Maylz Moralesdir.",
+      "Kinqpin kainatlar arasında keçid açır.",
+      "Animasiya komiks üslublu nöqtələrdən və mətn qutularından istifadə edir."
+    ],
+    "explanation": "Buraxılış ili: 2018. Rejissor: Bob Persiketti, Piter Remzi, Rodni Rotman.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "superqəhrəman"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Bob Persiketti",
+        "Piter Remzi",
+        "Rodni Rotman"
+      ]
+    },
+    "film_lookup": {
+      "title": "Spider-Man: Into the Spider-Verse",
+      "year": 2018
+    }
+  },
+  {
+    "_id": "film_198",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Atasının ölümündən sonra taxta çıxan gənc kral ölkəsinin texnologiyasını dünyadan gizlətmək siyasətini yenidən düşünür.",
+    "answers": {
+      "title": [
+        "Black Panther",
+        "Qara panter",
+        "Kara Panter"
+      ]
+    },
+    "hints": [
+      "Ölkənin adı Vakandadır.",
+      "Vibranium mühüm resursdur.",
+      "T’Çallanı Çedvik Bouzman oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2018. Rejissor: Rayan Kuqler.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Superqəhrəman",
+        "aksiyon"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Rayan Kuqler"
+      ]
+    },
+    "film_lookup": {
+      "title": "Black Panther",
+      "year": 2018
+    }
+  },
+  {
+    "_id": "film_199",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "1970-ci illərdə Mexikoda bir ailə ilə yaşayan ev işçisinin həyatındakı dəyişikliklər təsvir edilir.",
+    "answers": {
+      "title": [
+        "Roma",
+        "Roma (2018)"
+      ]
+    },
+    "hints": [
+      "Film ağ-qara çəkilib.",
+      "Baş qəhrəmanın adı Kleodur.",
+      "Müəllif öz uşaqlıq xatirələrindən ilhamlanıb."
+    ],
+    "explanation": "Buraxılış ili: 2018. Rejissor: Alfonso Kuaron.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Meksika",
+        "ABŞ"
+      ],
+      "director": [
+        "Alfonso Kuaron"
+      ]
+    },
+    "film_lookup": {
+      "title": "Roma",
+      "year": 2018
+    }
+  },
+  {
+    "_id": "film_200",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Qotemdə yaşayan uğursuz komediyaçı sosial təcrid və şəxsi böhran içində tanınmış cinayətkar obraza çevrilir.",
+    "answers": {
+      "title": [
+        "Joker",
+        "Coker"
+      ]
+    },
+    "hints": [
+      "Qəhrəmanın adı Artur Flekdir.",
+      "Televiziya aparıcısını Robert De Niro oynayır.",
+      "Pilləkənlərdə rəqs etdiyi səhnə məşhurdur."
+    ],
+    "explanation": "Buraxılış ili: 2019. Rejissor: Todd Fillips.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Psixoloji dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Todd Fillips"
+      ]
+    },
+    "film_lookup": {
+      "title": "Joker",
+      "year": 2019
+    }
+  },
+  {
+    "_id": "film_201",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Məşhur yazıçının ölümünü araşdıran detektiv ailə üzvlərinin mirasla bağlı gizli münasibətlərini üzə çıxarır.",
+    "answers": {
+      "title": [
+        "Knives Out",
+        "Bıçaqlar çəkildi",
+        "Bıçaklar Çekildi"
+      ]
+    },
+    "hints": [
+      "Detektivin adı Benua Blankdır.",
+      "Marta yazıçının tibb bacısıdır.",
+      "Hadisələri başlayan ailə görüşü yazıçının doğum günüdür."
+    ],
+    "explanation": "Buraxılış ili: 2019. Rejissor: Rayan Conson.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Detektiv",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Rayan Conson"
+      ]
+    },
+    "film_lookup": {
+      "title": "Knives Out",
+      "year": 2019
+    }
+  },
+  {
+    "_id": "film_202",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "İki britaniyalı əsgər hücumu dayandıran əmri vaxtında çatdırmaq üçün düşmən mövqelərindən keçir.",
+    "answers": {
+      "title": [
+        "1917"
+      ]
+    },
+    "hints": [
+      "Hadisələr Birinci Dünya müharibəsində baş verir.",
+      "Əsgərlərdən birinin qardaşı təhlükədədir.",
+      "Montaj fasiləsiz çəkiliş təəssüratı yaradır."
+    ],
+    "explanation": "Buraxılış ili: 2019. Rejissor: Sem Mendes.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Müharibə dramı"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Sem Mendes"
+      ]
+    },
+    "film_lookup": {
+      "title": "1917",
+      "year": 2019
+    }
+  },
+  {
+    "_id": "film_203",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Koreyalı amerikalı ailə Arkanzasa köçür və fermada yeni həyat qurmağa çalışır.",
+    "answers": {
+      "title": [
+        "Minari",
+        "Minari (2020)"
+      ]
+    },
+    "hints": [
+      "Ailə 1980-ci illərdə yaşayır.",
+      "Nənə Koreyadan onların yanına gəlir.",
+      "Film başlığını su kənarında əkilən göyərtidən alır."
+    ],
+    "explanation": "Buraxılış ili: 2020. Rejissor: Li Ayzek Çunq.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Ailə dramı"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Li Ayzek Çunq"
+      ]
+    },
+    "film_lookup": {
+      "title": "Minari",
+      "year": 2020
+    }
+  },
+  {
+    "_id": "film_204",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Caz konsertindən əvvəl qəzaya uğrayan musiqi müəllimi həyatdan əvvəlki dünyaya düşür və Yerə qayıtmağa çalışır.",
+    "answers": {
+      "title": [
+        "Soul",
+        "Ruh",
+        "Soul (2020)"
+      ]
+    },
+    "hints": [
+      "Müəllimin adı Co Qardnerdir.",
+      "Ona kömək edən yoldaşı 22 nömrəlidir.",
+      "Piano ifası hekayənin mühüm hissəsidir."
+    ],
+    "explanation": "Buraxılış ili: 2020. Rejissor: Pit Dokter.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "fantastika"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Pit Dokter"
+      ]
+    },
+    "film_lookup": {
+      "title": "Soul",
+      "year": 2020
+    }
+  },
+  {
+    "_id": "film_205",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Zadəgan ailə qiymətli maddəsi olan səhra planetini idarə etməyə göndərilir və qurulan tələyə düşür.",
+    "answers": {
+      "title": [
+        "Dune",
+        "Dyun",
+        "Dune: Part One",
+        "Dune: Çöl Gezegeni"
+      ]
+    },
+    "hints": [
+      "Planet Arrakis adlanır.",
+      "Səhrada nəhəng qum qurdları yaşayır.",
+      "Baş qəhrəman Pol Atreydesdir."
+    ],
+    "explanation": "Buraxılış ili: 2021. Rejissor: Deni Vilnöv.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "macəra"
+      ],
+      "country": [
+        "ABŞ",
+        "Kanada"
+      ],
+      "director": [
+        "Deni Vilnöv"
+      ]
+    },
+    "film_lookup": {
+      "title": "Dune",
+      "year": 2021
+    }
+  },
+  {
+    "_id": "film_206",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Həyat yoldaşını itirmiş teatr rejissoru tamaşa hazırlayarkən ona təyin edilən sürücü ilə keçmişi haqqında danışmağa başlayır.",
+    "answers": {
+      "title": [
+        "Drive My Car",
+        "Doraibu mai kā",
+        "Maşınımı sür"
+      ]
+    },
+    "hints": [
+      "Qırmızı Saab tez-tez görünür.",
+      "Rejissor Çexovun «Vanya dayı» pyesini hazırlayır.",
+      "Haruki Murakaminin hekayəsindən uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2021. Rejissor: Rüsuke Hamaquçi.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Yaponiya"
+      ],
+      "director": [
+        "Rüsuke Hamaquçi"
+      ]
+    },
+    "film_lookup": {
+      "title": "Drive My Car",
+      "year": 2021
+    }
+  },
+  {
+    "_id": "film_207",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Camaşırxana sahibi vergi yoxlaması zamanı alternativ həyatlarındakı bacarıqlardan istifadə edə bildiyini öyrənir.",
+    "answers": {
+      "title": [
+        "Everything Everywhere All at Once",
+        "Hər şey hər yerdə eyni anda",
+        "Her Şey Her Yerde Aynı Anda"
+      ]
+    },
+    "hints": [
+      "Baş qadın qəhrəman Evelindir.",
+      "Ailə münasibətləri kainatlararası qarşıdurmanın mərkəzindədir.",
+      "Baş rolu Mişel Yeo oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2022. Rejissor: Den Kvan, Daniel Şaynert.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Elmi fantastika",
+        "komediya"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Den Kvan",
+        "Daniel Şaynert"
+      ]
+    },
+    "film_lookup": {
+      "title": "Everything Everywhere All at Once",
+      "year": 2022
+    }
+  },
+  {
+    "_id": "film_208",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Fizikin nüvə layihəsindəki rəhbərliyi və sonrakı təhlükəsizlik dinləmələri iki zaman xəttində göstərilir.",
+    "answers": {
+      "title": [
+        "Oppenheimer",
+        "Openhaymer"
+      ]
+    },
+    "hints": [
+      "Hadisələrdən biri Los-Alamosda baş verir.",
+      "Baş rolda Killian Mörfi oynayır.",
+      "Triniti sınağı filmin əsas səhnələrindəndir."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Kristofer Nolan.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Bioqrafik dram"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Kristofer Nolan"
+      ]
+    },
+    "film_lookup": {
+      "title": "Oppenheimer",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_209",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Oyuncaq dünyasında yaşayan kukla gündəlik həyatındakı dəyişikliklərin səbəbini öyrənmək üçün gerçək dünyaya gedir.",
+    "answers": {
+      "title": [
+        "Barbie",
+        "Barbi"
+      ]
+    },
+    "hints": [
+      "Ken onun arxasınca səfərə qoşulur.",
+      "Çəhrayı rəng səhnələrin mühüm vizual elementidir.",
+      "Baş rolu Marqo Robbi oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Qreta Qerviq.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Fantastik komediya"
+      ],
+      "country": [
+        "ABŞ",
+        "Böyük Britaniya"
+      ],
+      "director": [
+        "Qreta Qerviq"
+      ]
+    },
+    "film_lookup": {
+      "title": "Barbie",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_210",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Uşaqlıqda ayrılmış iki dost illər sonra Nyu-Yorkda yenidən görüşərək seçdikləri həyatlar barədə düşünürlər.",
+    "answers": {
+      "title": [
+        "Past Lives",
+        "Keçmiş həyatlar",
+        "Başka Bir Hayatta"
+      ]
+    },
+    "hints": [
+      "Qadın qəhrəman yazıçıdır.",
+      "Uşaqlıq səhnələri Seulda keçir.",
+      "Koreyaca in-yon anlayışı hekayədə izah olunur."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Selin Son.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Romantik dram"
+      ],
+      "country": [
+        "ABŞ",
+        "Cənubi Koreya"
+      ],
+      "director": [
+        "Selin Son"
+      ]
+    },
+    "film_lookup": {
+      "title": "Past Lives",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_221",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Dağ evində kişi ölü tapıldıqda yazıçı həyat yoldaşı onun ölümünə görə mühakimə olunur.",
+    "answers": {
+      "title": [
+        "Anatomy of a Fall",
+        "Anatomie d’une chute",
+        "Düşüşün anatomiyası"
+      ]
+    },
+    "hints": [
+      "Hadisə Fransa Alp dağlarında baş verir.",
+      "Görmə qabiliyyəti zəif olan oğul mühüm şahiddir.",
+      "Baş qadın rolunda Sandra Hüller oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Jüstin Triye.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Məhkəmə dramı"
+      ],
+      "country": [
+        "Fransa"
+      ],
+      "director": [
+        "Jüstin Triye"
+      ]
+    },
+    "film_lookup": {
+      "title": "Anatomy of a Fall",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_222",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Müharibə dövründə bir komendantın ailəsi düşərgənin yanında rahat məişət qurmağa çalışır.",
+    "answers": {
+      "title": [
+        "The Zone of Interest",
+        "Maraq zonası"
+      ]
+    },
+    "hints": [
+      "Bağ və ailə gündəlikləri süjetdə mühüm yer tutur.",
+      "Görünməyən məkanın səsləri tamaşaçıya çatdırılır.",
+      "Film Martin Emisin romanından ilhamlanıb."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Conatan Qleyzer.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Tarixi dram"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "Polşa",
+        "ABŞ"
+      ],
+      "director": [
+        "Conatan Qleyzer"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Zone of Interest",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_223",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Müharibədən qayıdan pilot şəhəri nəhəng məxluqdan qoruyarkən sağ qaldığına görə duyduğu günahla üzləşir.",
+    "answers": {
+      "title": [
+        "Godzilla Minus One",
+        "Gojira -1.0",
+        "Qodzilla mənfi bir"
+      ]
+    },
+    "hints": [
+      "Hadisələr İkinci Dünya müharibəsindən sonra baş verir.",
+      "Mülki şəxslər canavara qarşı dəniz əməliyyatı planlaşdırırlar.",
+      "Xüsusi vizual effektlər üzrə Oskar qazanıb."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Takaşi Yamazaki.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Fantastika",
+        "aksiyon"
+      ],
+      "country": [
+        "Yaponiya"
+      ],
+      "director": [
+        "Takaşi Yamazaki"
+      ]
+    },
+    "film_lookup": {
+      "title": "Godzilla Minus One",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_224",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Tokioda ictimai tualetləri təmizləyən adamın sadə gündəlik vərdişləri və gözlənilməz görüşləri izlənir.",
+    "answers": {
+      "title": [
+        "Perfect Days",
+        "Mükəmməl günlər"
+      ]
+    },
+    "hints": [
+      "Qəhrəman kasetlərdə musiqi dinləyir.",
+      "Ağacların arasından süzülən işığı çəkir.",
+      "Hirayamanı Koci Yakuşo oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Vim Venders.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Yaponiya",
+        "Almaniya"
+      ],
+      "director": [
+        "Vim Venders"
+      ]
+    },
+    "film_lookup": {
+      "title": "Perfect Days",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_225",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Milad tətilində internatda ilişib qalan sərt müəllim, tələbə və aşpaz bir-birinə yaxınlaşır.",
+    "answers": {
+      "title": [
+        "The Holdovers",
+        "Qalanlar"
+      ]
+    },
+    "hints": [
+      "Hadisələr 1970-ci illərin əvvəlində baş verir.",
+      "Əsas məkan Yeni İngiltərədəki məktəbdir.",
+      "Müəllim rolunda Pol Ciamatti oynayır."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Aleksandr Peyn.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Komediya-dram"
+      ],
+      "country": [
+        "ABŞ"
+      ],
+      "director": [
+        "Aleksandr Peyn"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Holdovers",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_226",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Qeyri-adi təcrübə nəticəsində həyata qayıdan qadın dünyanı öz şərtləri ilə tanımaq üçün səfərə çıxır.",
+    "answers": {
+      "title": [
+        "Poor Things",
+        "Yazıq məxluqlar",
+        "Zavallılar"
+      ]
+    },
+    "hints": [
+      "Qəhrəmanın adı Bella Baksterdir.",
+      "Vyana və Lissabon səfəri süjetdə yer alır.",
+      "Alasder Qreyin romanından uyğunlaşdırılıb."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Yorqos Lantimos.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Fantastika",
+        "komediya-dram"
+      ],
+      "country": [
+        "İrlandiya",
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Yorqos Lantimos"
+      ]
+    },
+    "film_lookup": {
+      "title": "Poor Things",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_227",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Yetkin qadın köhnə video qeydlərinə baxaraq uşaq vaxtı atası ilə Türkiyə tətilini xatırlayır.",
+    "answers": {
+      "title": [
+        "Aftersun",
+        "Günəşdən sonra"
+      ]
+    },
+    "hints": [
+      "Qızın adı Sofidir.",
+      "Ata rolunu Pol Meskal oynayır.",
+      "Video görüntüləri ilə xatirələr bir-birinə qarışır."
+    ],
+    "explanation": "Buraxılış ili: 2022. Rejissor: Şarlott Uels.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Dram"
+      ],
+      "country": [
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Şarlott Uels"
+      ]
+    },
+    "film_lookup": {
+      "title": "Aftersun",
+      "year": 2022
+    }
+  },
+  {
+    "_id": "film_228",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "easy",
+    "question_type": "clue",
+    "text": "Kiçik adada iki dostdan biri qəfil əlaqəni kəsəndə digəri bunun səbəbini öyrənmək istəyir.",
+    "answers": {
+      "title": [
+        "The Banshees of Inisherin",
+        "İnişerinin banşiləri"
+      ]
+    },
+    "hints": [
+      "Hadisələr 1923-cü ildə baş verir.",
+      "Uzaqdan vətəndaş müharibəsinin səsləri eşidilir.",
+      "Kolin Farrell və Brendan Qlison baş rollardadır."
+    ],
+    "explanation": "Buraxılış ili: 2022. Rejissor: Martin Makdona.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Komediya-dram"
+      ],
+      "country": [
+        "İrlandiya",
+        "Böyük Britaniya",
+        "ABŞ"
+      ],
+      "director": [
+        "Martin Makdona"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Banshees of Inisherin",
+      "year": 2022
+    }
+  },
+  {
+    "_id": "film_229",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "medium",
+    "question_type": "clue",
+    "text": "Anasını itirən oğlan köçdüyü malikanədə danışan quşun ardınca gizli dünyaya keçir.",
+    "answers": {
+      "title": [
+        "The Boy and the Heron",
+        "Kimitachi wa Dō Ikiru ka",
+        "Oğlan və vağ"
+      ]
+    },
+    "hints": [
+      "Qəhrəmanın adı Mahitodur.",
+      "Qüllə başqa aləmə keçid rolunu oynayır.",
+      "Ailəsi müharibə zamanı şəhərdən köçür."
+    ],
+    "explanation": "Buraxılış ili: 2023. Rejissor: Hayao Miyazaki.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "fantastika"
+      ],
+      "country": [
+        "Yaponiya"
+      ],
+      "director": [
+        "Hayao Miyazaki"
+      ]
+    },
+    "film_lookup": {
+      "title": "The Boy and the Heron",
+      "year": 2023
+    }
+  },
+  {
+    "_id": "film_230",
+    "category": "film",
+    "language": "az",
+    "enabled": false,
+    "difficulty": "hard",
+    "question_type": "clue",
+    "text": "Sel suları qalxanda qara pişik bir neçə fərqli heyvanla eyni qayığı paylaşmalı olur.",
+    "answers": {
+      "title": [
+        "Flow",
+        "Straume",
+        "Axın"
+      ]
+    },
+    "hints": [
+      "Filmdə insan dialoqu yoxdur.",
+      "Sərnişinlər arasında kapibara da var.",
+      "Əsər Latviyanın animasiya üzrə ilk Oskarını qazanıb."
+    ],
+    "explanation": "Buraxılış ili: 2024. Rejissor: Qints Zilbalodis.",
+    "media": null,
+    "film_tags": {
+      "genre": [
+        "Animasiya",
+        "macəra"
+      ],
+      "country": [
+        "Latviya",
+        "Fransa",
+        "Belçika"
+      ],
+      "director": [
+        "Qints Zilbalodis"
+      ]
+    },
+    "film_lookup": {
+      "title": "Flow",
+      "year": 2024
+    }
   }
 ]

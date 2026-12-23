@@ -1,0 +1,126 @@
+import hashlib
+import json
+from io import BytesIO
+
+import mongomock
+from PIL import Image
+
+from culture.film_posters import apply, filename
+from scripts.film_posters import discover
+
+
+def question(i, enabled=False):
+    return {"_id": f"film_{i:03}", "category": "film", "enabled": enabled,
+            "film_lookup": {"title": f"Film {i}", "year": 1980},
+            "film_tags": {"country": ["US"]}, "answers": {"title": [f"Film {i}"]}}
+
+
+def test_discover_requires_unique_exact_title_and_year_and_null_language():
+    q = question(1)
+    matches = [{"id": 10, "title": "Film 1", "release_date": "1981-01-01"},
+               {"id": 11, "title": "Film 10", "release_date": "1980-01-01"},
+               {"id": 12, "title": "Film 1", "release_date": "1980-01-01"}]
+    images = [
+        {"file_path": "/abcde.jpg", "iso_639_1": "en", "width": 300, "height": 450},
+        {"file_path": "/uvwxyz.jpg", "iso_639_1": None, "width": 300, "height": 450},
+        {"file_path": "/untagged.jpg", "width": 300, "height": 450},
+    ]
+    def fetch(path, params):
+        if path == "/search/movie":
+            return {"results": matches}
+        assert path == "/movie/12/images" and params["include_image_language"] == "null"
+        return {"posters": images}
+
+    entries = discover(q, fetch)
+    assert len(entries) == 1 and entries[0]["poster_path"] == "/uvwxyz.jpg"
+    assert "title_free_reviewed" not in entries[0]
+    matches.append({"id": 13, "title": "Film 1", "release_date": "1980-01-01"})
+    assert discover(q, fetch) == []
+
+
+def test_apply_all_or_nothing_with_review_exact_bytes_and_old_questions(tmp_path):
+    db = mongomock.MongoClient().film_posters
+    q = db.cultural_questions
+    logo = tmp_path / "logo.png"
+    logo.write_bytes(b"test logo fixture")
+    manifest = tmp_path / "manifest.json"
+    rows = {}
+    for i in range(200):
+        item = question(i, i < 60)
+        q.insert_one(item)
+        out = BytesIO()
+        Image.new("RGB", (4, 6), color=(i, 0, 0)).save(out, format="JPEG", quality=100)
+        data = out.getvalue() + str(i).encode()
+        digest = hashlib.sha256(data).hexdigest()
+        (tmp_path / filename(digest)).write_bytes(data)
+        rows[item["_id"]] = {"year": "1980", "title": f"Film {i}", "movie_id": i + 100,
+                              "language": None, "poster_path": "/correct.jpg",
+                              "sha256": digest, "title_free_reviewed": True}
+    def install():
+        manifest.write_text(json.dumps(rows))
+        return apply(db, manifest=manifest, media_dir=tmp_path, logo=logo)
+
+    rows["film_002"]["title_free_reviewed"] = False
+    assert install() == 0
+    assert q.count_documents({"enabled": True}) == 60
+    assert not q.find_one({"film_poster": {"$exists": True}})
+    rows["film_002"]["title_free_reviewed"] = True
+    assert install() == 200
+    assert q.count_documents({"enabled": True, "film_poster": {"$exists": True}}) == 200
+    assert q.count_documents({"film_poster_unlocked": True}) == 140
+    (tmp_path / filename(rows["film_002"]["sha256"])).write_bytes(b"tampered")
+    assert install() == 0
+    assert q.count_documents({"enabled": True}) == 60
+
+
+def test_cdn_manifest_global_gate_and_pinned_bytes(tmp_path, monkeypatch):
+    from culture import film_posters
+    import pytest
+
+    db = mongomock.MongoClient().film_posters
+    q = db.cultural_questions
+    logo = tmp_path / "logo.png"
+    logo.write_bytes(b"test logo fixture")
+    manifest = tmp_path / "manifest.json"
+    rows = {}
+    for i in range(201):
+        item = question(i, i < 60)
+        if i == 0:
+            item["film_tags"]["country"] = ["SU", "AZ"]
+        q.insert_one(item)
+        digest = hashlib.sha256(str(i).encode()).hexdigest()
+        rows[item["_id"]] = {"year": "1980", "title": f"Film {i}", "movie_id": i + 100,
+                              "language": None, "poster_path": f"/path{i}.jpg",
+                              "sha256": digest, "title_free_reviewed": True, "store": "cdn"}
+    def install():
+        manifest.write_text(json.dumps(rows))
+        return apply(db, manifest=manifest, media_dir=tmp_path, logo=logo)
+
+    last = rows.pop("film_200")
+    assert install() == 0  # 199 global + 1 local is insufficient
+    rows["film_200"] = last
+    assert install() == 201
+    remote = q.find_one({"_id": "film_000"})["film_poster"]
+    monkeypatch.setattr(film_posters, "fetch_image", lambda path: b"0")
+    film_posters.read_remote.cache_clear()
+    assert film_posters.read_remote(remote["poster_path"], remote["sha256"]) == b"0"
+    film_posters.read_remote.cache_clear()
+    monkeypatch.setattr(film_posters, "fetch_image", lambda path: b"changed")
+    with pytest.raises(ValueError):
+        film_posters.read_remote(remote["poster_path"], remote["sha256"])
+
+
+def test_mini_app_poster_response_keeps_answer_and_source_private(monkeypatch):
+    from culture import mini_game
+
+    monkeypatch.setattr(mini_game, "read_media", lambda _: b"fake JPEG")
+    result = mini_game.visible({
+        "round": 0, "session": "session", "deadline": 100, "results": [],
+        "rounds": [{"text": "Bu film hansıdır?", "options": ["A", "B", "C", "D"],
+                    "category": "film", "film_poster": {"source": "contains answer"},
+                    "answer": "A", "correct": 0, "explanation": "spoiler"}],
+    })
+    q = result["question"]
+    assert q["poster_data"] == "data:image/jpeg;base64,ZmFrZSBKUEVH"
+    assert q["text"] == "Bu film hansıdır?"
+    assert "answer" not in q and "correct" not in q and "film_poster" not in q

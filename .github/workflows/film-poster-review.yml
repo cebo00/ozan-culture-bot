@@ -1,0 +1,35 @@
+name: Discover film poster candidates
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of catalog films to scan (0 scans all)
+        default: 0
+        type: number
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Discover candidates without approving artwork
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+          FILM_LIMIT: ${{ inputs.limit }}
+        run: python -m scripts.film_posters discover --limit "$FILM_LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-poster-candidates
+          path: .poster-review/candidates.json
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: warn

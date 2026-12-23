@@ -45,3 +45,7 @@ summary{cursor:pointer}
 .scores{padding:0 0 0 24px;margin:4px 0 0}
 .scores li{padding:6px 0;border-top:1px solid var(--line)}
 .leagueScore{float:right;color:var(--gold);font-weight:700;padding-left:8px}
+
+.filmPoster{display:block;max-width:100%;height:auto;max-height:42vh;margin:12px auto;object-fit:contain;border-radius:10px}.filmPoster[hidden]{display:none}
+
+.creditLogo{display:block;max-width:110px;max-height:46px;object-fit:contain;margin:8px 0}
