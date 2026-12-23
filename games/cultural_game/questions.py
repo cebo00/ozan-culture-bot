@@ -8,7 +8,7 @@ from config import ROOT
 from database import insert_missing
 
 from .answer_validator import normalize, one
-from .models import CATEGORIES, PROMPTS, aliases, answer_key, primary
+from .models import QUESTION_CATEGORIES, PROMPTS, aliases, answer_key, expand_categories, media_kind, primary
 
 # Original mythology and epic-character IDs stay reserved so old imports and
 # snapshots cannot restore them or reassign an existing player's score history.
@@ -45,7 +45,7 @@ def validate(rows, questions=True):
                 raise ValueError(key)
             continue
         if (
-            q["category"] not in CATEGORIES
+            q["category"] not in QUESTION_CATEGORIES
             or not q["explanation"]
             or len(q["hints"]) != 3
             or not all(q["hints"])
@@ -491,6 +491,8 @@ def choice_options(q, candidates):
             continue
         if other.get("_id") is not None and other["_id"] == q.get("_id"):
             continue
+        if q["category"] == "film" and media_kind(q) != media_kind(other):
+            continue
         label = primary(other)
         if not label or len(label) > 60 or "\n" in label:
             continue
@@ -516,6 +518,7 @@ def choice_options(q, candidates):
 
 
 def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="classic"):
+    categories = expand_categories(categories)
     pool = list(
         db.cultural_questions.find(
             {
@@ -526,6 +529,7 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
             }
         )
     )
+    pool = [q for q in pool if q.get("category") != "film" or media_kind(q) != "tv" or q.get("film_poster")]
     # Once the verified film catalog is active, never fall back to an
     # unreviewed text film, even when an exclusion reduces the pool.
     if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):

@@ -91,7 +91,7 @@ def test_play_http_requires_membership_and_rechecks(monkeypatch):
 
 def test_real_bank_all_categories():
     from games.cultural_game import questions
-    from games.cultural_game.models import CATEGORIES
+    from games.cultural_game.models import CATEGORIES, public_category
 
     db = mongomock.MongoClient().quiz
     questions.seed(db)
@@ -101,7 +101,7 @@ def test_real_bank_all_categories():
         assert len({q["id"] for q in quiz}) == 10
         assert all(len(set(q["options"])) == 4 and q["options"][q["correct"]] == q["answer"] for q in quiz)
         if cat != "mixed":
-            assert all(q["category"] == cat for q in quiz)
+            assert all(public_category(q["category"]) == cat for q in quiz)
 
 
 def test_midnight_ledger_reconciliation(monkeypatch):

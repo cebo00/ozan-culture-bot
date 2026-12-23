@@ -6,18 +6,16 @@ MODES = {"easy": "🟢 Asan", "classic": "🟡 Klassik", "expert": "🔴 Ekspert
 NEW_MODES = {key: MODES[key] for key in ("easy", "classic")}
 
 CATEGORIES = {
-    "film": "🎬 Film",
-    "book": "📚 Kitab",
+    "film": "🎬 Film/Serial",
+    "literature": "📚 Ədəbiyyat",
     "art": "🎨 Rəsm",
-    "poetry": "✒️ Poeziya",
-    "theatre": "🎭 Teatr",
     "music": "🎼 Musiqi",
     "architecture": "🏛 Memarlıq",
     "philosophy": "🧠 Fəlsəfə",
     "history": "🌍 Tarix",
 }
 PROMPTS = {
-    "film": "Filmin adı",
+    "film": "Film/Serialın adı",
     "book": "Kitabın adı",
     "art": "Rəsmin adı",
     "poetry": "Əsərin adı",
@@ -27,6 +25,34 @@ PROMPTS = {
     "philosophy": "Filosofun adı",
     "history": "Şəxs, hadisə və ya anlayış",
 }
+
+# Keep the original categories in the question bank and immutable score ledger.
+# They are question kinds used for accurate prompts, matching and distractors.
+LITERATURE_KINDS = frozenset(("book", "poetry", "theatre"))
+QUESTION_CATEGORIES = frozenset(PROMPTS)
+
+
+def public_category(category):
+    return "literature" if category in LITERATURE_KINDS else category
+
+
+def category_label(category):
+    return CATEGORIES.get(public_category(category), "Digər")
+
+
+def expand_categories(categories):
+    raw = set()
+    for category in categories:
+        if category == "literature":
+            raw.update(LITERATURE_KINDS)
+        else:
+            raw.add(category)
+    return sorted(raw)
+
+
+def media_kind(q: dict) -> str:
+    """Old movie rows remain movies; a TV row explicitly declares its type."""
+    return (q.get("film_lookup") or {}).get("media_type", "movie")
 
 
 def answer_key(category: str) -> str:

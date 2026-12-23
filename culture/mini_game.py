@@ -9,8 +9,8 @@ from zoneinfo import ZoneInfo
 
 from pymongo.errors import DuplicateKeyError
 
-from culture.film_posters import CAPTION, read_media
-from games.cultural_game.models import CATEGORIES, primary
+from culture.film_posters import poster_caption, read_media
+from games.cultural_game.models import CATEGORIES, expand_categories, media_kind, primary, public_category
 from games.cultural_game import questions
 
 TOTAL = 10
@@ -25,7 +25,7 @@ def rounds(db, category, uid):
     query = {"enabled": True, "audio_post": {"$exists": False},
              "_id": {"$nin": list(questions.RETIRED_IDS)}}
     if category != "mixed":
-        query["category"] = category
+        query["category"] = {"$in": expand_categories([public_category(category)])}
     pool = [
         q for q in db.cultural_questions.find(query)
         if q.get("film_poster") or (
@@ -33,6 +33,7 @@ def rounds(db, category, uid):
             and (not q.get("media") or not q["media"].get("clue", True))
         )
     ]
+    pool = [q for q in pool if q.get("category") != "film" or media_kind(q) != "tv" or q.get("film_poster")]
     if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):
         pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
     recent = set()
@@ -58,7 +59,7 @@ def rounds(db, category, uid):
 
 
 def quiz_round(q, opts, correct):
-    result = {"id": q["_id"], "text": CAPTION if q.get("film_poster") else q["text"],
+    result = {"id": q["_id"], "text": poster_caption(q) if q.get("film_poster") else q["text"],
               "category": q["category"], "options": opts, "correct": correct,
               "answer": primary(q), "explanation": q["explanation"]}
     if q.get("film_poster"):
@@ -104,6 +105,7 @@ def visible(doc, feedback=None, *, poster_data=None):
     if index < TOTAL:
         q = doc["rounds"][index]
         state["question"] = {k: q[k] for k in ("text", "options", "category")}
+        state["question"]["category"] = public_category(q["category"])
         state["question"]["deadline"] = doc["deadline"]
         if q.get("film_poster"):
             data = poster_data if poster_data is not None else read_media(q["film_poster"])
@@ -206,7 +208,7 @@ def play(db, user, request, *, now=None):
         if action != "start":
             return 200, {"status": "idle"}
         category = request.get("category", "mixed")
-        if not isinstance(category, str) or (category != "mixed" and category not in CATEGORIES):
+        if not isinstance(category, str) or (category != "mixed" and public_category(category) not in CATEGORIES):
             return 400, {"error": "invalid_category"}
         quiz = rounds(db, category, uid)
         if not quiz:
@@ -224,7 +226,7 @@ def play(db, user, request, *, now=None):
     if index >= TOTAL:
         if action == "start":
             category = request.get("category", "mixed")
-            if not isinstance(category, str) or (category != "mixed" and category not in CATEGORIES):
+            if not isinstance(category, str) or (category != "mixed" and public_category(category) not in CATEGORIES):
                 return 400, {"error": "invalid_category"}
             quiz = rounds(db, category, uid)
             if not quiz:

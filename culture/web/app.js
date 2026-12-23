@@ -157,7 +157,7 @@ function renderError(error) {
     return;
   }
   if (error.data?.error === "poster_unavailable" || error.data?.error === "poster_retry") {
-    status("playStatus", "Film afişası yüklənmədi. Xalların saxlanılıb. Yenidən yoxla.");
+    status("playStatus", "Afişa yüklənmədi. Xalların saxlanılıb. Yenidən yoxla.");
     show("retryPlay", true);
     return;
   }

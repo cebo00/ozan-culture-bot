@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from config import ROOT
 
-from .models import CATEGORIES, context, primary
+from .models import category_label, context, primary
 
 ASSETS = ROOT / "assets"
 INK = "#720f16"
@@ -99,7 +99,7 @@ def media_path(media):
 
 
 def result_card(q, winners):
-    category = CATEGORIES[q["category"]].split(" ", 1)[1]
+    category = category_label(q["category"]).split(" ", 1)[-1]
     im, draw = frame(category + "   /   Turun nəticəsi")
     image = None
     if artwork := q.get("media"):

@@ -7,7 +7,8 @@ from pathlib import Path
 
 import requests
 
-from culture.film_posters import FILE_PATH, LOGO, MANIFEST, MEDIA, QUESTION_ID, ROOT, filename, identity, same_movie, valid, fetch_image
+from culture.film_posters import FILE_PATH, LOGO, MANIFEST, MEDIA, QUESTION_ID, ROOT, filename, identity, same_movie, same_tv, valid, fetch_image
+from games.cultural_game.models import media_kind
 
 API = "https://api.themoviedb.org/3"
 
@@ -24,17 +25,32 @@ def discover(q, fetch):
     titles, year = identity(q)
     if not year:
         return []
-    matches = {}
-    for title in titles:
-        r = fetch("/search/movie", {"query": title, "year": year, "include_adult": "false"})
-        for row in r.get("results", []):
-            if same_movie(row, titles, year):
-                matches[row["id"]] = row
-    if len(matches) != 1:
+    kind = media_kind(q)
+    if kind == "tv":
+        # TV discovery starts from a catalog-selected ID, but still verifies the
+        # API's exact identity before obtaining its own poster collection.
+        media_id = (q.get("film_lookup") or {}).get("tmdb_id")
+        if type(media_id) is not int or media_id <= 0:
+            return []
+        row = fetch(f"/tv/{media_id}", {"language": "en-US"})
+        if row.get("id") != media_id or not same_tv(row, titles, year):
+            return []
+        entry_id = {"media_type": "tv", "tv_id": media_id}
+    elif kind == "movie":
+        matches = {}
+        for title in titles:
+            r = fetch("/search/movie", {"query": title, "year": year, "include_adult": "false"})
+            for row in r.get("results", []):
+                if same_movie(row, titles, year):
+                    matches[row["id"]] = row
+        if len(matches) != 1:
+            return []
+        media_id = next(iter(matches))
+        entry_id = {"movie_id": media_id}
+    else:
         return []
-    movie_id = next(iter(matches))
-    posters = fetch(f"/movie/{movie_id}/images", {"include_image_language": "null"}).get("posters", [])
-    return [{"movie_id": movie_id, "poster_path": p["file_path"], "language": None,
+    posters = fetch(f"/{kind}/{media_id}/images", {"include_image_language": "null"}).get("posters", [])
+    return [{**entry_id, "poster_path": p["file_path"], "language": None,
              "title": titles[0], "year": year}
             for p in posters if "iso_639_1" in p and p["iso_639_1"] is None
             and isinstance(p.get("file_path"), str) and FILE_PATH.fullmatch(p["file_path"])

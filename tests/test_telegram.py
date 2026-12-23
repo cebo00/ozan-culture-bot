@@ -59,7 +59,7 @@ def test_commands_and_mixed(app):
     h(update(cb="go:1:all", uid=2))
     assert not app.state()
     h(update(cb="go:1:all"))
-    assert len(app.state()["categories"]) == 9
+    assert len(app.state()["categories"]) == len(CATEGORIES) == 7
     assert app.state()["phase"] == "lobby"
     h(update(cb=f"lobby:{app.state()['sid']}:join"))
     h(update(cb=f"lobby:{app.state()['sid']}:play"))
@@ -88,7 +88,7 @@ def test_custom_and_settings(app):
     h(update(cb="pick:1:book"))
     h(update(cb="go:1:selected"))
     g = app.state()
-    assert g["categories"] == ["book", "film"] and len(g["questions"]) == 5
+    assert g["categories"] == ["film", "literature"] and len(g["questions"]) == 5
     assert not g["schedule"]
 
 

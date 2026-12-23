@@ -12,7 +12,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 from config import BRAND, USERNAME
 from culture.clips import post_url
 from culture.film_posters import DIGEST, FILE_PATH, read_remote, filename
-from games.cultural_game.models import CATEGORIES, MODES, primary
+from games.cultural_game.models import CATEGORIES, MODES, category_label, primary, public_category
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
 log = logging.getLogger(__name__)
@@ -33,10 +33,11 @@ class Telegram:
 
     @staticmethod
     def invitation(g, *, closed=False):
+        categories = list(dict.fromkeys(public_category(k) for k in g["categories"]))
         subjects = (
             "Qarışıq"
-            if len(g["categories"]) == len(CATEGORIES)
-            else " · ".join(CATEGORIES[k] for k in g["categories"])
+            if set(categories) == set(CATEGORIES)
+            else " · ".join(category_label(k) for k in categories)
         )
         if g.get("listen"):
             subjects = "🎧 Dinlə və tap"

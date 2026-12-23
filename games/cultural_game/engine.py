@@ -8,11 +8,11 @@ from uuid import uuid4
 
 from pymongo.errors import DuplicateKeyError
 
-from culture.film_posters import CAPTION
+from culture.film_posters import poster_caption
 
 from . import hints, scoring
 from .answer_validator import match, normalize
-from .models import ANSWER_WINDOW, CATEGORIES, NEW_MODES, PROMPTS, Match, aliases
+from .models import ANSWER_WINDOW, NEW_MODES, PROMPTS, Match, aliases, category_label
 from .questions import RETIRED_IDS, choose, refresh_clue
 
 log = logging.getLogger(__name__)
@@ -364,7 +364,7 @@ class Engine:
             g["duration"] = self.cfg.duration
             g["schedule"] = list(self.cfg.hints) if g["schedule"] else []
             refresh_clue(q)
-            title = f"{CATEGORIES[q['category']]} · {g['index'] + 1}/{len(g['questions'])} · {g['duration']} san."
+            title = f"{category_label(q['category'])} · {g['index'] + 1}/{len(g['questions'])} · {g['duration']} san."
             ask = PROMPTS[q["category"]]
             prompt = f"<b>{title}</b>\n\n{escape(q['text'])}\n\n✍️ {ask}"
             if g.get("mode") == "easy":
@@ -372,7 +372,7 @@ class Engine:
                 # are available on their respective buttons.
                 prompt = f"<b>{title}</b>\n\n{escape(q['text'][:700])}\n\n👇 Variantı seçin."
             if q.get("film_poster"):
-                prompt = CAPTION
+                prompt = poster_caption(q)
             if not self.save(g, due=now + 15):
                 return
             msg = self.io.prompt(chat, q, prompt, game=g)
@@ -439,11 +439,11 @@ class Engine:
             if self.save(g, retry=attempts, failed_posters=failed,
                          due=self.clock() + 1):
                 if attempts == 1:
-                    self.io.text(chat, "Afişa açıla bilmədi. Başqa film seçilir…")
+                    self.io.text(chat, "Afişa açıla bilmədi. Başqa afişa seçilir…")
             return
         rows = scoring.totals(self.db, limit=None, session=g["sid"])
         if self.save(g, phase="done", retry=attempts, failed_posters=failed):
-            self.io.text(chat, "Film afişaları hazırda yüklənmir. Keçirilən turların xalları saxlanıldı.")
+            self.io.text(chat, "Film/Serial afişaları hazırda yüklənmir. Keçirilən turların xalları saxlanıldı.")
             self.io.final(chat, rows, g["index"])
 
     def recover(self):
