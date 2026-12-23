@@ -52,7 +52,7 @@ def data(db, uid, display_name=None, username=None):
                                         sort=[("at", -1)])
     level = level_for(p["score"])
     return p | {
-        "uid": uid, "username": ("@" + username.lstrip("@")) if username else "İstifadəçi adı yoxdur",
+        "uid": uid, "nick": ("@" + username.lstrip("@")) if username else p["name"], "username": ("@" + username.lstrip("@")) if username else "İstifadəçi adı yoxdur",
         "level": level, "rank": rank_for(level),
         "role": "Culture iştirakçısı" if p["games"] else "Yeni oyunçu",
         "wins": wins, "attempted": len(rounds), "right": len(correct),
@@ -93,56 +93,52 @@ def avatar(bot, photo):
 def render(profile, picture=None):
     im = Image.open(BG).convert("RGB")
     d = ImageDraw.Draw(im)
-    ink, amber, light = "#661421", "#FFD28A", "#FFF0CE"
+    gold, cream, muted = "#FFE1A0", "#FFF1D8", "#EAC174"
+    nick = profile.get("nick") or profile.get("username") or profile["name"]
+    if nick == "İstifadəçi adı yoxdur":
+        nick = profile["name"]
     if picture is None:
-        picture = Image.new("RGB", (316, 299), "#A1222B")
-        initials = "".join(x[0] for x in profile["name"].split()[:2]).upper()
-        picdraw = ImageDraw.Draw(picture)
-        picdraw.ellipse((82,72,234,224),outline="#E8AB62",width=2)
-        picdraw.text((158,148), initials or "O", font=font(76), fill=light, anchor="mm")
+        picture = Image.new("RGB", (300,326), "#581422")
+        initials = nick.lstrip("@")[:2].upper()
+        pd = ImageDraw.Draw(picture)
+        pd.ellipse((74,86,226,238),outline="#C58E52",width=2)
+        pd.text((150,162),initials or "O",font=font(78,"Serif-Bold"),fill=gold,anchor="mm")
     else:
-        picture = ImageOps.fit(picture, (316, 299), Image.Resampling.LANCZOS)
-    mask = Image.new("L", (316, 299))
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 315, 298), radius=15, fill=255)
-    im.paste(picture, (73, 264), mask)
-    name, nf = fit(d, profile["name"], 59, "Serif-Bold", 860, 25)
-    d.text((483,237), name, font=nf, fill=ink, anchor="lm")
-    username, uf = fit(d, profile["username"], 32, "Sans-Regular", 850, 20)
-    d.text((483,299), username, font=uf, fill="#924625", anchor="lm")
-    rank, rf = fit(d, f"LVL {profile['level']}  ·  {profile['rank']}", 32, "Serif-Bold", 867, 22)
-    d.text((483,404), rank, font=rf, fill=ink, anchor="lm")
-    role, rof = fit(d, profile["role"], 24, "Sans-Regular", 314, 17)
-    d.text((232,684), role, font=rof, fill=light, anchor="mm")
-    d.line((130,725,334,725),fill="#BF7253",width=1)
-    # Warm medallion visual identity for the rank; no other-bot statistics.
-    d.ellipse((187,744,277,812),outline=amber,width=2)
-    lv, lf = fit(d, str(profile["level"]), 36, "Serif-Bold", 78, 18)
-    d.text((232,777), lv, font=lf, fill=amber, anchor="mm")
-    for x, value in ((483,profile["score"]),(802,profile["wins"]),(1121,profile["iq"])):
-        t, f = fit(d, str(value), 66, "Serif-Bold", 275, 26)
-        d.text((x,548), t, font=f, fill=ink, anchor="lm")
-    badges = profile["badges"]
+        picture = ImageOps.fit(picture,(300,326),Image.Resampling.LANCZOS)
+    mask = Image.new("L",(300,326))
+    ImageDraw.Draw(mask).rounded_rectangle((0,0,299,325),radius=17,fill=255)
+    im.paste(picture,(93,265),mask)
+    title, nf = fit(d,nick,57,"Serif-Bold",895,28)
+    d.text((450,316),title,font=nf,fill=cream,anchor="lm")
+    rank, rf = fit(d,f"LVL {profile['level']}  ·  {profile['rank']}",32,"Serif-Bold",860,22)
+    d.text((450,402),rank,font=rf,fill=gold,anchor="lm")
+    role, rof=fit(d,profile["role"],22,"Sans-Regular",310,16)
+    d.text((243,738),role,font=rof,fill=cream,anchor="mm")
+    for x,val in ((465,profile["score"]),(765,profile["wins"]),(1080,profile["iq"])):
+        t, vf=fit(d,str(val),72,"Serif-Bold",275,26)
+        d.text((x,552),t,font=vf,fill=gold,anchor="lm")
+    badges=profile["badges"]
     if not badges:
-        d.text((485,685),"Hələ nailiyyət yoxdur",font=font(26,"Sans-Regular"),fill="#924625",anchor="lm")
+        d.text((450,717),"Hələ nailiyyət yoxdur",font=font(27),fill=muted,anchor="lm")
     else:
-        for i, label in enumerate(badges[:4]):
-            x=485+(i%2)*435
-            y=650+(i//2)*55
-            d.ellipse((x,y,x+35,y+35),fill="#921B2A",outline="#7B1925",width=1)
-            d.polygon([(x+17,y+7),(x+27,y+17),(x+17,y+27),(x+7,y+17)],fill=amber)
-            t,f=fit(d,label,25,"Sans-Regular",385,17)
-            d.text((x+48,y+17),t,font=f,fill=ink,anchor="lm")
-    d.line((481,769,1356,769),fill="#B46739",width=1)
-    recent,fr=fit(d,profile["recent"],24,"Sans-Regular",860,17)
-    d.text((483,803),recent,font=fr,fill="#87401F",anchor="lm")
-    out=BytesIO(); out.name="ozan-passport.png"; im.save(out,"PNG"); out.seek(0)
+        for i,label in enumerate(badges[:4]):
+            x=450+(i%2)*460
+            y=685+(i//2)*56
+            d.ellipse((x,y,x+35,y+35),fill="#70202B",outline="#E6BA6A",width=1)
+            d.polygon(((x+17,y+7),(x+26,y+17),(x+17,y+27),(x+8,y+17)),fill=gold)
+            t,bf=fit(d,label,26,"Sans-Regular",405,17)
+            d.text((x+48,y+18),t,font=bf,fill=cream,anchor="lm")
+    recent,fr=fit(d,profile["recent"],23,"Sans-Regular",1000,16)
+    d.text((83,839),recent,font=fr,fill=muted,anchor="lm")
+    out=BytesIO();out.name="ozan-karti.png";im.save(out,"PNG");out.seek(0)
     return out
+
 
 def card_hash(profile, picture=None, avatar_id=None):
     avatar_hash = ("telegram:" + hashlib.sha256(avatar_id.encode()).hexdigest() if avatar_id
                    else hashlib.sha256(picture.tobytes()).hexdigest() if picture else "initials")
     return hashlib.sha256(json.dumps({"profile":profile, "avatar":avatar_hash,
-        "bg":hashlib.sha256(BG.read_bytes()).hexdigest(), "version":2},
+        "bg":hashlib.sha256(BG.read_bytes()).hexdigest(), "version":3},
         sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 

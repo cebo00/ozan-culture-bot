@@ -171,3 +171,18 @@ def test_repeat_cycle_prefers_oldest_post(setup):
     posts.tick()
     event = db.channel_posts.find_one({"_id": "film:2026-12-29"})
     assert event["qid"] == w.catalog()[-1]["qid"]
+
+
+def test_preview_is_private_and_does_not_record_or_post(app, monkeypatch):
+    from test_telegram import update
+    monkeypatch.setattr(w,"read_remote",lambda *_: b"example-poster")
+    app.handlers.handle(update("/filmpreview"))
+    assert not app.bot.pictures
+    assert app.bot.messages[-1][2]
+    app.handlers.handle(update("/filmpreview",chat=1))
+    assert app.bot.pictures[-1][0] == 1
+    assert app.bot.pictures[-1][1] == b"example-poster"
+    assert "Dead Poets Society" in app.bot.pictures[-1][2]
+    assert app.bot.messages[-1][0] == 1
+    assert app.bot.messages[-1][1].endswith("#film")
+    assert app.db.channel_posts.count_documents({}) == 0

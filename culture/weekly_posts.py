@@ -35,12 +35,38 @@ def slot(now):
 def catalog():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     rows = json.loads(EDITORIAL.read_text(encoding="utf-8"))
+    bank = {q["_id"]: q for q in json.loads((EDITORIAL.parent / "cultural_questions.json").read_text(encoding="utf-8"))}
     assert len(rows) == len({r["qid"] for r in rows}) == 52
-    return [{**manifest[r["qid"]], **r} for r in rows
+    return [{**manifest[r["qid"]], **r,
+             "display_title": bank[r["qid"]]["answers"]["title"][0]} for r in rows
             if r["qid"] in manifest and "movie_id" in manifest[r["qid"]]
             and manifest[r["qid"]].get("title_free_reviewed") is True
             and manifest[r["qid"]].get("title") == r["expected_title"]
             and manifest[r["qid"]].get("year") == r["expected_year"]]
+
+
+def film_payload(row):
+    title = f"{row['title']} ({row['year']})"
+    local_title = f"{row.get('display_title', row['title'])} ({row['year']})"
+    return (f"🎬 <b>{escape(title)}</b>\nAfişa: TMDB",
+            f"<b>{escape(local_title)}</b>\n\n{escape(row['body'])}\n\n#film")
+
+
+def preview(bot, chat):
+    """Explicitly requested private preview, never posts to the public channel."""
+    if type(chat) is not int or chat <= 0:
+        return
+    for row in catalog()[:3]:
+        try:
+            data = read_remote(row["poster_path"], row["sha256"])
+        except (OSError, ValueError):
+            continue
+        caption, text = film_payload(row)
+        with BytesIO(data) as stream:
+            stream.name = "film.jpg"
+            bot.send_photo(chat, stream, caption=caption, parse_mode="HTML")
+        return bot.send_message(chat, text, parse_mode="HTML", disable_web_page_preview=True)
+    return bot.send_message(chat, "Afişa hazırda açılmadı. Bir az sonra yenidən yoxla.", parse_mode="HTML")
 
 
 class WeeklyPosts:
@@ -144,9 +170,7 @@ class WeeklyPosts:
                 read_remote(r["poster_path"], r["sha256"])
             except (OSError, ValueError):
                 continue
-            title = f"{r['title']} ({r['year']})"
-            caption = f"🎬 <b>{escape(title)}</b>\nAfişa: TMDB"
-            text = f"<b>{escape(title)}</b>\n\n{escape(r['body'])}\n\n#film"
+            caption, text = film_payload(r)
             return self.insert({"_id": key, "state": "ready", "qid": r["qid"],
                                 "path": r["poster_path"], "sha": r["sha256"],
                                 "caption": caption, "text": text})

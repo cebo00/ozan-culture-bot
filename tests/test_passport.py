@@ -84,3 +84,9 @@ def test_telegram_stable_avatar_id_avoids_download_on_cache_hit(app, monkeypatch
     passport.send(app.bot,app.db,1,1,"Ozan","ozan")
     assert len(downloads)==2
     assert isinstance(app.bot.pictures[-1][1], bytes)
+
+
+def test_card_uses_telegram_nick_instead_of_full_name(app):
+    p=passport.data(app.db,1,"Test name surname","ozan_example")
+    assert p["nick"]=="@ozan_example"
+    assert passport.data(app.db,1,"Görünən nick",None)["nick"]=="Görünən nick"

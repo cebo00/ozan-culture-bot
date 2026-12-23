@@ -244,6 +244,8 @@ class Handlers:
                     self.io.text(chat, "Bu turun vaxtı bitib.")
 
     def private_prompt(self, chat, uid, payload, user=None):
+        if payload == "filmpreview":
+            return self.command(chat, uid, False, "filmpreview")
         if payload == "passport":
             return self.command(chat, uid, False, "passport", display_name=player_for(user).name if user else None, username=getattr(user,"username",None))
         if payload == "app":
@@ -358,9 +360,16 @@ class Handlers:
                 return send(scoring.stats(self.db, uid, display_name))
             if cmd == "passport" and group:
                 keyboard = Keyboard()
-                keyboard.row(Button("📇 Şəxsi pasport", url=f"https://t.me/{USERNAME}?start=passport"))
-                return send("Şəxsi pasportunu botun şəxsi çatında aç.", keyboard)
+                keyboard.row(Button("📇 Ozan kartı", url=f"https://t.me/{USERNAME}?start=passport"))
+                return send("Ozan kartını botun şəxsi çatında aç.", keyboard)
             return passport.send(self.bot, self.db, chat, uid, display_name, username)
+        if cmd == "filmpreview":
+            if group:
+                keyboard = Keyboard()
+                keyboard.row(Button("🎬 Film postu nümunəsi", url=f"https://t.me/{USERNAME}?start=filmpreview"))
+                return send("Nümunəyə botun şəxsi çatında bax.", keyboard)
+            from culture.weekly_posts import preview
+            return preview(self.bot, chat)
         if cmd == "cultureleague":
             body = league.from_command(
                 self.db, args, chat=chat if group else None, now=self.game.clock()
