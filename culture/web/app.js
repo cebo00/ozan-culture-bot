@@ -14,6 +14,7 @@ const app = window.Telegram?.WebApp;
 let state;
 let busy = false;
 let clock;
+let posterRetry;
 let league = {};
 
 const authError = "Telegram sessiyasını təsdiqləmək olmadı. Tətbiqi bağla və botdan yenidən aç.";
@@ -157,8 +158,9 @@ function renderError(error) {
     return;
   }
   if (error.data?.error === "poster_unavailable" || error.data?.error === "poster_retry") {
-    status("playStatus", "Afişa yüklənmədi. Xalların saxlanılıb. Yenidən yoxla.");
+    status("playStatus", "Afişa yüklənir. Xalların saxlanılıb; oyun avtomatik davam edəcək.");
     show("retryPlay", true);
+    posterRetry = setTimeout(() => void play("state"), 10000);
     return;
   }
   status("playStatus", error.status === 401 ? authError : error.status === 503
@@ -176,6 +178,7 @@ function setBusy(value) {
 
 async function play(action, extra = {}) {
   if (busy || !app?.initData) return;
+  clearTimeout(posterRetry);
   setBusy(true);
   stopClock();
   show("retryPlay", false);

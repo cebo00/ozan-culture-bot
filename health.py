@@ -11,6 +11,8 @@ _profile = "checking"
 _automatic = "checking"
 _app_channel = "checking"
 _posters = 0
+_poster_cache = (0, 0)
+_poster_retries = {"rate": 0, "image": 0, "telegram": 0}
 _archive = ("checking", 0, 0, "checking", 0, 0)
 
 
@@ -46,6 +48,16 @@ def record_posters(count):
     _posters = int(count)
 
 
+def record_poster_cache(ready, total):
+    global _poster_cache
+    _poster_cache = (int(ready), int(total))
+
+
+def record_poster_retry(kind):
+    if kind in _poster_retries:
+        _poster_retries[kind] += 1
+
+
 def record_poll():
     global _last_poll
     _last_poll = monotonic()
@@ -72,6 +84,9 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-App-Channel", _app_channel)
             self.send_header("X-Culture-Auto", _automatic)
             self.send_header("X-Culture-Posters", str(_posters))
+            self.send_header("X-Culture-Poster-Cache", f"{_poster_cache[0]}/{_poster_cache[1]}")
+            for kind, count in _poster_retries.items():
+                self.send_header(f"X-Culture-Poster-Retry-{kind.title()}", str(count))
             self.send_header("X-Culture-Poll", "recent" if recent else "waiting")
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", "2" if ok else "0")

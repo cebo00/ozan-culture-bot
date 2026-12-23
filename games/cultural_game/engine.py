@@ -8,7 +8,8 @@ from uuid import uuid4
 
 from pymongo.errors import DuplicateKeyError
 
-from culture.film_posters import poster_caption
+from culture.film_posters import cached_digests, poster_caption
+from culture.delivery import PromptDeferred
 
 from . import hints, scoring
 from .answer_validator import match, normalize
@@ -19,6 +20,7 @@ log = logging.getLogger(__name__)
 ACTIVE = ("lobby", "sending", "question", "reveal", "pause")
 SOLVED_PAUSE = 3
 POSTER_ATTEMPTS = 3
+POSTER_COOLDOWN = 30
 
 
 class Engine:
@@ -375,7 +377,18 @@ class Engine:
                 prompt = poster_caption(q)
             if not self.save(g, due=now + 15):
                 return
-            msg = self.io.prompt(chat, q, prompt, game=g)
+            try:
+                msg = self.io.prompt(chat, q, prompt, game=g)
+            except PromptDeferred as exc:
+                from health import record_poster_retry
+                record_poster_retry(exc.reason)
+                # A network/flood limit is not a bad image. Keep the same
+                # question and the original score; start its timer only after send.
+                failures = g.get("telegram_waits", 0) + 1
+                delay = exc.delay if exc.reason == "rate" else max(exc.delay, min(60, 5 * 2 ** min(failures, 4)))
+                until = self.clock() + delay
+                self.save(g, due=until, poster_wait_until=until, telegram_waits=failures)
+                return
             if not msg:
                 if q.get("film_poster"):
                     self.replace_failed_poster(g, q)
@@ -386,6 +399,9 @@ class Engine:
                 )
                 return
             start = self.clock()
+            g.pop("poster_wait_until", None)
+            g.pop("poster_notice", None)
+            g.pop("telegram_waits", None)
             g.update(
                 hint=0,
                 deadline=start + g["duration"],
@@ -420,31 +436,56 @@ class Engine:
         self.archive(g)
         pause = SOLVED_PAUSE if g["awards"] else 5
         if self.save(g, phase="pause", due=now + pause):
-            self.io.reveal(chat, q, g["awards"])
+            try:
+                self.io.reveal(chat, q, g["awards"])
+            except PromptDeferred as exc:
+                from health import record_poster_retry
+                record_poster_retry(exc.reason)
+                # Score ledger is immutable; re-attempt the same result after
+                # Telegram's wait rather than racing into a new poster.
+                self.save(g, phase="reveal", due=self.clock() + exc.delay)
+                return
             self.save(g, due=self.clock() + pause)
 
     def replace_failed_poster(self, g, q):
-        """Keep the same round and score ledger while trying another reviewed film."""
+        """Never finish a game because a poster could not be downloaded."""
+        from health import record_poster_retry
+        record_poster_retry("image")
         chat = g["_id"]
         attempts = g.get("retry", 0) + 1
         failed = list(dict.fromkeys([*g.get("failed_posters", []), q["_id"]]))
         used = {row["_id"] for row in g["questions"]} | set(failed)
-        replacement = (
-            choose(self.db, chat, ["film"], 1, exclude=used,
-                   mode=g.get("mode", "classic"))
-            if attempts < POSTER_ATTEMPTS else []
-        )
+        replacement = []
+        if attempts < POSTER_ATTEMPTS:
+            # During a partial CDN outage, prioritize already downloaded posters
+            # and files Telegram previously accepted. Unreviewed images never enter.
+            cached = cached_digests() | set(self.db.media_cache.distinct(
+                "_id", {"file_id": {"$exists": True}, "poster_path": {"$exists": True}}
+            ))
+            if cached:
+                unavailable = {
+                    row["_id"] for row in self.db.cultural_questions.find(
+                        {"category": "film", "film_poster": {"$exists": True}},
+                        {"film_poster.sha256": 1}
+                    ) if row.get("film_poster", {}).get("sha256") not in cached
+                }
+                replacement = choose(self.db, chat, ["film"], 1, exclude=used | unavailable,
+                                     mode=g.get("mode", "classic"))
+            if not replacement:
+                replacement = choose(self.db, chat, ["film"], 1, exclude=used,
+                                     mode=g.get("mode", "classic"))
         if replacement and replacement[0].get("film_poster"):
             g["questions"][g["index"]] = replacement[0]
-            if self.save(g, retry=attempts, failed_posters=failed,
-                         due=self.clock() + 1):
-                if attempts == 1:
-                    self.io.text(chat, "Afişa açıla bilmədi. Başqa afişa seçilir…")
+            self.save(g, retry=attempts, failed_posters=failed,
+                      due=self.clock() + 1)
             return
-        rows = scoring.totals(self.db, limit=None, session=g["sid"])
-        if self.save(g, phase="done", retry=attempts, failed_posters=failed):
-            self.io.text(chat, "Film/Serial afişaları hazırda yüklənmir. Keçirilən turların xalları saxlanıldı.")
-            self.io.final(chat, rows, g["index"])
+        # A wider outage is not the end of the game. Retry after a cooldown.
+        # The round never starts its timer and no new score is recorded.
+        until = self.clock() + POSTER_COOLDOWN
+        notify = not g.get("poster_notice")
+        if self.save(g, retry=0, failed_posters=[], due=until,
+                     poster_wait_until=until, poster_notice=True) and notify:
+            self.io.text(chat, "Afişalar müvəqqəti yüklənmir. Oyun və xallar saxlanılıb; bağlantı bərpa olunanda avtomatik davam edəcək.")
 
     def recover(self):
         for g in self.games.find({"phase": {"$nin": ["stopped", "done", "invalid"]}}):
@@ -490,7 +531,7 @@ class Engine:
                 if g["phase"] in ("reveal", "pause"):
                     scoring.sync(self.db, g)
                 if g["phase"] == "sending":
-                    self.save(g, due=self.clock())
+                    self.save(g, due=max(self.clock(), g.get("poster_wait_until", 0)))
                 self.tick(g["_id"])
             except (KeyError, IndexError, TypeError, ValueError):
                 log.error("Corrupt game %s", g["_id"])

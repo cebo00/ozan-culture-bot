@@ -4,6 +4,9 @@ import json
 import logging
 import re
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from tempfile import NamedTemporaryFile
+from threading import Lock
 from functools import lru_cache
 from io import BytesIO
 
@@ -16,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "film_posters.json"
 MEDIA = ROOT / "assets" / "media"
 LOGO = ROOT / "assets" / "tmdb-credit.png"
+CACHE_DIR = ROOT / ".poster-cache"
+_cache_locks = [Lock() for _ in range(31)]
 NOTICE = "This product uses the TMDB API but is not endorsed or certified by TMDB."
 FILE_PATH = re.compile(r"/[A-Za-z0-9_-]{5,100}\.jpg")
 QUESTION_ID = re.compile(r"[a-z0-9_-]{1,48}")
@@ -115,14 +120,107 @@ def fetch_image(path):
     return bytes(chunks)
 
 
-@lru_cache(maxsize=8)
-def read_remote(path, digest):
+def cache_path(digest):
     if not isinstance(digest, str) or not DIGEST.fullmatch(digest):
         raise ValueError("Invalid reviewed digest")
-    data = fetch_image(path)
-    if hashlib.sha256(data).hexdigest() != digest:
-        raise ValueError("Remote poster no longer matches the reviewed bytes")
-    return data
+    return CACHE_DIR / filename(digest)
+
+
+def cached_digests():
+    # Candidate preference only; read_remote still verifies the exact hash.
+    try:
+        return {p.name[5:-4] for p in CACHE_DIR.glob("tmdb-*.jpg")
+                if DIGEST.fullmatch(p.name[5:-4])}
+    except OSError:
+        return set()
+
+
+def cached_bytes(digest):
+    try:
+        path = cache_path(digest)
+        if path.stat().st_size > LIMIT:
+            return None
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() == digest:
+            return data
+    except OSError:
+        pass
+    return None
+
+
+@lru_cache(maxsize=8)
+def read_remote(path, digest):
+    if not isinstance(path, str) or not FILE_PATH.fullmatch(path):
+        raise ValueError("Invalid poster path")
+    target = cache_path(digest)
+    with _cache_locks[int(digest[:6], 16) % len(_cache_locks)]:
+        data = cached_bytes(digest)
+        if data is not None:
+            return data
+        data = fetch_image(path)
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError("Remote poster no longer matches the reviewed bytes")
+        # The cache is an app-private, temporary copy, not committed artwork.
+        # A failed write never prevents the verified image from being displayed.
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with NamedTemporaryFile(dir=target.parent, delete=False) as f:
+                temp = Path(f.name)
+                try:
+                    f.write(data)
+                    f.flush()
+                    temp.replace(target)
+                finally:
+                    temp.unlink(missing_ok=True)
+        except OSError:
+            log.warning("Poster cache write failed")
+        return data
+
+
+def warm_cache(stop, progress, *, workers=6):
+    """Preload approved image bytes away from Telegram polling and game timers."""
+    try:
+        rows = json.loads(MANIFEST.read_text())
+        bank = json.loads((ROOT / "data" / "cultural_questions.json").read_text())
+        entries = [rows[q["_id"]] for q in bank
+                   if q["_id"] in rows and valid(rows[q["_id"]], q)
+                   and rows[q["_id"]].get("store") == "cdn"]
+    except (OSError, ValueError, TypeError, KeyError):
+        log.warning("Poster cache manifest could not be loaded")
+        return
+    known = {e["sha256"] for e in entries}
+    try:
+        for file in CACHE_DIR.glob("tmdb-*.jpg"):
+            if file.name[5:-4] not in known:
+                file.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+    def preload(entry):
+        if stop.is_set():
+            return False
+        try:
+            read_remote(entry["poster_path"], entry["sha256"])
+            return cached_bytes(entry["sha256"]) is not None
+        except (OSError, ValueError):
+            return False
+
+    ready = set()
+    # Retries only missing images, at a bounded cadence. No external API key.
+    while not stop.is_set():
+        pending = [e for e in entries if e["sha256"] not in ready]
+        if not pending:
+            return
+        progress(len(ready), len(entries))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for entry, ok in zip(pending, pool.map(preload, pending)):
+                if ok:
+                    ready.add(entry["sha256"])
+                progress(len(ready), len(entries))
+        if len(ready) == len(entries):
+            return
+        if stop.wait(120):
+            return
 
 
 def read_media(media):

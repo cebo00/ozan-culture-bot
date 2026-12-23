@@ -11,6 +11,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import BRAND, USERNAME
 from culture.clips import post_url
+from culture.delivery import PromptDeferred, telegram_wait
 from culture.film_posters import DIGEST, FILE_PATH, read_remote, filename
 from games.cultural_game.models import CATEGORIES, MODES, category_label, primary, public_category
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
@@ -143,9 +144,23 @@ class Telegram:
         if media and media.get("clue", True):
             try:
                 return self.photo(chat, media, caption, keyboard)
-            except (ApiException, OSError, ValueError, PyMongoError) as e:
+            except ApiTelegramException as e:
                 if q.get("film_poster"):
-                    log.warning("Film poster unavailable: %s", type(e).__name__)
+                    deferred = telegram_wait(e)
+                    if deferred:
+                        log.warning("Poster Telegram temporary rejection: HTTP %s, wait %s", e.error_code, deferred.delay)
+                        raise deferred from None
+                    log.warning("Poster Telegram rejected: HTTP %s", e.error_code)
+                    return None
+                log.warning("Using text clue Telegram HTTP %s", e.error_code)
+            except ApiException as e:
+                if q.get("film_poster"):
+                    log.warning("Poster Telegram connection: %s", type(e).__name__)
+                    raise PromptDeferred(10) from None
+                log.warning("Using text clue %s", type(e).__name__)
+            except (OSError, ValueError, PyMongoError) as e:
+                if q.get("film_poster"):
+                    log.warning("Poster image unavailable: %s", type(e).__name__)
                     return None
                 log.warning("Using text clue %s", type(e).__name__)
         return self.text(chat, caption, keyboard)
@@ -285,8 +300,27 @@ class Telegram:
                 )
             if media and not media.get("clue", True):
                 return self.photo(chat, media, caption)
+        except ApiTelegramException as e:
+            deferred = telegram_wait(e) if q.get("film_poster") else None
+            if deferred:
+                raise deferred from None
+            log.warning("Optional visual Telegram HTTP %s", e.error_code)
         except (ApiException, OSError, ValueError, PyMongoError) as e:
             log.warning("Optional visual %s", type(e).__name__)
+        if q.get("film_poster"):
+            # The no-winner path is plain text; don't silently swallow 429.
+            try:
+                return self.bot.send_message(chat, caption, reply_markup=keyboard,
+                                             disable_web_page_preview=True)
+            except ApiTelegramException as e:
+                deferred = telegram_wait(e)
+                if deferred:
+                    raise deferred from None
+                log.warning("Poster result Telegram HTTP %s", e.error_code)
+                return None
+            except (ApiException, OSError, ValueError, PyMongoError) as e:
+                log.warning("Poster result delivery %s", type(e).__name__)
+                return None
         return self.text(chat, caption, keyboard)
 
     def final(self, chat, rows, rounds):

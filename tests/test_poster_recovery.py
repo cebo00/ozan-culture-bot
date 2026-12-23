@@ -67,7 +67,7 @@ def test_group_replaces_failing_poster_and_keeps_scores(app, monkeypatch, mode):
         assert len(g["questions"][1]["choices"]) == 4
 
 
-def test_total_cdn_outage_ends_with_notice_and_preserves_score(app, monkeypatch):
+def test_total_cdn_outage_pauses_then_resumes_preserving_score(app, monkeypatch):
     install_posters(app.db)
     monkeypatch.setattr(transport, "read_remote", lambda *_: b"poster")
     p = Player(1, "Aysel")
@@ -83,10 +83,26 @@ def test_total_cdn_outage_ends_with_notice_and_preserves_score(app, monkeypatch)
     monkeypatch.setattr(transport, "read_remote", offline)
     for _ in range(3):
         advance(app)
-    assert app.state()["phase"] == "done"
-    assert len(app.state()["failed_posters"]) == 3
+    paused = app.state()
+    assert paused["phase"] == "sending"
+    assert paused["index"] == 1
+    assert paused["due"] - app.clock() == 30
     assert app.db.cultural_scores.count_documents({"points": 10}) == 1
-    assert any("xalları saxlanıldı" in text for _, text, _ in app.bot.messages)
+    assert sum("avtomatik davam edəcək" in text for _, text, _ in app.bot.messages) == 1
+    app.game.recover()
+    assert app.state()["due"] == paused["due"]
+    # More failed cycles still cannot end a session or send repeated notices.
+    for _ in range(3):
+        advance(app)
+    assert app.state()["phase"] == "sending"
+    assert sum("avtomatik davam edəcək" in text for _, text, _ in app.bot.messages) == 1
+    monkeypatch.setattr(transport, "read_remote", lambda *_: b"poster recovered")
+    advance(app)
+    g = app.state()
+    assert g["phase"] == "question" and g["index"] == 1
+    assert g["deadline"] - g["started"] == app.cfg.duration
+    assert g["sid"] == paused["sid"]
+    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
 
 
 def test_cached_telegram_poster_survives_cdn_outage(app, monkeypatch):
@@ -173,3 +189,72 @@ def test_mini_app_total_outage_pauses_unseen_round_then_recovers(app, monkeypatc
     assert result["round"] == 1 and result["score"] == 10
     assert result["question"]["deadline"] == 1130
     assert "poster_blocked" not in app.db.mini_quizzes.find_one({"user": 99})
+
+
+@pytest.mark.parametrize("mode", ["easy", "classic"])
+def test_telegram_exact_retry_after_is_not_bad_poster(app, monkeypatch, mode):
+    install_posters(app.db)
+    monkeypatch.setattr(transport, "read_remote", lambda *_: b"poster")
+    p = Player(1, "Aysel")
+    assert not app.game.start(-1, 1, ["film"], mode=mode)
+    app.game.lobby(-1, None, p, "join")
+    app.game.lobby(-1, None, p, "play")
+    g = app.state()
+    if mode == "easy":
+        app.game.vote(-1, p, g["sid"], 0, g["questions"][0]["correct_choice"], g["last_id"])
+    else:
+        app.game.answer(-1, p, primary(g["questions"][0]))
+    assert app.state()["phase"] == "pause"
+    old = app.bot.send_photo
+    calls = []
+    def limited(chat, photo, **kw):
+        calls.append(1)
+        raise ApiTelegramException("sendPhoto", SimpleNamespace(),
+                                   {"error_code": 429, "description": "Too Many Requests",
+                                    "parameters": {"retry_after": 24}})
+    monkeypatch.setattr(app.bot, "send_photo", limited)
+    advance(app)
+    deferred = app.state()
+    assert deferred["index"] == 1 and deferred["phase"] == "sending"
+    assert deferred["due"] - app.clock() == 25
+    assert deferred["questions"][1]["_id"] == g["questions"][1]["_id"]
+    assert not deferred.get("failed_posters")
+    assert deferred.get("retry", 0) == 0
+    app.game.recover()
+    app.clock.advance(24)
+    app.game.tick(-1)
+    assert len(calls) == 1
+    monkeypatch.setattr(app.bot, "send_photo", old)
+    advance(app)
+    resumed = app.state()
+    assert resumed["phase"] == "question"
+    assert resumed["index"] == 1 and resumed["sid"] == deferred["sid"]
+    assert resumed["deadline"] - resumed["started"] == app.cfg.duration
+    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+
+
+def test_telegram_reveal_flood_wait_preserves_ledger_and_retries_result(app, monkeypatch):
+    install_posters(app.db)
+    monkeypatch.setattr(transport, "read_remote", lambda *_: b"poster")
+    p = Player(1, "Aysel")
+    assert not app.game.start(-1, 1, ["film"], mode="easy")
+    app.game.lobby(-1, None, p, "join")
+    app.game.lobby(-1, None, p, "play")
+    g = app.state()
+    old = app.bot.send_photo
+    def limited(*args, **kw):
+        raise ApiTelegramException("sendPhoto", SimpleNamespace(),
+                                   {"error_code": 429, "description": "Too Many Requests",
+                                    "parameters": {"retry_after": 12}})
+    monkeypatch.setattr(app.bot, "send_photo", limited)
+    app.game.vote(-1, p, g["sid"], 0, g["questions"][0]["correct_choice"], g["last_id"])
+    deferred = app.state()
+    assert deferred["phase"] == "reveal" and deferred["index"] == 0
+    assert deferred["due"] - app.clock() == 13
+    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+    monkeypatch.setattr(app.bot, "send_photo", old)
+    advance(app)
+    assert app.state()["phase"] == "pause"
+    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+    advance(app)
+    assert app.state()["phase"] == "question" and app.state()["index"] == 1

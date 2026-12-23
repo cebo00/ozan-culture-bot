@@ -16,14 +16,14 @@ from telebot.apihelper import ApiException, ApiTelegramException
 
 from config import USERNAME, Settings, StartupError
 from culture.daily import Culture
-from culture.film_posters import apply as apply_film_posters
+from culture.film_posters import apply as apply_film_posters, warm_cache
 from culture.profile import sync_profile
 from culture.transport import Telegram
 from database import acquire, connect, prepare
 from games.cultural_game.engine import Engine
 from games.cultural_game.handlers import Handlers
 from games.cultural_game.questions import seed
-from health import record_app_channel, record_poll, record_posters, serve
+from health import record_app_channel, record_poll, record_posters, record_poster_cache, serve
 from scheduler import Dispatcher, Scheduler
 
 log = logging.getLogger(__name__)
@@ -192,6 +192,7 @@ def main():
         signal.signal(sig, lambda *_: stop.set())
     bot = telebot.TeleBot(cfg.token, parse_mode="HTML", threaded=False)
     server = serve(cfg.port)
+    Thread(target=warm_cache, args=(stop, record_poster_cache), daemon=True, name="poster-cache").start()
     try:
         try:
             db = connect(cfg)
