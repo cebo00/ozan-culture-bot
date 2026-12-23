@@ -101,13 +101,19 @@ def test_cdn_manifest_global_gate_and_pinned_bytes(tmp_path, monkeypatch):
     rows["film_200"] = last
     assert install() == 201
     remote = q.find_one({"_id": "film_000"})["film_poster"]
+    monkeypatch.setattr(film_posters, "CACHE_DIR", tmp_path / "offline-cache")
     monkeypatch.setattr(film_posters, "fetch_image", lambda path: b"0")
     film_posters.read_remote.cache_clear()
     assert film_posters.read_remote(remote["poster_path"], remote["sha256"]) == b"0"
     film_posters.read_remote.cache_clear()
     monkeypatch.setattr(film_posters, "fetch_image", lambda path: b"changed")
+    # A verified on-disk copy survives an altered/unavailable CDN.
+    assert film_posters.read_remote(remote["poster_path"], remote["sha256"]) == b"0"
+    film_posters.read_remote.cache_clear()
+    film_posters.cache_path(remote["sha256"]).write_bytes(b"tampered")
     with pytest.raises(ValueError):
         film_posters.read_remote(remote["poster_path"], remote["sha256"])
+    film_posters.read_remote.cache_clear()
 
 
 def test_mini_app_poster_response_keeps_answer_and_source_private(monkeypatch):
@@ -149,3 +155,41 @@ def test_reviewed_release_catalog_and_unreviewed_films_not_selected(monkeypatch)
     picks = mini_game.rounds(db, 'film', 1)
     assert len(picks) == 10
     assert all(q['text'] in {'Bu film hansıdır?', 'Bu serial hansıdır?'} and q.get('film_poster') for q in picks)
+
+
+def test_background_cache_preloads_only_reviewed_images(monkeypatch, tmp_path):
+    from threading import Event
+    from culture import film_posters as fp
+    bank = [question(i) for i in range(3)]
+    rows = {}
+    data = {}
+    for i, q in enumerate(bank):
+        path = f"/poster{i}.jpg"
+        data[path] = str(i).encode()
+        rows[q["_id"]] = {
+            "movie_id": i + 1, "title": f"Film {i}", "year": "1980",
+            "language": None, "poster_path": path,
+            "sha256": hashlib.sha256(data[path]).hexdigest(),
+            "title_free_reviewed": i != 2, "store": "cdn",
+        }
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/cultural_questions.json").write_text(json.dumps(bank))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps(rows))
+    monkeypatch.setattr(fp, "ROOT", tmp_path)
+    monkeypatch.setattr(fp, "MANIFEST", manifest)
+    monkeypatch.setattr(fp, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fp, "fetch_image", lambda path: data[path])
+    fp.read_remote.cache_clear()
+    progress = []
+    fp.warm_cache(Event(), lambda ready, total: progress.append((ready, total)), workers=2)
+    assert progress[-1] == (2, 2)
+    assert len(list(fp.CACHE_DIR.glob("*.jpg"))) == 2
+    fp.read_remote.cache_clear()
+    def offline(*_):
+        raise OSError("CDN disconnected")
+    monkeypatch.setattr(fp, "fetch_image", offline)
+    for i in range(2):
+        item = rows[bank[i]["_id"]]
+        assert fp.read_remote(item["poster_path"], item["sha256"]) == str(i).encode()
+    fp.read_remote.cache_clear()
