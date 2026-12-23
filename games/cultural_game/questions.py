@@ -470,8 +470,9 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
             }
         )
     )
-    poster_films = [q for q in pool if q["category"] == "film" and q.get("film_poster")]
-    if len(poster_films) >= count:
+    # Once the verified film catalog is active, never fall back to an
+    # unreviewed text film, even when an exclusion reduces the pool.
+    if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):
         pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
     # Last appearance per question, including older sessions in other modes.
     # A fixed history window would forget questions in a larger collection.

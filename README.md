@@ -2,7 +2,7 @@
 
 [**@ozanculture_bot**](https://t.me/ozanculture_bot) · Ozanlar Derneyi
 
-Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 560 aktiv soru (730 kayıt; film poster incelemesi bekleyen 170 yeni film dahil), 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
+Azerbaycan Türkçesiyle çalışan bağımsız Telegram botu. Oyun gruplarda oynanır. Günlük kültür içeriklerine özel sohbetten de erişilebilir. Dokuz kategoride 769 soru kaydı (220 əl ilə yoxlanmış film afişası dahil), 30 gerçek bilgi kartı, 18 ek kültür içeriği ve [kaynakları belirtilen 80 görsel](assets/SOURCES.md) depoyla birlikte gelir.
 
 <p>
   <img src="assets/avatar.jpg" width="150" alt="OzanCulture">
@@ -71,11 +71,11 @@ Tek konu, karışık veya çoklu seçim kullanılabilir. Aynı grupta tek oyun o
 
 ### Film afişaları (TMDB)
 
-Film kataloqu hazır 60 filmi (30 Azərbaycan və 30 dünya filmi) qoruyur; 170 yeni dünya filmi ilə 230 film, o cümlədən 200 dünya filmi üçün metadata hazırlanıb. Yeni filmlər afişa təsdiqi olmadan aktiv deyil. Poster rejimi yalnız ən azı 200 dünya filmi və bütün əvvəlki aktiv filmlər üçün düzgün, yazısız afişa əl ilə yoxlanıldıqda aktivləşir. O vaxta qədər mövcud mətn sualları işlək qalır.
+Film kataloqundakı 269 filmin 220-si (218 dünya filmi, 2 Azərbaycan filmi) üçün adı görünməyən real afişa əl ilə yoxlanıb. Əvvəlki film qeydləri saxlanılır. Ən azı 200 dünya filminin afişası təsdiqlənəndə yalnız yoxlanmış afişalı filmlər qrup və Mini App oyunlarına daxil edilir. Uyğun afişa tapılmayan köhnə filmlər silinmir, amma yazılı film sualı kimi göstərilmir.
 
 1. Qeyri-kommersiya istifadə üçün [TMDB developer API](https://developer.themoviedb.org/docs/faq) hesabında API Read Access Token yaradın. Tokeni heç vaxt söhbətdə və ya repoda paylaşmayın. GitHub → Settings → Secrets and variables → Actions → New repository secret: `TMDB_READ_TOKEN`. Render üçün token lazım deyil.
 2. Actions → **Discover film poster candidates** → Run workflow (limit 0 = bütün filmlər). `film-poster-candidates` artefaktında yalnız namizəd metadata olur; bu avtomatik təsdiq deyil. Alternativ yerli yol: `TMDB_READ_TOKEN` gizli mühit dəyişəni ilə `python -m scripts.film_posters discover`.
-3. `.poster-review/candidates.json` faylını götürün. Hər uyğun namizəd üçün `python -m scripts.film_posters preview film_001 1` (film ID və nömrəni dəyişin); filmin eyniliyini və afişada adın/yazının görünmədiyini vizual yoxlayın. Rəsmi, dəyişdirilməmiş TMDB kredit loqosunu `assets/tmdb-credit.png` yolunda saxlayın. Yalnız yoxlanmış namizədi `python -m scripts.film_posters approve film_001 1 --title-free-reviewed` ilə təsdiqləyin. Standart nəticə `data/film_posters.json` link və hash manifestidir, afişa faylları repoya kütləvi yüklənmir.
+3. `.poster-review/candidates.json` faylını götürün. Hər uyğun namizəd üçün `python -m scripts.film_posters preview film_001 1` (film ID və nömrəni dəyişin); filmin eyniliyini və afişada adın/yazının görünmədiyini vizual yoxlayın. Rəsmi TMDB kredit loqosu [Logos & Attribution](https://www.themoviedb.org/about/logos-attribution) səhifəsindən götürülüb, ölçü nisbəti və rəngləri saxlanılaraq PNG formatına çevrilib (`assets/tmdb-credit.png`). Yalnız yoxlanmış namizədi `python -m scripts.film_posters approve film_001 1 --title-free-reviewed` ilə təsdiqləyin. Standart nəticə `data/film_posters.json` link və hash manifestidir, afişa faylları repoya kütləvi yüklənmir.
 4. Yetərli yoxlanmış manifest və rəsmi kredit loqosu olduqda ayrıca bake/release edin. Canlı bot yalnız təsdiqlənmiş, SHA-256 yoxlamasından keçən TMDB CDN afişasını göstərir; afişa dəyişibsə və ya açılmırsa, həmin sualı mətnlə əvəz etmir. Asan və Klassik rejimlərində və Mini App-də sual yalnız film afişası və ümumi “Bu film hansıdır?” yazısı olur. Şəkil kreditləri `/credits` və Mini App-in ayrıca kredit bölməsindədir, botun About/Description hissəsi dəyişdirilmir.
 
 ### Mahnılar kanalından sesli sorular

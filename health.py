@@ -10,6 +10,7 @@ _channel = "checking"
 _profile = "checking"
 _automatic = "checking"
 _app_channel = "checking"
+_posters = 0
 _archive = ("checking", 0, 0, "checking", 0, 0)
 
 
@@ -40,6 +41,11 @@ def record_automatic(enabled):
     _automatic = "on" if enabled else "off"
 
 
+def record_posters(count):
+    global _posters
+    _posters = int(count)
+
+
 def record_poll():
     global _last_poll
     _last_poll = monotonic()
@@ -65,6 +71,7 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Profile", _profile)
             self.send_header("X-Culture-App-Channel", _app_channel)
             self.send_header("X-Culture-Auto", _automatic)
+            self.send_header("X-Culture-Posters", str(_posters))
             self.send_header("X-Culture-Poll", "recent" if recent else "waiting")
         self.send_header("Content-Type", "text/plain")
         self.send_header("Content-Length", "2" if ok else "0")
