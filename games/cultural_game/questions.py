@@ -195,7 +195,10 @@ _COHORTS = {
         deception-perception: 007 022 026 053 055 058
         world-social-drama: 006 008 009 024 026 028 030 052
         crime-justice: 023 036 037 055 058 059
-        historical-action: 010 029 043 045 053
+        historical-action: 010 029 043 045 053 315 316 317 318 321 322
+        spy-action: 074 304 310 311
+        space-opera: 025 077 081 083 168 205 273 282 283
+        family-animation: 051 056 060 129 138 144 147 153 169 174 184 188 195 197 204 230 238 239 240 255 257 258 330 331 333 334 335 336 337 339 349 350 351 352
     """,
     "architecture": """
         bridge: 022 031 035 053
@@ -345,6 +348,49 @@ _NEUTRAL = {
 }
 
 
+
+# Film catalog metadata uses Azerbaijani and English genre names. Normalize
+# these to the same semantic vocabulary rather than confusing fantasy with sci-fi.
+_SCI_FI_AMBIGUOUS = {f"film_{n:03d}" for n in (
+    223, 226, 232, 233, 240, 251, 270, 271, 273, 282, 283, 284,
+    289, 290, 294, 296, 342,
+)}
+_FILM_GENRES = {
+    "drama": ("dram", "drama", "drami"), "comedy": ("comedy", "komediya", "absurd"),
+    "adventure": ("adventure", "macera"), "action": ("action", "aksiyon", "doyus"),
+    "crime": ("crime", "cinayet", "kriminal", "detektiv"), "thriller": ("thriller", "triller", "trilleri"),
+    "romance": ("romance", "romantika", "romantik"), "animation": ("animation", "animasiya"),
+    "family": ("family", "aile"), "horror": ("horror", "qorxu"),
+    "history": ("history", "tarix", "tarixi"), "war": ("war", "muharibe"),
+    "biography": ("biography", "bioqrafiya", "bioqrafik"), "music": ("music", "musiqi", "musiqili", "muzikl"),
+    "western": ("western", "vestern"), "mystery": ("mystery", "muemma", "sirli"),
+    "superhero": ("superhero", "superqehreman"), "spy": ("spy", "casus"),
+    "sport": ("sport", "idman"), "martial-arts": ("senetleri",),
+}
+
+
+def _film_genres(q, values):
+    traits = set()
+    for value in values:
+        v = normalize(value)
+        words = set(v.split())
+        sci_fi = ("science fiction" in v or "elmi fantast" in v or "kosmik" in words
+                  or ("fantastika" in words and q.get("_id") in _SCI_FI_AMBIGUOUS))
+        if sci_fi:
+            traits.add("sci-fi")
+        elif words & {"fantastika", "fantastik", "fantasy", "fentezi", "fantastikasi"}:
+            traits.add("fantasy")
+        categories = {genre for genre, variants in _FILM_GENRES.items() if words & set(variants)}
+        traits.update(categories)
+        if not categories and not sci_fi and not words & {"fantastika", "fantastik", "fantasy", "fentezi", "fantastikasi"}:
+            traits.add(v)
+    return traits
+
+
+def _tag_values(metadata, key):
+    values = metadata.get(key, ()) if isinstance(metadata, dict) else ()
+    return tuple(x for x in values if isinstance(x, str) and x.strip()) if isinstance(values, (list, tuple)) else ()
+
 def _related_features(q):
     fields = q.get("answers", {}) | q.get("bonus", {})
     context = normalize(" ".join([q.get("text", ""), *q.get("hints", ())]))
@@ -352,7 +398,10 @@ def _related_features(q):
     entity = "track" if q.get("audio_post") else ""
     if q["category"] == "philosophy":
         entity = answer_key(q["category"])
-    curated = _CURATED.get(q.get("_id"), frozenset())
+    editorial = q.get("quiz_tags") or {}
+    curated = _CURATED.get(q.get("_id"), frozenset()) | frozenset(_tag_values(editorial, "cohort"))
+    if not entity and q["category"] in {"history", "architecture"}:
+        entity = next(iter(_tag_values(editorial, "entity")), "")
     if q["category"] == "history":
         entity = next(iter(curated & _HISTORY_KINDS), entity)
     # The answer's own name is more reliable than a clue mentioning a
@@ -377,9 +426,14 @@ def _related_features(q):
         artist = q.get("explanation", "").partition("·")[2].strip()
         if artist:
             tags["creator"].add(normalize(artist))
+    for key in tags:
+        tags[key].update(normalize(x) for x in _tag_values(editorial, key))
     film_tags = q.get("film_tags") or {}
-    tags["genre"].update(normalize(x) for x in film_tags.get("genre", ()))
-    tags["place"].update(normalize(x) for x in film_tags.get("country", ()))
+    if q["category"] == "film":
+        tags["genre"].update(_film_genres(q, _tag_values(film_tags, "genre")))
+        tags["creator"].update(normalize(x) for x in _tag_values(film_tags, "director"))
+        country_alias = {"abs": "us", "amerika birlesmis statlari": "us", "boyuk britaniya": "gb", "birlesmis kralliq": "gb", "yaponiya": "jp", "fransa": "fr", "almaniya": "de", "italiya": "it"}
+        tags["place"].update(country_alias.get(normalize(x), normalize(x)) for x in _tag_values(film_tags, "country"))
     years = [int(value) for value in fields.get("year", ()) if value.isdecimal() and len(value) <= 4]
     film_year = (q.get("film_lookup") or {}).get("year")
     if isinstance(film_year, int):
@@ -407,6 +461,8 @@ def _related_score(q, q_features, other, features):
             if key == "genre":
                 matched = tags[key] & other_tags[key]
                 score += weight + 8 * (len(matched) - 1)
+                if q["category"] == "film" and matched & {"sci-fi", "fantasy", "animation", "superhero", "spy", "western", "martial-arts"}:
+                    score += 22
             else:
                 score += weight
     if years and other_years:

@@ -11,7 +11,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 
 from config import BRAND, USERNAME
 from culture.clips import post_url
-from culture.film_posters import read_remote, filename
+from culture.film_posters import DIGEST, FILE_PATH, read_remote, filename
 from games.cultural_game.models import CATEGORIES, MODES, primary
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
 
@@ -192,16 +192,17 @@ class Telegram:
         data = None
         if remote:
             key = media.get("sha256")
-            if path.name != filename(key):
-                raise ValueError("Reviewed poster filename mismatch")
-            data = read_remote(remote, key)
+            if (not isinstance(key, str) or not DIGEST.fullmatch(key)
+                    or not isinstance(remote, str) or not FILE_PATH.fullmatch(remote)
+                    or path.name != filename(key)):
+                raise ValueError("Invalid reviewed poster reference")
         else:
             key = sha256(path.read_bytes()).hexdigest()
             if path.name.startswith("tmdb-") and path.name != f"tmdb-{key}.jpg":
                 raise ValueError("Reviewed film poster did not match its stored digest")
         with self.locks[int(key[:6], 16) % len(self.locks)]:
             stored = self.cache.find_one({"_id": key})
-            if stored:
+            if stored and stored.get("file_id"):
                 try:
                     return self.bot.send_photo(
                         chat, stored["file_id"], caption=caption, reply_markup=keyboard
@@ -217,6 +218,10 @@ class Telegram:
                         )
                     ):
                         raise
+            # A file_id is tied to the verified digest used when first uploaded.
+            # Only fetch the CDN bytes if Telegram has no usable cached copy.
+            if remote:
+                data = read_remote(remote, key)
             f = BytesIO(data) if data is not None else path.open("rb")
             if data is not None:
                 f.name = path.name

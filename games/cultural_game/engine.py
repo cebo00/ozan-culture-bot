@@ -18,6 +18,7 @@ from .questions import RETIRED_IDS, choose, refresh_clue
 log = logging.getLogger(__name__)
 ACTIVE = ("lobby", "sending", "question", "reveal", "pause")
 SOLVED_PAUSE = 3
+POSTER_ATTEMPTS = 3
 
 
 class Engine:
@@ -376,6 +377,9 @@ class Engine:
                 return
             msg = self.io.prompt(chat, q, prompt, game=g)
             if not msg:
+                if q.get("film_poster"):
+                    self.replace_failed_poster(g, q)
+                    return
                 attempts = g.get("retry", 0) + 1
                 self.save(
                     g, retry=attempts, phase="stopped" if attempts >= 3 else "sending"
@@ -418,6 +422,29 @@ class Engine:
         if self.save(g, phase="pause", due=now + pause):
             self.io.reveal(chat, q, g["awards"])
             self.save(g, due=self.clock() + pause)
+
+    def replace_failed_poster(self, g, q):
+        """Keep the same round and score ledger while trying another reviewed film."""
+        chat = g["_id"]
+        attempts = g.get("retry", 0) + 1
+        failed = list(dict.fromkeys([*g.get("failed_posters", []), q["_id"]]))
+        used = {row["_id"] for row in g["questions"]} | set(failed)
+        replacement = (
+            choose(self.db, chat, ["film"], 1, exclude=used,
+                   mode=g.get("mode", "classic"))
+            if attempts < POSTER_ATTEMPTS else []
+        )
+        if replacement and replacement[0].get("film_poster"):
+            g["questions"][g["index"]] = replacement[0]
+            if self.save(g, retry=attempts, failed_posters=failed,
+                         due=self.clock() + 1):
+                if attempts == 1:
+                    self.io.text(chat, "Afişa açıla bilmədi. Başqa film seçilir…")
+            return
+        rows = scoring.totals(self.db, limit=None, session=g["sid"])
+        if self.save(g, phase="done", retry=attempts, failed_posters=failed):
+            self.io.text(chat, "Film afişaları hazırda yüklənmir. Keçirilən turların xalları saxlanıldı.")
+            self.io.final(chat, rows, g["index"])
 
     def recover(self):
         for g in self.games.find({"phase": {"$nin": ["stopped", "done", "invalid"]}}):
