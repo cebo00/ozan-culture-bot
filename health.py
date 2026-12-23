@@ -12,6 +12,7 @@ _automatic = "checking"
 _app_channel = "checking"
 _channel_posts = "checking"
 _weekly_status = {"film": "none", "top3": "none"}
+_special_poster = "checking"
 _posters = 0
 _poster_cache = (0, 0)
 _poster_retries = {"rate": 0, "image": 0, "telegram": 0}
@@ -48,6 +49,12 @@ def record_automatic(enabled):
 def record_channel_posts(state):
     global _channel_posts
     _channel_posts = state
+
+
+def record_special_poster(state):
+    global _special_poster
+    if state in ("ready","retry"):
+        _special_poster = state
 
 
 def record_weekly_status(kind, day, state):
@@ -103,6 +110,7 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Auto", _automatic)
             self.send_header("X-Culture-Posters", str(_posters))
             self.send_header("X-Culture-Channel-Posts", _channel_posts)
+            self.send_header("X-Culture-Special-Poster", _special_poster)
             self.send_header("X-Culture-Weekly-Film", _weekly_status["film"])
             self.send_header("X-Culture-Weekly-Top3", _weekly_status["top3"])
             self.send_header("X-Culture-Poster-Cache", f"{_poster_cache[0]}/{_poster_cache[1]}")

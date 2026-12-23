@@ -38,6 +38,11 @@ def stamp(day, hour=15, minute=0):
     return datetime(2026, 12, day, hour, minute, tzinfo=w.BAKU).timestamp()
 
 
+@pytest.fixture(autouse=True)
+def fake_imdb_rating(monkeypatch):
+    monkeypatch.setattr(w, "rating", lambda *_: "8.1")
+
+
 @pytest.fixture
 def setup(monkeypatch):
     monkeypatch.setattr(w, "read_remote", lambda *_: b"poster")
@@ -66,7 +71,7 @@ def test_two_posts_and_durable_duplicate_prevention(setup):
     db, bot, now, posts = setup
     posts.tick()
     assert [x[0] for x in bot.sent] == ["photo", "text"]
-    assert bot.sent[1][1].endswith("#film")
+    assert bot.sent[1][1].endswith("#film\n\n📊 IMDb: 8.1 ⭐")
     assert db.channel_posts.find_one({"_id": "film:2026-12-29"})["state"] == "done"
     w.WeeklyPosts(db, bot, lambda: now[0]).tick()
     assert len(bot.sent) == 2
@@ -175,6 +180,7 @@ def test_repeat_cycle_prefers_oldest_post(setup):
 
 def test_preview_is_private_and_does_not_record_or_post(app, monkeypatch):
     from test_telegram import update
+    monkeypatch.setattr(w, "time", lambda: stamp(29))
     monkeypatch.setattr(w,"read_remote",lambda *_: b"example-poster")
     app.handlers.handle(update("/filmpreview"))
     assert not app.bot.pictures
@@ -184,5 +190,59 @@ def test_preview_is_private_and_does_not_record_or_post(app, monkeypatch):
     assert app.bot.pictures[-1][1] == b"example-poster"
     assert "Dead Poets Society" in app.bot.pictures[-1][2]
     assert app.bot.messages[-1][0] == 1
-    assert app.bot.messages[-1][1].endswith("#film")
+    assert app.bot.messages[-1][1].endswith("#film\n\n📊 IMDb: 8.1 ⭐")
     assert app.db.channel_posts.count_documents({}) == 0
+
+
+
+def test_imdb_failure_does_not_send_unrated_photo(setup, monkeypatch):
+    db, bot, now, posts = setup
+    def fail(*_):
+        raise OSError("source offline")
+    monkeypatch.setattr(w, "rating", fail)
+    posts.tick()
+    assert not bot.sent and db.channel_posts.count_documents({}) == 0
+    monkeypatch.setattr(w, "rating", lambda *_: "8.1")
+    posts.tick()
+    assert len(bot.sent) == 2
+
+
+def test_imdb_explicit_row_not_in_catalog():
+    caption, text = w.film_payload({"title": "Local Hero", "year": "1983", "body": "İzləməyə dəyər.", "imdb_id": "tt0085859"})
+    assert "Local Hero (1983)" in caption
+    assert "Information courtesy of IMDb" in caption
+    assert text.endswith("İzləməyə dəyər. #film\n\n📊 IMDb: 8.1 ⭐")
+
+
+
+def test_one_time_december24_exception_uses_local_hero_only(setup, monkeypatch):
+    db, bot, now, posts = setup
+    monkeypatch.setattr(w,"rating",lambda ident: "7.3" if ident=="tt0085859" else "8.1")
+    assert w.slot(stamp(24,14,59)) is None
+    assert w.slot(stamp(24)) == ("film","2026-12-24")
+    assert w.slot(stamp(24,16)) is None
+    assert w.slot(stamp(31)) is None
+    now[0]=stamp(24)
+    posts.tick()
+    assert len(bot.sent)==2
+    assert "Local Hero (1983)" in bot.sent[0][1]
+    assert bot.sent[1][1].endswith("📊 IMDb: 7.3 ⭐")
+    assert db.channel_posts.find_one({"_id":"film:2026-12-24"})["qid"]=="special_local_hero_20261224"
+    posts.tick()
+    assert len(bot.sent)==2
+    now[0]=stamp(29)
+    posts.tick()
+    assert len(bot.sent)==4
+    assert "Dead Poets Society (1989)" in bot.sent[2][1]
+    assert db.channel_posts.find_one({"_id":"film:2026-12-29"})["qid"]=="film_006"
+
+
+def test_special_poster_prewarms_without_sending(setup, monkeypatch):
+    db, bot, now, posts = setup
+    now[0] = stamp(24, 10)
+    ids=[]
+    monkeypatch.setattr(w, "read_remote", lambda path, digest: ids.append(digest) or b"poster")
+    posts.tick()
+    posts.tick()
+    assert posts.special_ready and len(ids)==1
+    assert not bot.sent and db.channel_posts.count_documents({})==0

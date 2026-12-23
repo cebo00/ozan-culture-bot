@@ -14,11 +14,14 @@ from telebot.apihelper import ApiTelegramException
 
 from culture.film_posters import MANIFEST, cached_digests, read_remote
 from games.cultural_game.league import standings
+from culture.imdb_ratings import rating
 
 log = logging.getLogger(__name__)
 BAKU = ZoneInfo("Asia/Baku")
 CHANNEL = "@ozanlaraz"
 EDITORIAL = Path(__file__).resolve().parents[1] / "data/weekly_films.json"
+SPECIAL_DAY = "2026-12-24"
+SPECIAL = EDITORIAL.parent / "film_special_20261224.json"
 
 
 def enabled(kind):
@@ -27,6 +30,8 @@ def enabled(kind):
 
 def slot(now):
     local = datetime.fromtimestamp(now, BAKU)
+    if local.hour == 15 and local.date().isoformat() == SPECIAL_DAY:
+        return ("film", SPECIAL_DAY)
     if local.hour == 15 and local.weekday() in (0, 1):
         return ("top3" if local.weekday() == 0 else "film", local.date().isoformat())
     return None
@@ -35,10 +40,8 @@ def slot(now):
 def catalog():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     rows = json.loads(EDITORIAL.read_text(encoding="utf-8"))
-    bank = {q["_id"]: q for q in json.loads((EDITORIAL.parent / "cultural_questions.json").read_text(encoding="utf-8"))}
     assert len(rows) == len({r["qid"] for r in rows}) == 52
-    return [{**manifest[r["qid"]], **r,
-             "display_title": bank[r["qid"]]["answers"]["title"][0]} for r in rows
+    return [{**manifest[r["qid"]], **r} for r in rows
             if r["qid"] in manifest and "movie_id" in manifest[r["qid"]]
             and manifest[r["qid"]].get("title_free_reviewed") is True
             and manifest[r["qid"]].get("title") == r["expected_title"]
@@ -46,22 +49,31 @@ def catalog():
 
 
 def film_payload(row):
-    title = f"{row['title']} ({row['year']})"
-    local_title = f"{row.get('display_title', row['title'])} ({row['year']})"
-    return (f"🎬 <b>{escape(title)}</b>\nAfişa: TMDB",
-            f"<b>{escape(local_title)}</b>\n\n{escape(row['body'])}\n\n#film")
+    original = row.get("original_title") or row["title"]
+    familiar = row["title"]
+    display = original if original.casefold() == familiar.casefold() else f"{original} / {familiar}"
+    title = f"{display} ({row['year']})"
+    score = rating(row["imdb_id"])
+    credit = "Information courtesy of IMDb (https://www.imdb.com). Used with permission."
+    return (f"🎬 <b>{escape(title)}</b>\nAfişa: TMDB\n{credit}",
+            f"🎬 <b>{escape(title)}</b>\n\n{escape(row['body'])} #film\n\n📊 IMDb: {score} ⭐")
 
 
 def preview(bot, chat):
     """Explicitly requested private preview, never posts to the public channel."""
     if type(chat) is not int or chat <= 0:
         return
-    for row in catalog()[:3]:
+    today = datetime.fromtimestamp(time(), BAKU).date().isoformat()
+    rows = [json.loads(SPECIAL.read_text(encoding="utf-8"))] if today == SPECIAL_DAY else catalog()[:3]
+    for row in rows:
         try:
             data = read_remote(row["poster_path"], row["sha256"])
         except (OSError, ValueError):
             continue
-        caption, text = film_payload(row)
+        try:
+            caption, text = film_payload(row)
+        except (OSError, ValueError):
+            return bot.send_message(chat, "IMDb reytinqi hazırda yoxlanılmadı. Bir az sonra yenidən yoxla.", parse_mode="HTML")
         with BytesIO(data) as stream:
             stream.name = "film.jpg"
             bot.send_photo(chat, stream, caption=caption, parse_mode="HTML")
@@ -75,6 +87,8 @@ class WeeklyPosts:
         self.events = db.channel_posts
         self.check_at = 0
         self.allowed = False
+        self.special_retry_at = 0
+        self.special_ready = False
 
     def permission(self, now):
         if now < self.check_at:
@@ -114,6 +128,20 @@ class WeeklyPosts:
         now = self.clock()
         if not self.permission(now):
             return
+        # Prepare today's exceptional poster well before 15:00, not its rating
+        # (which is queried from the official daily dataset at publication time).
+        local = datetime.fromtimestamp(now, BAKU)
+        if (local.date().isoformat() == SPECIAL_DAY and local.hour < 15
+                and enabled("film") and not self.special_ready and now >= self.special_retry_at):
+            from health import record_special_poster
+            self.special_retry_at = now + 300
+            try:
+                r = json.loads(SPECIAL.read_text(encoding="utf-8"))
+                read_remote(r["poster_path"], r["sha256"])
+                self.special_ready = True
+                record_special_poster("ready")
+            except (OSError, ValueError, KeyError):
+                record_special_poster("retry")
         scheduled = slot(now)
         if not scheduled:
             return
@@ -149,7 +177,15 @@ class WeeklyPosts:
             return None
 
     def prepare_film(self, key):
-        rows = catalog()
+        if key == "film:" + SPECIAL_DAY:
+            # Explicit one-day exception; never enters the game catalog or
+            # normal Tuesday rotation. Only this reviewed film is eligible.
+            row = json.loads(SPECIAL.read_text(encoding="utf-8"))
+            if row.get("date") != SPECIAL_DAY or row.get("imdb_id") != "tt0085859":
+                return None
+            rows = [row]
+        else:
+            rows = catalog()
         if not rows:
             return None
         seen = set(self.events.distinct("qid", {"state": {"$in": ["done", "photo_sent", "sending", "unknown"]}}))
@@ -170,7 +206,11 @@ class WeeklyPosts:
                 read_remote(r["poster_path"], r["sha256"])
             except (OSError, ValueError):
                 continue
-            caption, text = film_payload(r)
+            try:
+                caption, text = film_payload(r)
+            except (OSError, ValueError):
+                log.warning("IMDb rating temporarily unavailable; weekly post will retry")
+                return None
             return self.insert({"_id": key, "state": "ready", "qid": r["qid"],
                                 "path": r["poster_path"], "sha": r["sha256"],
                                 "caption": caption, "text": text})
