@@ -21,7 +21,7 @@ def test_actual_bank_similar_options(qid, cohort):
     bank = questions.load()["cultural_questions"]
     row = next(q for q in bank if q["_id"] == qid)
     cohort_titles = {primary(x) for x in (*bank, *questions._SUPPLEMENTAL)
-                     if cohort in questions._CURATED.get(x["_id"], ())}
+                     if cohort in questions._related_features(x)[-1]}
     choices, correct = questions.choice_options(row, bank)
     assert choices[correct] == primary(row)
     assert set(choices) <= cohort_titles

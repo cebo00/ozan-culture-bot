@@ -82,7 +82,7 @@ function renderState(data, elapsed) {
   show("roundPanel", data.status === "question");
   show("finished", data.status === "finished");
   show("retryPlay", false);
-  status("playStatus", "");
+  status("playStatus", data.poster_replaced ? "Afişa dəyişdirildi. Yeni sual üçün vaxt yeniləndi." : "");
   const feedback = data.feedback;
   show("feedback", Boolean(feedback));
   if (feedback) {
@@ -122,7 +122,7 @@ function renderState(data, elapsed) {
     button.addEventListener("click", () => {
       if (busy || state !== data) return;
       button.setAttribute("aria-pressed", "true");
-      void play("answer", {session:data.session, round:data.round, choice});
+      void play("answer", {session:data.session, round:data.round, choice, question_token:q.question_token});
     });
     options.append(button);
   });
@@ -154,6 +154,11 @@ function renderError(error) {
       show("joinLink", false);
     }
     show("joinGate", true);
+    return;
+  }
+  if (error.data?.error === "poster_unavailable" || error.data?.error === "poster_retry") {
+    status("playStatus", "Film afişası yüklənmədi. Xalların saxlanılıb. Yenidən yoxla.");
+    show("retryPlay", true);
     return;
   }
   status("playStatus", error.status === 401 ? authError : error.status === 503

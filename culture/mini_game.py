@@ -1,6 +1,7 @@
 """Server-authoritative solo quiz; one ranked session per Baku day."""
 from base64 import b64encode
 from datetime import datetime
+import logging
 from random import SystemRandom
 from secrets import token_urlsafe
 from time import time
@@ -16,6 +17,8 @@ TOTAL = 10
 SECONDS = 30
 BAKU = ZoneInfo("Asia/Baku")
 RNG = SystemRandom()
+POSTER_REPLACEMENTS = 2
+log = logging.getLogger(__name__)
 
 
 def rounds(db, category, uid):
@@ -48,14 +51,22 @@ def rounds(db, category, uid):
         opts, correct = usable
         if len(opts) != 4:
             continue
-        out.append({"id": q["_id"], "text": CAPTION if q.get("film_poster") else q["text"], "category": q["category"],
-                    "options": opts, "correct": correct, "answer": primary(q),
-                    "explanation": q["explanation"]})
-        if q.get("film_poster"):
-            out[-1]["film_poster"] = q["film_poster"]
+        out.append(quiz_round(q, opts, correct))
         if len(out) == TOTAL:
             return out
     return None
+
+
+def quiz_round(q, opts, correct):
+    result = {"id": q["_id"], "text": CAPTION if q.get("film_poster") else q["text"],
+              "category": q["category"], "options": opts, "correct": correct,
+              "answer": primary(q), "explanation": q["explanation"]}
+    if q.get("film_poster"):
+        result["film_poster"] = q["film_poster"]
+        # Opaque round-specific token; publishing the catalog ID could let
+        # a player look up the answer in the public question bank.
+        result["question_token"] = token_urlsafe(12)
+    return result
 
 
 def sync(db, doc):
@@ -82,7 +93,7 @@ def sync(db, doc):
     )
 
 
-def visible(doc, feedback=None):
+def visible(doc, feedback=None, *, poster_data=None):
     index = doc["round"]
     state = {
         "status": "finished" if index >= TOTAL else "question",
@@ -95,16 +106,85 @@ def visible(doc, feedback=None):
         state["question"] = {k: q[k] for k in ("text", "options", "category")}
         state["question"]["deadline"] = doc["deadline"]
         if q.get("film_poster"):
-            data = read_media(q["film_poster"])
+            data = poster_data if poster_data is not None else read_media(q["film_poster"])
             state["question"]["poster_data"] = "data:image/jpeg;base64," + b64encode(data).decode("ascii")
+            if q.get("question_token"):
+                state["question"]["question_token"] = q["question_token"]
         state["server_time"] = time()
     if feedback is not None:
         state["feedback"] = feedback
     return state
 
 
+def render(db, doc, clock, feedback=None):
+    """Replace an unavailable film without losing prior answers or revealing titles."""
+    index = doc["round"]
+    if index >= TOTAL or not doc["rounds"][index].get("film_poster"):
+        return 200, visible(doc, feedback)
+    q = doc["rounds"][index]
+    query = {"_id": doc["_id"], "session": doc["session"], "round": index,
+             f"rounds.{index}.id": q["id"]}
+    try:
+        data = read_media(q["film_poster"])
+    except (OSError, ValueError) as exc:
+        log.warning("Mini App poster unavailable (%s)", type(exc).__name__)
+    else:
+        blocked = doc.get("poster_blocked") == index
+        not_shown = q.get("question_token") and doc.get("poster_ready") != index
+        if blocked or not_shown:
+            # Start the full countdown only once a newly selected poster has
+            # arrived, or after a failed load has recovered.
+            guard = {"poster_blocked": index} if blocked else {"poster_ready": {"$ne": index}}
+            db.mini_quizzes.update_one(query | guard,
+                                      {"$set": {"deadline": clock() + SECONDS, "poster_ready": index},
+                                       "$unset": {"poster_blocked": ""}})
+            doc = db.mini_quizzes.find_one({"_id": doc["_id"]})
+            if doc["session"] != query["session"] or doc["round"] != index or doc["rounds"][index]["id"] != q["id"]:
+                return 503, {"error": "poster_retry"}
+        return 200, visible(doc, feedback, poster_data=data)
+
+    used = {row["id"] for row in doc["rounds"]}
+    excluded = used | set(doc.get("failed_posters", []))
+    failed = {q["id"]}
+    candidates = questions.choose(db, 0, ["film"], POSTER_REPLACEMENTS,
+                                  exclude=excluded, mode="easy")
+    if not candidates and excluded != used:
+        candidates = questions.choose(db, 0, ["film"], POSTER_REPLACEMENTS,
+                                      exclude=used, mode="easy")
+    for candidate in candidates:
+        if not candidate.get("film_poster"):
+            continue
+        try:
+            data = read_media(candidate["film_poster"])
+        except (OSError, ValueError):
+            failed.add(candidate["_id"])
+            continue
+        replacement = quiz_round(candidate, candidate["choices"], candidate["correct_choice"])
+        replacement["replaced"] = True
+        won = db.mini_quizzes.update_one(
+            query,
+            {"$set": {f"rounds.{index}": replacement, "deadline": clock() + SECONDS, "poster_ready": index},
+             "$unset": {"poster_blocked": ""},
+             "$addToSet": {"failed_posters": {"$each": list(failed)}}},
+        ).matched_count
+        latest = db.mini_quizzes.find_one({"_id": doc["_id"]})
+        if won and latest["session"] == doc["session"] and latest["round"] == index and latest["rounds"][index]["id"] == candidate["_id"]:
+            state = visible(latest, feedback, poster_data=data)
+            state["poster_replaced"] = True
+            return 200, state
+        # Another request advanced or replaced this round. A bounded response
+        # avoids attempting to replace an arbitrary chain of concurrent rounds.
+        return 503, {"error": "poster_retry"}
+    # Give the player an explicit retry instead of repeatedly expiring a film
+    # they never saw. Failed IDs are session-local, not a permanent catalog ban.
+    db.mini_quizzes.update_one(query, {"$set": {"poster_blocked": index},
+                                      "$addToSet": {"failed_posters": {"$each": list(failed)}}})
+    return 503, {"error": "poster_unavailable"}
+
+
 def play(db, user, request, *, now=None):
-    now = time() if now is None else now
+    clock = time if now is None else lambda: now
+    now = clock()
     uid = user["id"]
     today = datetime.fromtimestamp(now, BAKU).date().isoformat()
     key = f"{uid}:{today}"
@@ -152,20 +232,28 @@ def play(db, user, request, *, now=None):
             db.mini_quizzes.update_one(
                 {"_id": key, "session": doc["session"], "round": TOTAL},
                 {"$set": {"session": token_urlsafe(18), "round": 0, "rounds": quiz,
-                          "deadline": now + SECONDS, "results": [], "ranked": False, "dirty": False}},
+                          "deadline": now + SECONDS, "results": [], "ranked": False, "dirty": False,
+                          "failed_posters": []}, "$unset": {"poster_blocked": "", "poster_ready": ""}},
             )
             doc = db.mini_quizzes.find_one({"_id": key})
-        return 200, visible(doc)
+        return render(db, doc, clock)
+    q = doc["rounds"][index]
+    if (doc.get("poster_blocked") == index
+            or (q.get("film_poster") and q.get("question_token") and doc.get("poster_ready") != index)):
+        return render(db, doc, clock)
     expired = now >= doc["deadline"]
     matching = (action == "answer" and request["session"] == doc["session"]
-                and request["round"] == index)
+                and request["round"] == index
+                and (not q.get("film_poster")
+                     or (q.get("question_token") and request.get("question_token") == q["question_token"])
+                     or (not q.get("replaced") and "question_token" not in request)))
     if not expired and not matching:
-        return 200, visible(doc)
-    q = doc["rounds"][index]
+        return render(db, doc, clock)
     is_correct = not expired and matching and request["choice"] == q["correct"]
     result = {"correct": is_correct, "points": 10 if is_correct else 0, "at": now}
     won = db.mini_quizzes.update_one(
-        {"_id": key, "session": doc["session"], "round": index},
+        {"_id": key, "session": doc["session"], "round": index,
+         f"rounds.{index}.id": q["id"], "poster_blocked": {"$ne": index}},
         {"$inc": {"round": 1}, "$set": {"deadline": now + SECONDS, "dirty": doc.get("ranked", True)},
          "$push": {"results": result}},
     ).modified_count
@@ -174,4 +262,4 @@ def play(db, user, request, *, now=None):
     feedback = ({"correct": is_correct, "answer": q["answer"],
                  "explanation": q["explanation"], "points": result["points"],
                  "timeout": expired} if won else None)
-    return 200, visible(doc, feedback)
+    return render(db, doc, clock, feedback)

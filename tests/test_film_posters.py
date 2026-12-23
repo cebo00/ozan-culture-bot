@@ -137,12 +137,12 @@ def test_reviewed_release_catalog_and_unreviewed_films_not_selected(monkeypatch)
     db.cultural_questions.insert_many(bank)
     reviewed = json.loads(MANIFEST.read_text())
     assert LOGO.is_file()
-    assert len(reviewed) == 220
-    assert apply(db) == 220
+    assert len(reviewed) == 270
+    assert apply(db) == 270
     active = list(db.cultural_questions.find({'category': 'film', 'film_poster': {'$exists': True}}))
-    assert sum(global_film(q) for q in active) == 218
+    assert sum(global_film(q) for q in active) == 268
     assert db.cultural_questions.find_one({'_id': 'film_001'})['enabled']  # preserve original
-    assert db.cultural_questions.count_documents({'category': 'film'}) == 269
+    assert db.cultural_questions.count_documents({'category': 'film'}) == 319
     assert all(q.get('film_poster') for q in choose(db, 1, ['film'], 10, mode='easy'))
     # Excluding all reviewed films must not revive a text-only film.
     assert not choose(db, 1, ['film'], 1, exclude=list(reviewed))

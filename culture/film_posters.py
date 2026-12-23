@@ -80,10 +80,13 @@ def fetch_image(path):
             chunks.extend(chunk)
             if len(chunks) > LIMIT:
                 raise ValueError("Poster too large")
-    with Image.open(BytesIO(chunks)) as img:
-        if img.format != "JPEG" or max(img.size) > 3000:
-            raise ValueError("Expected a bounded JPEG asset")
-        img.verify()
+    try:
+        with Image.open(BytesIO(chunks)) as img:
+            if img.format != "JPEG" or max(img.size) > 3000:
+                raise ValueError("Expected a bounded JPEG asset")
+            img.verify()
+    except Image.DecompressionBombError as exc:
+        raise ValueError("Poster dimensions exceed safety limit") from exc
     return bytes(chunks)
 
 
@@ -130,6 +133,7 @@ def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
     if not isinstance(rows, dict):
         rows = {}
     bank = list(db.cultural_questions.find({"category": "film"}))
+    current_by_id = {q["_id"]: q for q in bank}
     existing = {q["_id"] for q in bank if q.get("enabled") and not q.get("film_poster_unlocked")}
     accepted = {}
     used_films, used_images = set(), set()
@@ -169,7 +173,9 @@ def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
         updates = {"film_poster": media}
         if qid not in existing:
             updates.update(enabled=True, film_poster_unlocked=True)
-        db.cultural_questions.update_one({"_id": qid}, {"$set": updates})
+        # Unchanged posters need no individual round-trip on each Render restart.
+        if any(current_by_id[qid].get(key) != value for key, value in updates.items()):
+            db.cultural_questions.update_one({"_id": qid}, {"$set": updates})
     return len(accepted)
 
 
