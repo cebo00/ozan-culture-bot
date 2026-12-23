@@ -160,14 +160,17 @@ def profile_data(db, uid, display_name=None):
         legacy_titles[row["_id"]] for row in rows
         if row["correct"] >= 20 and row["_id"] in legacy_titles
     )
-    return {
+    from culture.progression import details
+    profile = {
         "name": name, "games": played, "correct": correct, "score": points,
         "categories": categories, "achievements": achievements,
+        "wins": db.cultural_game_wins.count_documents({"user": uid}),
     }
+    return profile | details(profile)
 
 
-def stats(db, uid, display_name=None):
-    profile = profile_data(db, uid, display_name)
+def stats(db, uid, display_name=None, *, profile=None):
+    profile = profile if profile is not None else profile_data(db, uid, display_name)
     text = [
         f"👤 <b>Statistikam</b> · {escape(profile['name'])}\n"
         f"Oyun sayı · {profile['games']}\nDüzgün cavablar · {profile['correct']}\n"

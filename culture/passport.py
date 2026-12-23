@@ -11,6 +11,7 @@ from telebot.apihelper import ApiTelegramException
 from pymongo.errors import PyMongoError
 
 from config import ROOT
+from culture.progression import level_for, rank_for
 from games.cultural_game import scoring
 from games.cultural_game.visuals import fit, font, center
 
@@ -22,17 +23,6 @@ MAX_AVATAR = 2 * 1024 * 1024
 
 def enabled():
     return os.getenv("PASSPORT_ENABLED","true").strip().lower() not in ("0","false","off","no")
-
-
-def level_for(xp):
-    return 1 + max(0, int(xp)) // 100
-
-
-def rank_for(level):
-    for minimum, title in [(30, "Ozan ustası"), (15, "Bilici"), (5, "Mədəniyyət səyyahı")]:
-        if level >= minimum:
-            return title
-    return "Yeni ozan"
 
 
 def data(db, uid, display_name=None, username=None):
@@ -47,7 +37,7 @@ def data(db, uid, display_name=None, username=None):
         rounds.add(key)
         if row["award"] == "main":
             correct.add(key)
-    wins = db.cultural_game_wins.count_documents({"user": uid})
+    wins = p["wins"]
     latest = db.cultural_scores.find_one({"user": uid, "award": {"$in": ["main","player"]}},
                                         sort=[("at", -1)])
     level = level_for(p["score"])
@@ -59,7 +49,7 @@ def data(db, uid, display_name=None, username=None):
         "iq": f"{round(100*len(correct)/len(rounds))}%" if rounds else "N/A",
         "recent": ("Son fəaliyyət · Düzgün cavab" if latest and latest["award"] == "main"
                    else "Son fəaliyyət · Yarışda iştirak" if latest else "Son fəaliyyət · Hələ oyun yoxdur"),
-        "badges": list(reversed(p["achievements"]))[:4],
+        "badges": p["badges"],
     }
 
 
@@ -110,13 +100,19 @@ def render(profile, picture=None):
     im.paste(picture,(93,265),mask)
     title, nf = fit(d,nick,57,"Serif-Bold",895,28)
     d.text((450,316),title,font=nf,fill=cream,anchor="lm")
-    rank, rf = fit(d,f"LVL {profile['level']}  ·  {profile['rank']}",32,"Serif-Bold",860,22)
+    rank, rf = fit(d,f"LVL {profile['level']}  ·  {profile['rank']}",32,"Serif-Bold",620,20)
     d.text((450,402),rank,font=rf,fill=gold,anchor="lm")
+    progress = f"LVL {profile['level']+1} · {profile.get('xp_to_next', 0)} XP qalıb"
+    pt,pf = fit(d,progress,20,"Sans-Regular",300,15)
+    d.text((1355,402),pt,font=pf,fill=muted,anchor="rm")
     role, rof=fit(d,profile["role"],22,"Sans-Regular",310,16)
     d.text((243,738),role,font=rof,fill=cream,anchor="mm")
     for x,val in ((465,profile["score"]),(765,profile["wins"]),(1080,profile["iq"])):
         t, vf=fit(d,str(val),72,"Serif-Bold",275,26)
         d.text((x,552),t,font=vf,fill=gold,anchor="lm")
+    prestige = f"Nailiyyət xalı · {profile.get('achievement_points',0)}"
+    pr,pf=fit(d,prestige,22,"Sans-Regular",480,16)
+    d.text((1355,653),pr,font=pf,fill=gold,anchor="rm")
     badges=profile["badges"]
     if not badges:
         d.text((450,717),"Hələ nailiyyət yoxdur",font=font(27),fill=muted,anchor="lm")
@@ -138,16 +134,27 @@ def card_hash(profile, picture=None, avatar_id=None):
     avatar_hash = ("telegram:" + hashlib.sha256(avatar_id.encode()).hexdigest() if avatar_id
                    else hashlib.sha256(picture.tobytes()).hexdigest() if picture else "initials")
     return hashlib.sha256(json.dumps({"profile":profile, "avatar":avatar_hash,
-        "bg":hashlib.sha256(BG.read_bytes()).hexdigest(), "version":3},
+        "bg":hashlib.sha256(BG.read_bytes()).hexdigest(), "version":4},
         sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 
 def send(bot, db, chat, uid, display_name=None, username=None):
     p = data(db, uid, display_name, username)
-    caption = scoring.stats(db, uid, display_name)
+    caption = scoring.stats(db, uid, display_name, profile=p)
     caption += f"\n\nLVL {p['level']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']} cavablandırılan tur)\nTəsdiqlənmiş Culture qələbələri · {p['wins']}"
-    if len(caption) > 1000:
-        caption = f"👤 <b>Statistikam</b> · {escape(p['name'])}\nOyun sayı · {p['games']}\nDüzgün cavablar · {p['correct']}\nXal · {p['score']}\nLVL {p['level']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']})\nCulture qələbələri · {p['wins']}"
+    progress = f"\nNövbəti səviyyəyə · {p['xp_to_next']} XP\nNailiyyət xalı · {p['achievement_points']}"
+    caption += progress
+    expanded = None
+    if len(caption.encode("utf-16-le")) // 2 > 980:
+        expanded = caption
+        caption = f"👤 <b>Statistikam</b> · {escape(p['nick'])}\nOyun sayı · {p['games']}\nDüzgün cavablar · {p['correct']}\nXal · {p['score']}\nLVL {p['level']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']})\nCulture qələbələri · {p['wins']}" + progress
+    def with_details(msg):
+        if expanded:
+            try:
+                bot.send_message(chat, expanded, parse_mode="HTML")
+            except Exception as exc:
+                log.info("Passport expanded stats unavailable: %s", type(exc).__name__)
+        return msg
     ref = avatar_reference(bot, uid)
     # Telegram's file_unique_id changes with the avatar bytes and is stable
     # across bot requests. On a cache hit avoid downloading/decoding the avatar.
@@ -158,7 +165,7 @@ def send(bot, db, chat, uid, display_name=None, username=None):
         existing = db.passport_cache.find_one({"_id":uid,"card_hash":key})
         if existing and existing.get("file_id"):
             try:
-                return bot.send_photo(chat,existing["file_id"],caption=caption,parse_mode="HTML")
+                return with_details(bot.send_photo(chat,existing["file_id"],caption=caption,parse_mode="HTML"))
             except ApiTelegramException as exc:
                 if exc.error_code != 400 or not any(s in exc.description.lower() for s in ("file_id","file reference","file identifier","file_reference")):
                     raise
@@ -175,13 +182,13 @@ def send(bot, db, chat, uid, display_name=None, username=None):
                 db.passport_cache.update_one({"_id":uid},{"$set":{"card_hash":key,"file_id":file_id}},upsert=True)
         except (PyMongoError,IndexError,AttributeError,TypeError):
             log.info("Passport cache unavailable")
-        return msg
+        return with_details(msg)
     except Exception as exc:
         log.warning("Passport delivery fallback: %s",type(exc).__name__)
         if isinstance(exc, ApiTelegramException) and exc.error_code == 429:
             return None
         try:
-            return bot.send_message(chat,caption,parse_mode="HTML")
+            return bot.send_message(chat,expanded or caption,parse_mode="HTML")
         except Exception as fallback_error:
             log.warning("Passport text unavailable: %s", type(fallback_error).__name__)
             return None

@@ -7,7 +7,7 @@ from culture.levelup import crossings
 def test_culture_levelup_on_existing_reveal(app):
     p = Player(1, "Aysel <&>")
     app.db.cultural_scores.insert_one({"_id": "historic", "user": 1, "name": p.name,
-                                      "session": "old", "round": 0, "points": 90,
+                                      "session": "old", "round": 0, "points": 140,
                                       "category": "book", "award": "main", "at": 1})
     assert not app.game.start(-1, 1, ["literature"])
     app.game.lobby(-1, None, p, "join")
