@@ -54,9 +54,13 @@ def film_payload(row):
     display = original if original.casefold() == familiar.casefold() else f"{original} / {familiar}"
     title = f"{display} ({row['year']})"
     score = rating(row["imdb_id"])
-    credit = "Information courtesy of IMDb (https://www.imdb.com). Used with permission."
-    return (f"🎬 <b>{escape(title)}</b>\nAfişa: TMDB\n{credit}",
-            f"🎬 <b>{escape(title)}</b>\n\n{escape(row['body'])} #film\n\n📊 IMDb: {score} ⭐")
+    # A single photo caption is the entire editorial; acknowledgments live in /credits.
+    # Linking the rating itself provides the exact title page without a source block.
+    caption = (f"🎬 <b>{escape(title)}</b>\n\n{escape(row['body'])} #film\n\n"
+               f'📊 <a href="https://www.imdb.com/title/{escape(row["imdb_id"], quote=True)}/">IMDb</a>: {score} ⭐')
+    if len(caption.encode("utf-16-le")) // 2 > 1024:
+        raise ValueError("Film caption exceeds Telegram limit")
+    return caption
 
 
 def preview(bot, chat):
@@ -71,13 +75,12 @@ def preview(bot, chat):
         except (OSError, ValueError):
             continue
         try:
-            caption, text = film_payload(row)
+            caption = film_payload(row)
         except (OSError, ValueError):
             return bot.send_message(chat, "IMDb reytinqi hazırda yoxlanılmadı. Bir az sonra yenidən yoxla.", parse_mode="HTML")
         with BytesIO(data) as stream:
             stream.name = "film.jpg"
-            bot.send_photo(chat, stream, caption=caption, parse_mode="HTML")
-        return bot.send_message(chat, text, parse_mode="HTML", disable_web_page_preview=True)
+            return bot.send_photo(chat, stream, caption=caption, parse_mode="HTML")
     return bot.send_message(chat, "Afişa hazırda açılmadı. Bir az sonra yenidən yoxla.", parse_mode="HTML")
 
 
@@ -159,15 +162,16 @@ class WeeklyPosts:
                 return
         if event["state"] == "ready" and event.get("retry_at", 0) <= now:
             if kind == "film":
-                if self.photo(event):
-                    # The second send is safe only once the photo id is committed.
-                    event = self.events.find_one({"_id": key})
+                self.photo(event)
             else:
                 self.deliver(event, "ready", "done", lambda: self.bot.send_message(
                     CHANNEL, event["text"], parse_mode="HTML", disable_web_page_preview=True))
         if kind == "film" and event["state"] == "photo_sent" and event.get("retry_at", 0) <= now:
-            self.deliver(event, "photo_sent", "done", lambda: self.bot.send_message(
-                CHANNEL, event["text"], parse_mode="HTML", disable_web_page_preview=True))
+            # Complete a pre-upgrade partial publication in place, never send
+            # a second public message. Past dates are excluded by slot().
+            self.deliver(event, "photo_sent", "done", lambda: self.bot.edit_message_caption(
+                caption=event["text"], chat_id=CHANNEL,
+                message_id=event["photo_sent_message_id"], parse_mode="HTML"))
 
     def insert(self, event):
         try:
@@ -207,13 +211,13 @@ class WeeklyPosts:
             except (OSError, ValueError):
                 continue
             try:
-                caption, text = film_payload(r)
+                caption = film_payload(r)
             except (OSError, ValueError):
                 log.warning("IMDb rating temporarily unavailable; weekly post will retry")
                 return None
             return self.insert({"_id": key, "state": "ready", "qid": r["qid"],
                                 "path": r["poster_path"], "sha": r["sha256"],
-                                "caption": caption, "text": text})
+                                "caption": caption})
         return None
 
     def prepare_top(self, key, now):
@@ -236,10 +240,12 @@ class WeeklyPosts:
             self.events.update_one({"_id": event["_id"], "state": "ready"},
                                    {"$set": {"retry_at": self.clock() + 60}})
             return False
-        stream = BytesIO(data)
-        stream.name = "film.jpg"
-        return self.deliver(event, "ready", "photo_sent", lambda: self.bot.send_photo(
-            CHANNEL, stream, caption=event["caption"], parse_mode="HTML"))
+        with BytesIO(data) as stream:
+            stream.name = "film.jpg"
+            # Pre-upgrade ready records already have the full editorial in text.
+            caption = event.get("text") or event["caption"]
+            return self.deliver(event, "ready", "done", lambda: self.bot.send_photo(
+                CHANNEL, stream, caption=caption, parse_mode="HTML"))
 
     def deliver(self, event, expected, next_state, send):
         # A pre-send durable claim prevents duplicate posts even if Telegram accepted

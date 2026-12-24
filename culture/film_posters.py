@@ -304,10 +304,11 @@ def apply(db, *, manifest=MANIFEST, media_dir=MEDIA, logo=LOGO):
 
 
 def credits(bot, db, chat):
-    """Show the distinct credits section only when reviewed posters are active."""
+    """Keep film data and poster acknowledgments in the distinct credits section."""
+    imdb_credit = "Information courtesy of IMDb (https://www.imdb.com). Used with permission."
     if not db.cultural_questions.find_one({"film_poster": {"$exists": True}}, {"_id": 1}):
-        return bot.send_message(chat, "Hazırda TMDB posterləri aktiv deyil.")
+        return bot.send_message(chat, f"Hazırda TMDB posterləri aktiv deyil.\n\n{imdb_credit}")
     with LOGO.open("rb") as logo:
         return bot.send_photo(chat, logo, caption=(
-            f"Poster mənbəyi: https://www.themoviedb.org\n\n{NOTICE}"
+            f"Poster mənbəyi: https://www.themoviedb.org\n\n{NOTICE}\n\n{imdb_credit}"
         ))

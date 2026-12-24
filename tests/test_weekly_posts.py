@@ -23,7 +23,14 @@ class Bot:
 
     def send_photo(self, chat, file, **kwargs):
         assert chat == "@ozanlaraz" and file.read() == b"poster"
+        if self.reject:
+            raise self.reject
         self.sent.append(("photo", kwargs["caption"]))
+        return SimpleNamespace(message_id=1)
+
+    def edit_message_caption(self, *, caption, chat_id, message_id, **kwargs):
+        assert chat_id == "@ozanlaraz" and message_id == 1
+        self.sent.append(("edit", caption))
         return SimpleNamespace(message_id=1)
 
     def send_message(self, chat, text, **kwargs):
@@ -67,41 +74,43 @@ def test_schedule_and_catalog():
     assert w.slot(stamp(30)) is None
 
 
-def test_two_posts_and_durable_duplicate_prevention(setup):
+def test_single_post_and_durable_duplicate_prevention(setup):
     db, bot, now, posts = setup
-    posts.tick()
-    assert [x[0] for x in bot.sent] == ["photo", "text"]
-    assert bot.sent[1][1].endswith("#film\n\n📊 IMDb: 8.1 ⭐")
-    assert db.channel_posts.find_one({"_id": "film:2026-12-29"})["state"] == "done"
-    w.WeeklyPosts(db, bot, lambda: now[0]).tick()
-    assert len(bot.sent) == 2
-
-
-def test_rate_limit_after_photo_does_not_repeat_photo(setup):
-    db, bot, now, posts = setup
-    bot.reject = ApiTelegramException("sendMessage", SimpleNamespace(),
-                                      {"error_code": 429, "description": "Too Many Requests", "parameters": {"retry_after": 60}})
     posts.tick()
     assert [x[0] for x in bot.sent] == ["photo"]
+    assert "#film\n\n📊" in bot.sent[0][1]
+    assert bot.sent[0][1].endswith("IMDb</a>: 8.1 ⭐")
+    assert "Information courtesy" not in bot.sent[0][1] and "Afişa: TMDB" not in bot.sent[0][1]
+    assert db.channel_posts.find_one({"_id": "film:2026-12-29"})["state"] == "done"
+    w.WeeklyPosts(db, bot, lambda: now[0]).tick()
+    assert len(bot.sent) == 1
+
+
+def test_rate_limit_before_photo_retries_single_post(setup):
+    db, bot, now, posts = setup
+    bot.reject = ApiTelegramException("sendPhoto", SimpleNamespace(),
+                                      {"error_code": 429, "description": "Too Many Requests", "parameters": {"retry_after": 60}})
+    posts.tick()
+    assert not bot.sent
     event = db.channel_posts.find_one({"_id": "film:2026-12-29"})
-    assert event["state"] == "photo_sent"
+    assert event["state"] == "ready"
     assert event["retry_at"] == now[0] + 61
     bot.reject = None
     posts.tick()
-    assert len(bot.sent) == 1
+    assert not bot.sent
     now[0] += 61
     w.WeeklyPosts(db, bot, lambda: now[0]).tick()
-    assert [x[0] for x in bot.sent] == ["photo", "text"]
+    assert [x[0] for x in bot.sent] == ["photo"]
 
 
-def test_ambiguous_text_send_not_retried(setup):
+def test_ambiguous_photo_send_not_retried(setup):
     db, bot, now, posts = setup
     bot.reject = OSError("connection")
     posts.tick()
     assert db.channel_posts.find_one()["state"] == "unknown"
     bot.reject = None
     w.WeeklyPosts(db, bot, lambda: now[0]).tick()
-    assert len(bot.sent) == 1
+    assert not bot.sent
 
 
 def test_permission_disabled_and_stale_day(setup, monkeypatch):
@@ -145,17 +154,17 @@ def test_previous_week_requires_three_scoring_players(setup):
     assert not bot.sent
 
 
-def test_unsent_analysis_not_posted_on_next_day(setup):
+def test_unsent_photo_not_posted_on_next_day(setup):
     db, bot, now, posts = setup
-    bot.reject = ApiTelegramException("sendMessage", SimpleNamespace(),
+    bot.reject = ApiTelegramException("sendPhoto", SimpleNamespace(),
                                       {"error_code": 429, "description": "Too Many Requests",
                                        "parameters": {"retry_after": 60}})
     posts.tick()
-    assert db.channel_posts.find_one()["state"] == "photo_sent"
+    assert db.channel_posts.find_one()["state"] == "ready"
     bot.reject = None
     now[0] = stamp(30)
     posts.tick()
-    assert len(bot.sent) == 1
+    assert not bot.sent
 
 
 
@@ -185,12 +194,14 @@ def test_preview_is_private_and_does_not_record_or_post(app, monkeypatch):
     app.handlers.handle(update("/filmpreview"))
     assert not app.bot.pictures
     assert app.bot.messages[-1][2]
+    before = len(app.bot.messages)
     app.handlers.handle(update("/filmpreview",chat=1))
     assert app.bot.pictures[-1][0] == 1
     assert app.bot.pictures[-1][1] == b"example-poster"
     assert "Dead Poets Society" in app.bot.pictures[-1][2]
-    assert app.bot.messages[-1][0] == 1
-    assert app.bot.messages[-1][1].endswith("#film\n\n📊 IMDb: 8.1 ⭐")
+    assert "#film" in app.bot.pictures[-1][2]
+    assert app.bot.pictures[-1][2].endswith("IMDb</a>: 8.1 ⭐")
+    assert len(app.bot.messages) == before
     assert app.db.channel_posts.count_documents({}) == 0
 
 
@@ -204,14 +215,16 @@ def test_imdb_failure_does_not_send_unrated_photo(setup, monkeypatch):
     assert not bot.sent and db.channel_posts.count_documents({}) == 0
     monkeypatch.setattr(w, "rating", lambda *_: "8.1")
     posts.tick()
-    assert len(bot.sent) == 2
+    assert len(bot.sent) == 1
 
 
 def test_imdb_explicit_row_not_in_catalog():
-    caption, text = w.film_payload({"title": "Local Hero", "year": "1983", "body": "İzləməyə dəyər.", "imdb_id": "tt0085859"})
+    caption = w.film_payload({"title": "Local Hero", "year": "1983", "body": "İzləməyə dəyər.", "imdb_id": "tt0085859"})
     assert "Local Hero (1983)" in caption
-    assert "Information courtesy of IMDb" in caption
-    assert text.endswith("İzləməyə dəyər. #film\n\n📊 IMDb: 8.1 ⭐")
+    assert "Information courtesy" not in caption
+    assert "İzləməyə dəyər. #film" in caption
+    assert caption.endswith("IMDb</a>: 8.1 ⭐")
+    assert "https://www.imdb.com/title/tt0085859/" in caption
 
 
 
@@ -224,16 +237,16 @@ def test_one_time_december24_exception_uses_local_hero_only(setup, monkeypatch):
     assert w.slot(stamp(31)) is None
     now[0]=stamp(24)
     posts.tick()
-    assert len(bot.sent)==2
+    assert len(bot.sent)==1
     assert "Local Hero (1983)" in bot.sent[0][1]
-    assert bot.sent[1][1].endswith("📊 IMDb: 7.3 ⭐")
+    assert bot.sent[0][1].endswith("IMDb</a>: 7.3 ⭐")
     assert db.channel_posts.find_one({"_id":"film:2026-12-24"})["qid"]=="special_local_hero_20261224"
     posts.tick()
-    assert len(bot.sent)==2
+    assert len(bot.sent)==1
     now[0]=stamp(29)
     posts.tick()
-    assert len(bot.sent)==4
-    assert "Dead Poets Society (1989)" in bot.sent[2][1]
+    assert len(bot.sent)==2
+    assert "Dead Poets Society (1989)" in bot.sent[1][1]
     assert db.channel_posts.find_one({"_id":"film:2026-12-29"})["qid"]=="film_006"
 
 
@@ -246,3 +259,27 @@ def test_special_poster_prewarms_without_sending(setup, monkeypatch):
     posts.tick()
     assert posts.special_ready and len(ids)==1
     assert not bot.sent and db.channel_posts.count_documents({})==0
+
+
+def test_all_film_captions_fit_and_have_no_source_block():
+    for row in w.catalog() + [w.json.loads(w.SPECIAL.read_text(encoding="utf-8"))]:
+        caption = w.film_payload(row)
+        assert len(caption.encode("utf-16-le")) // 2 <= 1024
+        assert "#film" in caption and "IMDb</a>: 8.1 ⭐" in caption
+        assert "Information courtesy" not in caption and "Afişa: TMDB" not in caption
+
+
+@pytest.mark.parametrize("state", ["ready", "photo_sent", "done"])
+def test_pre_upgrade_records_never_create_second_post(setup, state):
+    db, bot, now, posts = setup
+    db.channel_posts.insert_one({
+        "_id": "film:2026-12-29", "state": state, "qid": "film_006",
+        "path": "poster", "sha": "digest", "caption": "old source block",
+        "text": "full title and analysis #film", "photo_sent_message_id": 1
+    })
+    posts.tick()
+    posts.tick()
+    expected = {"ready": [("photo", "full title and analysis #film")],
+                "photo_sent": [("edit", "full title and analysis #film")], "done": []}
+    assert bot.sent == expected[state]
+    assert db.channel_posts.find_one()["state"] == "done"
