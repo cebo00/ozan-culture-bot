@@ -111,3 +111,25 @@ def test_related_choices_prefer_similar_works_and_reject_aliases():
     ])
     assert options[selected] == "Birinci opera"
     assert set(options) == {"Birinci opera", *(primary(x) for x in siblings)}
+
+
+def test_default_menu_easy_resets_for_each_new_menu_and_classic_is_optional(app):
+    from games.cultural_game.handlers import menu
+
+    def checked(keyboard):
+        return [b.callback_data for row in keyboard.keyboard for b in row
+                if b.callback_data.startswith("mode:") and b.text.startswith("✓ ")]
+
+    assert checked(menu(app.db, 1)) == ["mode:1:easy"]
+    click(app, "go:1:custom", 50)
+    assert checked(app.bot.keys[-1]) == ["mode:1:easy"]
+    click(app, "mode:1:classic", 50)
+    assert checked(app.bot.keys[-1]) == ["mode:1:classic"]
+    click(app, "pick:1:book", 50)
+    assert checked(app.bot.keys[-1]) == ["mode:1:classic"]
+    click(app, "go:1:selected", 50)
+    assert app.state()["mode"] == "classic"
+    app.game.stop(-1, 1, False)
+    assert checked(menu(app.db, 1)) == ["mode:1:easy"]
+    click(app, "go:1:book", 51)
+    assert app.state()["mode"] == "easy"

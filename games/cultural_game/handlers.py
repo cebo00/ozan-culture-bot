@@ -20,6 +20,7 @@ from .models import CATEGORIES, NEW_MODES, Player, public_category
 
 log = logging.getLogger(__name__)
 GROUPS = {"group", "supergroup"}
+DEFAULT_MENU_MODE = "easy"
 # Keep saved commands and the buttons on older Telegram messages working.
 COMMAND_ALIASES = {
     "medeniyyetyardim": "culturehelp",
@@ -109,7 +110,7 @@ def options(db, chat):
     )
 
 
-def menu(db, uid, selected=None, mode="classic"):
+def menu(db, uid, selected=None, mode=DEFAULT_MENU_MODE):
     enabled = {public_category(k) for k in db.cultural_questions.distinct("category", {"enabled": True})}
     if selected is not None:
         selected = {public_category(k) for k in selected}
@@ -487,9 +488,9 @@ class Handlers:
         chosen = {public_category(k) for k in record.get("chosen", []) if public_category(k) in CATEGORIES}
         if action in ("go", "pick"):
             key = public_category(key)
-        mode = record.get("mode", "classic")
+        mode = record.get("mode", DEFAULT_MENU_MODE)
         if mode not in NEW_MODES:
-            mode = "classic"
+            mode = DEFAULT_MENU_MODE
         if action == "mode":
             if key not in NEW_MODES:
                 return "Yanlış oyun rejimi."
