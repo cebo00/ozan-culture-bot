@@ -488,9 +488,12 @@ class Handlers:
         chosen = {public_category(k) for k in record.get("chosen", []) if public_category(k) in CATEGORIES}
         if action in ("go", "pick"):
             key = public_category(key)
-        mode = record.get("mode", DEFAULT_MENU_MODE)
+        # The legacy /dinle shortcut has no mode menu and can play with
+        # fewer than four imported tracks; preserve its written-answer default.
+        default_mode = "classic" if action == "go" and key == "listen" else DEFAULT_MENU_MODE
+        mode = record.get("mode", default_mode)
         if mode not in NEW_MODES:
-            mode = DEFAULT_MENU_MODE
+            mode = default_mode
         if action == "mode":
             if key not in NEW_MODES:
                 return "Yanlış oyun rejimi."
