@@ -2,7 +2,7 @@ from hashlib import sha256
 
 from telebot import types
 
-from config import BRAND, COMMUNITY, ROOT
+from config import BRAND, COMMUNITY, ROOT, env
 from health import record_profile
 
 ABOUT = f"{BRAND} · {COMMUNITY} — Mədəniyyət yarışları, musiqi və günün faktı."
@@ -24,7 +24,9 @@ PRIVACY = """<b>Məxfilik</b>
 
 Telegram mesaj və düymə kliklərində IP ünvanını bota göndərmir. Oyun üçün Telegram ID-si, görünən ad, qrup ID-si, iştirak və xal qeydləri saxlanılır. Adın qoşulma panelində və reytinqdə görünə bilər. Yazdığın cavabın mətni bazada saxlanılmır.
 
-Mini App Telegram-ın imzalı giriş məlumatını və yarışa başlamazdan əvvəl kanal üzvlüyünü yoxlayır. Mini App-də edilən seçimlər və nəticələr xal hesablanması üçün saxlanılır. Veb bağlantısında hostinq xidməti IP ünvanını görə bilər. Xarici mənbə linkini açsan, həmin sayt da bağlantının IP ünvanını görə bilər."""
+Mini App Telegram-ın imzalı giriş məlumatını və yarışa başlamazdan əvvəl kanal üzvlüyünü yoxlayır. Mini App-də edilən seçimlər və nəticələr xal hesablanması üçün saxlanılır. Veb bağlantısında hostinq xidməti IP ünvanını görə bilər. Xarici mənbə linkini açsan, həmin sayt da bağlantının IP ünvanını görə bilər.
+
+/passport şəxsi çatda, /cultureme isə əmri yazdığın çatda Ozan kartını göstərir. Yalnız bu əmrlərdə Telegram-da əlçatan profil şəklin və istifadəçi adın kart üçün alınır. Bazada xam avatar yox, kartın rəqəmsal izi və Telegram fayl identifikatoru saxlanılır. Həftəlik ilk üç Culture oyunçusunun görünən adı və xalı klub kanalında göstərilə bilər; avtomatik elanlarda avatar paylaşılmır."""
 COMMANDS = {
     "start": "Botu başlat",
     "help": "İstifadə qaydaları",
@@ -40,11 +42,15 @@ COMMANDS = {
     "culturestop": "Oyunu dayandır",
     "culturetop": "Qrup liderləri · ümumi xal",
     "cultureglobal": "Ümumi liderlər · cəmi xal",
-    "cultureme": "Şəxsi statistikam",
+    "cultureme": "Profil və statistikam",
+    "passport": "Şəxsi Ozan kartı",
     "cultureleague": "Ozan Liqası · həftəlik və aylıq",
     "culturehelp": "Oyunun qaydaları",
     "ayarlar": "Qrup və paylaşım ayarları",
 }
+if env("PASSPORT_ENABLED", "true").lower() in ("0", "false", "off", "no"):
+    COMMANDS.pop("passport", None)
+    COMMANDS["cultureme"] = "Şəxsi statistikam"
 HELP = (
     f"<b>{BRAND}</b>\n\n"
     + "\n".join("/" + k + " — " + v for k, v in COMMANDS.items())

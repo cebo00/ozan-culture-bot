@@ -23,6 +23,7 @@ from database import acquire, connect, prepare
 from games.cultural_game.engine import Engine
 from games.cultural_game.handlers import Handlers
 from games.cultural_game.questions import seed
+from games.cultural_game.scoring import backfill_completed_wins
 from health import record_app_channel, record_poll, record_posters, record_poster_cache, serve
 from scheduler import Dispatcher, Scheduler
 
@@ -70,6 +71,7 @@ def poll(bot, db, cfg, stop):
                     )
                 try:
                     seed(db)
+                    backfill_completed_wins(db)
                     record_posters(apply_film_posters(db))
                 except (ValueError, KeyError, TypeError):
                     raise StartupError(

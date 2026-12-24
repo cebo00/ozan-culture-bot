@@ -225,7 +225,7 @@ def test_new_commands_and_old_buttons(app):
     h(update(cb="cmd:medeniyyetxal"))
     assert "Qrupun liderləri" in app.bot.messages[-1][1]
     h(update("/cultureme"))
-    assert "Statistikam" in app.bot.messages[-1][1]
+    assert "Statistikam" in app.bot.pictures[-1][2]
     h(update("/cultureglobal"))
     assert "Ümumi liderlər" in app.bot.messages[-1][1]
 

@@ -180,7 +180,7 @@ class Handlers:
                         cmd = cb.data[4:]
                         self.command(
                             chat, uid, group, "fakt" if cmd == "cultureday" else cmd,
-                            display_name=player_for(user).name
+                            display_name=player_for(user).name, username=getattr(user,"username",None)
                         )
                 elif (
                     m.chat.type == "private"
@@ -223,11 +223,11 @@ class Handlers:
             if not address or address == USERNAME:
                 payload = text.split(maxsplit=1)
                 if m.chat.type == "private" and cmd == "start" and len(payload) == 2:
-                    return self.private_prompt(chat, uid, payload[1])
+                    return self.private_prompt(chat, uid, payload[1], user=user)
                 self.command(
                     chat, uid, group, cmd,
                     args=payload[1].split() if cmd in ("cultureleague", "culturetop", "cultureglobal") and len(payload) == 2 else (),
-                    display_name=player_for(user).name,
+                    display_name=player_for(user).name, username=getattr(user,"username",None),
                 )
         elif text and not getattr(m, "forward_origin", None):
             if group:
@@ -243,7 +243,11 @@ class Handlers:
                 elif route:
                     self.io.text(chat, "Bu turun vaxtı bitib.")
 
-    def private_prompt(self, chat, uid, payload):
+    def private_prompt(self, chat, uid, payload, user=None):
+        if payload == "filmpreview":
+            return self.command(chat, uid, False, "filmpreview")
+        if payload == "passport":
+            return self.command(chat, uid, False, "passport", display_name=player_for(user).name if user else None, username=getattr(user,"username",None))
         if payload == "app":
             return self.command(chat, uid, False, "cultureapp")
         # Each reply targets its own session and round even across several groups.
@@ -287,7 +291,7 @@ class Handlers:
                 upsert=True,
             )
 
-    def command(self, chat, uid, group, cmd, *, args=(), display_name=None):
+    def command(self, chat, uid, group, cmd, *, args=(), display_name=None, username=None):
         cmd = COMMAND_ALIASES.get(cmd, cmd)
 
         def send(text, markup=None):
@@ -350,8 +354,22 @@ class Handlers:
         if cmd in ("cultureglobal", "culturetop") and (group or cmd == "cultureglobal"):
             filters = {"chat": chat} if cmd == "culturetop" else {}
             return send(scoring.board(self.db, **filters))
-        if cmd == "cultureme":
-            return send(scoring.stats(self.db, uid, display_name))
+        if cmd in ("cultureme", "passport"):
+            from culture import passport
+            if not passport.enabled():
+                return send(scoring.stats(self.db, uid, display_name))
+            if cmd == "passport" and group:
+                keyboard = Keyboard()
+                keyboard.row(Button("📇 Ozan kartı", url=f"https://t.me/{USERNAME}?start=passport"))
+                return send("Ozan kartını botun şəxsi çatında aç.", keyboard)
+            return passport.send(self.bot, self.db, chat, uid, display_name, username)
+        if cmd == "filmpreview":
+            if group:
+                keyboard = Keyboard()
+                keyboard.row(Button("🎬 Film postu nümunəsi", url=f"https://t.me/{USERNAME}?start=filmpreview"))
+                return send("Nümunəyə botun şəxsi çatında bax.", keyboard)
+            from culture.weekly_posts import preview
+            return preview(self.bot, chat)
         if cmd == "cultureleague":
             body = league.from_command(
                 self.db, args, chat=chat if group else None, now=self.game.clock()

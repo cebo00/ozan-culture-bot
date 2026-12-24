@@ -255,7 +255,7 @@ class Telegram:
                 log.warning("Media cache %s", type(e).__name__)
             return msg
 
-    def reveal(self, chat, q, awards):
+    def reveal(self, chat, q, awards, *, levelups=()):
         winners = sorted(
             (v for k, v in awards.items() if k == "main" or k.startswith("main:")),
             key=lambda v: (-v["points"], v["at"]),
@@ -284,6 +284,11 @@ class Telegram:
             parts.append("Poster məlumatı · /credits")
         if q.get("source_url"):
             parts.append(f'<a href="{escape(q["source_url"])}">Mənbə</a>')
+        if levelups:
+            labels = [f"{escape(row['name'][:24])} · LVL {row['level']}" for row in levelups[:4]]
+            if len(levelups) > 4:
+                labels.append(f"və daha {len(levelups) - 4} nəfər")
+            parts.insert(2, "🎖 <b>Yeni səviyyə!</b> " + " · ".join(labels))
         caption = "\n".join(parts)
         keyboard = None
         if post := q.get("audio_post"):

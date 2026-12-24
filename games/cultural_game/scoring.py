@@ -160,14 +160,17 @@ def profile_data(db, uid, display_name=None):
         legacy_titles[row["_id"]] for row in rows
         if row["correct"] >= 20 and row["_id"] in legacy_titles
     )
-    return {
+    from culture.progression import details
+    profile = {
         "name": name, "games": played, "correct": correct, "score": points,
         "categories": categories, "achievements": achievements,
+        "wins": db.cultural_game_wins.count_documents({"user": uid}),
     }
+    return profile | details(profile)
 
 
-def stats(db, uid, display_name=None):
-    profile = profile_data(db, uid, display_name)
+def stats(db, uid, display_name=None, *, profile=None):
+    profile = profile if profile is not None else profile_data(db, uid, display_name)
     text = [
         f"👤 <b>Statistikam</b> · {escape(profile['name'])}\n"
         f"Oyun sayı · {profile['games']}\nDüzgün cavablar · {profile['correct']}\n"
@@ -182,3 +185,34 @@ def stats(db, uid, display_name=None):
         + (" • ".join(profile["achievements"]) or "Hələ nailiyyət yoxdur.")
     )
     return "\n".join(text)
+
+
+def record_game_winners(db, session, rows):
+    """Record all tied first-place winners in a completed Culture group game."""
+    best = max((row["score"] for row in rows), default=0)
+    if best <= 0:
+        return
+    for row in rows:
+        if row["score"] == best:
+            uid = row["_id"]
+            db.cultural_game_wins.update_one(
+                {"_id": f"{session}:{uid}"},
+                {"$setOnInsert": {"session": session, "user": uid}},
+                upsert=True,
+            )
+
+
+def backfill_completed_wins(db):
+    """Recover only games whose retained session and history prove completion.
+
+    Older overwritten session documents lack reliable finish status; never
+    invent historical group wins from a partially played or stopped session.
+    """
+    for game in db.cultural_games.find({"phase": "done"}, {"sid": 1, "index": 1, "questions._id": 1}):
+        sid = game.get("sid")
+        questions = game.get("questions") or []
+        if not sid or not questions or game.get("index") != len(questions) - 1:
+            continue
+        if db.cultural_history.count_documents({"session": sid}) != len(questions):
+            continue
+        record_game_winners(db, sid, totals(db, session=sid, limit=None))
