@@ -61,9 +61,12 @@ def test_commands_and_mixed(app):
     h(update(cb="go:1:all"))
     assert len(app.state()["categories"]) == len(CATEGORIES) == 7
     assert app.state()["phase"] == "lobby"
+    assert app.state()["mode"] == "easy"
     h(update(cb=f"lobby:{app.state()['sid']}:join"))
     h(update(cb=f"lobby:{app.state()['sid']}:play"))
-    h(update(primary(app.state()["questions"][0]), mid=201))
+    g = app.state()
+    index = g["questions"][0]["correct_choice"]
+    h(update(cb=f"vote:{g['sid']}:0:{index}", mid=g["last_id"]))
     assert app.state()["phase"] == "pause"
     assert app.state()["awards"]["main:1"]["name"] == "Şəbnəm"
     h(update("/culturestop", uid=2))
@@ -344,6 +347,7 @@ def test_transient_lobby_edit_failure_keeps_registration(app, monkeypatch):
 def test_private_route_and_stale_reply(app):
     h = app.handlers.handle
     for c in (-1, -2):
+        h(update(cb="mode:1:classic", chat=c))
         h(update(cb="go:1:book", chat=c))
         h(update(cb=f"lobby:{app.state(c)['sid']}:join", chat=c))
     for c in (-1, -2):
@@ -407,6 +411,7 @@ def test_old_signup_recovers_with_manual_start(app):
 
 def test_organizer_can_host_without_playing(app):
     send = app.handlers.handle
+    send(update(cb="mode:1:classic"))
     send(update(cb="go:1:book"))
     sid = app.state()["sid"]
     send(update(cb=f"lobby:{sid}:play"))
@@ -447,6 +452,7 @@ def test_organizer_can_leave_roster_without_losing_control(app):
 
 def test_classic_progresses_when_all_registered_players_attempt(app):
     send = app.handlers.handle
+    send(update(cb="mode:1:classic"))
     send(update(cb="go:1:book"))
     sid = app.state()["sid"]
     for uid in (1, 2):
@@ -468,6 +474,7 @@ def test_classic_progresses_when_all_registered_players_attempt(app):
 
 def test_classic_first_correct_does_not_cut_other_players_time(app):
     send = app.handlers.handle
+    send(update(cb="mode:1:classic"))
     send(update(cb="go:1:book"))
     sid = app.state()["sid"]
     for uid in (1, 2):
