@@ -18,7 +18,7 @@ from games.cultural_game.visuals import fit, font, center
 log = logging.getLogger(__name__)
 TIERS = {
     "Silver": ("#DFE6F0", "#F1F5FA", "#ABB9C9", "#283440", "#8D9BAF"),
-    "Platinum": ("#DAF7FF", "#EEF9FF", "#ABD9E7", "#153F51", "#85BFD1"),
+    "Platinum": ("#F0F7FF", "#F8FAFF", "#CEDDEC", "#344B64", "#B8D3E9"),
     "Gold": ("#FFE4A1", "#FFF2D5", "#E7C57B", "#4B3813", "#D6AD56"),
 }
 

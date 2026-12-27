@@ -19,9 +19,10 @@ THEMES = {
         "range": "LVL 01 – 35", "degree": 1,
     },
     "platinum": {
-        "base": (8, 27, 42), "edge": (13, 46, 67), "glow": (32, 68, 84),
-        "metal": "#DAF7FF", "muted": "#ABD9E7", "shadow": "#4C7D95",
-        "plate": "#092938", "line": "#85BFD1", "ornament": "#285669",
+        "base": (23, 31, 43), "edge": (88, 108, 132), "glow": (118, 149, 175),
+        "metal": "#F0F7FF", "muted": "#CEDDEC", "shadow": "#6B849F",
+        "plate": "#26394E", "line": "#A8C8E2", "ornament": "#526D89",
+        "sheen": .43, "glow_opacity": .40,
         "range": "LVL 36 – 75", "degree": 2,
     },
     "gold": {
@@ -48,9 +49,9 @@ def build(name, t):
         for x in range(W):
             linear = (0.65 * x / W + 0.35 * (1 - y / H))
             glow = .65 * exp(-(((x - 1070) / 660) ** 2 + ((y - 100) / 440) ** 2))
-            sheen = .20 * exp(-((x - (1180 - y * .72)) / 180) ** 2)
+            sheen = t.get("sheen", .20) * exp(-((x - (1180 - y * .72)) / 180) ** 2)
             a = min(.75, linear * .55 + sheen)
-            c = tuple(round(b[i] * (1 - a) + e[i] * a + g[i] * glow * .33) for i in range(3))
+            c = tuple(round(b[i] * (1 - a) + e[i] * a + g[i] * glow * t.get("glow_opacity", .33)) for i in range(3))
             px[x, y] = tuple(min(255, k) for k in c)
 
     d = ImageDraw.Draw(im)
