@@ -25,9 +25,9 @@ THEMES = {
         "range": "LVL 36 – 75", "degree": 2,
     },
     "gold": {
-        "base": (40, 10, 19), "edge": (77, 18, 34), "glow": (82, 29, 25),
-        "metal": "#FFE3AA", "muted": "#E9BD77", "shadow": "#986443",
-        "plate": "#320E1B", "line": "#B88750", "ornament": "#65312F",
+        "base": (25, 20, 10), "edge": (81, 60, 23), "glow": (128, 96, 34),
+        "metal": "#FFE4A1", "muted": "#E7C57B", "shadow": "#876426",
+        "plate": "#30240D", "line": "#B99142", "ornament": "#6D5324",
         "range": "LVL 76 – 100", "degree": 3,
     },
 }
