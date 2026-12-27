@@ -1,0 +1,1974 @@
+[
+  {
+    "_id": "film_western_s1",
+    "category": "film",
+    "answers": {
+      "title": [
+        "A Fistful of Dollars",
+        "Per un pugno di dollari"
+      ]
+    },
+    "bonus": {
+      "creator": [
+        "Sergio Leone"
+      ],
+      "year": [
+        "1964"
+      ]
+    },
+    "film_lookup": {
+      "media_type": "movie",
+      "year": 1964
+    },
+    "film_tags": {
+      "genre": [
+        "western"
+      ]
+    },
+    "quiz_tags": {
+      "cohort": [
+        "western-film"
+      ],
+      "genre": [
+        "western"
+      ]
+    }
+  },
+  {
+    "_id": "film_western_s2",
+    "category": "film",
+    "answers": {
+      "title": [
+        "For a Few Dollars More",
+        "Per qualche dollaro in più"
+      ]
+    },
+    "bonus": {
+      "creator": [
+        "Sergio Leone"
+      ],
+      "year": [
+        "1965"
+      ]
+    },
+    "film_lookup": {
+      "media_type": "movie",
+      "year": 1965
+    },
+    "film_tags": {
+      "genre": [
+        "western"
+      ]
+    },
+    "quiz_tags": {
+      "cohort": [
+        "western-film"
+      ],
+      "genre": [
+        "western"
+      ]
+    }
+  },
+  {
+    "_id": "film_western_s3",
+    "category": "film",
+    "answers": {
+      "title": [
+        "The Searchers"
+      ]
+    },
+    "bonus": {
+      "creator": [
+        "John Ford"
+      ],
+      "year": [
+        "1956"
+      ]
+    },
+    "film_lookup": {
+      "media_type": "movie",
+      "year": 1956
+    },
+    "film_tags": {
+      "genre": [
+        "western"
+      ]
+    },
+    "quiz_tags": {
+      "cohort": [
+        "western-film"
+      ],
+      "genre": [
+        "western"
+      ]
+    }
+  },
+  {
+    "_id": "film_western_s4",
+    "category": "film",
+    "answers": {
+      "title": [
+        "High Noon"
+      ]
+    },
+    "bonus": {
+      "creator": [
+        "Fred Zinnemann"
+      ],
+      "year": [
+        "1952"
+      ]
+    },
+    "film_lookup": {
+      "media_type": "movie",
+      "year": 1952
+    },
+    "film_tags": {
+      "genre": [
+        "western"
+      ]
+    },
+    "quiz_tags": {
+      "cohort": [
+        "western-film"
+      ],
+      "genre": [
+        "western"
+      ]
+    }
+  },
+  {
+    "_id": "film_western_s5",
+    "category": "film",
+    "answers": {
+      "title": [
+        "The Wild Bunch"
+      ]
+    },
+    "bonus": {
+      "creator": [
+        "Sam Peckinpah"
+      ],
+      "year": [
+        "1969"
+      ]
+    },
+    "film_lookup": {
+      "media_type": "movie",
+      "year": 1969
+    },
+    "film_tags": {
+      "genre": [
+        "western"
+      ]
+    },
+    "quiz_tags": {
+      "cohort": [
+        "western-film"
+      ],
+      "genre": [
+        "western"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_white_on_white",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Ağ üzərində ağ",
+        "White on White",
+        "Suprematist Composition White on White"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "abstract-art"
+      ],
+      "cohort": [
+        "suprematism",
+        "geometric-abstraction"
+      ],
+      "style": [
+        "suprematism"
+      ],
+      "place": [
+        "russia"
+      ],
+      "creator": [
+        "Kazimir Malevich"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_red_square",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Qırmızı kvadrat",
+        "Red Square",
+        "Painterly Realism of a Peasant Woman in Two Dimensions"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "abstract-art"
+      ],
+      "cohort": [
+        "suprematism",
+        "geometric-abstraction"
+      ],
+      "style": [
+        "suprematism"
+      ],
+      "place": [
+        "russia"
+      ],
+      "creator": [
+        "Kazimir Malevich"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_eight_red_rectangles",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Səkkiz qırmızı düzbucaqlı",
+        "Suprematist Composition Eight Red Rectangles",
+        "Eight Red Rectangles"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "abstract-art"
+      ],
+      "cohort": [
+        "suprematism",
+        "geometric-abstraction"
+      ],
+      "style": [
+        "suprematism"
+      ],
+      "place": [
+        "russia"
+      ],
+      "creator": [
+        "Kazimir Malevich"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_moses",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Mikelancelonun Musası",
+        "Moses by Michelangelo"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "sculpture"
+      ],
+      "cohort": [
+        "catholic-sculpture",
+        "renaissance-sculpture"
+      ],
+      "style": [
+        "italian-renaissance"
+      ],
+      "place": [
+        "italy"
+      ],
+      "creator": [
+        "Michelangelo"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_dying_slave",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Ölən qul",
+        "The Dying Slave",
+        "Dying Slave"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "sculpture"
+      ],
+      "cohort": [
+        "catholic-sculpture",
+        "renaissance-sculpture"
+      ],
+      "style": [
+        "italian-renaissance"
+      ],
+      "place": [
+        "italy"
+      ],
+      "creator": [
+        "Michelangelo"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_rebellious_slave",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Üsyankar qul",
+        "The Rebellious Slave",
+        "Rebellious Slave"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "sculpture"
+      ],
+      "cohort": [
+        "catholic-sculpture",
+        "renaissance-sculpture"
+      ],
+      "style": [
+        "italian-renaissance"
+      ],
+      "place": [
+        "italy"
+      ],
+      "creator": [
+        "Michelangelo"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_bruges_madonna",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Brügge Madonnası",
+        "Madonna of Bruges"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "sculpture"
+      ],
+      "cohort": [
+        "catholic-sculpture",
+        "renaissance-sculpture"
+      ],
+      "style": [
+        "italian-renaissance"
+      ],
+      "place": [
+        "italy"
+      ],
+      "creator": [
+        "Michelangelo"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_monet_vase_chrysanthemums",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Vazada xrizantemlər",
+        "Vase of Chrysanthemums",
+        "Chrysanthemums by Monet"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "still-life"
+      ],
+      "cohort": [
+        "floral-still-life"
+      ],
+      "style": [
+        "impressionism"
+      ],
+      "place": [
+        "france"
+      ],
+      "creator": [
+        "Claude Monet"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_van_gogh_roses",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Ağ qızılgüllər",
+        "Roses by Vincent van Gogh",
+        "White Roses"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "still-life"
+      ],
+      "cohort": [
+        "floral-still-life"
+      ],
+      "style": [
+        "post-impressionism"
+      ],
+      "place": [
+        "france"
+      ],
+      "creator": [
+        "Vincent van Gogh"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_basket_roses",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Qızılgüllər səbəti",
+        "A Basket of Roses"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "still-life"
+      ],
+      "cohort": [
+        "floral-still-life"
+      ],
+      "style": [
+        "realism"
+      ],
+      "place": [
+        "france"
+      ],
+      "creator": [
+        "Henri Fantin-Latour"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_munch_anxiety",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Həyəcan",
+        "Anxiety by Edvard Munch"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "expressive-figure"
+      ],
+      "cohort": [
+        "expressionist-human-figure"
+      ],
+      "style": [
+        "expressionism",
+        "symbolism"
+      ],
+      "place": [
+        "norwegian-school"
+      ],
+      "creator": [
+        "Edvard Munch"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_munch_despair",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Ümidsizlik",
+        "Despair by Edvard Munch"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "expressive-figure"
+      ],
+      "cohort": [
+        "expressionist-human-figure"
+      ],
+      "style": [
+        "expressionism",
+        "symbolism"
+      ],
+      "place": [
+        "norwegian-school"
+      ],
+      "creator": [
+        "Edvard Munch"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_munch_melancholy",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Melanxoliya",
+        "Melancholy by Edvard Munch"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "expressive-figure"
+      ],
+      "cohort": [
+        "expressionist-human-figure"
+      ],
+      "style": [
+        "expressionism",
+        "symbolism"
+      ],
+      "place": [
+        "norwegian-school"
+      ],
+      "creator": [
+        "Edvard Munch"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_munch_vampire",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Vampir",
+        "Vampire by Edvard Munch",
+        "Love and Pain"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "expressive-figure"
+      ],
+      "cohort": [
+        "expressionist-human-figure"
+      ],
+      "style": [
+        "expressionism",
+        "symbolism"
+      ],
+      "place": [
+        "norwegian-school"
+      ],
+      "creator": [
+        "Edvard Munch"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_deijman_anatomy",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Doktor Deymanın anatomiya dərsi",
+        "The Anatomy Lesson of Dr Deijman"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "portrait"
+      ],
+      "cohort": [
+        "medical-group-portrait",
+        "group-portrait"
+      ],
+      "style": [
+        "baroque",
+        "dutch-golden-age"
+      ],
+      "place": [
+        "dutch-school"
+      ],
+      "creator": [
+        "Rembrandt van Rijn"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_gross_clinic",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Qross klinikası",
+        "The Gross Clinic"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "portrait"
+      ],
+      "cohort": [
+        "medical-group-portrait",
+        "group-portrait"
+      ],
+      "style": [
+        "realism"
+      ],
+      "place": [
+        "american-school"
+      ],
+      "creator": [
+        "Thomas Eakins"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_agnew_clinic",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Eqnyu klinikası",
+        "The Agnew Clinic"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "portrait"
+      ],
+      "cohort": [
+        "medical-group-portrait",
+        "group-portrait"
+      ],
+      "style": [
+        "realism"
+      ],
+      "place": [
+        "american-school"
+      ],
+      "creator": [
+        "Thomas Eakins"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_orgaz_burial",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Orqas qrafının dəfni",
+        "The Burial of the Count of Orgaz"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "funerary-ceremony"
+      ],
+      "cohort": [
+        "funerary-scene"
+      ],
+      "style": [
+        "mannerism"
+      ],
+      "place": [
+        "spanish-school"
+      ],
+      "creator": [
+        "El Greco"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_atala_burial",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Atalanın dəfni",
+        "The Burial of Atala"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "funerary-ceremony"
+      ],
+      "cohort": [
+        "funerary-scene"
+      ],
+      "style": [
+        "romanticism"
+      ]
+    }
+  },
+  {
+    "_id": "art_choice_shelley_funeral",
+    "category": "art",
+    "answers": {
+      "title": [
+        "Şellinin dəfni",
+        "The Funeral of Shelley"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "funerary-ceremony"
+      ],
+      "cohort": [
+        "funerary-scene"
+      ],
+      "style": [
+        "romanticism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_robie_house",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Robi evi",
+        "Robie House",
+        "Frederick C Robie House"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "residence"
+      ],
+      "cohort": [
+        "house-villa",
+        "modern-landmark"
+      ],
+      "style": [
+        "modernism"
+      ],
+      "place": [
+        "us"
+      ],
+      "creator": [
+        "Frank Lloyd Wright"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_villa_savoye",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Savua villası",
+        "Villa Savoye"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "residence"
+      ],
+      "cohort": [
+        "house-villa",
+        "modern-landmark"
+      ],
+      "style": [
+        "modernism"
+      ],
+      "place": [
+        "france"
+      ],
+      "creator": [
+        "Le Corbusier"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_casa_vicens",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Casa Vicens",
+        "Visaens evi"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "residence"
+      ],
+      "cohort": [
+        "house-villa",
+        "gaudi-catalan-modernisme"
+      ],
+      "style": [
+        "catalan-modernisme"
+      ],
+      "place": [
+        "spain",
+        "barcelona"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_casa_amatller",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Casa Amatller",
+        "Amatler evi"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "residence"
+      ],
+      "cohort": [
+        "house-villa",
+        "gaudi-catalan-modernisme"
+      ],
+      "style": [
+        "catalan-modernisme"
+      ],
+      "place": [
+        "spain",
+        "barcelona"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_titus_arch",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Tit tağı",
+        "Arch of Titus",
+        "Titus Arch"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "gate-arch"
+      ],
+      "cohort": [
+        "city-gateway-arch",
+        "ancient-civic-architecture"
+      ],
+      "style": [
+        "ancient-classical"
+      ],
+      "place": [
+        "italy",
+        "rome"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_constantine_arch",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Konstantin tağı",
+        "Arch of Constantine",
+        "Constantine Arch"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "gate-arch"
+      ],
+      "cohort": [
+        "city-gateway-arch",
+        "ancient-civic-architecture"
+      ],
+      "style": [
+        "ancient-classical"
+      ],
+      "place": [
+        "italy",
+        "rome"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_india_gate",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Hindistan qapısı",
+        "India Gate"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "gate-arch"
+      ],
+      "cohort": [
+        "city-gateway-arch"
+      ],
+      "style": [
+        "neoclassical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_marble_arch",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Mərmər tağ",
+        "Marble Arch"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "gate-arch"
+      ],
+      "cohort": [
+        "city-gateway-arch"
+      ],
+      "style": [
+        "neoclassical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_el_jem",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Əl-Cem amfiteatrı",
+        "Amphitheatre of El Jem"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "amphitheatre"
+      ],
+      "cohort": [
+        "ancient-civic-architecture",
+        "roman-amphitheatre"
+      ],
+      "style": [
+        "ancient-classical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_nimes_arena",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Nim arenası",
+        "Arena of Nîmes",
+        "Arena of Nimes"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "amphitheatre"
+      ],
+      "cohort": [
+        "ancient-civic-architecture",
+        "roman-amphitheatre"
+      ],
+      "style": [
+        "ancient-classical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_pula_arena",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Pula arenası",
+        "Pula Arena"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "amphitheatre"
+      ],
+      "cohort": [
+        "ancient-civic-architecture",
+        "roman-amphitheatre"
+      ],
+      "style": [
+        "ancient-classical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_verona_arena",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Verona arenası",
+        "Verona Arena"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "amphitheatre"
+      ],
+      "cohort": [
+        "ancient-civic-architecture",
+        "roman-amphitheatre"
+      ],
+      "style": [
+        "ancient-classical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_grand_bazaar",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "İstanbul Böyük bazarı",
+        "Qapalıçarşı",
+        "Grand Bazaar Istanbul"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "market"
+      ],
+      "cohort": [
+        "islamic-historic-market"
+      ],
+      "style": [
+        "islamic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_spice_bazaar",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Misir bazarı",
+        "Mısır Çarşısı",
+        "Spice Bazaar"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "market"
+      ],
+      "cohort": [
+        "islamic-historic-market"
+      ],
+      "style": [
+        "islamic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_vakil_bazaar",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Vəkil bazarı",
+        "Vakil Bazaar"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "market"
+      ],
+      "cohort": [
+        "islamic-historic-market"
+      ],
+      "style": [
+        "islamic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_khan_el_khalili",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Xan əl-Xəlili bazarı",
+        "Khan el-Khalili"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "market"
+      ],
+      "cohort": [
+        "islamic-historic-market"
+      ],
+      "style": [
+        "islamic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_tokyo_tower",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Tokio qülləsi",
+        "Tokyo Tower"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "iconic-observation-tower",
+        "lattice-tower"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_blackpool_tower",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Blekpul qülləsi",
+        "Blackpool Tower"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "iconic-observation-tower",
+        "lattice-tower"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_berlin_radio_tower",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Berlin radio qülləsi",
+        "Berlin Radio Tower",
+        "Berliner Funkturm"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "iconic-observation-tower",
+        "lattice-tower"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_giotto_campanile",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Cotto zəng qülləsi",
+        "Giotto’s Bell Tower",
+        "Giotto's Campanile"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "historic-bell-tower"
+      ],
+      "style": [
+        "gothic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_st_marks_campanile",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Müqəddəs Mark zəng qülləsi",
+        "St Mark’s Campanile",
+        "St Mark's Campanile"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "historic-bell-tower"
+      ],
+      "style": [
+        "gothic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_giralda",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Xiralda qülləsi",
+        "Giralda",
+        "La Giralda"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "historic-bell-tower"
+      ],
+      "style": [
+        "gothic"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_torre_del_oro",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Qızıl qüllə",
+        "Torre del Oro"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "tower"
+      ],
+      "cohort": [
+        "historical-defensive-tower"
+      ],
+      "style": [
+        "islamic"
+      ],
+      "place": [
+        "spain"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_four_rivers_fountain",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Dörd çay fəvvarəsi",
+        "Fontana dei Quattro Fiumi",
+        "Fountain of the Four Rivers"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "fountain"
+      ],
+      "cohort": [
+        "baroque-monument-fountain"
+      ],
+      "style": [
+        "baroque"
+      ],
+      "place": [
+        "italy"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_neptune_bologna",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Bolonya Neptun fəvvarəsi",
+        "Fountain of Neptune Bologna",
+        "Fontana del Nettuno Bologna"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "fountain"
+      ],
+      "cohort": [
+        "baroque-monument-fountain"
+      ],
+      "style": [
+        "baroque"
+      ],
+      "place": [
+        "italy"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_acqua_paola",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Akva Paola fəvvarəsi",
+        "Fontana dell’Acqua Paola",
+        "Fontana dell'Acqua Paola"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "fountain"
+      ],
+      "cohort": [
+        "baroque-monument-fountain"
+      ],
+      "style": [
+        "baroque"
+      ],
+      "place": [
+        "italy"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_triton_fountain",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Triton fəvvarəsi",
+        "Fontana del Tritone",
+        "Triton Fountain"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "fountain"
+      ],
+      "cohort": [
+        "baroque-monument-fountain"
+      ],
+      "style": [
+        "baroque"
+      ],
+      "place": [
+        "italy"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_burj_al_arab",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Bürc əl-Ərəb",
+        "Burj Al Arab"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "hotel-resort"
+      ],
+      "cohort": [
+        "modern-landmark",
+        "iconic-resort-hotel"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_atlantis_palm",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Atlantis The Palm",
+        "Atlantis Palma"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "hotel-resort"
+      ],
+      "cohort": [
+        "modern-landmark",
+        "iconic-resort-hotel"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_emirates_palace",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Emirates Palace",
+        "Əmirliklər sarayı"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "hotel-resort"
+      ],
+      "cohort": [
+        "modern-landmark",
+        "iconic-resort-hotel"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_bellagio",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Bellagio",
+        "Bellacio oteli"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "hotel-resort"
+      ],
+      "cohort": [
+        "modern-landmark",
+        "iconic-resort-hotel"
+      ],
+      "style": [
+        "modernism"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_hungary_parliament",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Macarıstan parlamenti",
+        "Hungarian Parliament Building"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "government-building"
+      ],
+      "cohort": [
+        "monumental-government-building"
+      ],
+      "style": [
+        "neoclassical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_reichstag",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Reyxstaq binası",
+        "Reichstag building"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "government-building"
+      ],
+      "cohort": [
+        "monumental-government-building"
+      ],
+      "style": [
+        "neoclassical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_bucharest_parliament",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Buxarest Parlament sarayı",
+        "Palace of the Parliament"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "government-building"
+      ],
+      "cohort": [
+        "monumental-government-building"
+      ],
+      "style": [
+        "neoclassical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_capitol",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "ABŞ Kapitoli",
+        "United States Capitol",
+        "US Capitol"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "government-building"
+      ],
+      "cohort": [
+        "monumental-government-building"
+      ],
+      "style": [
+        "neoclassical"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_melk_abbey",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Melk abbatlığı",
+        "Melk Abbey",
+        "Stift Melk"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "monastery-abbey"
+      ],
+      "cohort": [
+        "european-monastery"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_montserrat_monastery",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Monserrat monastırı",
+        "Montserrat Monastery",
+        "Santa Maria de Montserrat"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "monastery-abbey"
+      ],
+      "cohort": [
+        "european-monastery"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_saint_gall_abbey",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Müqəddəs Qall abbatlığı",
+        "Abbey of Saint Gall",
+        "Abbey of St Gall"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "monastery-abbey"
+      ],
+      "cohort": [
+        "european-monastery"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_ciutadella_park",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Siutadelya parkı",
+        "Parc de la Ciutadella"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "public-park"
+      ],
+      "cohort": [
+        "architectural-landscape-park"
+      ],
+      "place": [
+        "spain",
+        "barcelona"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_horta_park",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Horta labirint parkı",
+        "Parc del Laberint d’Horta",
+        "Parc del Laberint d'Horta"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "public-park"
+      ],
+      "cohort": [
+        "architectural-landscape-park"
+      ],
+      "place": [
+        "spain",
+        "barcelona"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_villa_deste",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Villa d’Este bağları",
+        "Villa d’Este Gardens",
+        "Villa d'Este"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "public-park"
+      ],
+      "cohort": [
+        "architectural-landscape-park"
+      ],
+      "place": [
+        "italy"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_bomazo_park",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Bomarso parkı",
+        "Sacro Bosco",
+        "Park of the Monsters"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "public-park"
+      ],
+      "cohort": [
+        "architectural-landscape-park"
+      ],
+      "place": [
+        "italy"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_pompeii",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Pompey qədim şəhəri",
+        "Pompeii"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "archaeological-settlement"
+      ],
+      "cohort": [
+        "ancient-archaeological-complex"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_persepolis",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Persepolis",
+        "Taxti-Cəmşid"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "archaeological-settlement"
+      ],
+      "cohort": [
+        "ancient-archaeological-complex"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_angkor_thom",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Anqkor Thom",
+        "Angkor Thom"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "archaeological-settlement"
+      ],
+      "cohort": [
+        "ancient-archaeological-complex"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_mohenjo_daro",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Mohenjo-daro",
+        "Mohenjo Daro"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "archaeological-settlement"
+      ],
+      "cohort": [
+        "ancient-archaeological-complex"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_st_pancras",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Sent-Pankras dəmiryol vağzalı",
+        "St Pancras railway station"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "railway-station"
+      ],
+      "cohort": [
+        "historic-railway-station"
+      ],
+      "style": [
+        "historic-revival"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_antwerp_station",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Antverpen Mərkəzi vağzalı",
+        "Antwerp Central Railway Station"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "railway-station"
+      ],
+      "cohort": [
+        "historic-railway-station"
+      ],
+      "style": [
+        "historic-revival"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_kuala_lumpur_station",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Kuala-Lumpur dəmiryol vağzalı",
+        "Kuala Lumpur railway station"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "railway-station"
+      ],
+      "cohort": [
+        "historic-railway-station"
+      ],
+      "style": [
+        "historic-revival"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_howrah_station",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Hovra vağzalı",
+        "Howrah railway station",
+        "Howrah Junction"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "railway-station"
+      ],
+      "cohort": [
+        "historic-railway-station"
+      ],
+      "style": [
+        "historic-revival"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_ad_deir",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Əd-Deyr",
+        "Ad Deir",
+        "Petra Monastery"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "mausoleum"
+      ],
+      "cohort": [
+        "ancient-tomb",
+        "rock-cut-tomb"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_royal_tombs_petra",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Petranın Kral türbələri",
+        "Royal Tombs of Petra"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "mausoleum"
+      ],
+      "cohort": [
+        "ancient-tomb",
+        "rock-cut-tomb"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_qasr_al_farid",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Qəsr əl-Fərid",
+        "Qasr al-Farid",
+        "Hegra Lonely Castle"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "mausoleum"
+      ],
+      "cohort": [
+        "ancient-tomb",
+        "rock-cut-tomb"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_la_scala",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "La Skala opera teatrı",
+        "La Scala",
+        "Teatro alla Scala"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "performance-venue"
+      ],
+      "cohort": [
+        "opera-theatre",
+        "modern-performance-venue"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_royal_opera_house",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "London Kral Opera Teatrı",
+        "Royal Opera House"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "performance-venue"
+      ],
+      "cohort": [
+        "opera-theatre",
+        "modern-performance-venue"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_disney_concert_hall",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Uolt Disney konsert zalı",
+        "Walt Disney Concert Hall"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "performance-venue"
+      ],
+      "cohort": [
+        "concert-hall",
+        "modern-performance-venue"
+      ]
+    }
+  },
+  {
+    "_id": "architecture_choice_musikverein",
+    "category": "architecture",
+    "answers": {
+      "title": [
+        "Vyana Musikferayn konsert zalı",
+        "Musikverein Vienna"
+      ]
+    },
+    "quiz_tags": {
+      "entity": [
+        "performance-venue"
+      ],
+      "cohort": [
+        "concert-hall",
+        "modern-performance-venue"
+      ]
+    }
+  }
+]

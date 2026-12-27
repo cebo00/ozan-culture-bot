@@ -20,11 +20,19 @@ from games.cultural_game.models import primary
 def test_actual_bank_similar_options(qid, cohort):
     bank = questions.load()["cultural_questions"]
     row = next(q for q in bank if q["_id"] == qid)
-    cohort_titles = {primary(x) for x in (*bank, *questions._SUPPLEMENTAL)
+    cohort_titles = {primary(x) for x in (*bank, *questions.supplemental_bank())
                      if cohort in questions._related_features(x)[-1]}
     choices, correct = questions.choice_options(row, bank)
     assert choices[correct] == primary(row)
-    assert set(choices) <= cohort_titles
+    if qid == "art_020":
+        # The visual class is stricter than the previous era-only grouping:
+        # offer other domestic/interior paintings, not unrelated landscapes.
+        entity = questions._related_features(row)[0]
+        matched = {primary(x) for x in (*bank, *questions.supplemental_bank())
+                   if x["category"] == "art" and questions._related_features(x)[0] == entity}
+        assert set(choices) <= matched
+    else:
+        assert set(choices) <= cohort_titles
     if qid == "architecture_036":
         assert "Təbriz Göy məscidi" not in choices  # Shares the Blue Mosque alias.
 

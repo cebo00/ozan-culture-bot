@@ -13,9 +13,10 @@ def test_new_questions_have_unique_usable_choices():
     bank = load(ROOT / 'data')['cultural_questions']
     reviewed = json.loads(MANIFEST.read_text())
     limits = {'film': 269, 'history': 91}
-    new = [q for q in bank if not q['_id'].startswith('serial_') and q['_id'].rsplit('_', 1)[-1].isdigit()
+    original_ids = {q['_id'] for q in json.loads((ROOT / 'data' / 'cultural_questions.json').read_text())}
+    new = [q for q in bank if q['_id'] in original_ids and not q['_id'].startswith('serial_') and q['_id'].rsplit('_', 1)[-1].isdigit()
            and int(q['_id'].rsplit('_', 1)[-1]) > limits.get(q['category'], 60)]
-    assert Counter(q['category'] for q in new) == {q['category']: 50 for q in bank}
+    assert Counter(q['category'] for q in new) == {q['category']: 50 for q in bank if q["_id"] in original_ids}
     by_category = defaultdict(list)
     for row in bank:
         if row['category'] == 'film':

@@ -42,8 +42,8 @@ def test_old_callback_easy_keeps_original_question_kind(app):
 
 def test_complete_literature_pool_and_recovered_old_invitation(app):
     questions = choose(app.db, -1, ["literature", "book"], 500)
-    assert len({q["_id"] for q in questions}) == 330
-    assert Counter(q["category"] for q in questions) == dict.fromkeys(LITERATURE_KINDS, 110)
+    assert len({q["_id"] for q in questions}) == 350
+    assert Counter(q["category"] for q in questions) == {"book": 117, "poetry": 117, "theatre": 116}
     # Old persistent lobby records can contain old categories; no crash or
     # repeated public label on invitation rendering.
     assert not app.game.start(-1, 1, ["book", "poetry", "theatre"])

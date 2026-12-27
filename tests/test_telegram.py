@@ -59,7 +59,7 @@ def test_commands_and_mixed(app):
     h(update(cb="go:1:all", uid=2))
     assert not app.state()
     h(update(cb="go:1:all"))
-    assert len(app.state()["categories"]) == len(CATEGORIES) == 7
+    assert len(app.state()["categories"]) == len(CATEGORIES) == 8
     assert app.state()["phase"] == "lobby"
     assert app.state()["mode"] == "easy"
     h(update(cb=f"lobby:{app.state()['sid']}:join"))
