@@ -30,7 +30,7 @@ progress::-webkit-progress-value{background:var(--gold)}
 .options button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .feedback{margin-top:12px;border-left:3px solid var(--bad);padding:9px 10px;background:#37252d;border-radius:3px 9px 9px 3px;color:var(--bad)}
 .feedback[data-correct="true"]{border-color:var(--good);color:var(--good)}
-.feedback p{margin:3px 0 0;font-size:.9rem}
+.feedback a{color:inherit}
 .finalScore{font-size:1.5rem;font-weight:800;color:var(--gold)}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
 .metrics div{padding:7px;background:#322630;border-radius:10px;text-align:center}

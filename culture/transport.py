@@ -12,6 +12,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 from config import BRAND, USERNAME
 from culture.clips import post_url
 from culture.delivery import PromptDeferred, telegram_wait
+from culture.image_credits import credit_url
 from culture.visual_media import requires_image, read_visual
 from culture.film_posters import DIGEST, FILE_PATH, read_remote, filename
 from games.cultural_game.models import CATEGORIES, MODES, category_label, primary, public_category
@@ -273,25 +274,17 @@ class Telegram:
             if winners
             else "Düzgün cavab olmadı."
         )
-        parts = [heading, f"<b>{escape(primary(q))}</b>"]
+        answer = escape(primary(q))
+        # The answer itself links to the image license, rather than adding a
+        # separate source block to the result. Film credits remain in /credits.
+        if q.get("media") and q.get("_id"):
+            answer = f'<a href="{escape(credit_url(q["_id"]))}">{answer}</a>'
+        parts = [heading, f"<b>{answer}</b>"]
         for event in winners[:6]:
             parts.append(f"{escape(event['name'][:28])}  +{event['points']} xal")
         if len(winners) > 6:
             parts.append(f"və daha {len(winners) - 6} iştirakçı")
-        parts.append("\n" + escape(q["explanation"]))
         media = q.get("film_poster") or q.get("media")
-        if media:
-            parts.append(
-                f'<a href="{escape(media["source"])}">{escape(media["attribution"])}</a> · {escape(media["license"])}'
-            )
-            if media.get("license_url"):
-                parts.append(
-                    f'<a href="{escape(media["license_url"])}">Lisenziya</a> · ölçü dəyişdirilib'
-                )
-        if q.get("film_poster"):
-            parts.append("Poster məlumatı · /credits")
-        if q.get("source_url"):
-            parts.append(f'<a href="{escape(q["source_url"])}">Mənbə</a>')
         if levelups:
             labels = [f"{escape(row['name'][:24])} · LVL {row['level']}" for row in levelups[:4]]
             if len(levelups) > 4:

@@ -91,7 +91,8 @@ def image_credit(q):
     media = q.get("media")
     if not media:
         return None
-    return {"label": media["attribution"] + " · " + media["license"],
+    from culture.image_credits import credit_path
+    return {"path": credit_path(q["id"]), "label": media["attribution"] + " · " + media["license"],
             "source": media["source"], "license_url": media.get("license_url", "")}
 
 
@@ -305,7 +306,7 @@ def play(db, user, request, *, now=None):
     doc = db.mini_quizzes.find_one({"_id": key})
     sync(db, doc)
     feedback = ({"correct": is_correct, "answer": q["answer"],
-                 "explanation": q["explanation"], "points": result["points"],
+                 "points": result["points"],
                  "timeout": expired} if won else None)
     if feedback and (credit := image_credit(q)):
         feedback["image_credit"] = credit

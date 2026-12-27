@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from config import ROOT
 from culture.visual_media import materialized
 
-from .models import category_label, context, primary
+from .models import category_label, primary
 
 ASSETS = ROOT / "assets"
 INK = "#720f16"
@@ -112,10 +112,6 @@ def result_card(q, winners):
         x = (1080 - image.width) // 2
         im.paste(image, (x, 563))
     center(draw, 938 if image else 702, primary(q), 60 if image else 82, width=925)
-    if detail := context(q):
-        center(
-            draw, 1017 if image else 845, detail, 44 if image else 51, "Serif-Regular"
-        )
     if len(winners) == 1:
         winner = winners[0]
         caption = f"{winner['name']}   ·   +{winner['points']} xal"
