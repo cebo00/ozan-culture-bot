@@ -14,7 +14,7 @@ from pymongo.errors import PyMongoError
 
 from config import ROOT
 from culture.progression import MAX_LEVEL, level_for, rank_for, tier_for
-from culture import mastery_badges
+from culture import mastery_badges, passport_panel
 from games.cultural_game import scoring
 from games.cultural_game.visuals import fit, font, center
 
@@ -158,23 +158,8 @@ def card_hash(profile, picture=None, avatar_id=None):
 
 def send(bot, db, chat, uid, display_name=None, username=None):
     p = data(db, uid, display_name, username)
-    caption = scoring.stats(db, uid, display_name, profile=p)
-    caption += f"\n\nLVL {p['level']} · {p['tier']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']} cavablandırılan tur)\nTəsdiqlənmiş Culture qələbələri · {p['wins']}"
-    progress = ("\nMaksimum səviyyə · LVL 100" if p["level"] >= MAX_LEVEL
-                else f"\nNövbəti səviyyəyə · {p['xp_to_next']} XP")
-    # Mastery points are shown once in the detailed statistics, not on the card.
-    caption += progress
-    expanded = None
-    if len(caption.encode("utf-16-le")) // 2 > 980:
-        expanded = caption
-        caption = f"👤 <b>Statistikam</b> · {escape(p['nick'])}\nOyun sayı · {p['games']}\nDüzgün cavablar · {p['correct']}\nXal · {p['score']}\nLVL {p['level']} · {p['tier']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']})\nCulture qələbələri · {p['wins']}" + progress
-    def with_details(msg):
-        if expanded:
-            try:
-                bot.send_message(chat, expanded, parse_mode="HTML")
-            except Exception as exc:
-                log.info("Passport expanded stats unavailable: %s", type(exc).__name__)
-        return msg
+    caption = passport_panel.caption(p)
+    keyboard = passport_panel.keyboard(uid)
     ref = avatar_reference(bot, uid)
     # Telegram's file_unique_id changes with the avatar bytes and is stable
     # across bot requests. On a cache hit avoid downloading/decoding the avatar.
@@ -185,7 +170,8 @@ def send(bot, db, chat, uid, display_name=None, username=None):
         existing = db.passport_cache.find_one({"_id":uid,"card_hash":key})
         if existing and existing.get("file_id"):
             try:
-                return with_details(bot.send_photo(chat,existing["file_id"],caption=caption,parse_mode="HTML"))
+                return passport_panel.register(db, chat, uid, bot.send_photo(
+                    chat, existing["file_id"], caption=caption, reply_markup=keyboard, parse_mode="HTML"), "photo")
             except ApiTelegramException as exc:
                 if exc.error_code != 400 or not any(s in exc.description.lower() for s in ("file_id","file reference","file identifier","file_reference")):
                     raise
@@ -195,20 +181,21 @@ def send(bot, db, chat, uid, display_name=None, username=None):
                 # Do not cache a fallback under the identity of a real avatar.
                 key = card_hash(p)
         with render(p,picture) as out:
-            msg = bot.send_photo(chat,out,caption=caption,parse_mode="HTML")
+            msg = bot.send_photo(chat,out,caption=caption,reply_markup=keyboard,parse_mode="HTML")
         try:
             file_id = msg.photo[-1].file_id
             if file_id:
                 db.passport_cache.update_one({"_id":uid},{"$set":{"card_hash":key,"file_id":file_id}},upsert=True)
         except (PyMongoError,IndexError,AttributeError,TypeError):
             log.info("Passport cache unavailable")
-        return with_details(msg)
+        return passport_panel.register(db, chat, uid, msg, "photo")
     except Exception as exc:
         log.warning("Passport delivery fallback: %s",type(exc).__name__)
         if isinstance(exc, ApiTelegramException) and exc.error_code == 429:
             return None
         try:
-            return bot.send_message(chat,expanded or caption,parse_mode="HTML")
+            return passport_panel.register(db, chat, uid, bot.send_message(
+                chat, caption, reply_markup=keyboard, parse_mode="HTML"), "text")
         except Exception as fallback_error:
             log.warning("Passport text unavailable: %s", type(fallback_error).__name__)
             return None

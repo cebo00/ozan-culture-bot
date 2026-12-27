@@ -16,7 +16,8 @@ def test_passport_command_cache_and_data_refresh(app):
         "category":"music","session":"x","round":0,"points":10,"at":app.clock()})
     app.handlers.handle(update("/cultureme"))
     assert isinstance(app.bot.pictures[-1][1],bytes)
-    assert "100%" in app.bot.pictures[-1][2]
+    app.handlers.handle(update(cb="card:1:games", mid=app.bot.seq))
+    assert "100%" in app.bot.edits[-1][3]
     assert app.db.passport_cache.count_documents({"_id":1}) == 1
 
 
@@ -116,11 +117,13 @@ def test_tier_card_automatic_crossings_and_cap(app):
         with Image.open(BytesIO(photo[1])) as card:
             assert card.size == (1440,900)
             colors.setdefault(tier,card.getpixel((15,15)))
-        assert f"LVL {min(level,100)} · {tier}" in photo[2]
+        app.handlers.handle(update(cb="card:1:level", mid=app.bot.seq))
+        detail = app.bot.edits[-1][3]
+        assert f"LVL {min(level,100)} · {tier}" in detail
         assert passport.template_for(p).is_file()
         if level >= 100:
-            assert "Maksimum səviyyə · LVL 100" in photo[2]
-            assert "Növbəti səviyyəyə" not in photo[2] and "LVL 101" not in photo[2]
+            assert "Maksimum səviyyə · LVL 100" in detail
+            assert "Növbəti səviyyəyə" not in detail and "LVL 101" not in detail
             assert p["score"] == total
         app.handlers.handle(update("/cultureme"))
         assert app.bot.pictures[-1][1] == "valid-file-id"

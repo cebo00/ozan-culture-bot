@@ -133,9 +133,11 @@ def test_card_and_miniapp_show_mastery_not_generic_rosettes(app):
     app.handlers.handle(update("/cultureme"))
     card = app.bot.pictures[-1]
     assert Image.open(BytesIO(card[1])).size == (1440,900)
-    assert "İlk düzgün cavab" not in card[2] and "Kateqoriya ustalığı" in card[2]
-    assert "Film/Serial · Ustad" in card[2] and "Ustalıq xalı · 725" in card[2]
-    assert "Nailiyyət xalı" not in card[2]
+    assert "İlk düzgün cavab" not in card[2] and "bölməni seç" in card[2]
+    app.handlers.handle(update(cb="card:1:awards", mid=app.bot.seq))
+    detail = app.bot.edits[-1][3]
+    assert "Kateqoriya ustalığı" in detail and "Film/Serial · Ustad" in detail
+    assert "Ustalıq xalı · 725" in detail and "Nailiyyət xalı" not in detail
     profile = miniapp.dashboard(app.db, {"id":1,"first_name":"Ozan"})["profile"]
     assert len(profile["mastery"]) == 9
     assert profile["mastery_points"] == 725 and profile["score"] == p["score"]

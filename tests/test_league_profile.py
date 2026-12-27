@@ -14,8 +14,10 @@ def test_computed_profile_and_telegram_name(app):
     app.handlers.handle(update("/cultureme"))
     reply = app.bot.pictures[-1][2]
     assert "Şəbnəm" in reply and "Köhnə ad" not in reply
-    assert "İlk düzgün cavab" in reply
-    assert "Oyun sayı · 1" in reply and "Düzgün cavablar · 1" in reply
+    assert "İlk düzgün cavab" not in reply and "Oyun sayı" not in reply
+    app.handlers.handle(update(cb="card:1:games", mid=app.bot.seq))
+    detail=app.bot.edits[-1][3]
+    assert "Oyun sayı · 1" in detail and "Düzgün cavablar · 1" in detail
     assert "&lt;ad&gt;" in scoring.stats(app.db, 1, "<ad>")
     app.handlers.handle(update(cb="cmd:cultureme", uid=2))
     assert "Şəbnəm" in app.bot.pictures[-1][2]

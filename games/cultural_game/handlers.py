@@ -189,6 +189,10 @@ class Handlers:
                     and cb.data.startswith("music:")
                 ):
                     alert = self.music.click(uid, cb.data, m.message_id)
+                elif cb.data.startswith("card:"):
+                    from culture import passport_panel
+                    alert = passport_panel.click(self.bot, self.db, chat, uid, m.message_id, cb.data,
+                                                  player_for(user).name, getattr(user, "username", None))
                 elif cb.data.startswith("league:"):
                     parts = cb.data.split(":")
                     if len(parts) == 3 or (len(parts) == 4 and parts[2] in league.LEGACY_MODES):

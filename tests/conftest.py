@@ -23,6 +23,7 @@ class FakeBot:
         self.answers = []
         self.keys = []
         self.edits = []
+        self.deleted = []
         self.fail = False
         self.seq = 100
 
@@ -46,6 +47,10 @@ class FakeBot:
 
     def edit_message_text(self, text, chat_id, message_id, reply_markup=None, **kw):
         self.edits.append(("text", chat_id, message_id, text, reply_markup))
+
+    def delete_message(self, chat, mid):
+        self.deleted.append((chat, mid))
+        return True
 
     def answer_callback_query(self, id, text=None):
         self.answers.append(text)
