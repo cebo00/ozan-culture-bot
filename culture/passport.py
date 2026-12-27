@@ -152,7 +152,7 @@ def card_hash(profile, picture=None, avatar_id=None):
     return hashlib.sha256(json.dumps({"profile":visible, "avatar":avatar_hash,
         "tier":tier_for(profile["level"]),
         "bg":hashlib.sha256(template_for(profile).read_bytes()).hexdigest(),
-        "year":profile.get("card_year",card_year()), "version":6},
+        "year":profile.get("card_year",card_year()), "version":7},
         sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 
