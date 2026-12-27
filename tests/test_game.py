@@ -526,7 +526,7 @@ def test_retired_content_is_not_played_after_upgrade(app):
     from games.cultural_game.questions import RETIRED_IDS, RETIRED_RIDDLES, choose, seed
 
     db = app.db
-    assert CATEGORIES["history"] == "🌍 Tarix"
+    assert CATEGORIES["history"] == "📜 Tarix"
     old = dict(
         db.cultural_questions.find_one({"_id": "history_001"}), _id="history_007"
     )
