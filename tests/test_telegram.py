@@ -56,8 +56,6 @@ def test_commands_and_mixed(app):
     assert {b["callback_data"].split(":")[-1] for row in opts for b in row} == set(
         CATEGORIES
     ) | {"all", "custom", "easy", "classic"}
-    h(update(cb="go:1:all", uid=2))
-    assert not app.state()
     h(update(cb="go:1:all"))
     assert len(app.state()["categories"]) == len(CATEGORIES) == 9
     assert app.state()["phase"] == "lobby"
@@ -84,15 +82,40 @@ def test_custom_and_settings(app):
     assert not app.db.group_settings.find_one({})
     h(update(cb="set:5", uid=10))
     h(update(cb="set:hints", uid=10))
-    h(update(cb="go:1:custom"))
-    h(update(cb="go:1:selected"))
+    h(update(cb="go:1:custom", uid=2))
+    h(update(cb="go:1:selected", uid=3))
     assert not app.state()
-    h(update(cb="pick:1:film"))
-    h(update(cb="pick:1:book"))
-    h(update(cb="go:1:selected"))
+    h(update(cb="pick:1:film", uid=3))
+    h(update(cb="pick:1:book", uid=4))
+    h(update(cb="go:1:selected", uid=5))
     g = app.state()
+    assert g["host"] == 5
     assert g["categories"] == ["film", "literature"] and len(g["questions"]) == 5
     assert not g["schedule"]
+
+
+def test_any_group_member_can_choose_category_and_mode(app):
+    h = app.handlers.handle
+    h(update("/culture", uid=1))
+    mid = app.bot.seq
+    h(update(cb="mode:1:classic", uid=2, mid=mid))
+    keys = app.bot.keys[-1].to_dict()["inline_keyboard"]
+    assert any(b["callback_data"] == "mode:1:classic" and b["text"].startswith("✓")
+               for row in keys for b in row)
+    h(update(cb="go:1:history", uid=3, mid=mid))
+    game = app.state()
+    assert game["host"] == 3
+    assert game["categories"] == ["history"]
+    assert game["mode"] == "classic"
+    h(update("/culturestop", uid=1))
+    assert app.state()["phase"] == "lobby"
+    h(update("/culturestop", uid=3))
+    assert app.state()["phase"] == "stopped"
+    # A consumed menu still cannot create a new game.
+    h(update(cb="go:1:flags", uid=4, mid=mid))
+    assert app.state()["phase"] == "stopped"
+    h(update(cb="go:1:history", uid=3, chat=3))
+    assert not app.state(3)
 
 
 def test_private_and_help(app):

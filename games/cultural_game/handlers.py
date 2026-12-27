@@ -481,8 +481,11 @@ class Handlers:
         if len(parts) != 3 or parts[0] not in ("go", "pick", "mode"):
             return "Yanlış seçim."
         action, owner, key = parts
-        if str(uid) != owner:
-            return "Mövzunu oyunu başladan şəxs seçir."
+        # The owner field identifies the original menu for legacy buttons.
+        # Group members share its selections; the member who starts the
+        # selected game becomes its host, not the member who opened the menu.
+        if not re.fullmatch(r"[0-9]{1,20}", owner):
+            return "Yanlış seçim."
         if cb.message.date and time() - cb.message.date > 600:
             return "Menyunun vaxtı bitib. /culture yazın."
         menu_id = f"menu:{chat}:{mid}"
@@ -506,7 +509,7 @@ class Handlers:
                 {"$set": {"mode": key, "created": time()}},
                 upsert=True,
             )
-            edit(menu(self.db, uid, chosen if record.get("custom") else None, key))
+            edit(menu(self.db, owner, chosen if record.get("custom") else None, key))
             return ""
         if action == "pick" or key in ("back", "custom"):
             if action == "pick":
@@ -520,7 +523,7 @@ class Handlers:
                 {"$set": {"chosen": sorted(chosen), "created": time(), "custom": key != "back"}},
                 upsert=True,
             )
-            edit(menu(self.db, uid, None if key == "back" else chosen, mode))
+            edit(menu(self.db, owner, None if key == "back" else chosen, mode))
             return ""
         if key == "selected":
             if not chosen:
