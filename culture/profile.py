@@ -33,11 +33,10 @@ COMMANDS = {
     "sitat": "Təsadüfi sitat",
     "fakt": "Günün faktı və yeni faktlar",
     "tovsiye": "Kitab, film və sənət tövsiyəsi",
-    "culture": "Qrupda yarış aç",
+    "culture": "Yarış aç və ya qeydiyyatı yenilə",
     "culturemusic": "Arxivdən təsadüfi mahnı dinlə",
     "culturestart": "Yarışı başlat",
     "cultureleave": "Qeydiyyatdan çıx",
-    "culturelist": "İştirakçı siyahısı",
     "privacy": "Məxfilik",
     "culturestop": "Oyunu dayandır",
     "culturetop": "Qrup liderləri · ümumi xal",
@@ -75,7 +74,7 @@ Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Ozan kartı:
 
 Düzgün cavab verən hər kəs turda bir dəfə xal alır. Klassik rejimdə ipucundan əvvəl düzgün cavab 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
-/cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
+/cultureleave ilə qeydiyyatdan çıx, /culture ilə açıq qeydiyyat panelini yenilə. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
 
 
 def sync_profile(bot, db, mini_app_url=""):

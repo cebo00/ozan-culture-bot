@@ -35,7 +35,7 @@ class Telegram:
             log.warning("Text delivery %s", type(e).__name__)
 
     @staticmethod
-    def invitation(g, *, closed=False):
+    def invitation(g, *, closed=False, max_units=1024):
         categories = list(dict.fromkeys(public_category(k) for k in g["categories"]))
         subjects = (
             "Qarışıq"
@@ -53,9 +53,9 @@ class Telegram:
             f"{len(g['questions'])} tur · {status}\n\n"
             f"👥 <b>İştirakçılar · {len(members)}</b>"
         )
-        # Leave room for the overflow notice within Telegram's 1024-unit caption.
-        # Keep the newest arrivals visible, in their original order.
-        budget = 960 - len(head.encode("utf-16-le")) // 2
+        # Text invites can show much more of the roster than old photo captions.
+        # Keep the newest arrivals visible if Telegram's limit is reached.
+        budget = max_units - 64 - len(head.encode("utf-16-le")) // 2
         lines = []
         for i, name in enumerate(reversed(members.values())):
             label = name if len(name) <= 32 else name[:31] + "…"
@@ -66,8 +66,6 @@ class Telegram:
             lines.append(escape(line))
         if len(lines) < len(members):
             head += f"\n… daha {len(members) - len(lines)} nəfər"
-            if not closed:
-                head += " · /culturelist"
         keyboard = (
             None
             if closed
@@ -79,14 +77,15 @@ class Telegram:
         return "\n".join([head, *reversed(lines)]), keyboard
 
     def invite(self, chat, g):
-        body, keyboard = self.invitation(g)
+        body, keyboard = self.invitation(g, max_units=4096)
         return self.text(chat, body, keyboard)
 
     def update_invite(self, g, *, closed=False):
         """Edit the signup message, including older photo invitations. Return a retry delay."""
         if not g.get("invite_id"):
             return 0
-        body, keyboard = self.invitation(g, closed=closed)
+        body, keyboard = self.invitation(g, closed=closed,
+                                         max_units=1024 if g.get("invite_photo", True) else 4096)
         args = {
             "chat_id": g["_id"],
             "message_id": g["invite_id"],
@@ -111,6 +110,26 @@ class Telegram:
             log.warning("Invitation edit failed (%s)", type(exc).__name__)
             return 3
         return 0
+
+    def retire_invite(self, g):
+        """Delete our previous panel only after the new one was persisted."""
+        mid = g.get("invite_id")
+        if not mid:
+            return
+        chat = g["_id"]
+        try:
+            self.bot.delete_message(chat, mid)
+            return
+        except (ApiException, OSError, ValueError):
+            pass
+        try:
+            payload = "Qoşulma paneli yeniləndi. Yeni panel aşağıdadır."
+            if g.get("invite_photo", True):
+                self.bot.edit_message_caption(payload, chat, mid, reply_markup=None)
+            else:
+                self.bot.edit_message_text(payload, chat, mid, reply_markup=None)
+        except (ApiException, OSError, ValueError) as exc:
+            log.warning("Old invitation retirement failed (%s)", type(exc).__name__)
 
     def close_invite(self, g):
         self.update_invite(g, closed=True)
