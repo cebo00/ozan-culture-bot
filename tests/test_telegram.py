@@ -512,3 +512,29 @@ def test_classic_first_correct_does_not_cut_other_players_time(app):
     send(update(answer, uid=2, mid=g["last_id"] + 2))
     assert app.state()["phase"] == "pause"
     assert set(app.state()["awards"]) == {"main:1", "main:2"}
+
+
+def test_group_settings_panel_admin_close(app, monkeypatch):
+    h = app.handlers.handle
+    h(update("/ayarlar", uid=2))
+    assert not app.bot.messages[-1][2]
+    h(update("/ayarlar", uid=10))
+    mid = app.bot.seq
+    rows = app.bot.messages[-1][2].to_dict()["inline_keyboard"]
+    assert rows[-1][0]["callback_data"] == "set:close"
+    h(update(cb="set:5", uid=2, mid=mid))
+    assert not app.db.group_settings.find_one({"_id":-1})
+    h(update(cb="set:close", uid=2, mid=mid))
+    assert not app.bot.deleted
+    h(update(cb="set:close", uid=10, mid=mid+1))
+    assert not app.bot.deleted
+    h(update(cb="set:close", uid=10, mid=mid))
+    assert app.bot.deleted == [(-1,mid)]
+    assert not app.db.bot_runtime.find_one({"_id":f"settings_panel:-1:{mid}"})
+    h(update("/ayarlar", uid=10))
+    mid = app.bot.seq
+    def fail(*args, **kw):
+        raise OSError("cannot delete")
+    monkeypatch.setattr(app.bot,"delete_message",fail)
+    h(update(cb="set:close", uid=10, mid=mid))
+    assert app.bot.edits[-1] == ("text",-1,mid,"Panel bağlandı.",None)

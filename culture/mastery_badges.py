@@ -81,11 +81,20 @@ def medallion(d, cx, cy, category, rank):
 def draw(d, badges, cream, muted):
     # Show only earned specialty tiers, never generic achievement/XP badges.
     d.text((1355, 653), "KATEQORİYA USTALIĞI", font=font(18,"Sans-Regular"), fill=muted, anchor="rm")
-    if not badges:
-        d.text((450, 732), "İlk kateqoriya nişanını qazan", font=font(26,"Sans-Regular"), fill=muted, anchor="lm")
-        return
-    for i, badge in enumerate(badges[:3]):
+    for i in range(3):
         x = 450 + i * 305
+        if i >= len(badges):
+            # A locked slot is not an achievement and never grants mastery XP.
+            # Keep all three positions legible without inventing a reward.
+            cx, cy = x+35, 732
+            d.ellipse((cx-35, cy-35, cx+35, cy+35), outline=muted, width=2)
+            d.arc((cx-9, cy-16, cx+9, cy+4), 180, 360, fill=muted, width=2)
+            d.rounded_rectangle((cx-12, cy-4, cx+12, cy+15), radius=3, outline=muted, width=2)
+            d.ellipse((cx-2, cy+3, cx+2, cy+7), fill=muted)
+            d.text((x+85, 716), "Növbəti rozet", font=font(24,"Serif-Bold"), fill=muted, anchor="lm")
+            d.text((x+85, 750), "QAZANILMAYIB", font=font(18,"Sans-Regular"), fill=muted, anchor="lm")
+            continue
+        badge = badges[i]
         medallion(d, x+35, 732, badge["category"], badge["rank"])
         title, letter = fit(d, badge["name"], 27, "Serif-Bold", 210, 16)
         d.text((x+85, 716), title, font=letter, fill=cream, anchor="lm")

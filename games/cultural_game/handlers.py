@@ -106,6 +106,7 @@ def options(db, chat):
                 )
                 for n in (5, 10, 15, 20, 30)
             ],
+            [("✖ Bağla", "set:close")],
         ]
     )
 
@@ -427,10 +428,16 @@ class Handlers:
         if cmd == "ayarlar":
             if not self.admin(chat, uid):
                 return send("Bu əmrdən yalnız qrup inzibatçıları istifadə edə bilər.")
-            return send(
+            msg = send(
                 "⚙️ Qrup ayarları · gündəlik fakt saat 09.00-da (Bakı vaxtı)\nTur və ipucu ayarları növbəti oyuna tətbiq edilir.",
                 options(self.db, chat),
             )
+            if msg:
+                self.db.bot_runtime.update_one(
+                    {"_id": f"settings_panel:{chat}:{msg.message_id}"},
+                    {"$set": {"created": time()}}, upsert=True,
+                )
+            return msg
         if self.db.cultural_games.find_one(
             {"_id": chat, "phase": {"$nin": ["done", "invalid", "stopped"]}}, {"_id": 1}
         ):
@@ -466,6 +473,19 @@ class Handlers:
             if not self.admin(chat, uid):
                 return "Yalnız qrup inzibatçısı ayarları dəyişə bilər."
             key = parts[1]
+            if key == "close":
+                panel = f"settings_panel:{chat}:{mid}"
+                if not self.db.bot_runtime.find_one({"_id": panel}):
+                    return "Bu panel artıq aktiv deyil."
+                try:
+                    self.bot.delete_message(chat, mid)
+                except (ApiException, OSError, ValueError):
+                    try:
+                        self.bot.edit_message_text("Panel bağlandı.", chat, mid, reply_markup=None)
+                    except (ApiException, OSError, ValueError):
+                        return "Paneli bağlamaq mümkün olmadı."
+                self.db.bot_runtime.delete_one({"_id": panel})
+                return "Panel bağlandı."
             old = self.db.group_settings.find_one({"_id": chat}) or {}
             if key in ("daily", "hints"):
                 change = {key: not old.get(key, key == "hints")}

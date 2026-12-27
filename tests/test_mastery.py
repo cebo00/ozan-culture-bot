@@ -141,3 +141,26 @@ def test_card_and_miniapp_show_mastery_not_generic_rosettes(app):
     profile = miniapp.dashboard(app.db, {"id":1,"first_name":"Ozan"})["profile"]
     assert len(profile["mastery"]) == 9
     assert profile["mastery_points"] == 725 and profile["score"] == p["score"]
+
+
+def test_three_card_positions_without_inventing_unearned_badges(app):
+    insert_events(app.db,"film",50)
+    insert_events(app.db,"history",30,at=1000)
+    p = passport.data(app.db,1,"Ozan","ozan")
+    assert len(p["mastery_badges"]) == 2
+    assert p["mastery_points"] == 50
+    two = Image.open(passport.render(p)).copy()
+    # A third locked slot is visibly drawn even though only two awards exist.
+    from culture import mastery_badges
+    from PIL import ImageDraw
+    canvas = Image.new("RGB",(1440,900),"black")
+    mastery_badges.draw(ImageDraw.Draw(canvas),p["mastery_badges"],"white","#b8b8b8")
+    assert canvas.crop((1060,697,1130,768)).getbbox() is not None
+    old_hash = passport.card_hash(p)
+    insert_events(app.db,"art",30,at=2000)
+    updated = passport.data(app.db,1,"Ozan","ozan")
+    assert len(updated["mastery_badges"]) == 3 and updated["mastery_points"] == 75
+    assert passport.card_hash(updated) != old_hash
+    three = Image.open(passport.render(updated)).copy()
+    assert ImageChops.difference(two.crop((1060,697,1355,768)),
+                                 three.crop((1060,697,1355,768))).getbbox()
