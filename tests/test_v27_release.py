@@ -25,7 +25,7 @@ def test_v27_added_records_and_menu():
     questions.seed(db)
     buttons = menu(db, 42).to_dict()["inline_keyboard"]
     pair = next(row for row in buttons if any(b["callback_data"] == "go:42:world_culture" for b in row))
-    assert [b["text"] for b in pair] == ["🌍 Tarix", "🌎 Dünya Mədəniyyəti"]
+    assert [b["text"] for b in pair] == ["📜 Tarix", "🌎 Dünya Mədəniyyəti"]
 
 
 def test_all_1710_playable_questions_have_three_meaningful_choices():

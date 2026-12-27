@@ -12,7 +12,7 @@ CATEGORIES = {
     "music": "🎼 Musiqi",
     "architecture": "🏛 Memarlıq",
     "philosophy": "🧠 Fəlsəfə",
-    "history": "🌍 Tarix",
+    "history": "📜 Tarix",
     "world_culture": "🌎 Dünya Mədəniyyəti",
 }
 PROMPTS = {
