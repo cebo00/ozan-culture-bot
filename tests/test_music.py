@@ -171,7 +171,7 @@ def test_admin_link_and_audio_round(app, audio):
     app.game.answer(-1, Player(10, "A"), "sari gelin")
     assert app.state()["awards"]["main:10"]["points"] == 10
     assert "Sarı gəlin" in app.bot.pictures[-1][2]
-    assert "&lt;A&gt;" in app.bot.pictures[-1][2]
+    assert "&lt;A&gt;" not in app.bot.pictures[-1][2]
     assert app.bot.photo_keys[-1].to_dict()["inline_keyboard"][0][0]["url"] == URL
     assert app.bot.download_file.call_count == 1
 
