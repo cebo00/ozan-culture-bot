@@ -81,9 +81,9 @@ def validate(rows, questions=True):
             raise ValueError(key)
         media = q.get("media")
         if q["category"] in VISUAL_CATEGORIES and not media and (
-                q["category"] == "world_culture" or q.get("question_type") != "clue"):
+                q["category"] in {"world_culture", "flags"} or q.get("question_type") != "clue"):
             raise ValueError(key)
-        if q["category"] == "world_culture" and not _tag_values(q.get("quiz_tags"), "entity"):
+        if q["category"] in {"world_culture", "flags"} and not _tag_values(q.get("quiz_tags"), "entity"):
             raise ValueError(key)
         if media and (
             not all(
@@ -113,7 +113,7 @@ def question_bank(directory=ROOT / "data"):
     rows = json.loads((directory / FILES["cultural_questions"]).read_text(encoding="utf8"))
     # Preserve the original bank and all historical IDs. Append release records
     # independently so routine updates never rewrite the older content.
-    for name in ("visual_questions.json", "questions_v27.json"):
+    for name in ("visual_questions.json", "questions_v27.json", "questions_flags.json"):
         additions = directory / name
         if additions.exists():
             rows.extend(json.loads(additions.read_text(encoding="utf8")))
@@ -179,6 +179,18 @@ def seed(db, directory=ROOT / "data", replace=False):
         {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True},
         {"$set": {"enabled": False}},
     )
+    # Reclassify the exact existing national-flag IDs, without touching their
+    # history, scores, enabled status, aliases or media. On subsequent starts
+    # update only the curated flag similarity metadata.
+    if not replace:
+        for q in content["cultural_questions"]:
+            if q["category"] == "flags":
+                db.cultural_questions.update_one(
+                    {"_id": q["_id"], "category": {"$in": ["world_culture", "flags"]}},
+                    {"$set": {"category": "flags", "flag_code": q["flag_code"],
+                              "flag_peers": q["flag_peers"]}},
+                )
+
     # Existing DB rows are insert-only by design. Supply newly verified image
     # fields to old visual questions without changing their aliases, scores,
     # activation state or any already-customized valid visual assets.
@@ -521,6 +533,17 @@ def _related_features(q):
 def _related_score(q, q_features, other, features):
     entity, tags, years, tokens, curated = q_features
     kind, other_tags, other_years, other_tokens, other_curated = features
+    if q["category"] == "flags":
+        # Never present virtually indistinguishable flags as rival options;
+        # then favor the closest color/layout matches from the bundled images.
+        pair = frozenset((q.get("flag_code"), other.get("flag_code")))
+        if pair in {frozenset(("ro", "td")), frozenset(("id", "mc")), frozenset(("nl", "lu"))}:
+            return None
+        peers = q.get("flag_peers", [])
+        code = other.get("flag_code")
+        if code in peers:
+            return 200 - 10 * peers.index(code)
+        return 10
     if (entity == "track") != (kind == "track"):
         return None  # A recording title should never be mixed with an opera or ballet.
     if q["category"] in {"history", "world_culture"} and entity and kind and entity != kind:
@@ -585,6 +608,10 @@ def relation_tier(q, wanted, other, features):
                 for key in ("creator", "genre", "style", "place", "period", "actor", "language")}
     same_entity = bool(entity and kind and entity == kind)
     years_close = bool(years and other_years and min(abs(a-b) for a in years for b in other_years) <= 12)
+    if q["category"] == "flags":
+        if not same_entity:
+            return 0
+        return 6 if other.get("flag_code") in q.get("flag_peers", ()) else 3
     if q["category"] == "world_culture":
         if not same_entity:
             return 0

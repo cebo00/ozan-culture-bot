@@ -80,6 +80,7 @@ function renderState(data, elapsed) {
   state = data;
   show("joinGate", false);
   show("playHome", data.status === "idle");
+  show("playCategory", data.status === "idle" || data.status === "finished");
   show("roundPanel", data.status === "question");
   show("finished", data.status === "finished");
   show("retryPlay", false);
@@ -163,7 +164,7 @@ function renderState(data, elapsed) {
 
 function renderError(error) {
   if (error.status === 403 && error.data?.error === "subscription_required") {
-    for (const id of ["roundPanel", "finished", "playHome", "feedback", "retryPlay"]) show(id, false);
+    for (const id of ["roundPanel", "finished", "playHome", "playCategory", "feedback", "retryPlay"]) show(id, false);
     status("playStatus", "");
     const link = el("joinLink");
     const url = error.data.channel_url;
@@ -217,8 +218,8 @@ async function play(action, extra = {}) {
 }
 
 el("period").addEventListener("change", renderLeague);
-el("playStart").addEventListener("click", () => void play("start", {category:"mixed"}));
-el("playAgain").addEventListener("click", () => void play("start", {category:"mixed"}));
+el("playStart").addEventListener("click", () => void play("start", {category:el("category").value}));
+el("playAgain").addEventListener("click", () => void play("start", {category:el("category").value}));
 el("checkMembership").addEventListener("click", () => void play("state"));
 el("retryPlay").addEventListener("click", () => void play("state"));
 el("joinLink").addEventListener("click", event => {

@@ -68,7 +68,7 @@ LEGACY_POINTS = {
     "İlk düzgün cavab": 2, "Daimi iştirakçı": 8, "100 xal": 5,
     "Kino bilicisi": 10, "Ədəbiyyat bilicisi": 10, "Sənətşünas": 10,
     "Musiqi bilicisi": 10, "Memarlıq bilicisi": 10, "Filosof": 10,
-    "Tarixçi": 10, "Dünya mədəniyyətləri bilicisi": 10, "Kitab qurdu": 10, "Poeziya bilicisi": 10, "Teatr bilicisi": 10,
+    "Tarixçi": 10, "Dünya mədəniyyətləri bilicisi": 10, "Bayraq bilicisi": 10, "Kitab qurdu": 10, "Poeziya bilicisi": 10, "Teatr bilicisi": 10,
 }
 
 
