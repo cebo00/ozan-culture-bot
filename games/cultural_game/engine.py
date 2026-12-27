@@ -10,6 +10,7 @@ from pymongo.errors import DuplicateKeyError
 
 from culture.film_posters import cached_digests, poster_caption
 from culture.delivery import PromptDeferred
+from culture.visual_media import requires_image, ready as visual_ready
 
 from . import hints, scoring
 from .answer_validator import match, normalize
@@ -371,6 +372,15 @@ class Engine:
                     )
                     return
                 q = g["questions"][g["index"]] = replacement[0]
+            if requires_image(q) and not visual_ready(q):
+                current = self.db.cultural_questions.find_one(
+                    {"_id": q["_id"], "category": q["category"], "enabled": True}
+                )
+                if current and visual_ready(current):
+                    q.update(media=current["media"], question_type="image")
+                else:
+                    self.replace_failed_poster(g, q)
+                    return
             # Existing groups keep the timing already announced for the current turn.
             g["duration"] = self.cfg.duration
             g["schedule"] = list(self.cfg.hints) if g["schedule"] else []
@@ -399,7 +409,7 @@ class Engine:
                 self.save(g, due=until, poster_wait_until=until, telegram_waits=failures)
                 return
             if not msg:
-                if q.get("film_poster"):
+                if q.get("film_poster") or requires_image(q):
                     self.replace_failed_poster(g, q)
                     return
                 attempts = g.get("retry", 0) + 1
@@ -461,7 +471,7 @@ class Engine:
             self.save(g, due=self.clock() + pause)
 
     def replace_failed_poster(self, g, q):
-        """Never finish a game because a poster could not be downloaded."""
+        """Never finish a game or start a text-only visual round because an image failed."""
         from health import record_poster_retry
         record_poster_retry("image")
         chat = g["_id"]
@@ -470,12 +480,13 @@ class Engine:
         used = {row["_id"] for row in g["questions"]} | set(failed)
         replacement = []
         if attempts < POSTER_ATTEMPTS:
+            category = q["category"]
             # During a partial CDN outage, prioritize already downloaded posters
             # and files Telegram previously accepted. Unreviewed images never enter.
             cached = cached_digests() | set(self.db.media_cache.distinct(
                 "_id", {"file_id": {"$exists": True}, "poster_path": {"$exists": True}}
             ))
-            if cached:
+            if category == "film" and cached:
                 unavailable = {
                     row["_id"] for row in self.db.cultural_questions.find(
                         {"category": "film", "film_poster": {"$exists": True}},
@@ -485,9 +496,10 @@ class Engine:
                 replacement = choose(self.db, chat, ["film"], 1, exclude=used | unavailable,
                                      mode=g.get("mode", "classic"))
             if not replacement:
-                replacement = choose(self.db, chat, ["film"], 1, exclude=used,
+                replacement = choose(self.db, chat, [category], 1, exclude=used,
                                      mode=g.get("mode", "classic"))
-        if replacement and replacement[0].get("film_poster"):
+        if replacement and (replacement[0].get("film_poster") or
+                            (requires_image(replacement[0]) and visual_ready(replacement[0]))):
             g["questions"][g["index"]] = replacement[0]
             self.save(g, retry=attempts, failed_posters=failed,
                       due=self.clock() + 1)
@@ -498,7 +510,8 @@ class Engine:
         notify = not g.get("poster_notice")
         if self.save(g, retry=0, failed_posters=[], due=until,
                      poster_wait_until=until, poster_notice=True) and notify:
-            self.io.text(chat, "Afişalar müvəqqəti yüklənmir. Oyun və xallar saxlanılıb; bağlantı bərpa olunanda avtomatik davam edəcək.")
+            label = "Afişalar" if q.get("film_poster") else "Şəkillər"
+            self.io.text(chat, f"{label} müvəqqəti yüklənmir. Oyun və xallar saxlanılıb; bağlantı bərpa olunanda avtomatik davam edəcək.")
 
     def recover(self):
         for g in self.games.find({"phase": {"$nin": ["stopped", "done", "invalid"]}}):

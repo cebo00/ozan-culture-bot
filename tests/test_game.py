@@ -43,12 +43,14 @@ def finish_round(app):
 
 def test_data(data):
     questions, daily = data
-    assert len(questions) == 1489 and len(daily) == 48
-    assert sum(q["enabled"] for q in questions) == 960
+    from culture.visual_media import ready as visual_ready
+    additions = sum(q["_id"].startswith("art_visual_") or q["_id"].startswith("architecture_visual_") for q in questions)
+    assert len(questions) == 1489 + additions and len(daily) == 48
+    assert sum(q["enabled"] and visual_ready(q) for q in questions) == 960
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions}) == 1489
-    assert len({q["media"]["file"] for q in questions if q["media"]}) == 80
-    assert Counter(q["category"] for q in questions) == {
+    assert len({q["text"] for q in questions}) == len(questions)
+    assert len({q["media"]["file"] for q in questions if q["media"]}) == 220
+    assert Counter(q["category"] for q in questions if visual_ready(q)) == {
         k: 589 if k == "film" else 130 if k == "history" else 110 for k in QUESTION_CATEGORIES
     }
     films = [q for q in questions if q["category"] == "film"]
@@ -226,8 +228,8 @@ def test_media_reuse_and_fallback(app, data):
     assert isinstance(app.bot.pictures[0][1], bytes)
     assert app.bot.pictures[-1][1] == "valid-file-id"
     app.bot.fail = True
-    app.io.prompt(-2, q, "fallback")
-    assert app.bot.messages[-1][1] == "fallback"
+    assert app.io.prompt(-2, q, "fallback") is None
+    assert not app.bot.messages
 
 
 def test_settings(monkeypatch):
@@ -312,7 +314,8 @@ def test_db_import_export(db, tmp_path, monkeypatch):
     from games.cultural_game.questions import seed, validate
 
     seed(db)
-    assert db.cultural_questions.count_documents({"enabled": True}) == 959
+    from culture.visual_media import ready as visual_ready
+    assert sum(visual_ready(q) for q in db.cultural_questions.find({"enabled": True})) == 959
     rows[0]["hints"][0] = next(iter(rows[0]["bonus"].values()))[0]
     with pytest.raises(ValueError):
         validate(rows)
@@ -459,7 +462,7 @@ def test_concurrent_joined_players_and_replay(app):
 
 
 def test_lobby_restart_and_stop(app):
-    # Exercise the original image prompt path even with new textual art clues.
+    # Exercise the bundled image prompt path independent of retained historical clues.
     app.db.cultural_questions.update_many({"category": "art", "media": None}, {"$set": {"enabled": False}})
     app.game.start(-1, 1, ["art"])
     app.clock.advance(20)
@@ -540,7 +543,8 @@ def test_retired_content_is_not_played_after_upgrade(app):
     assert not db.cultural_content.count_documents(
         {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True}
     )
-    assert db.cultural_questions.count_documents({"enabled": True}) == 960
+    from culture.visual_media import ready as visual_ready
+    assert sum(visual_ready(q) for q in db.cultural_questions.find({"enabled": True})) == 960
     assert db.cultural_content.count_documents({"enabled": True}) == 48
     app.game.start(-1, 1, ["history"])
     app.game.lobby(-1, None, P, "join")

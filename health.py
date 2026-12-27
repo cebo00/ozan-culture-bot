@@ -15,6 +15,7 @@ _weekly_status = {"film": "none", "top3": "none"}
 _special_poster = "checking"
 _posters = 0
 _poster_cache = (0, 0)
+_visuals = {"art": 0, "architecture": 0}
 _poster_retries = {"rate": 0, "image": 0, "telegram": 0}
 _archive = ("checking", 0, 0, "checking", 0, 0)
 
@@ -73,6 +74,11 @@ def record_posters(count):
     _posters = int(count)
 
 
+def record_visuals(counts):
+    for category in _visuals:
+        _visuals[category] = int(counts.get(category, 0))
+
+
 def record_poster_cache(ready, total):
     global _poster_cache
     _poster_cache = (int(ready), int(total))
@@ -109,6 +115,10 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-App-Channel", _app_channel)
             self.send_header("X-Culture-Auto", _automatic)
             self.send_header("X-Culture-Posters", str(_posters))
+            self.send_header("X-Culture-Art-Images", str(_visuals["art"]))
+            self.send_header("X-Culture-Architecture-Images", str(_visuals["architecture"]))
+            from culture.progression import MAX_LEVEL
+            self.send_header("X-Culture-Max-Level", str(MAX_LEVEL))
             self.send_header("X-Culture-Channel-Posts", _channel_posts)
             self.send_header("X-Culture-Special-Poster", _special_poster)
             self.send_header("X-Culture-Weekly-Film", _weekly_status["film"])

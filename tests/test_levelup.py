@@ -58,3 +58,17 @@ def test_backfill_only_retained_completed_sessions(db):
     scoring.backfill_completed_wins(db)
     scoring.backfill_completed_wins(db)
     assert list(db.cultural_game_wins.distinct("session")) == ["old-full"]
+
+
+
+def test_levelup_does_not_announce_above_cap(db):
+    from culture.progression import threshold
+    xp = threshold(100)
+    awards = {"main:1":{"user":1,"points":10,"name":"Ozan"}}
+    game = {"sid":"cap","index":0,"awards":awards}
+    db.cultural_scores.insert_one({"user":1,"points":xp+10})
+    assert crossings(db,game) == []
+    assert db.passport_announcements.count_documents({}) == 0
+    db.cultural_scores.update_one({"user":1},{"$set":{"points":xp}})
+    assert crossings(db,game) == [{"name":"Ozan","level":100}]
+    assert db.passport_announcements.count_documents({}) == 1

@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from config import ROOT
+from culture.visual_media import VISUAL_CATEGORIES, ready as visual_ready
 from database import insert_missing
 
 from .answer_validator import normalize, one
@@ -105,13 +106,24 @@ def validate(rows, questions=True):
 
 
 def load(directory=ROOT / "data"):
-    return {
-        name: validate(
-            json.loads((Path(directory) / filename).read_text(encoding="utf8")),
-            name == "cultural_questions",
-        )
-        for name, filename in FILES.items()
-    }
+    directory = Path(directory)
+    rows = {name: json.loads((directory / filename).read_text(encoding="utf8"))
+            for name, filename in FILES.items()}
+    # Keep historical question IDs and content intact; media and new questions
+    # live in separate manifests so a visual update never rewrites old records.
+    media_file = directory / "visual_media.json"
+    if media_file.exists():
+        visuals = json.loads(media_file.read_text(encoding="utf8"))
+        by_id = {q["_id"]: q for q in rows["cultural_questions"]}
+        for key, media in visuals.items():
+            q = by_id[key]
+            if q["category"] not in VISUAL_CATEGORIES:
+                raise ValueError("Visual media category")
+            q.update(media=media, question_type="image")
+    additions = directory / "visual_questions.json"
+    if additions.exists():
+        rows["cultural_questions"].extend(json.loads(additions.read_text(encoding="utf8")))
+    return {name: validate(items, name == "cultural_questions") for name, items in rows.items()}
 
 
 @lru_cache(maxsize=1)
@@ -155,6 +167,22 @@ def seed(db, directory=ROOT / "data", replace=False):
         {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True},
         {"$set": {"enabled": False}},
     )
+    # Existing DB rows are insert-only by design. Supply newly verified image
+    # fields to old visual questions without changing their aliases, scores,
+    # activation state or any already-customized valid visual assets.
+    if not replace:
+        verified = {q["_id"]: q for q in content["cultural_questions"]
+                    if q["category"] in VISUAL_CATEGORIES and visual_ready(q)}
+        for row in db.cultural_questions.find(
+                {"_id": {"$in": list(verified)}, "category": {"$in": list(VISUAL_CATEGORIES)}},
+                {"category": 1, "media": 1}):
+            q = verified[row["_id"]]
+            if not visual_ready(row):
+                db.cultural_questions.update_one(
+                    {"_id": q["_id"], "category": q["category"], "media": row.get("media")},
+                    {"$set": {"media": q["media"], "question_type": "image"}},
+                )
+
     # Give pre-existing DB documents the editorial lookup/genre metadata
     # without overriding local edits, activation state, or existing tags.
     # Normal startup never revives a disabled film.
@@ -529,6 +557,7 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
             }
         )
     )
+    pool = [q for q in pool if visual_ready(q)]
     pool = [q for q in pool if q.get("category") != "film" or media_kind(q) != "tv" or q.get("film_poster")]
     # Once the verified film catalog is active, never fall back to an
     # unreviewed text film, even when an exclusion reduces the pool.
@@ -565,7 +594,8 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
             "enabled": True, "category": {"$in": list(categories)},
             "_id": {"$nin": list(RETIRED_IDS)},
         }):
-            distractors.setdefault(q["category"], []).append(q)
+            if visual_ready(q):
+                distractors.setdefault(q["category"], []).append(q)
         chosen = []
         for q in pool:
             result = choice_options(q, distractors.get(q["category"], ()))
