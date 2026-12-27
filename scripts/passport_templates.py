@@ -97,7 +97,7 @@ def build(name, t):
     # Portrait remains 300 × 326 with existing mask and coordinates.
     d.rounded_rectangle((81, 253, 405, 604), radius=25, fill=plate, outline=line, width=2)
     d.rounded_rectangle((89, 261, 397, 596), radius=19, outline=metal, width=1)
-    d.text((243, 642), "#OD-2026", font=font(28, bold=True), fill=metal, anchor="mm")
+    # The current Baku calendar year is a dynamic text layer in passport.render().
     d.line((132, 676, 355, 676), fill=line, width=1)
     d.text((243, 703), "CULTURE", font=font(20), fill=muted, anchor="mm")
 

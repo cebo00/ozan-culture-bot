@@ -46,9 +46,20 @@ async function dashboard() {
     const profile = data.profile;
     text("profileName", profile.name || "Oyunçu");
     for (const key of ["games", "score", "correct"]) text(key, profile[key] ?? 0);
-    const badges = (profile.achievements || []).map(b => typeof b === "string" ? b : b.title || b.label || b.name).filter(Boolean);
+    const mastery = profile.mastery || [];
+    const earned = mastery.filter(b => b.rank > 0);
     el("badges").replaceChildren();
-    for (const badge of badges.length ? badges : ["Hələ nailiyyət yoxdur"]) add(el("badges"), badge);
+    for (const badge of earned) add(el("badges"), badge.name + " · " + badge.title);
+    if (!earned.length) add(el("badges"), "Hələ kateqoriya nişanı yoxdur");
+    text("masteryPoints", (profile.mastery_points || 0) + " ustalıq xalı");
+    el("masteryProgress").replaceChildren();
+    for (const category of mastery) {
+      const progress = category.next_correct === null ? "Ustad" :
+        category.distinct_correct + "/" + category.next_correct + " fərqli düzgün · " +
+        (category.recent_total >= 30 ? category.accuracy + "%" : category.recent_total + "/30 fərqli cəhd") +
+        " (hədəf " + category.next_accuracy + "%)";
+      add(el("masteryProgress"), category.name + " · " + progress);
+    }
     el("categoryStats").replaceChildren();
     for (const category of (profile.categories || [])) {
       add(el("categoryStats"), category.name + " · " + category.correct + " düzgün · " + category.score + " xal");

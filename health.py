@@ -121,6 +121,7 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Flag-Images", str(_visuals["flags"]))
             from culture.progression import MAX_LEVEL
             self.send_header("X-Culture-Max-Level", str(MAX_LEVEL))
+            self.send_header("X-Culture-Mastery", "1")
             self.send_header("X-Culture-Channel-Posts", _channel_posts)
             self.send_header("X-Culture-Special-Poster", _special_poster)
             self.send_header("X-Culture-Weekly-Film", _weekly_status["film"])
