@@ -63,17 +63,17 @@ def rules(cfg):
 
 İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. İştirak etmək istəyən hər kəs, o cümlədən təşkilatçı, «Qoşul» düyməsinə basmalıdır. Ən azı bir nəfər qoşulduqdan sonra istənilən qrup üzvü «Başlat» düyməsi və ya /culturestart ilə yarışı başlada bilər.
 
-🟢 <b>Asan:</b> Dörd variantdan birini seç. Seçimlər digər iştirakçılara göstərilmir.
+🟢 <b>Asan:</b> Yeni oyun menyusunda standart olaraq seçilib. Dörd variantdan birini seç. İlk düzgün cavab 10, ikinci 8, sonrakılar 6 xal gətirir. Yanlış cavaba xal verilmir. Seçimlər digər iştirakçılara göstərilmir.
 🟡 <b>Klassik:</b> Cavabı özün yaz, ipuclarından istifadə et.
 Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Mini App-də təkbaşına da oynamaq mümkündür; bunun üçün Ozanlar kanalına abunə olmaq lazımdır.
 
-<b>Hər tur ən çox {cfg.duration} saniyədir.</b> Cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. İlk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
+<b>Hər tur ən çox {cfg.duration} saniyədir.</b> Asan rejimdə variantı seç; Klassik rejimdə cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Klassik rejimdə ilk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
 
 Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir.
 
-«🎼 Musiqi» mövzusunda səsli sual gələndə 20 saniyəlik parçaya qulaq asıb yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
+«🎼 Musiqi» mövzusunda səsli sual gələndə 20 saniyəlik parçaya qulaq as: Asan rejimdə uyğun variantı seç, Klassik rejimdə yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
 
-Düzgün cavab verən hər kəs turda bir dəfə xal alır. İlk düzgün cavabın ipucundan əvvəl 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
+Düzgün cavab verən hər kəs turda bir dəfə xal alır. Klassik rejimdə ipucundan əvvəl düzgün cavab 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
 
 /cultureleave ilə qeydiyyatdan çıx, /culturelist ilə siyahını gör. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
 

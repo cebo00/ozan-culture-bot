@@ -205,38 +205,43 @@ class Engine:
     def vote(self, chat, player, sid, index, choice, message_id):
         with self.lock(chat):
             uid = str(player.uid)
-            now = self.clock()
-            query = {
-                "_id": chat, "phase": "question", "mode": "easy",
-                "sid": sid, "index": index, "last_id": message_id,
-                "deadline": {"$gt": now},
-            }
-            g = self.games.find_one(query)
-            if not g:
-                return "Bu sual artıq aktiv deyil."
-            if uid not in g.get("members", {}):
-                return "Bu yarışda qeydiyyatdan keçməmisiniz."
-            if uid in g.get("players", {}):
-                return "Bu suala artıq cavab vermisiniz."
-            q = g["questions"][index]
-            if not 0 <= choice < len(q.get("choices", [])):
-                return "Yanlış variant."
-            changes = {f"players.{uid}": {"name": player.name, "at": now}}
-            if choice == q["correct_choice"]:
-                changes[f"pending.{uid}"] = {
-                    "user": player.uid, "name": player.name,
-                    "points": scoring.main_points(0), "at": now,
+            # A process-local lock alone cannot serialize simultaneous votes from
+            # different workers. Rank and store an accepted vote in the same
+            # revision-checked MongoDB write; retry on conflict using fresh state.
+            for _ in range(32):
+                now = self.clock()
+                query = {
+                    "_id": chat, "phase": "question", "mode": "easy",
+                    "sid": sid, "index": index, "last_id": message_id,
+                    "deadline": {"$gt": now},
                 }
-            all_voted = self.all_answered(g, uid)
-            if all_voted:
-                changes.update(due=now)
-            query[f"players.{uid}"] = {"$exists": False}
-            result = self.games.update_one(query, {"$set": changes, "$inc": {"rev": 1}})
-            if not result.matched_count:
-                return "Cavab qəbul edilmədi."
-            if all_voted:
-                self.tick(chat)
-            return "Cavabınız qəbul edildi."
+                g = self.games.find_one(query)
+                if not g:
+                    return "Bu sual artıq aktiv deyil."
+                if uid not in g.get("members", {}):
+                    return "Bu yarışda qeydiyyatdan keçməmisiniz."
+                if uid in g.get("players", {}):
+                    return "Bu suala artıq cavab vermisiniz."
+                q = g["questions"][index]
+                if not 0 <= choice < len(q.get("choices", [])):
+                    return "Yanlış variant."
+                changes = {f"players.{uid}": {"name": player.name, "at": now}}
+                if choice == q["correct_choice"]:
+                    changes[f"pending.{uid}"] = {
+                        "user": player.uid, "name": player.name,
+                        "points": scoring.easy_points(len(g.get("pending", {}))), "at": now,
+                    }
+                all_voted = self.all_answered(g, uid)
+                if all_voted:
+                    changes.update(due=now)
+                query.update(rev=g["rev"])
+                query[f"players.{uid}"] = {"$exists": False}
+                result = self.games.update_one(query, {"$set": changes, "$inc": {"rev": 1}})
+                if result.matched_count:
+                    if all_voted:
+                        self.tick(chat)
+                    return "Cavabınız qəbul edildi."
+            return "Cavab qəbul edilmədi. Yenidən cəhd edin."
 
     def answer(self, chat, player, text, message_id=None, sent=None, *, route=None):
         """Record one participation per player, retaining valid retries until settlement."""
