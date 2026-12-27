@@ -87,6 +87,28 @@ class Engine:
             )
             return ""
 
+    def repost_invite(self, chat):
+        """Move an open registration to the newest message, without restarting it."""
+        with self.lock(chat):
+            g = self.games.find_one({"_id": chat, "phase": "lobby"})
+            if not g:
+                return None
+            old = dict(g)
+            msg = self.io.invite(chat, g)
+            if not msg:
+                return "Panel yenilənmədi. Qeydiyyat əvvəlki paneldə açıqdır."
+            g.pop("invite_refresh", None)
+            g.pop("due", None)
+            new = dict(g, invite_id=msg.message_id,
+                       invite_photo=bool(getattr(msg, "photo", None)))
+            if not self.save(g, invite_id=new["invite_id"],
+                             invite_photo=new["invite_photo"], invite_edited=self.clock()):
+                self.io.retire_invite(new)
+                return "Qeydiyyat dəyişdi. Yenidən /culture yazın."
+            if old.get("invite_id") != msg.message_id:
+                self.io.retire_invite(old)
+            return ""
+
     def lobby(self, chat, sid, player, action, admin=False):
         with self.lock(chat):
             query = {"_id": chat, "phase": "lobby"}
@@ -97,11 +119,6 @@ class Engine:
                 return "Bu yarışa qeydiyyat bitib."
             uid = str(player.uid)
             members = g["members"]
-            if action == "list":
-                return (
-                    f"İştirakçılar ({len(members)}) · "
-                    + ", ".join(members.values())[:145]
-                )
             if action == "play":
                 if not members:
                     return "Yarışa başlamaq üçün ən azı bir nəfər «Qoşul» düyməsinə basmalıdır."

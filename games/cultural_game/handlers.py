@@ -387,7 +387,6 @@ class Handlers:
             "culture",
             "culturestart",
             "cultureleave",
-            "culturelist",
             "culturestop",
             "culturetop",
             "ayarlar",
@@ -406,21 +405,6 @@ class Handlers:
                 action,
             )
             return send(notice) if notice else None
-        if cmd == "culturelist":
-            g = self.game.games.find_one(
-                {"_id": chat, "phase": "lobby"}, {"members": 1}
-            )
-            if not g:
-                return send("Açıq qeydiyyat yoxdur.")
-            members = g["members"]
-            text = f"👥 <b>İştirakçılar · {len(members)}</b>"
-            for i, name in enumerate(members.values(), 1):
-                line = f"{i:02}  {escape(name)}"
-                if len(text) + len(line) > 2000:
-                    send(text)
-                    text = ""
-                text += "\n" + line
-            return send(text.strip())
         if cmd == "culturetop":
             return send(scoring.board(self.db, chat=chat))
         if cmd == "culturestop":
@@ -438,6 +422,10 @@ class Handlers:
                     {"$set": {"created": time()}}, upsert=True,
                 )
             return msg
+        # Open lobby: /culture refreshes the existing registration at the bottom.
+        refreshed = self.game.repost_invite(chat)
+        if refreshed is not None:
+            return send(refreshed) if refreshed else None
         if self.db.cultural_games.find_one(
             {"_id": chat, "phase": {"$nin": ["done", "invalid", "stopped"]}}, {"_id": 1}
         ):

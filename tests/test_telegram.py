@@ -286,9 +286,15 @@ def test_join_leave_count_and_authority(app):
     send(update(cb=join, uid=7))
     assert "Artıq" in app.bot.answers[-1]
     assert len(app.bot.edits) == 1
-    send(update("/culturelist", uid=7))
+    assert "culturelist" not in COMMANDS
+    send(update("/culture", uid=8))
+    moved = app.state()
+    assert moved["invite_id"] != g["invite_id"] and moved["sid"] == g["sid"]
+    assert moved["host"] == g["host"] and moved["members"] == {"7": "Günel <&>"}
+    assert (-1, g["invite_id"]) in app.bot.deleted
     assert "İştirakçılar · 1" in app.bot.messages[-1][1]
     assert "Günel &lt;&amp;&gt;" in app.bot.messages[-1][1]
+    assert app.bot.messages[-1][2].to_dict()["inline_keyboard"] == keyboard
     send(update("/cultureleave", uid=7))
     assert not app.state()["members"]
     app.clock.advance(2)
@@ -349,7 +355,10 @@ def test_long_roster_and_privacy(app):
     g["members"]["80"] = "Son & <ad>"
     caption, _ = app.io.invitation(g)
     assert len(caption.encode("utf-16-le")) // 2 <= 1024
-    assert "/culturelist" in caption and "Son &amp; &lt;ad&gt;" in caption
+    assert "/culturelist" not in caption and "Son &amp; &lt;ad&gt;" in caption
+    text, _ = app.io.invitation(g, max_units=4096)
+    assert len(text.encode("utf-16-le")) // 2 <= 4096 and len(text) > len(caption)
+    assert "İştirakçılar · 80" in text
     app.handlers.handle(update("/privacy", chat=42))
     assert "IP ünvanını bota göndərmir" in app.bot.messages[-1][1]
 
@@ -538,3 +547,31 @@ def test_group_settings_panel_admin_close(app, monkeypatch):
     monkeypatch.setattr(app.bot,"delete_message",fail)
     h(update(cb="set:close", uid=10, mid=mid))
     assert app.bot.edits[-1] == ("text",-1,mid,"Panel bağlandı.",None)
+
+def test_lobby_repost_failure_and_old_panel_fallback(app, monkeypatch):
+    h = app.handlers.handle
+    h(update("/culture",uid=1))
+    h(update(cb="go:1:history",uid=2))
+    old = app.state()
+    h(update(cb=f"lobby:{old['sid']}:join",uid=4))
+    previous = app.state()
+    with monkeypatch.context() as m:
+        m.setattr(app.io, "invite", lambda *_: None)
+        h(update("/culture",uid=5))
+    assert app.state() == previous
+    assert not app.bot.deleted
+    assert "əvvəlki paneldə" in app.bot.messages[-1][1]
+    with monkeypatch.context() as m:
+        m.setattr(app.bot, "delete_message", Mock(side_effect=OSError("old message")))
+        h(update("/culture",uid=5))
+    new = app.state()
+    assert new["sid"] == previous["sid"] and new["members"] == previous["members"]
+    assert new["invite_id"] != previous["invite_id"]
+    assert app.bot.edits[-1] == ("text",-1,old["invite_id"],
+                               "Qoşulma paneli yeniləndi. Yeni panel aşağıdadır.",None)
+    h(update(cb=f"lobby:{new['sid']}:play",uid=5,mid=new["invite_id"]))
+    assert app.state()["phase"] == "question"
+    before = app.state()
+    h(update("/culture",uid=6))
+    assert app.state() == before
+    assert "artıq oyun gedir" in app.bot.messages[-1][1]
