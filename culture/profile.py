@@ -65,7 +65,7 @@ def rules(cfg):
 
 🟢 <b>Asan:</b> Yeni oyun menyusunda standart olaraq seçilib. Dörd variantdan birini seç. İlk düzgün cavab 10, ikinci 8, sonrakılar 6 xal gətirir. Yanlış cavaba xal verilmir. Seçimlər digər iştirakçılara göstərilmir.
 🟡 <b>Klassik:</b> Cavabı özün yaz, ipuclarından istifadə et.
-Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Mini App-də təkbaşına da oynamaq mümkündür; bunun üçün Ozanlar kanalına abunə olmaq lazımdır.
+Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Ozan kartı: Silver (LVL 1–35), Platinum (LVL 36–75), Gold (LVL 76–100). Maksimum LVL 100-dür; sonra da xallar Liqaya əlavə olunur. Mini App-də təkbaşına da oynamaq mümkündür; bunun üçün Ozanlar kanalına abunə olmaq lazımdır.
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Asan rejimdə variantı seç; Klassik rejimdə cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Klassik rejimdə ilk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
 

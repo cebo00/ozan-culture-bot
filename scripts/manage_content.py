@@ -8,6 +8,7 @@ from PIL import Image
 from pymongo.errors import PyMongoError
 
 from config import ROOT, Settings
+from games.cultural_game.visuals import media_path
 from database import connect, prepare
 from games.cultural_game.questions import FILES, load, seed
 
@@ -22,7 +23,7 @@ def main():
         data = load(path)
         for q in data["cultural_questions"]:
             if m := q.get("media"):
-                with Image.open(ROOT / "assets" / "media" / m["file"]) as img:
+                with Image.open(media_path(m)) as img:
                     img.verify()
         print(" · ".join(f"{name}: {len(rows)}" for name, rows in data.items()))
         if args.action == "validate":

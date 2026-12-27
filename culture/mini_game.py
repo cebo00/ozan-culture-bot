@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from pymongo.errors import DuplicateKeyError
 
 from culture.film_posters import poster_caption, read_media
+from culture.visual_media import requires_image, read_visual, ready as visual_ready
 from games.cultural_game.models import CATEGORIES, expand_categories, media_kind, primary, public_category
 from games.cultural_game import questions
 
@@ -28,7 +29,8 @@ def rounds(db, category, uid):
         query["category"] = {"$in": expand_categories([public_category(category)])}
     pool = [
         q for q in db.cultural_questions.find(query)
-        if q.get("film_poster") or (
+        if q.get("film_poster") or (requires_image(q) and visual_ready(q)) or (
+            not requires_image(q) and
             q.get("question_type") == "clue" and q.get("text", "").strip()
             and (not q.get("media") or not q["media"].get("clue", True))
         )
@@ -64,10 +66,34 @@ def quiz_round(q, opts, correct):
               "answer": primary(q), "explanation": q["explanation"]}
     if q.get("film_poster"):
         result["film_poster"] = q["film_poster"]
+    elif requires_image(q) and visual_ready(q):
+        result["media"] = q["media"]
+    if q.get("film_poster") or requires_image(q):
         # Opaque round-specific token; publishing the catalog ID could let
         # a player look up the answer in the public question bank.
         result["question_token"] = token_urlsafe(12)
     return result
+
+
+def has_image(q):
+    return bool(q.get("film_poster") or requires_image(q))
+
+
+def image_bytes(q):
+    if q.get("film_poster"):
+        return read_media(q["film_poster"])
+    if requires_image(q) and q.get("media"):
+        return read_visual(q["media"])
+    raise ValueError("A visual round has no image")
+
+
+def image_credit(q):
+    media = q.get("media")
+    if not media:
+        return None
+    return {"label": media["attribution"] + " · " + media["license"],
+            "source": media["source"], "license_url": media.get("license_url", "")}
+
 
 
 def sync(db, doc):
@@ -107,8 +133,8 @@ def visible(doc, feedback=None, *, poster_data=None):
         state["question"] = {k: q[k] for k in ("text", "options", "category")}
         state["question"]["category"] = public_category(q["category"])
         state["question"]["deadline"] = doc["deadline"]
-        if q.get("film_poster"):
-            data = poster_data if poster_data is not None else read_media(q["film_poster"])
+        if has_image(q):
+            data = poster_data if poster_data is not None else image_bytes(q)
             state["question"]["poster_data"] = "data:image/jpeg;base64," + b64encode(data).decode("ascii")
             if q.get("question_token"):
                 state["question"]["question_token"] = q["question_token"]
@@ -119,17 +145,32 @@ def visible(doc, feedback=None, *, poster_data=None):
 
 
 def render(db, doc, clock, feedback=None):
-    """Replace an unavailable film without losing prior answers or revealing titles."""
+    """Replace a missing visual with the same category; preserve answers/scores."""
     index = doc["round"]
-    if index >= TOTAL or not doc["rounds"][index].get("film_poster"):
+    if index >= TOTAL or not has_image(doc["rounds"][index]):
         return 200, visible(doc, feedback)
     q = doc["rounds"][index]
     query = {"_id": doc["_id"], "session": doc["session"], "round": index,
              f"rounds.{index}.id": q["id"]}
+    # Upgrade an unshown text-only visual round saved before this release.
+    # Keep its existing options and correct index when the exact image is ready.
+    if requires_image(q) and not q.get("media"):
+        current = db.cultural_questions.find_one({"_id": q["id"], "category": q["category"], "enabled": True})
+        if current and visual_ready(current):
+            replacement = quiz_round(current, q["options"], q["correct"])
+            replacement["replaced"] = True
+            if db.mini_quizzes.update_one(query | {f"rounds.{index}.media": {"$exists": False}},
+                    {"$set": {f"rounds.{index}": replacement}, "$unset": {"poster_ready": ""}}).matched_count:
+                doc = db.mini_quizzes.find_one({"_id": doc["_id"]})
+                if doc["round"] != index or doc["session"] != query["session"]:
+                    return 503, {"error": "poster_retry"}
+                q = doc["rounds"][index]
+            else:
+                return 503, {"error": "poster_retry"}
     try:
-        data = read_media(q["film_poster"])
+        data = image_bytes(q)
     except (OSError, ValueError) as exc:
-        log.warning("Mini App poster unavailable (%s)", type(exc).__name__)
+        log.warning("Mini App visual unavailable (%s)", type(exc).__name__)
     else:
         blocked = doc.get("poster_blocked") == index
         not_shown = q.get("question_token") and doc.get("poster_ready") != index
@@ -148,16 +189,17 @@ def render(db, doc, clock, feedback=None):
     used = {row["id"] for row in doc["rounds"]}
     excluded = used | set(doc.get("failed_posters", []))
     failed = {q["id"]}
-    candidates = questions.choose(db, 0, ["film"], POSTER_REPLACEMENTS,
+    category = q["category"]
+    candidates = questions.choose(db, 0, [category], POSTER_REPLACEMENTS,
                                   exclude=excluded, mode="easy")
     if not candidates and excluded != used:
-        candidates = questions.choose(db, 0, ["film"], POSTER_REPLACEMENTS,
+        candidates = questions.choose(db, 0, [category], POSTER_REPLACEMENTS,
                                       exclude=used, mode="easy")
     for candidate in candidates:
-        if not candidate.get("film_poster"):
+        if not has_image(candidate):
             continue
         try:
-            data = read_media(candidate["film_poster"])
+            data = image_bytes(candidate)
         except (OSError, ValueError):
             failed.add(candidate["_id"])
             continue
@@ -241,12 +283,13 @@ def play(db, user, request, *, now=None):
         return render(db, doc, clock)
     q = doc["rounds"][index]
     if (doc.get("poster_blocked") == index
-            or (q.get("film_poster") and q.get("question_token") and doc.get("poster_ready") != index)):
+            or (requires_image(q) and not q.get("media"))
+            or (has_image(q) and q.get("question_token") and doc.get("poster_ready") != index)):
         return render(db, doc, clock)
     expired = now >= doc["deadline"]
     matching = (action == "answer" and request["session"] == doc["session"]
                 and request["round"] == index
-                and (not q.get("film_poster")
+                and (not has_image(q)
                      or (q.get("question_token") and request.get("question_token") == q["question_token"])
                      or (not q.get("replaced") and "question_token" not in request)))
     if not expired and not matching:
@@ -264,4 +307,6 @@ def play(db, user, request, *, now=None):
     feedback = ({"correct": is_correct, "answer": q["answer"],
                  "explanation": q["explanation"], "points": result["points"],
                  "timeout": expired} if won else None)
+    if feedback and (credit := image_credit(q)):
+        feedback["image_credit"] = credit
     return render(db, doc, clock, feedback)

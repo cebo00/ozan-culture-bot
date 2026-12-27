@@ -12,6 +12,7 @@ from telebot.types import InlineKeyboardMarkup as Keyboard
 from config import BRAND, USERNAME
 from culture.clips import post_url
 from culture.delivery import PromptDeferred, telegram_wait
+from culture.visual_media import requires_image, read_visual
 from culture.film_posters import DIGEST, FILE_PATH, read_remote, filename
 from games.cultural_game.models import CATEGORIES, MODES, category_label, primary, public_category
 from games.cultural_game.visuals import daily_card, media_path, podium_card, result_card
@@ -141,11 +142,12 @@ class Telegram:
                 keyboard,
             )
         media = q.get("film_poster") or q.get("media")
+        mandatory = bool(q.get("film_poster") or requires_image(q))
         if media and media.get("clue", True):
             try:
                 return self.photo(chat, media, caption, keyboard)
             except ApiTelegramException as e:
-                if q.get("film_poster"):
+                if mandatory:
                     deferred = telegram_wait(e)
                     if deferred:
                         log.warning("Poster Telegram temporary rejection: HTTP %s, wait %s", e.error_code, deferred.delay)
@@ -154,15 +156,17 @@ class Telegram:
                     return None
                 log.warning("Using text clue Telegram HTTP %s", e.error_code)
             except ApiException as e:
-                if q.get("film_poster"):
+                if mandatory:
                     log.warning("Poster Telegram connection: %s", type(e).__name__)
                     raise PromptDeferred(10) from None
                 log.warning("Using text clue %s", type(e).__name__)
             except (OSError, ValueError, PyMongoError) as e:
-                if q.get("film_poster"):
+                if mandatory:
                     log.warning("Poster image unavailable: %s", type(e).__name__)
                     return None
                 log.warning("Using text clue %s", type(e).__name__)
+        if mandatory:
+            return None
         return self.text(chat, caption, keyboard)
 
     def audio(self, chat, post, caption, keyboard=None):
@@ -213,7 +217,11 @@ class Telegram:
                     or path.name != filename(key)):
                 raise ValueError("Invalid reviewed poster reference")
         else:
-            key = sha256(path.read_bytes()).hexdigest()
+            if media.get("sha256") and not path.name.startswith("tmdb-"):
+                data = read_visual(media)
+                key = sha256(data).hexdigest()
+            else:
+                key = sha256(path.read_bytes()).hexdigest()
             if path.name.startswith("tmdb-") and path.name != f"tmdb-{key}.jpg":
                 raise ValueError("Reviewed film poster did not match its stored digest")
         with self.locks[int(key[:6], 16) % len(self.locks)]:
@@ -306,13 +314,13 @@ class Telegram:
             if media and not media.get("clue", True):
                 return self.photo(chat, media, caption)
         except ApiTelegramException as e:
-            deferred = telegram_wait(e) if q.get("film_poster") else None
+            deferred = telegram_wait(e) if q.get("film_poster") or requires_image(q) else None
             if deferred:
                 raise deferred from None
             log.warning("Optional visual Telegram HTTP %s", e.error_code)
         except (ApiException, OSError, ValueError, PyMongoError) as e:
             log.warning("Optional visual %s", type(e).__name__)
-        if q.get("film_poster"):
+        if q.get("film_poster") or requires_image(q):
             # The no-winner path is plain text; don't silently swallow 429.
             try:
                 return self.bot.send_message(chat, caption, reply_markup=keyboard,

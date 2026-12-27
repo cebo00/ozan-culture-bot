@@ -1,0 +1,672 @@
+[
+  {
+    "_id": "art_visual_01",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Qış alatoranlığında yarpaqsız ağacların arasından xaraba qotik tikili görünür; aşağıda bir dəfn mərasimi gedir.",
+    "answers": {
+      "title": [
+        "Palıd meşəsində abbatlıq",
+        "The Abbey in the Oakwood",
+        "Abbey in the Oak Forest",
+        "Abtei im Eichwald"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Müəllifi Kaspar David Fridrixdir.",
+      "Alman romantizmi nümunəsidir.",
+      "Əsər 1809–1810-cu illərdə işlənib."
+    ],
+    "explanation": "Rəssam təbiətin böyüklüyünü, insan ölümünü və keçmişin izlərini vahid, kədərli kompozisiyada birləşdirir.",
+    "media": {
+      "file": "art_visual_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg",
+      "title": "Caspar David Friedrich - Abtei im Eichwald - Google Art Project.jpg",
+      "creator": "Caspar David Friedrich",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Caspar David Friedrich · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "76759b7e37e653f6954aa2f1088a7a6d744a710efa489a52c2d370c03007173d"
+    }
+  },
+  {
+    "_id": "art_visual_03",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Möhtəşəm kilsədə imperator qarşısında diz çökmüş qadının başına tac qoyur; ətrafda mərasim iştirakçıları dayanır.",
+    "answers": {
+      "title": [
+        "Napoleonun tacqoyması",
+        "The Coronation of Napoleon",
+        "Le Sacre de Napoléon"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Jak-Lui Davidin iri tarixi tablosudur.",
+      "1804-cü ildə Parisdə keçirilmiş mərasimi göstərir.",
+      "Əsər Luvrdadır."
+    ],
+    "explanation": "Mərasimdə Jozefinanın taclandırılması göstərilərək imperatorluğun təntənəsi sənədləşdirilir.",
+    "media": {
+      "file": "art_visual_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg",
+      "title": "Jacques-Louis David - The Coronation of Napoleon (1805-1807).jpg",
+      "creator": "Jacques-Louis David / Georges Rouget",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Jacques-Louis David / Georges Rouget · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Jacques-Louis_David_-_The_Coronation_of_Napoleon_%281805-1807%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "c7a0d92d8fe04eaf543664aa1ba4f87e2c0a479667de2e422d6e5f8d92ee9688"
+    }
+  },
+  {
+    "_id": "art_visual_04",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Qara, dar çiyinli libasda qadın yan profildə dayanır, əlini masaya söykəyib.",
+    "answers": {
+      "title": [
+        "Madam X",
+        "Madame X",
+        "Portrait of Madame X",
+        "Madame Pierre Gautreau"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Con Singer Sarcentin əsəridir.",
+      "1884-cü ildə Paris salonunda nümayiş olunmuşdu.",
+      "Nyu-Yorkun Metropoliten muzeyindədir."
+    ],
+    "explanation": "Virjini Ameli Avno Qotronun portreti dəbli geyim, uzun siluet və açıq dəri tonları ilə yadda qalır.",
+    "media": {
+      "file": "art_visual_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Madame_X_(Madame_Pierre_Gautreau),_John_Singer_Sargent,_1884_(unfree_frame_crop).jpg",
+      "title": "Madame X (Madame Pierre Gautreau), John Singer Sargent, 1884 (unfree frame crop).jpg",
+      "creator": "John Singer Sargent (American, Florence 1856–1925 London) (1856 - 1925) – Artist Details on Google Art Project",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "John Singer Sargent (American, Florence 1856–1925 London) (1856 - 1925) – Artist Details on Google Art Project · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Madame_X_%28Madame_Pierre_Gautreau%29%2C_John_Singer_Sargent%2C_1884_%28unfree_frame_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "6b90335602ad02191fe8767b58a0a98f2daa1c34e14a368994dde427e6faed9b"
+    }
+  },
+  {
+    "_id": "art_visual_05",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Qaranlıq iri otaqda dörd qız müxtəlif məsafələrdə dayanıb; girişdə iki böyük mavi-ağ vaza var.",
+    "answers": {
+      "title": [
+        "Edvard Darli Boytun qızları",
+        "The Daughters of Edward Darley Boit",
+        "The Boit Daughters"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Con Singer Sarcent çəkib.",
+      "1882-ci ilə aiddir.",
+      "Boston İncəsənət Muzeyində saxlanılır."
+    ],
+    "explanation": "Dörd bacının fərqli mövqeləri ailə portretini sirli, geniş məkan araşdırmasına çevirir.",
+    "media": {
+      "file": "art_visual_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Daughters_of_Edward_Darley_Boit,_John_Singer_Sargent,_1882_(unfree_frame_crop).jpg",
+      "title": "The Daughters of Edward Darley Boit, John Singer Sargent, 1882 (unfree frame crop).jpg",
+      "creator": "John Singer Sargent",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "John Singer Sargent · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/The_Daughters_of_Edward_Darley_Boit%2C_John_Singer_Sargent%2C_1882_%28unfree_frame_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "89a86c0c6ea8f9599bf6cbd114f43716a13a7740bc43dc2d85c2f7dfb68416bb"
+    }
+  },
+  {
+    "_id": "art_visual_06",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Ağ libaslı uzun saçlı qadın payız rəngli çayın kənarında kiçik qayıqda oturub.",
+    "answers": {
+      "title": [
+        "Şalott xanımı",
+        "The Lady of Shalott",
+        "Lady of Shalott"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Con Uilyam Uoterhausun 1888-ci il əsəridir.",
+      "Alfred Tennisonun poemasından ilhamlanıb.",
+      "Londonda Tate kolleksiyasındadır."
+    ],
+    "explanation": "Artur əfsanəsinin qəhrəmanının taleyi prerafaelçi üslubda təsvir edilir.",
+    "media": {
+      "file": "art_visual_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Lady_of_Shalott_-_Google_Art_Project.jpg",
+      "title": "John William Waterhouse - The Lady of Shalott - Google Art Project.jpg",
+      "creator": "John William Waterhouse",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "John William Waterhouse · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/John_William_Waterhouse_-_The_Lady_of_Shalott_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "424906b8b7842803bffe94aa6ed9393d83c3d15a1018cd39bb7b5edc784338ba"
+    }
+  },
+  {
+    "_id": "art_visual_07",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Çiçəklərlə əhatələnmiş gənc qadın çayda arxası üstə uzanıb, əlləri açıqdır.",
+    "answers": {
+      "title": [
+        "Ofeliya",
+        "Ophelia"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Con Everet Mille 1851–1852-ci illərdə çəkib.",
+      "Şekspirin Hamlet faciəsindən bir səhnədir.",
+      "Tate Britain kolleksiyasındadır."
+    ],
+    "explanation": "Prerafaelçi təbiət detalları faciəvi ədəbi obrazı əhatə edir.",
+    "media": {
+      "file": "art_visual_07.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
+      "title": "John Everett Millais - Ophelia - Google Art Project.jpg",
+      "creator": "John Everett Millais",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "John Everett Millais · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "8a10ff5f8d7e35ea6a34a97a509ef5da73bd65bceb3567c45e8ead014ea7265c"
+    }
+  },
+  {
+    "_id": "art_visual_08",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Tam boyda təsvir edilmiş gəncin atlas libası, dizədək şalvarı və bir əlində saxladığı papaq diqqət çəkir.",
+    "answers": {
+      "title": [
+        "Mavi oğlan",
+        "The Blue Boy",
+        "Blue Boy"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Tomas Geynsboronun XVIII əsr portretidir.",
+      "Rəssam Van Deykin portret ənənəsindən təsirlənib.",
+      "Kaliforniyanın Huntington kolleksiyasındadır."
+    ],
+    "explanation": "İşığın atlasa düşməsi və təbiət fonu XVIII əsr ingilis portret sənətini səciyyələndirir.",
+    "media": {
+      "file": "art_visual_08.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Boy.jpg",
+      "title": "The Blue Boy.jpg",
+      "creator": "Thomas Gainsborough",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Thomas Gainsborough · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_Blue_Boy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "c97cf2f04431c0d1e8ca19c6dac9781cf9c491150925c3c6ee15e233b4d212a4"
+    }
+  },
+  {
+    "_id": "art_visual_09",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Güclü atların nəzarətdə saxlanılmağa çalışıldığı geniş açıq meydanda hərəkət və toz hiss olunur.",
+    "answers": {
+      "title": [
+        "At yarmarkası",
+        "The Horse Fair",
+        "Le Marché aux chevaux"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Fransız rəssam Roza Bonörün əsəridir.",
+      "XIX əsrin ortalarında Parisdəki bazar səhnəsindən ilhamlanıb.",
+      "Nyu-Yorkun Metropoliten muzeyindədir."
+    ],
+    "explanation": "Realist kompozisiya heyvanların anatomiyasını və sürətli hərəkətini dəqiq göstərir.",
+    "media": {
+      "file": "art_visual_09.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosa_Bonheur,_The_Horse_Fair,_1852%E2%80%9355.jpg",
+      "title": "Rosa Bonheur, The Horse Fair, 1852–55.jpg",
+      "creator": "Rosa Bonheur",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Rosa Bonheur · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "72e27f3c0fb1df070781617574c36445cf3b3737d95a95bd1d7d1703ed3d22d8"
+    }
+  },
+  {
+    "_id": "art_visual_10",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Qırmızımtıl tufanlı səmanın altında uzaqdakı yelkənli gəmi və şiddətli dalğaların arasında insan izləri görünür.",
+    "answers": {
+      "title": [
+        "Qul gəmisi",
+        "The Slave Ship",
+        "Slave Ship"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Cozeff Mallord Uilyam Törnerin əsəridir.",
+      "1840-cı ildə nümayiş olunub.",
+      "Boston İncəsənət Muzeyindədir."
+    ],
+    "explanation": "Rəssam rəng və işıqla təbiətin dəhşətini və köləlik faciəsini ifadə edir.",
+    "media": {
+      "file": "art_visual_10.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Slave-ship.jpg",
+      "title": "Slave-ship.jpg",
+      "creator": "J. M. W. Turner",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "J. M. W. Turner · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Slave-ship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "971e7db195b93d0be3d7052fee32d72c8df3791b813200e6b380c6de4bbbdd7e"
+    }
+  },
+  {
+    "_id": "art_visual_11",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Ön planda qadınlar yunla işləyir, arxadakı işıqlı otaqda isə iri qobelen və başqa fiqurlar görünür.",
+    "answers": {
+      "title": [
+        "Əyiricilər",
+        "The Spinners",
+        "Las Hilanderas",
+        "The Fable of Arachne"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Dieqo Velaskesin son dövr əsərlərindən biridir.",
+      "Antik mifdən toxuculuq mövzusu işlənib.",
+      "Madridin Prado muzeyindədir."
+    ],
+    "explanation": "Gündəlik əmək səhnəsi Araxna mifinə bağlı mürəkkəb məkan kompozisiyası ilə birləşir.",
+    "media": {
+      "file": "art_visual_11.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Velazquez-las_hilanderas.jpg",
+      "title": "Velazquez-las hilanderas.jpg",
+      "creator": "Diego Velázquez",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Diego Velázquez · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Velazquez-las_hilanderas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "d963aeb95507d59c9b27538d6da23bf65194596de143d4756ce77424fbdff6c4"
+    }
+  },
+  {
+    "_id": "art_visual_12",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "İki sərkərdə qarşılaşır, biri digərinə iri açar uzadır; arxa planda sıra ilə qalxan nizələr görünür.",
+    "answers": {
+      "title": [
+        "Bredanın təslim olması",
+        "The Surrender of Breda",
+        "Las Lanzas"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Dieqo Velaskes çəkib.",
+      "XVII əsrdə baş vermiş hərbi hadisəyə həsr olunub.",
+      "Prado muzeyində saxlanılır."
+    ],
+    "explanation": "Kompozisiyada məğlubiyyət və qalibiyyət sərkərdələrin təmkinli davranışı ilə göstərilir.",
+    "media": {
+      "file": "art_visual_12.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg",
+      "title": "Velazquez-The Surrender of Breda.jpg",
+      "creator": "Diego Velázquez",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Diego Velázquez · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Velazquez-The_Surrender_of_Breda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "8a178fb4f10c41297178bff5962b3bd02388c686c55d1b0b864e10c70134d608"
+    }
+  },
+  {
+    "_id": "art_visual_13",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Dəmir yolu sərnişinlərinin sıx oturduğu sadə bölmədə yaşlı qadın, ana və uşaq ön plandadır.",
+    "answers": {
+      "title": [
+        "Üçüncü sinif vaqonu",
+        "The Third-Class Carriage",
+        "Le Wagon de troisième classe"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Onore Domyenin sosial mövzulu əsəridir.",
+      "XIX əsrin sənayeləşmə dövrünü əks etdirir.",
+      "Nyu-Yorkun Metropoliten muzeyindəki variant yarımçıq qalıb."
+    ],
+    "explanation": "Rəssam şəhər həyatının adi insanlarını təmkinli rənglərlə və ləyaqətlə təsvir edir.",
+    "media": {
+      "file": "art_visual_13.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier,_The_Third-Class_Carriage_-_The_Metropolitan_Museum_of_Art.jpg",
+      "title": "Honoré Daumier, The Third-Class Carriage - The Metropolitan Museum of Art.jpg",
+      "creator": "Honoré Daumier",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Honoré Daumier · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Honor%C3%A9_Daumier%2C_The_Third-Class_Carriage_-_The_Metropolitan_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "1e9021ba49c4f4a9b03615e0617766e87dad9b84995fa436f501de921fdbb89a"
+    }
+  },
+  {
+    "_id": "art_visual_14",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Ana əlini üzünə söykəyib nazik örtük arxasında yatan körpəyə baxır.",
+    "answers": {
+      "title": [
+        "Beşik",
+        "The Cradle",
+        "Le Berceau"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Berta Morizonun əsəridir.",
+      "1872-ci ildə çəkilib.",
+      "Parisin Orse muzeyindədir."
+    ],
+    "explanation": "İmpressionist rəssam ana ilə övladı arasındakı sakit, şəxsi anı canlandırır.",
+    "media": {
+      "file": "art_visual_14.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_008.jpg",
+      "title": "Berthe Morisot 008.jpg",
+      "creator": "Berthe Morisot",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Berthe Morisot · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Berthe_Morisot_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "6b791b0131f4a74cc9c15b7a3a2f7b154500edda9ebfcb69063a5d924082cd2e"
+    }
+  },
+  {
+    "_id": "art_visual_15",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Yuxarıdan görünən səhnədə qadın balaca uşağın ayaqlarını su qabında yuyur; xalça və libas naxışları nəzərə çarpır.",
+    "answers": {
+      "title": [
+        "Uşağın çimizdirilməsi",
+        "The Child's Bath",
+        "The Child’s Bath"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Meri Kassattın əsəridir.",
+      "1893-cü ildə çəkilib.",
+      "Çikaqo İncəsənət İnstitutunda saxlanılır."
+    ],
+    "explanation": "Yapon qravüralarından təsirlənmiş mənzərə gündəlik ana-övlad yaxınlığını təsvir edir.",
+    "media": {
+      "file": "art_visual_15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg",
+      "title": "Mary Cassatt - The Child's Bath - Google Art Project.jpg",
+      "creator": "Mary Cassatt",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Mary Cassatt · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "d4c2cca6dbac81a4eea497a77d1c40d18b895e0b17fd44f149009b3712372c64"
+    }
+  },
+  {
+    "_id": "art_visual_16",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Sıx tropik bitkilər, heyvanlar və sehrli gecə fonunda divanda uzanmış qadın görünür.",
+    "answers": {
+      "title": [
+        "Yuxu",
+        "The Dream",
+        "Le Rêve"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Anri Russonun 1910-cu il tablosudur.",
+      "Rəssamın xəyali cəngəllik mövzusuna aid son böyük əsərlərindən biridir.",
+      "Nyu-Yorkun Müasir İncəsənət Muzeyindədir."
+    ],
+    "explanation": "Gerçək bir məişət əşyasının tropik mənzərəyə daxil edilməsi xəyalı və təbiəti birləşdirir.",
+    "media": {
+      "file": "art_visual_16.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg",
+      "title": "Henri Rousseau - Le Rêve - Google Art Project.jpg",
+      "creator": "Henri Rousseau",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Henri Rousseau · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "e997ec07a60c8360684120594e43e0d4a2888e5ae8281186d2c140c96b3c1d80"
+    }
+  },
+  {
+    "_id": "art_visual_17",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Sadə yaşıl təpə və tünd mavi səma fonunda qırmızımtıl rəngli beş insan fiquru əl-ələ dairə təşkil edib.",
+    "answers": {
+      "title": [
+        "Rəqs",
+        "Dance",
+        "Dance II",
+        "La Danse"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Anri Matissin 1910-cu ildə tamamladığı ikinci variantdır.",
+      "Sergey Şukin tərəfindən sifariş edilmişdi.",
+      "Ermitaj muzeyindədir."
+    ],
+    "explanation": "Güclü üç rəng və fiqurların ritmi fovist sənətin ifadə imkanlarını nümayiş etdirir.",
+    "media": {
+      "file": "art_visual_17.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Henri_Matisse_-_Dance_II_(Hermitage_Museum).jpg",
+      "title": "Henri Matisse - Dance II (Hermitage Museum).jpg",
+      "creator": "Henri Matisse",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Henri Matisse · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Henri_Matisse_-_Dance_II_%28Hermitage_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "70dd8ca0b65c852462cb97461dd313ffc8aabd720da14785160c5da834c1a1f9"
+    }
+  },
+  {
+    "_id": "art_visual_18",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "İnteryerdə divarlar və döşəmə eyni isti rəng səthinə çevrilib; çərçivəli rəsmlər, saat və mebel konturlarla görünür.",
+    "answers": {
+      "title": [
+        "Qırmızı emalatxana",
+        "The Red Studio",
+        "L'Atelier rouge"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Anri Matissin 1911-ci il tablosudur.",
+      "Əsərdə rəssamın iş otağı təsvir edilir.",
+      "Nyu-Yorkun Müasir İncəsənət Muzeyindədir."
+    ],
+    "explanation": "Geniş rəng sahəsi perspektivin ənənəvi sərhədlərini dəyişərək əsərləri bir kompozisiyada birləşdirir.",
+    "media": {
+      "file": "art_visual_18.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:L%27Atelier_rouge,_par_Henri_Matisse.jpg",
+      "title": "L'Atelier rouge, par Henri Matisse.jpg",
+      "creator": "Henri Matisse",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Henri Matisse · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/L%27Atelier_rouge%2C_par_Henri_Matisse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "45f11ed212514f804e7b59efbbb522cc437cfe8a3ead03b5c9a65135afd88fb8"
+    }
+  },
+  {
+    "_id": "art_visual_19",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Daş mağarada Məryəm, mələk və iki uşaq piramida şəklində qruplaşıb; arxa planda qayalı mənzərə uzanır.",
+    "answers": {
+      "title": [
+        "Qayalar arasında Madonna",
+        "Virgin of the Rocks",
+        "The Virgin of the Rocks",
+        "Vergine delle rocce"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Leonardo da Vinçinin dini kompozisiyasıdır.",
+      "Əsərin iki əsas variantı məlumdur.",
+      "Göstərilən variant Parisin Luvr muzeyindədir."
+    ],
+    "explanation": "İntibah rəssamı fiqurları qeyri-adi təbii məkan, incə işıq və jestlərlə bağlayır.",
+    "media": {
+      "file": "art_visual_19.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Leonardo_Da_Vinci_-_Vergine_delle_Rocce_(Louvre).jpg",
+      "title": "Leonardo Da Vinci - Vergine delle Rocce (Louvre).jpg",
+      "creator": "Leonardo da Vinci",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Leonardo da Vinci · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Leonardo_Da_Vinci_-_Vergine_delle_Rocce_%28Louvre%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "f0ada2bdf20b0a429b22eb30102d42ac3a8d4f3d7e37384c00f74c229530716c"
+    }
+  },
+  {
+    "_id": "art_visual_24",
+    "category": "art",
+    "language": "az",
+    "enabled": true,
+    "difficulty": "medium",
+    "question_type": "image",
+    "text": "Üç kişi əllərini qarşılarındakı qılınclara doğru uzadır, sağ tərəfdə qadınlar kədər içində oturublar.",
+    "answers": {
+      "title": [
+        "Horasilərin andı",
+        "Oath of the Horatii",
+        "The Oath of the Horatii",
+        "Le Serment des Horaces"
+      ]
+    },
+    "bonus": {},
+    "hints": [
+      "Jak-Lui Davidin neoklassik əsəridir.",
+      "1784-cü ildə tamamlanıb.",
+      "Roma tarixindən ailə və vətən borcu mövzusunu işləyir."
+    ],
+    "explanation": "Aydın həndəsi quruluş, sərt jestlər və kədərli fiqurlar vətəndaşlıq borcu ideyasını qarşılaşdırır.",
+    "media": {
+      "file": "art_visual_24.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_;_MR_1432.jpg",
+      "title": "Le Serment des Horaces - Jacques-Louis David - Musée du Louvre Peintures INV 3692 ; MR 1432.jpg",
+      "creator": "Jacques-Louis David",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Jacques-Louis David · Wikimedia Commons",
+      "clue": true,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_%3B_MR_1432.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "ce8c55dbee85618cfa198777a8acd0b8949439ea369c8a7e6913f402c2fbb278"
+    }
+  }
+]

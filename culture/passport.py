@@ -11,13 +11,22 @@ from telebot.apihelper import ApiTelegramException
 from pymongo.errors import PyMongoError
 
 from config import ROOT
-from culture.progression import level_for, rank_for
+from culture.progression import MAX_LEVEL, level_for, rank_for, tier_for
 from games.cultural_game import scoring
 from games.cultural_game.visuals import fit, font, center
 
 log = logging.getLogger(__name__)
-BG = ROOT / "assets" / "passport_bg.png"
-GOLD, CREAM = "#E6C78B", "#F5EFE6"
+TIERS = {
+    "Silver": ("#DFE6F0", "#F1F5FA", "#ABB9C9", "#283440", "#8D9BAF"),
+    "Platinum": ("#DAF7FF", "#EEF9FF", "#ABD9E7", "#153F51", "#85BFD1"),
+    "Gold": ("#FFE3AA", "#FFF1D8", "#E9BD77", "#581422", "#D4A263"),
+}
+
+
+def template_for(profile):
+    # Derive, never trust a caller-provided tier label or style path.
+    tier = tier_for(profile["level"])
+    return ROOT / "assets" / f"passport_bg_{tier.lower()}.png"
 MAX_AVATAR = 2 * 1024 * 1024
 
 
@@ -43,7 +52,7 @@ def data(db, uid, display_name=None, username=None):
     level = level_for(p["score"])
     return p | {
         "uid": uid, "nick": ("@" + username.lstrip("@")) if username else p["name"], "username": ("@" + username.lstrip("@")) if username else "İstifadəçi adı yoxdur",
-        "level": level, "rank": rank_for(level),
+        "level": level, "rank": rank_for(level), "tier": tier_for(level),
         "role": "Culture iştirakçısı" if p["games"] else "Yeni oyunçu",
         "wins": wins, "attempted": len(rounds), "right": len(correct),
         "iq": f"{round(100*len(correct)/len(rounds))}%" if rounds else "N/A",
@@ -81,17 +90,18 @@ def avatar(bot, photo):
 
 
 def render(profile, picture=None):
-    im = Image.open(BG).convert("RGB")
+    with Image.open(template_for(profile)) as template:
+        im = template.convert("RGB")
     d = ImageDraw.Draw(im)
-    gold, cream, muted = "#FFE1A0", "#FFF1D8", "#EAC174"
+    gold, cream, muted, chip, rim = TIERS[tier_for(profile["level"])]
     nick = profile.get("nick") or profile.get("username") or profile["name"]
     if nick == "İstifadəçi adı yoxdur":
         nick = profile["name"]
     if picture is None:
-        picture = Image.new("RGB", (300,326), "#581422")
+        picture = Image.new("RGB", (300,326), chip)
         initials = nick.lstrip("@")[:2].upper()
         pd = ImageDraw.Draw(picture)
-        pd.ellipse((74,86,226,238),outline="#C58E52",width=2)
+        pd.ellipse((74,86,226,238),outline=rim,width=2)
         pd.text((150,162),initials or "O",font=font(78,"Serif-Bold"),fill=gold,anchor="mm")
     else:
         picture = ImageOps.fit(picture,(300,326),Image.Resampling.LANCZOS)
@@ -102,7 +112,8 @@ def render(profile, picture=None):
     d.text((450,316),title,font=nf,fill=cream,anchor="lm")
     rank, rf = fit(d,f"LVL {profile['level']}  ·  {profile['rank']}",32,"Serif-Bold",620,20)
     d.text((450,402),rank,font=rf,fill=gold,anchor="lm")
-    progress = f"LVL {profile['level']+1} · {profile.get('xp_to_next', 0)} XP qalıb"
+    progress = ("LVL 100 · MAKSİMUM" if profile["level"] >= MAX_LEVEL
+                else f"LVL {profile['level']+1} · {profile.get('xp_to_next', 0)} XP qalıb")
     pt,pf = fit(d,progress,20,"Sans-Regular",300,15)
     d.text((1355,402),pt,font=pf,fill=muted,anchor="rm")
     role, rof=fit(d,profile["role"],22,"Sans-Regular",310,16)
@@ -120,7 +131,7 @@ def render(profile, picture=None):
         for i,label in enumerate(badges[:4]):
             x=450+(i%2)*460
             y=685+(i//2)*56
-            d.ellipse((x,y,x+35,y+35),fill="#70202B",outline="#E6BA6A",width=1)
+            d.ellipse((x,y,x+35,y+35),fill=chip,outline=rim,width=1)
             d.polygon(((x+17,y+7),(x+26,y+17),(x+17,y+27),(x+8,y+17)),fill=gold)
             t,bf=fit(d,label,26,"Sans-Regular",405,17)
             d.text((x+48,y+18),t,font=bf,fill=cream,anchor="lm")
@@ -134,20 +145,23 @@ def card_hash(profile, picture=None, avatar_id=None):
     avatar_hash = ("telegram:" + hashlib.sha256(avatar_id.encode()).hexdigest() if avatar_id
                    else hashlib.sha256(picture.tobytes()).hexdigest() if picture else "initials")
     return hashlib.sha256(json.dumps({"profile":profile, "avatar":avatar_hash,
-        "bg":hashlib.sha256(BG.read_bytes()).hexdigest(), "version":4},
+        "tier":tier_for(profile["level"]),
+        "bg":hashlib.sha256(template_for(profile).read_bytes()).hexdigest(), "version":5},
         sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 
 def send(bot, db, chat, uid, display_name=None, username=None):
     p = data(db, uid, display_name, username)
     caption = scoring.stats(db, uid, display_name, profile=p)
-    caption += f"\n\nLVL {p['level']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']} cavablandırılan tur)\nTəsdiqlənmiş Culture qələbələri · {p['wins']}"
-    progress = f"\nNövbəti səviyyəyə · {p['xp_to_next']} XP\nNailiyyət xalı · {p['achievement_points']}"
+    caption += f"\n\nLVL {p['level']} · {p['tier']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']} cavablandırılan tur)\nTəsdiqlənmiş Culture qələbələri · {p['wins']}"
+    progress = ("\nMaksimum səviyyə · LVL 100" if p["level"] >= MAX_LEVEL
+                else f"\nNövbəti səviyyəyə · {p['xp_to_next']} XP")
+    progress += f"\nNailiyyət xalı · {p['achievement_points']}"
     caption += progress
     expanded = None
     if len(caption.encode("utf-16-le")) // 2 > 980:
         expanded = caption
-        caption = f"👤 <b>Statistikam</b> · {escape(p['nick'])}\nOyun sayı · {p['games']}\nDüzgün cavablar · {p['correct']}\nXal · {p['score']}\nLVL {p['level']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']})\nCulture qələbələri · {p['wins']}" + progress
+        caption = f"👤 <b>Statistikam</b> · {escape(p['nick'])}\nOyun sayı · {p['games']}\nDüzgün cavablar · {p['correct']}\nXal · {p['score']}\nLVL {p['level']} · {p['tier']} · {escape(p['rank'])}\nKültür IQ · {p['iq']} ({p['right']}/{p['attempted']})\nCulture qələbələri · {p['wins']}" + progress
     def with_details(msg):
         if expanded:
             try:

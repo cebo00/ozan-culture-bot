@@ -3,11 +3,11 @@
 import logging
 from functools import lru_cache
 from io import BytesIO
-from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from config import ROOT
+from culture.visual_media import materialized
 
 from .models import category_label, context, primary
 
@@ -95,7 +95,7 @@ def encoded(im):
 
 
 def media_path(media):
-    return ASSETS / "media" / Path(media["file"]).name
+    return materialized(media)
 
 
 def result_card(q, winners):
@@ -106,7 +106,7 @@ def result_card(q, winners):
         try:
             with Image.open(media_path(artwork)) as original:
                 image = ImageOps.contain(original.convert("RGB"), (820, 305))
-        except OSError:
+        except (OSError, ValueError):
             logging.getLogger(__name__).warning("Missing artwork")
     if image:
         x = (1080 - image.width) // 2

@@ -90,3 +90,39 @@ def test_card_uses_telegram_nick_instead_of_full_name(app):
     p=passport.data(app.db,1,"Test name surname","ozan_example")
     assert p["nick"]=="@ozan_example"
     assert passport.data(app.db,1,"Görünən nick",None)["nick"]=="Görünən nick"
+
+
+
+def test_tier_card_automatic_crossings_and_cap(app):
+    from culture.progression import threshold
+    old = None
+    colors = {}
+    for level, tier in ((35,"Silver"), (36,"Platinum"), (75,"Platinum"),
+                        (76,"Gold"), (100,"Gold"), (101,"Gold")):
+        total = threshold(level)
+        app.db.cultural_scores.update_one({"_id":"tier-xp"}, {"$set":{
+            "user":1,"name":"Ozan","award":"main","category":"book",
+            "session":"tier-test","round":0,"points":total,"at":1,
+        }}, upsert=True)
+        p = passport.data(app.db,1,"Ozan","ozan")
+        assert p["level"] == min(level,100) and p["tier"] == tier
+        h = passport.card_hash(p)
+        # Every level/score boundary (including score gains at the cap) refreshes.
+        assert h != old
+        old = h
+        app.handlers.handle(update("/cultureme"))
+        photo = app.bot.pictures[-1]
+        assert isinstance(photo[1],bytes)
+        with Image.open(BytesIO(photo[1])) as card:
+            assert card.size == (1440,900)
+            colors.setdefault(tier,card.getpixel((15,15)))
+        assert f"LVL {min(level,100)} · {tier}" in photo[2]
+        assert passport.template_for(p).is_file()
+        if level >= 100:
+            assert "Maksimum səviyyə · LVL 100" in photo[2]
+            assert "Növbəti səviyyəyə" not in photo[2] and "LVL 101" not in photo[2]
+            assert p["score"] == total
+        app.handlers.handle(update("/cultureme"))
+        assert app.bot.pictures[-1][1] == "valid-file-id"
+    assert len(set(colors.values())) == 3
+    assert app.db.passport_cache.count_documents({"_id":1}) == 1

@@ -13,3 +13,5 @@ coverage.xml
 
 .poster-review/
 .poster-cache/
+
+.visual-cache/

@@ -1,6 +1,8 @@
 """Pure, durable Culture XP progression. No award changes and no leaderboard bonus."""
 from math import isqrt
 
+MAX_LEVEL = 100
+
 # Level 1 starts at 0 XP. The next level costs 150, 180, 210...
 # Total threshold at level L = 150*(L-1) + 15*(L-1)*(L-2).
 def threshold(level):
@@ -10,11 +12,10 @@ def threshold(level):
 
 def level_for(xp):
     xp = max(0, int(xp))
-    return 1 + (isqrt(135 * 135 + 60 * xp) - 135) // 30
+    return min(MAX_LEVEL, 1 + (isqrt(135 * 135 + 60 * xp) - 135) // 30)
 
 
 RANKS = (
-    (150, "Ozanlar əfsanəsi"),
     (100, "Ozanlar zirvəsi"),
     (75, "İrfan sahibi"),
     (50, "Ustad ozan"),
@@ -27,11 +28,17 @@ RANKS = (
 
 
 def rank_for(level):
-    # Infinite progression, with a new honorific degree for each 50 levels
-    # beyond 200, rather than an artificial maximum-level ceiling.
-    if level >= 200:
-        return f"Əfsanəvi ozan · {1 + (level - 200) // 50}. dərəcə"
+    level = min(MAX_LEVEL, max(1, level))
     return next(title for minimum, title in RANKS if level >= minimum)
+
+
+def tier_for(level):
+    """Official card tier; each account's own level determines its design."""
+    if level >= 76:
+        return "Gold"
+    if level >= 36:
+        return "Platinum"
+    return "Silver"
 
 
 LEVEL_BADGES = (
@@ -42,10 +49,6 @@ LEVEL_BADGES = (
     (50, "Ustadın nişanı", 250),
     (75, "İrfan nişanı", 350),
     (100, "Zirvə nişanı", 500),
-    (150, "Əfsanə nişanı", 750),
-    (200, "Əfsanəvi ozan", 1000),
-    (300, "Mədəniyyət xəzinəsi", 1500),
-    (500, "Ozanlar irsi", 2500),
 )
 CORRECT_BADGES = (
     (25, "25 düzgün cavab", 15),
@@ -83,9 +86,11 @@ def details(profile):
     return {
         "level": level,
         "rank": rank_for(level),
+        "tier": tier_for(level),
+        "max_level": MAX_LEVEL,
         "level_floor": threshold(level),
-        "next_level_xp": threshold(level + 1),
-        "xp_to_next": threshold(level + 1) - max(0, xp),
+        "next_level_xp": threshold(level + 1) if level < MAX_LEVEL else None,
+        "xp_to_next": threshold(level + 1) - max(0, xp) if level < MAX_LEVEL else 0,
         "achievements": list(earned),
         # Prestige is separate: it is never added to XP or Ozan Liqası.
         "achievement_points": sum(earned.values()),

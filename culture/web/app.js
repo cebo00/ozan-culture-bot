@@ -83,13 +83,33 @@ function renderState(data, elapsed) {
   show("roundPanel", data.status === "question");
   show("finished", data.status === "finished");
   show("retryPlay", false);
-  status("playStatus", data.poster_replaced ? "Afişa dəyişdirildi. Yeni sual üçün vaxt yeniləndi." : "");
+  status("playStatus", data.poster_replaced ? "Şəkil dəyişdirildi. Yeni sual üçün vaxt yeniləndi." : "");
   const feedback = data.feedback;
   show("feedback", Boolean(feedback));
   if (feedback) {
     el("feedback").dataset.correct = String(Boolean(feedback.correct));
     text("feedbackTitle", feedback.correct ? "Düzgün cavab! +" + feedback.points + " xal" : "Düzgün cavab: " + (feedback.answer || "—"));
     text("feedbackDetail", feedback.explanation || "");
+    const credit = feedback.image_credit;
+    if (credit && typeof credit.source === "string" && credit.source.startsWith("https://")) {
+      const detail = el("feedbackDetail");
+      detail.append(document.createElement("br"));
+      const source = document.createElement("a");
+      source.textContent = credit.label || "Şəkil mənbəyi";
+      source.href = credit.source;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      detail.append(source);
+      if (typeof credit.license_url === "string" && credit.license_url.startsWith("https://")) {
+        detail.append(" · ");
+        const license = document.createElement("a");
+        license.textContent = "Lisenziya (ölçü dəyişdirilib)";
+        license.href = credit.license_url;
+        license.target = "_blank";
+        license.rel = "noopener noreferrer";
+        detail.append(license);
+      }
+    }
   }
   if (data.status === "finished") {
     text("finalScore", data.score + " xal");
@@ -158,7 +178,7 @@ function renderError(error) {
     return;
   }
   if (error.data?.error === "poster_unavailable" || error.data?.error === "poster_retry") {
-    status("playStatus", "Afişa yüklənir. Xalların saxlanılıb; oyun avtomatik davam edəcək.");
+    status("playStatus", "Şəkil yüklənir. Xalların saxlanılıb; oyun avtomatik davam edəcək.");
     show("retryPlay", true);
     posterRetry = setTimeout(() => void play("state"), 10000);
     return;
