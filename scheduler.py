@@ -79,6 +79,9 @@ class Scheduler:
         self.db.bot_runtime.delete_many(
             {"created": {"$lt": now - 3600}, "_id": {"$regex": "^(menu|reply):"}}
         )
+        self.db.bot_runtime.delete_many(
+            {"created": {"$lt": now - 48 * 3600}, "_id": {"$regex": "^passport_panel:"}}
+        )
         local = self.culture.now()
         if local.hour < 9:
             return

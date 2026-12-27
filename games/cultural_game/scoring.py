@@ -171,7 +171,8 @@ def profile_data(db, uid, display_name=None):
         "categories": categories, "achievements": achievements,
         "wins": db.cultural_game_wins.count_documents({"user": uid}),
     }
-    return profile | details(profile)
+    from culture.mastery import data as mastery_data
+    return profile | details(profile) | mastery_data(db, uid)
 
 
 def stats(db, uid, display_name=None, *, profile=None):
@@ -185,10 +186,14 @@ def stats(db, uid, display_name=None, *, profile=None):
         text.append(
             f"{row['name']} · {row['games']} oyun · {row['correct']} cavab · {row['score']} xal"
         )
+    mastered = [item for item in profile.get("mastery", ()) if item["rank"]]
     text.append(
-        "\n🎖 <b>Nailiyyətlər</b>\n"
-        + (" • ".join(profile["achievements"]) or "Hələ nailiyyət yoxdur.")
+        "\n🎖 <b>Kateqoriya ustalığı</b>\n"
+        + ("\n".join(f"{escape(item['name'])} · {escape(item['title'])}"
+                      for item in mastered) or "Hələ kateqoriya nişanı yoxdur.")
     )
+    if mastered:
+        text.append(f"Ustalıq xalı · {profile['mastery_points']}")
     return "\n".join(text)
 
 

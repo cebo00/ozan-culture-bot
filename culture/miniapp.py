@@ -90,6 +90,10 @@ def get(handler, path, *, head=False):
         handler.send_header("Content-Length", "0")
         handler.end_headers()
         return True
+    if path == "/app/image-credits":
+        from culture.image_credits import credit_page
+        send(handler, 200, credit_page(), "text/html", head=head)
+        return True
     if path not in STATIC:
         return False
     asset, mime = STATIC[path]

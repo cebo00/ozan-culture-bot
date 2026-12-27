@@ -46,9 +46,20 @@ async function dashboard() {
     const profile = data.profile;
     text("profileName", profile.name || "Oyunçu");
     for (const key of ["games", "score", "correct"]) text(key, profile[key] ?? 0);
-    const badges = (profile.achievements || []).map(b => typeof b === "string" ? b : b.title || b.label || b.name).filter(Boolean);
+    const mastery = profile.mastery || [];
+    const earned = mastery.filter(b => b.rank > 0);
     el("badges").replaceChildren();
-    for (const badge of badges.length ? badges : ["Hələ nailiyyət yoxdur"]) add(el("badges"), badge);
+    for (const badge of earned) add(el("badges"), badge.name + " · " + badge.title);
+    if (!earned.length) add(el("badges"), "Hələ kateqoriya nişanı yoxdur");
+    text("masteryPoints", (profile.mastery_points || 0) + " ustalıq xalı");
+    el("masteryProgress").replaceChildren();
+    for (const category of mastery) {
+      const progress = category.next_correct === null ? "Ustad" :
+        category.distinct_correct + "/" + category.next_correct + " fərqli düzgün · " +
+        (category.recent_total >= 30 ? category.accuracy + "%" : category.recent_total + "/30 fərqli cəhd") +
+        " (hədəf " + category.next_accuracy + "%)";
+      add(el("masteryProgress"), category.name + " · " + progress);
+    }
     el("categoryStats").replaceChildren();
     for (const category of (profile.categories || [])) {
       add(el("categoryStats"), category.name + " · " + category.correct + " düzgün · " + category.score + " xal");
@@ -89,28 +100,21 @@ function renderState(data, elapsed) {
   show("feedback", Boolean(feedback));
   if (feedback) {
     el("feedback").dataset.correct = String(Boolean(feedback.correct));
-    text("feedbackTitle", feedback.correct ? "Düzgün cavab! +" + feedback.points + " xal" : "Düzgün cavab: " + (feedback.answer || "—"));
-    text("feedbackDetail", feedback.explanation || "");
+    const label = feedback.answer || "—";
+    const title = el("feedbackTitle");
+    title.textContent = feedback.correct ? "✓ " : "Düzgün cavab: ";
     const credit = feedback.image_credit;
-    if (credit && typeof credit.source === "string" && credit.source.startsWith("https://")) {
-      const detail = el("feedbackDetail");
-      detail.append(document.createElement("br"));
-      const source = document.createElement("a");
-      source.textContent = credit.label || "Şəkil mənbəyi";
-      source.href = credit.source;
-      source.target = "_blank";
-      source.rel = "noopener noreferrer";
-      detail.append(source);
-      if (typeof credit.license_url === "string" && credit.license_url.startsWith("https://")) {
-        detail.append(" · ");
-        const license = document.createElement("a");
-        license.textContent = "Lisenziya (ölçü dəyişdirilib)";
-        license.href = credit.license_url;
-        license.target = "_blank";
-        license.rel = "noopener noreferrer";
-        detail.append(license);
-      }
+    if (credit && typeof credit.path === "string" && credit.path.startsWith("/app/image-credits#")) {
+      const answer = document.createElement("a");
+      answer.textContent = label;
+      answer.href = credit.path;
+      answer.target = "_blank";
+      answer.rel = "noopener noreferrer";
+      title.append(answer);
+    } else {
+      title.append(label);
     }
+    if (feedback.correct) title.append(" · +" + feedback.points + " xal");
   }
   if (data.status === "finished") {
     text("finalScore", data.score + " xal");
