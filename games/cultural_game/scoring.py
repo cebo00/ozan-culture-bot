@@ -11,6 +11,11 @@ def main_points(hint: int) -> int:
     return (10, 7, 5, 3)[hint]
 
 
+def easy_points(previous_correct: int) -> int:
+    """Award speed among accepted correct votes, not all attempts."""
+    return (10, 8, 6)[min(previous_correct, 2)]
+
+
 def sync(db, g):
     q = g["questions"][g["index"]]
     base = {
