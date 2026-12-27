@@ -5231,7 +5231,7 @@
   },
   {
     "_id": "world_flag_001",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5270,11 +5270,28 @@
       "style": [
         "nordic"
       ]
-    }
+    },
+    "flag_code": "dk",
+    "flag_peers": [
+      "lv",
+      "ch",
+      "no",
+      "at",
+      "kg",
+      "mk",
+      "ma",
+      "tr",
+      "vn",
+      "tn",
+      "lr",
+      "cn",
+      "tl",
+      "me"
+    ]
   },
   {
     "_id": "world_flag_002",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5313,11 +5330,28 @@
       "style": [
         "nordic"
       ]
-    }
+    },
+    "flag_code": "no",
+    "flag_peers": [
+      "ma",
+      "mv",
+      "gm",
+      "dk",
+      "lv",
+      "tt",
+      "la",
+      "ws",
+      "me",
+      "kg",
+      "tr",
+      "vn",
+      "mn",
+      "tl"
+    ]
   },
   {
     "_id": "world_flag_003",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -5356,11 +5390,28 @@
       "style": [
         "nordic"
       ]
-    }
+    },
+    "flag_code": "se",
+    "flag_peers": [
+      "is",
+      "ga",
+      "dm",
+      "nr",
+      "bs",
+      "bd",
+      "br",
+      "cv",
+      "az",
+      "gy",
+      "sa",
+      "sv",
+      "sb",
+      "tm"
+    ]
   },
   {
     "_id": "world_flag_004",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5399,11 +5450,28 @@
       "style": [
         "nordic"
       ]
-    }
+    },
+    "flag_code": "fi",
+    "flag_peers": [
+      "bw",
+      "fm",
+      "gr",
+      "fj",
+      "uy",
+      "lc",
+      "sm",
+      "kr",
+      "us",
+      "th",
+      "jp",
+      "so",
+      "gt",
+      "cy"
+    ]
   },
   {
     "_id": "world_flag_005",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5442,11 +5510,28 @@
       "style": [
         "nordic"
       ]
-    }
+    },
+    "flag_code": "is",
+    "flag_peers": [
+      "se",
+      "nr",
+      "cv",
+      "dm",
+      "au",
+      "mh",
+      "nz",
+      "bd",
+      "kh",
+      "bz",
+      "hn",
+      "sv",
+      "sb",
+      "ss"
+    ]
   },
   {
     "_id": "world_flag_006",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -5485,11 +5570,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "fr",
+    "flag_peers": [
+      "mx",
+      "it",
+      "ie",
+      "be",
+      "sn",
+      "pe",
+      "ro",
+      "ad",
+      "td",
+      "md",
+      "ml",
+      "ng",
+      "us",
+      "lr"
+    ]
   },
   {
     "_id": "world_flag_007",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5528,11 +5630,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "it",
+    "flag_peers": [
+      "mx",
+      "ie",
+      "fr",
+      "sn",
+      "ng",
+      "ml",
+      "be",
+      "ro",
+      "pe",
+      "ad",
+      "td",
+      "us",
+      "md",
+      "cg"
+    ]
   },
   {
     "_id": "world_flag_008",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5571,11 +5690,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "ie",
+    "flag_peers": [
+      "it",
+      "mx",
+      "fr",
+      "sn",
+      "ml",
+      "ng",
+      "be",
+      "us",
+      "cg",
+      "ro",
+      "bj",
+      "lr",
+      "pe",
+      "ad"
+    ]
   },
   {
     "_id": "world_flag_009",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -5614,11 +5750,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "be",
+    "flag_peers": [
+      "td",
+      "ro",
+      "sn",
+      "ad",
+      "ml",
+      "md",
+      "fr",
+      "mx",
+      "pt",
+      "tl",
+      "bj",
+      "it",
+      "cg",
+      "ma"
+    ]
   },
   {
     "_id": "world_flag_010",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5657,11 +5810,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "ro",
+    "flag_peers": [
+      "ad",
+      "md",
+      "sn",
+      "be",
+      "ml",
+      "bj",
+      "mx",
+      "pt",
+      "fr",
+      "bb",
+      "tl",
+      "cg",
+      "vc",
+      "it"
+    ]
   },
   {
     "_id": "world_flag_011",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5700,11 +5870,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "mx",
+    "flag_peers": [
+      "it",
+      "fr",
+      "ie",
+      "sn",
+      "be",
+      "ro",
+      "ml",
+      "ad",
+      "md",
+      "pe",
+      "td",
+      "ng",
+      "us",
+      "lr"
+    ]
   },
   {
     "_id": "world_flag_012",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -5742,11 +5929,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "ml",
+    "flag_peers": [
+      "sn",
+      "td",
+      "ro",
+      "md",
+      "ad",
+      "be",
+      "cg",
+      "bj",
+      "pt",
+      "mx",
+      "lk",
+      "it",
+      "tl",
+      "gd"
+    ]
   },
   {
     "_id": "world_flag_013",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5785,11 +5989,28 @@
       "style": [
         "vertical"
       ]
-    }
+    },
+    "flag_code": "gn",
+    "flag_peers": [
+      "gy",
+      "vc",
+      "gd",
+      "gw",
+      "af",
+      "ci",
+      "er",
+      "bb",
+      "tg",
+      "ma",
+      "lk",
+      "mk",
+      "st",
+      "vn"
+    ]
   },
   {
     "_id": "world_flag_014",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5829,11 +6050,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "de",
+    "flag_peers": [
+      "mw",
+      "mz",
+      "ma",
+      "ke",
+      "me",
+      "ug",
+      "li",
+      "ws",
+      "ag",
+      "vn",
+      "lk",
+      "tl",
+      "tt",
+      "cn"
+    ]
   },
   {
     "_id": "world_flag_015",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -5872,11 +6110,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "hu",
+    "flag_peers": [
+      "nl",
+      "tj",
+      "py",
+      "hr",
+      "ne",
+      "ye",
+      "in",
+      "eg",
+      "iq",
+      "lu",
+      "at",
+      "lv",
+      "lb",
+      "bo"
+    ]
   },
   {
     "_id": "world_flag_016",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5915,11 +6170,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "bg",
+    "flag_peers": [
+      "ru",
+      "sk",
+      "si",
+      "cz",
+      "pl",
+      "lt",
+      "cl",
+      "ve",
+      "th",
+      "mm",
+      "co",
+      "np",
+      "ec",
+      "us"
+    ]
   },
   {
     "_id": "world_flag_017",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -5958,11 +6230,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "ee",
+    "flag_peers": [
+      "bw",
+      "mz",
+      "rs",
+      "my",
+      "fi",
+      "th",
+      "ua",
+      "fj",
+      "so",
+      "sz",
+      "us",
+      "gr",
+      "fm",
+      "kz"
+    ]
   },
   {
     "_id": "world_flag_018",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6001,11 +6290,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "lt",
+    "flag_peers": [
+      "ve",
+      "ec",
+      "co",
+      "mm",
+      "gd",
+      "lk",
+      "mv",
+      "ma",
+      "mr",
+      "no",
+      "th",
+      "am",
+      "mk",
+      "la"
+    ]
   },
   {
     "_id": "world_flag_019",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6045,11 +6351,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "nl",
+    "flag_peers": [
+      "py",
+      "hr",
+      "hu",
+      "tj",
+      "ye",
+      "eg",
+      "iq",
+      "ne",
+      "hn",
+      "lv",
+      "in",
+      "sl",
+      "sv",
+      "at"
+    ]
   },
   {
     "_id": "world_flag_020",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6088,11 +6411,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "ru",
+    "flag_peers": [
+      "si",
+      "bg",
+      "sk",
+      "cz",
+      "pl",
+      "ve",
+      "lt",
+      "cl",
+      "th",
+      "np",
+      "co",
+      "bw",
+      "us",
+      "fi"
+    ]
   },
   {
     "_id": "world_flag_021",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6131,11 +6471,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "am",
+    "flag_peers": [
+      "gm",
+      "mv",
+      "no",
+      "la",
+      "ma",
+      "gd",
+      "lt",
+      "mr",
+      "ve",
+      "lk",
+      "me",
+      "tl",
+      "tt",
+      "th"
+    ]
   },
   {
     "_id": "world_flag_022",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6174,11 +6531,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "rs",
+    "flag_peers": [
+      "mc",
+      "sg",
+      "ki",
+      "id",
+      "us",
+      "am",
+      "th",
+      "my",
+      "lr",
+      "fj",
+      "bw",
+      "gm",
+      "ee",
+      "no"
+    ]
   },
   {
     "_id": "world_flag_023",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6217,11 +6591,28 @@
       "style": [
         "horizontal"
       ]
-    }
+    },
+    "flag_code": "hr",
+    "flag_peers": [
+      "py",
+      "nl",
+      "hu",
+      "eg",
+      "iq",
+      "ye",
+      "tj",
+      "lu",
+      "ne",
+      "lv",
+      "hn",
+      "in",
+      "bo",
+      "sd"
+    ]
   },
   {
     "_id": "world_flag_024",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6260,11 +6651,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "jo",
+    "flag_peers": [
+      "ps",
+      "ae",
+      "gy",
+      "ke",
+      "mw",
+      "ss",
+      "sy",
+      "dm",
+      "lv",
+      "nl",
+      "bs",
+      "bo",
+      "st",
+      "kh"
+    ]
   },
   {
     "_id": "world_flag_025",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6303,11 +6711,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "ps",
+    "flag_peers": [
+      "jo",
+      "ae",
+      "sy",
+      "nl",
+      "ke",
+      "hn",
+      "ss",
+      "gy",
+      "ls",
+      "hu",
+      "lv",
+      "dm",
+      "mw",
+      "sd"
+    ]
   },
   {
     "_id": "world_flag_026",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6348,11 +6773,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "ae",
+    "flag_peers": [
+      "ps",
+      "sy",
+      "jo",
+      "kw",
+      "lv",
+      "ye",
+      "eg",
+      "sd",
+      "iq",
+      "gy",
+      "hn",
+      "ir",
+      "gq",
+      "nl"
+    ]
   },
   {
     "_id": "world_flag_027",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6391,11 +6833,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "kw",
+    "flag_peers": [
+      "gq",
+      "ae",
+      "ir",
+      "et",
+      "lv",
+      "ps",
+      "sy",
+      "ht",
+      "jo",
+      "li",
+      "sd",
+      "bs",
+      "ag",
+      "bz"
+    ]
   },
   {
     "_id": "world_flag_028",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6433,11 +6892,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "sd",
+    "flag_peers": [
+      "ye",
+      "eg",
+      "iq",
+      "hr",
+      "hu",
+      "nl",
+      "bo",
+      "tj",
+      "lv",
+      "py",
+      "gm",
+      "ae",
+      "gh",
+      "in"
+    ]
   },
   {
     "_id": "world_flag_029",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6476,11 +6952,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "eg",
+    "flag_peers": [
+      "ye",
+      "iq",
+      "tj",
+      "hr",
+      "hu",
+      "nl",
+      "py",
+      "sd",
+      "in",
+      "lv",
+      "ne",
+      "bo",
+      "sy",
+      "gh"
+    ]
   },
   {
     "_id": "world_flag_030",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6519,11 +7012,28 @@
       "style": [
         "panarab"
       ]
-    }
+    },
+    "flag_code": "iq",
+    "flag_peers": [
+      "eg",
+      "ye",
+      "tj",
+      "hr",
+      "hu",
+      "nl",
+      "py",
+      "sd",
+      "in",
+      "lv",
+      "bo",
+      "ne",
+      "gh",
+      "sy"
+    ]
   },
   {
     "_id": "world_flag_031",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6562,11 +7072,28 @@
       "style": [
         "crescent"
       ]
-    }
+    },
+    "flag_code": "az",
+    "flag_peers": [
+      "sr",
+      "rw",
+      "dm",
+      "se",
+      "ga",
+      "is",
+      "uz",
+      "sb",
+      "gy",
+      "bs",
+      "kh",
+      "sz",
+      "st",
+      "gb"
+    ]
   },
   {
     "_id": "world_flag_032",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6606,11 +7133,28 @@
       "style": [
         "crescent"
       ]
-    }
+    },
+    "flag_code": "tr",
+    "flag_peers": [
+      "cn",
+      "vn",
+      "kg",
+      "me",
+      "tn",
+      "ma",
+      "al",
+      "tl",
+      "mk",
+      "tt",
+      "es",
+      "ch",
+      "to",
+      "dk"
+    ]
   },
   {
     "_id": "world_flag_033",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6649,11 +7193,28 @@
       "style": [
         "crescent"
       ]
-    }
+    },
+    "flag_code": "tn",
+    "flag_peers": [
+      "vn",
+      "kg",
+      "cn",
+      "me",
+      "tr",
+      "ch",
+      "ma",
+      "mk",
+      "al",
+      "tl",
+      "tt",
+      "es",
+      "dk",
+      "no"
+    ]
   },
   {
     "_id": "world_flag_034",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6691,11 +7252,28 @@
       "style": [
         "crescent"
       ]
-    }
+    },
+    "flag_code": "pk",
+    "flag_peers": [
+      "qa",
+      "sb",
+      "tm",
+      "mg",
+      "ph",
+      "au",
+      "nz",
+      "zw",
+      "dm",
+      "dj",
+      "sa",
+      "nr",
+      "bh",
+      "cv"
+    ]
   },
   {
     "_id": "world_flag_035",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6734,11 +7312,28 @@
       "style": [
         "crescent"
       ]
-    }
+    },
+    "flag_code": "dz",
+    "flag_peers": [
+      "us",
+      "my",
+      "np",
+      "lr",
+      "fj",
+      "gr",
+      "fm",
+      "cm",
+      "km",
+      "bw",
+      "fi",
+      "bs",
+      "bj",
+      "lc"
+    ]
   },
   {
     "_id": "world_flag_036",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6777,11 +7372,28 @@
       "style": [
         "crescent"
       ]
-    }
+    },
+    "flag_code": "my",
+    "flag_peers": [
+      "us",
+      "lr",
+      "ws",
+      "no",
+      "lk",
+      "gb",
+      "ma",
+      "sz",
+      "th",
+      "cg",
+      "ki",
+      "mk",
+      "tt",
+      "np"
+    ]
   },
   {
     "_id": "world_flag_037",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6820,11 +7432,28 @@
       "style": [
         "asia"
       ]
-    }
+    },
+    "flag_code": "jp",
+    "flag_peers": [
+      "cy",
+      "kr",
+      "sm",
+      "ge",
+      "uy",
+      "ar",
+      "lc",
+      "il",
+      "fm",
+      "np",
+      "fi",
+      "us",
+      "gr",
+      "fj"
+    ]
   },
   {
     "_id": "world_flag_038",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6863,11 +7492,28 @@
       "style": [
         "asia"
       ]
-    }
+    },
+    "flag_code": "bd",
+    "flag_peers": [
+      "dm",
+      "sa",
+      "af",
+      "br",
+      "nr",
+      "tm",
+      "is",
+      "sb",
+      "ss",
+      "na",
+      "bb",
+      "nz",
+      "ke",
+      "au"
+    ]
   },
   {
     "_id": "world_flag_039",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "medium",
@@ -6907,11 +7553,28 @@
       "style": [
         "asia"
       ]
-    }
+    },
+    "flag_code": "kr",
+    "flag_peers": [
+      "cy",
+      "jp",
+      "sm",
+      "uy",
+      "ar",
+      "il",
+      "fm",
+      "lc",
+      "ge",
+      "fj",
+      "gr",
+      "us",
+      "fi",
+      "gt"
+    ]
   },
   {
     "_id": "world_flag_040",
-    "category": "world_culture",
+    "category": "flags",
     "enabled": true,
     "question_type": "image",
     "difficulty": "easy",
@@ -6949,7 +7612,24 @@
       "style": [
         "asia"
       ]
-    }
+    },
+    "flag_code": "np",
+    "flag_peers": [
+      "us",
+      "lr",
+      "gb",
+      "fj",
+      "my",
+      "gr",
+      "sk",
+      "uy",
+      "th",
+      "cl",
+      "fm",
+      "ge",
+      "bw",
+      "pl"
+    ]
   },
   {
     "_id": "world_food_001",

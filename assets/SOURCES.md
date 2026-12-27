@@ -292,7 +292,7 @@ Yerli arxivdə sıxılmış, 760 pikselə qədər ölçüsü dəyişdirilmiş ə
 | `architecture_130.jpg` | [Swayambhunath 2018.jpg](https://commons.wikimedia.org/wiki/File:Swayambhunath_2018.jpg) | Nabin K. Sapkota | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
 
-## Dünya Mədəniyyətləri - milli bayraqlar
+## Bayraqlar - əvvəlki 40 milli bayraq
 
 | Fayl | Mənbə | Müəllif | Lisenziya |
 |---|---|---|---|
@@ -442,3 +442,7 @@ All 30 are real photographs (one documentary still) from the Wikimedia Commons f
 | `world_trad_028.jpg` | [Eight-pitch Angklung, Mitchell Park, Milwaukee.jpg](https://commons.wikimedia.org/wiki/File:Eight-pitch_Angklung,_Mitchell_Park,_Milwaukee.jpg) | Sulfur at English Wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `world_trad_029.jpg` | [3 string prim balalaika.png](https://commons.wikimedia.org/wiki/File:3_string_prim_balalaika.png) | User:MaGz96 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | `world_trad_030.jpg` | [Zampoña.jpg](https://commons.wikimedia.org/wiki/File:Zampo%C3%B1a.jpg) | Unknown author Unknown author | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+
+## Bayraqlar — 155 əlavə milli bayraq
+
+Public-domain SVG artwork from [country-flags, pinned revision](https://github.com/hampusborgos/country-flags/tree/c09927e63705529bbf59ca6684cd9b23225dddad/svg), sourced from Wikimedia Commons and rendered locally to JPEG retaining the flag proportions. Exact source URL and SHA-256 for each image: `data/questions_flags.json`. Scope: [193 UN members](https://research.un.org/en/unmembers/) and [two observer states](https://www.un.org/en/about-us/non-member-states). Afghanistan uses the former tricolor associated with the UN representation; explanatory text distinguishes the de facto flag.
