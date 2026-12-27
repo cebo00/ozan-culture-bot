@@ -87,7 +87,8 @@ def main():
             cmd.add_argument("--title-free-reviewed", action="store_true", required=True)
             cmd.add_argument("--local-assets", action="store_true", help="Store reviewed bytes in an authorized private deployment pack")
     args = parser.parse_args()
-    bank = {q["_id"]: q for q in json.loads((ROOT / "data/cultural_questions.json").read_text())
+    from games.cultural_game.questions import question_bank
+    bank = {q["_id"]: q for q in question_bank(ROOT / "data")
             if q.get("category") == "film"}
     base = args.review_dir
     staging = base / "candidates.json"

@@ -16,7 +16,7 @@ from PIL import Image
 
 from config import ROOT
 
-VISUAL_CATEGORIES = frozenset(("art", "architecture"))
+VISUAL_CATEGORIES = frozenset(("art", "architecture", "world_culture"))
 MEDIA = ROOT / "assets" / "media"
 PACKS = ROOT / "assets" / "visual_packs"
 CACHE = ROOT / ".visual-cache"

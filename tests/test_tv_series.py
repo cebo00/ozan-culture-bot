@@ -78,18 +78,18 @@ def test_tv_does_not_count_toward_movie_gate_and_shared_numeric_id_is_ok(tmp_pat
     assert db.cultural_questions.find_one({"_id": movies[0]["_id"]})["film_poster"]["source"] == "https://www.themoviedb.org/movie/1"
 
 
-def test_release_has_270_movies_and_270_series():
+def test_release_has_280_movies_and_280_series():
     bank = load(ROOT / "data")["cultural_questions"]
     manifest = json.loads(MANIFEST.read_text())
     reviewed = [q for q in bank if q["_id"] in manifest]
     kinds = Counter(media_kind(q) for q in reviewed)
-    assert kinds == {"movie": 270, "tv": 270}
+    assert kinds == {"movie": 280, "tv": 280}
     tv = [q for q in reviewed if media_kind(q) == "tv"]
     movies = [q for q in reviewed if media_kind(q) == "movie"]
     assert all(valid(manifest[q["_id"]], q) for q in reviewed)
-    assert len({poster_identity(x) for x in manifest.values()}) == len({x["sha256"] for x in manifest.values()}) == 540
+    assert len({poster_identity(x) for x in manifest.values()}) == len({x["sha256"] for x in manifest.values()}) == 560
     assert all(not q["enabled"] and not global_film(q) for q in tv)
-    assert len({q["film_lookup"]["tmdb_id"] for q in tv}) == 270
+    assert len({q["film_lookup"]["tmdb_id"] for q in tv}) == 280
     assert len([q for q in tv if "TR" in q["film_tags"]["country"]]) >= 30
     tv_labels = {primary(q) for q in tv}
     movie_labels = {primary(q) for q in movies}
@@ -103,7 +103,7 @@ def test_release_has_270_movies_and_270_series():
 def install_tv(app):
     # Use actual release metadata and manifest; the delivery transport is mocked
     # outside the scope of this unit test so CI needs no external dependency.
-    assert apply(app.db) == 540
+    assert apply(app.db) == 560
     app.db.cultural_questions.update_many({"category": "film", "film_lookup.media_type": {"$ne": "tv"}},
                                          {"$set": {"enabled": False}})
 

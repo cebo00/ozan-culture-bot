@@ -181,7 +181,8 @@ def warm_cache(stop, progress, *, workers=6):
     """Preload approved image bytes away from Telegram polling and game timers."""
     try:
         rows = json.loads(MANIFEST.read_text())
-        bank = json.loads((ROOT / "data" / "cultural_questions.json").read_text())
+        from games.cultural_game.questions import question_bank
+        bank = question_bank(ROOT / "data")
         entries = [rows[q["_id"]] for q in bank
                    if q["_id"] in rows and valid(rows[q["_id"]], q)
                    and rows[q["_id"]].get("store") == "cdn"]

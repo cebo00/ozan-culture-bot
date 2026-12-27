@@ -13,6 +13,7 @@ CATEGORIES = {
     "architecture": "🏛 Memarlıq",
     "philosophy": "🧠 Fəlsəfə",
     "history": "🌍 Tarix",
+    "world_culture": "🌎 Dünya Mədəniyyəti",
 }
 PROMPTS = {
     "film": "Film/Serialın adı",
@@ -24,6 +25,7 @@ PROMPTS = {
     "architecture": "Tikilinin adı",
     "philosophy": "Filosofun adı",
     "history": "Şəxs, hadisə və ya anlayış",
+    "world_culture": "Şəkildəki mədəniyyət nümunəsini tap",
 }
 
 # Keep the original categories in the question bank and immutable score ledger.

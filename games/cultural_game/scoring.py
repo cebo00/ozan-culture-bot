@@ -152,7 +152,7 @@ def profile_data(db, uid, display_name=None):
     titles = {
         "film": "Kino bilicisi", "literature": "Ədəbiyyat bilicisi", "art": "Sənətşünas",
         "music": "Musiqi bilicisi", "architecture": "Memarlıq bilicisi",
-        "philosophy": "Filosof", "history": "Tarixçi",
+        "philosophy": "Filosof", "history": "Tarixçi", "world_culture": "Dünya mədəniyyətləri bilicisi",
     }
     achievements.extend(
         titles[row["id"]] for row in categories

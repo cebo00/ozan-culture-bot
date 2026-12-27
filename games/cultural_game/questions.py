@@ -80,7 +80,10 @@ def validate(rows, questions=True):
         ):
             raise ValueError(key)
         media = q.get("media")
-        if q["category"] in ("art", "architecture") and not media and q.get("question_type") != "clue":
+        if q["category"] in VISUAL_CATEGORIES and not media and (
+                q["category"] == "world_culture" or q.get("question_type") != "clue"):
+            raise ValueError(key)
+        if q["category"] == "world_culture" and not _tag_values(q.get("quiz_tags"), "entity"):
             raise ValueError(key)
         if media and (
             not all(
@@ -105,24 +108,33 @@ def validate(rows, questions=True):
     return rows
 
 
-def load(directory=ROOT / "data"):
+def question_bank(directory=ROOT / "data"):
     directory = Path(directory)
-    rows = {name: json.loads((directory / filename).read_text(encoding="utf8"))
-            for name, filename in FILES.items()}
-    # Keep historical question IDs and content intact; media and new questions
-    # live in separate manifests so a visual update never rewrites old records.
+    rows = json.loads((directory / FILES["cultural_questions"]).read_text(encoding="utf8"))
+    # Preserve the original bank and all historical IDs. Append release records
+    # independently so routine updates never rewrite the older content.
+    for name in ("visual_questions.json", "questions_v27.json"):
+        additions = directory / name
+        if additions.exists():
+            rows.extend(json.loads(additions.read_text(encoding="utf8")))
     media_file = directory / "visual_media.json"
     if media_file.exists():
         visuals = json.loads(media_file.read_text(encoding="utf8"))
-        by_id = {q["_id"]: q for q in rows["cultural_questions"]}
+        by_id = {q["_id"]: q for q in rows}
         for key, media in visuals.items():
             q = by_id[key]
             if q["category"] not in VISUAL_CATEGORIES:
                 raise ValueError("Visual media category")
             q.update(media=media, question_type="image")
-    additions = directory / "visual_questions.json"
-    if additions.exists():
-        rows["cultural_questions"].extend(json.loads(additions.read_text(encoding="utf8")))
+    return rows
+
+
+def load(directory=ROOT / "data"):
+    directory = Path(directory)
+    rows = {
+        "cultural_questions": question_bank(directory),
+        "cultural_content": json.loads((directory / FILES["cultural_content"]).read_text(encoding="utf8")),
+    }
     return {name: validate(items, name == "cultural_questions") for name, items in rows.items()}
 
 
@@ -419,6 +431,34 @@ def _tag_values(metadata, key):
     values = metadata.get(key, ()) if isinstance(metadata, dict) else ()
     return tuple(x for x in values if isinstance(x, str) and x.strip()) if isinstance(values, (list, tuple)) else ()
 
+@lru_cache(maxsize=1)
+def editorial_tags():
+    """Versioned semantic annotations; no database rewrite or score change."""
+    path = ROOT / "data" / "related_tags_v27.json"
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf8"))
+    if not isinstance(raw, dict):
+        raise ValueError("Editorial question metadata")
+    return raw
+
+
+def question_tags(q):
+    existing = q.get("quiz_tags") or {}
+    extra = editorial_tags().get(q.get("_id"), {})
+    if not extra:
+        return existing
+    # Curated answer type is authoritative for the known catalog ID; preserve
+    # both shipped and local tags on other axes, with no duplicates.
+    result = dict(existing)
+    for key, values in extra.items():
+        if key == "entity":
+            result[key] = list(dict.fromkeys(values))
+        else:
+            result[key] = list(dict.fromkeys((*_tag_values(existing, key), *values)))
+    return result
+
+
 def _related_features(q):
     fields = q.get("answers", {}) | q.get("bonus", {})
     context = normalize(" ".join([q.get("text", ""), *q.get("hints", ())]))
@@ -426,12 +466,12 @@ def _related_features(q):
     entity = "track" if q.get("audio_post") else ""
     if q["category"] == "philosophy":
         entity = answer_key(q["category"])
-    editorial = q.get("quiz_tags") or {}
+    editorial = question_tags(q)
     curated = _CURATED.get(q.get("_id"), frozenset()) | frozenset(_tag_values(editorial, "cohort"))
-    if not entity and q["category"] in {"history", "architecture"}:
+    if not entity:
         entity = next(iter(_tag_values(editorial, "entity")), "")
-    if q["category"] == "history":
-        entity = next(iter(curated & _HISTORY_KINDS), entity)
+    if q["category"] == "history" and not entity:
+        entity = next(iter(sorted(curated & _HISTORY_KINDS)), entity)
     # The answer's own name is more reliable than a clue mentioning a
     # neighboring landmark or a battle won by the person being asked for.
     if not entity:
@@ -451,14 +491,22 @@ def _related_features(q):
                                   ("place", "country"), ("place", "city")):
         tags[canonical].update(normalize(x) for x in fields.get(alternate, ()))
     if entity == "track":
-        artist = q.get("explanation", "").partition("·")[2].strip()
-        if artist:
+        label, _, artist = q.get("explanation", "").partition("·")
+        artist = artist.strip()
+        if label.strip() == "İfaçı" and artist:
             tags["creator"].add(normalize(artist))
+            # A collaboration can still share a real credited performer.
+            tags["creator"].update(normalize(x) for x in re.split(r"\s+(?:feat\.?|ft\.?|və|&|x)\s+", artist, flags=re.I) if x.strip())
     for key in tags:
         tags[key].update(normalize(x) for x in _tag_values(editorial, key))
     film_tags = q.get("film_tags") or {}
     if q["category"] == "film":
         tags["genre"].update(_film_genres(q, _tag_values(film_tags, "genre")))
+        # Both legacy metadata and editorial tags use mixed hyphen/space spellings.
+        canonical = {"sci fi": "sci-fi", "martial arts": "martial-arts",
+                     "psychological thriller": "psychological-thriller",
+                     "film noir": "film-noir", "family drama": "family-drama"}
+        tags["genre"] = {canonical.get(normalize(x), x) for x in tags["genre"]}
         tags["creator"].update(normalize(x) for x in _tag_values(film_tags, "director"))
         country_alias = {"abs": "us", "amerika birlesmis statlari": "us", "boyuk britaniya": "gb", "birlesmis kralliq": "gb", "yaponiya": "jp", "fransa": "fr", "almaniya": "de", "italiya": "it"}
         tags["place"].update(country_alias.get(normalize(x), normalize(x)) for x in _tag_values(film_tags, "country"))
@@ -475,8 +523,8 @@ def _related_score(q, q_features, other, features):
     kind, other_tags, other_years, other_tokens, other_curated = features
     if (entity == "track") != (kind == "track"):
         return None  # A recording title should never be mixed with an opera or ballet.
-    if q["category"] == "history" and entity and kind and entity != kind:
-        return None  # Don't offer people for battles or states, and vice versa.
+    if q["category"] in {"history", "world_culture"} and entity and kind and entity != kind:
+        return None  # Match the answer type, never offer a dish for a flag or a person for a battle.
     shared = curated & other_curated
     same_architecture_kind = shared & {
         "bridge", "cathedral", "mosque", "temple", "tomb",
@@ -503,6 +551,102 @@ def _related_score(q, q_features, other, features):
     return score
 
 
+# Semantic match beats all generic token/year/random tie-breakers. In particular,
+# an animated poster must not be surrounded by unrelated live-action dramas
+# merely because the films share a country or release decade.
+_SPECIFIC_FILM_GENRES = frozenset({
+    "sci-fi", "fantasy", "animation", "superhero", "spy", "western",
+    "martial-arts", "horror", "crime", "war", "history", "biography",
+    "music", "sport", "mystery",
+})
+
+
+def _title_script(q):
+    import unicodedata
+    title = primary(q)
+    counts = {}
+    for char in title:
+        if char.isalpha():
+            script = unicodedata.name(char, "").split(" ", 1)[0]
+            if script:
+                counts[script] = counts.get(script, 0) + 1
+    script = max(counts, key=counts.get) if counts else "OTHER"
+    # Discriminate obvious Azerbaijani/Turkish orthography without claiming
+    # a song's language from its spelling. This is only a last-resort grouping.
+    orthography = "az-tr" if any(c in title.casefold() for c in "əıöüçşğ") else "plain"
+    return script, orthography, len(normalize(title).split())
+
+
+def relation_tier(q, wanted, other, features):
+    entity, tags, years, tokens, cohorts = wanted
+    kind, other_tags, other_years, other_tokens, other_cohorts = features
+    shared = cohorts & other_cohorts
+    overlaps = {key: tags.get(key, set()) & other_tags.get(key, set())
+                for key in ("creator", "genre", "style", "place", "period", "actor", "language")}
+    same_entity = bool(entity and kind and entity == kind)
+    years_close = bool(years and other_years and min(abs(a-b) for a in years for b in other_years) <= 12)
+    if q["category"] == "world_culture":
+        if not same_entity:
+            return 0
+        return 6 if shared else 5 if overlaps["genre"] or overlaps["style"] else 3
+    if q["category"] in {"art", "architecture"} and entity and kind and not same_entity:
+        return 0
+    if q["category"] == "film":
+        animated_a = bool("animation" in tags["genre"] or tags["style"] & {"anime", "western animation"})
+        animated_b = bool("animation" in other_tags["genre"] or other_tags["style"] & {"anime", "western animation"})
+        if animated_a != animated_b:
+            return 0  # A cartoon among live-action variants is an immediate giveaway.
+        if animated_a and overlaps["style"]:
+            return 7
+        # Existing hand-curated film cohorts capture franchises and narrowly
+        # comparable subjects; genre is more useful than a generic country tag.
+        if shared:
+            return 6
+        genres = overlaps["genre"]
+        if genres & _SPECIFIC_FILM_GENRES:
+            return 5
+        if genres and (overlaps["creator"] or overlaps["place"] or years_close):
+            return 4
+        if genres or overlaps["creator"] or overlaps["actor"]:
+            return 3
+        if overlaps["place"] and years_close:
+            return 1
+        return 0
+    if entity == "track" and kind == "track":
+        if overlaps["creator"]:
+            return 6
+        a, b = _title_script(q), _title_script(other)
+        if a[:2] == b[:2]:
+            return 3 if abs(a[2] - b[2]) <= 1 else 2
+        return 1 if a[0] == b[0] else 0
+    # Exact musical form and building type outrank an equally broad nationality.
+    if q["category"] in {"music", "architecture"} and same_entity:
+        if shared or overlaps["genre"] or overlaps["style"]:
+            return 7
+        return 6
+    # Explicit cohorts and precise type have priority over generic era/place.
+    if shared:
+        return 6
+    if overlaps["creator"] or overlaps["genre"] or overlaps["style"]:
+        return 5 if same_entity or not (entity and kind) else 3
+    if same_entity and entity not in {"creator", "painting", "work", "person"}:
+        return 4
+    if overlaps["period"] or (overlaps["place"] and (same_entity or years_close)):
+        return 3
+    if same_entity and (tokens & other_tokens or years_close or overlaps["place"]):
+        return 2
+    if tokens and other_tokens and len(tokens & other_tokens) >= 2:
+        return 1
+    return 0
+
+
+@lru_cache(maxsize=1)
+def supplemental_bank():
+    """Verified title-only plausible options, never selected as questions."""
+    path = ROOT / "data" / "related_choices_v27.json"
+    return _SUPPLEMENTAL + tuple(json.loads(path.read_text(encoding="utf8")) if path.exists() else ())
+
+
 def choice_options(q, candidates):
     """Return one unambiguous correct answer and three related options, or None."""
     correct = primary(q)
@@ -511,8 +655,10 @@ def choice_options(q, candidates):
     wanted = _related_features(q)
     ranked = []
     curated_choices = (
-        item for item in _SUPPLEMENTAL
-        if wanted[-1] & _CURATED[item["_id"]]
+        item for item in supplemental_bank()
+        if item.get("category") == q.get("category")
+        and (wanted[-1] & _related_features(item)[-1]
+             or (wanted[0] and wanted[0] == _related_features(item)[0]))
     )
     for other in (*candidates, *curated_choices):
         if other.get("category") != q.get("category") or other.get("_id") in RETIRED_IDS:
@@ -525,13 +671,17 @@ def choice_options(q, candidates):
         if not label or len(label) > 60 or "\n" in label:
             continue
         names = {normalize(a) for a in aliases(other)}
-        score = _related_score(q, wanted, other, _related_features(other))
+        features = _related_features(other)
+        score = _related_score(q, wanted, other, features)
         if score is not None:
-            ranked.append((score, random.random(), label, names))
-    ranked.sort(key=lambda row: row[:2], reverse=True)
+            tier = relation_tier(q, wanted, other, features)
+            ranked.append((tier, score, random.random(), label, names))
+    ranked.sort(key=lambda row: row[:3], reverse=True)
     used = {normalize(a) for a in aliases(q)}
     options = [correct]
-    for _, _, label, names in ranked:
+    for tier, _, _, label, names in ranked:
+        if tier == 0:
+            continue
         if not names or any(
             one(name, list(used), 90) or any(one(previous, [name], 90) for previous in used)
             for name in names
