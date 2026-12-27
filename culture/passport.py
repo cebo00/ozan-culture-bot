@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 TIERS = {
     "Silver": ("#DFE6F0", "#F1F5FA", "#ABB9C9", "#283440", "#8D9BAF"),
     "Platinum": ("#DAF7FF", "#EEF9FF", "#ABD9E7", "#153F51", "#85BFD1"),
-    "Gold": ("#FFE3AA", "#FFF1D8", "#E9BD77", "#581422", "#D4A263"),
+    "Gold": ("#FFE4A1", "#FFF2D5", "#E7C57B", "#4B3813", "#D6AD56"),
 }
 
 
