@@ -26,7 +26,7 @@ Telegram mesaj və düymə kliklərində IP ünvanını bota göndərmir. Oyun �
 
 Mini App Telegram-ın imzalı giriş məlumatını və yarışa başlamazdan əvvəl kanal üzvlüyünü yoxlayır. Mini App-də edilən seçimlər və nəticələr xal hesablanması üçün saxlanılır. Veb bağlantısında hostinq xidməti IP ünvanını görə bilər. Xarici mənbə linkini açsan, həmin sayt da bağlantının IP ünvanını görə bilər.
 
-/passport şəxsi çatda, /cultureme isə əmri yazdığın çatda Ozan kartını göstərir. Yalnız bu əmrlərdə Telegram-da əlçatan profil şəklin və istifadəçi adın kart üçün alınır. Bazada xam avatar yox, kartın rəqəmsal izi və Telegram fayl identifikatoru saxlanılır. Həftəlik ilk üç Culture oyunçusunun görünən adı və xalı klub kanalında göstərilə bilər; avtomatik elanlarda avatar paylaşılmır."""
+/passport şəxsi çatda, /cultureme isə əmri yazdığın çatda Ozan kartını göstərir. Yalnız bu əmrlərdə Telegram-da əlçatan profil şəklin və istifadəçi adın kart üçün alınır. Bazada xam avatar yox, kartın rəqəmsal izi və Telegram fayl identifikatoru saxlanılır. Klub kanalında avtomatik olaraq yalnız film tövsiyələri paylaşılır."""
 COMMANDS = {
     "start": "Botu başlat",
     "help": "İstifadə qaydaları",

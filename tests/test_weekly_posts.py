@@ -70,7 +70,7 @@ def test_schedule_and_catalog():
     assert w.slot(stamp(29, 14, 59)) is None
     assert w.slot(stamp(29)) == ("film", "2026-12-29")
     assert w.slot(stamp(29, 16)) is None
-    assert w.slot(stamp(28)) == ("top3", "2026-12-28")
+    assert w.slot(stamp(28)) is None
     assert w.slot(stamp(30)) is None
 
 
@@ -128,30 +128,32 @@ def test_permission_disabled_and_stale_day(setup, monkeypatch):
     assert not bot.sent
 
 
-def test_previous_completed_week_top3_only(setup):
+def test_monday_rankings_never_publish_even_with_legacy_env_enabled(setup):
     db, bot, now, posts = setup
     now[0] = stamp(28)
     for uid, pts in ((1, 10), (2, 20), (3, 30), (4, 5)):
         db.cultural_scores.insert_one({"user": uid, "name": f"Player {uid}", "points": pts,
                                       "at": stamp(27), "award": "main"})
-    db.cultural_scores.insert_one({"user": 5, "name": "NewWeek", "points": 900,
-                                  "at": stamp(28), "award": "main"})
+    assert not w.enabled("top3")
+    before = list(db.cultural_scores.find())
     posts.tick()
-    assert len(bot.sent) == 1
-    text = bot.sent[0][1]
-    assert text.index("Player 3") < text.index("Player 2") < text.index("Player 1")
-    assert "Player 4" not in text and "NewWeek" not in text
+    assert not bot.sent and db.channel_posts.count_documents({}) == 0
+    assert list(db.cultural_scores.find()) == before
 
 
-def test_previous_week_requires_three_scoring_players(setup):
+@pytest.mark.parametrize("state", ["ready", "sending", "done", "unknown"])
+def test_old_top3_records_never_deliver_or_replay(setup, state):
     db, bot, now, posts = setup
     now[0] = stamp(28)
-    for uid in (1, 2):
-        db.cultural_scores.insert_one({"user": uid, "name": "Player", "points": 10,
-                                      "at": stamp(27), "award": "main"})
+    event = {"_id": "top3:2026-12-28", "state": state, "text": "old ranking"}
+    db.channel_posts.insert_one(event.copy())
     posts.tick()
-    assert db.channel_posts.find_one()["state"] == "skipped"
     assert not bot.sent
+    assert not posts.deliver(event, state, "done", lambda: bot.send_message(w.CHANNEL, event["text"]))
+    assert db.channel_posts.find_one() == event
+    now[0] = stamp(29)
+    posts.tick()
+    assert [x[0] for x in bot.sent] == ["photo"]
 
 
 def test_unsent_photo_not_posted_on_next_day(setup):
@@ -175,7 +177,7 @@ def test_status_reports_only_dates_and_delivery_states(setup):
     assert _weekly_status["film"] == "2026-12-29; done"
     now[0] = stamp(28)
     w.WeeklyPosts(db, bot, lambda: now[0]).tick()
-    assert _weekly_status["top3"] == "2026-12-28; skipped"
+    assert _weekly_status["top3"] == "disabled"
 
 
 def test_repeat_cycle_prefers_oldest_post(setup):

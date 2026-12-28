@@ -1,8 +1,8 @@
-"""Durable, independent channel editorial and weekly Culture rankings."""
+"""Durable weekly film editorials; the channel is film-only."""
 import json
 import logging
 import os
-from datetime import datetime, timedelta
+from datetime import datetime
 from html import escape
 from io import BytesIO
 from pathlib import Path
@@ -13,7 +13,6 @@ from pymongo.errors import DuplicateKeyError
 from telebot.apihelper import ApiTelegramException
 
 from culture.film_posters import MANIFEST, cached_digests, read_remote
-from games.cultural_game.league import standings
 from culture.imdb_ratings import rating
 
 log = logging.getLogger(__name__)
@@ -25,15 +24,17 @@ SPECIAL = EDITORIAL.parent / "film_special_20261224.json"
 
 
 def enabled(kind):
-    return os.getenv("CULTURE_" + kind.upper() + "_POSTS", "1").strip().lower() not in {"0", "false", "off", "no"}
+    # The channel owner restricted automated channel publication to films.
+    # Ignore even a previously configured CULTURE_TOP3_POSTS=1.
+    return kind == "film" and os.getenv("CULTURE_FILM_POSTS", "1").strip().lower() not in {"0", "false", "off", "no"}
 
 
 def slot(now):
     local = datetime.fromtimestamp(now, BAKU)
     if local.hour == 15 and local.date().isoformat() == SPECIAL_DAY:
         return ("film", SPECIAL_DAY)
-    if local.hour == 15 and local.weekday() in (0, 1):
-        return ("top3" if local.weekday() == 0 else "film", local.date().isoformat())
+    if local.hour == 15 and local.weekday() == 1:
+        return ("film", local.date().isoformat())
     return None
 
 
@@ -98,7 +99,7 @@ class WeeklyPosts:
             return self.allowed
         from health import record_channel_posts
         self.check_at = now + 300
-        if not (enabled("film") or enabled("top3")):
+        if not enabled("film"):
             self.allowed = False
             record_channel_posts("disabled")
             return False
@@ -120,12 +121,11 @@ class WeeklyPosts:
         finally:
             # Only publication date and delivery state, no participant identifiers.
             from health import record_weekly_status
-            for kind in ("film", "top3"):
-                latest = self.events.find_one({"_id": {"$regex": "^" + kind + ":"}},
-                                              {"state": 1}, sort=[("_id", -1)])
-                record_weekly_status(kind,
-                                     latest["_id"].split(":", 1)[1] if latest else "",
-                                     latest.get("state", "") if latest else "")
+            latest = self.events.find_one({"_id": {"$regex": "^film:"}},
+                                          {"state": 1}, sort=[("_id", -1)])
+            record_weekly_status("film",
+                                 latest["_id"].split(":", 1)[1] if latest else "",
+                                 latest.get("state", "") if latest else "")
 
     def run_due(self):
         now = self.clock()
@@ -154,19 +154,12 @@ class WeeklyPosts:
         key = f"{kind}:{day}"
         event = self.events.find_one({"_id": key})
         if event is None:
-            if kind == "film":
-                event = self.prepare_film(key)
-            else:
-                event = self.prepare_top(key, now)
+            event = self.prepare_film(key)
             if event is None:
                 return
         if event["state"] == "ready" and event.get("retry_at", 0) <= now:
-            if kind == "film":
-                self.photo(event)
-            else:
-                self.deliver(event, "ready", "done", lambda: self.bot.send_message(
-                    CHANNEL, event["text"], parse_mode="HTML", disable_web_page_preview=True))
-        if kind == "film" and event["state"] == "photo_sent" and event.get("retry_at", 0) <= now:
+            self.photo(event)
+        if event["state"] == "photo_sent" and event.get("retry_at", 0) <= now:
             # Complete a pre-upgrade partial publication in place, never send
             # a second public message. Past dates are excluded by slot().
             self.deliver(event, "photo_sent", "done", lambda: self.bot.edit_message_caption(
@@ -220,19 +213,6 @@ class WeeklyPosts:
                                 "caption": caption})
         return None
 
-    def prepare_top(self, key, now):
-        end = datetime.fromtimestamp(now, BAKU).replace(hour=0, minute=0, second=0, microsecond=0)
-        start = end - timedelta(days=7)
-        rows = standings(self.db, period="week", now=(end - timedelta(seconds=1)).timestamp())[:3]
-        if len(rows) < 3:
-            return self.insert({"_id": key, "state": "skipped"})
-        lines = [f"{medal} {escape(str(r.get('name') or 'Oyunçu')[:80])} · {int(r['score'])} xal"
-                 for medal, r in zip(("🥇", "🥈", "🥉"), rows)]
-        text = ("🏆 <b>Ozan Liqası · Həftənin Top-3 oyunçusu</b>\n"
-                f"{start:%d.%m}–{end - timedelta(days=1):%d.%m.%Y}\n\n"
-                + "\n".join(lines) + "\n\nTəbriklər! ✨")
-        return self.insert({"_id": key, "state": "ready", "text": text})
-
     def photo(self, event):
         try:
             data = read_remote(event["path"], event["sha"])
@@ -253,7 +233,7 @@ class WeeklyPosts:
         # "sending" intentionally suppresses retrial; Telegram has no idempotency key.
         key = event["_id"]
         scheduled = slot(self.clock())
-        if not scheduled or key != ":".join(scheduled):
+        if not enabled("film") or not key.startswith("film:") or not scheduled or key != ":".join(scheduled):
             return False
         claim = self.events.update_one({"_id": key, "state": expected}, {"$set": {"state": "sending"}})
         if not claim.modified_count:

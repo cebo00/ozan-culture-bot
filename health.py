@@ -11,7 +11,7 @@ _profile = "checking"
 _automatic = "checking"
 _app_channel = "checking"
 _channel_posts = "checking"
-_weekly_status = {"film": "none", "top3": "none"}
+_weekly_status = {"film": "none", "top3": "disabled"}
 _special_poster = "checking"
 _posters = 0
 _poster_cache = (0, 0)
@@ -59,7 +59,7 @@ def record_special_poster(state):
 
 
 def record_weekly_status(kind, day, state):
-    if kind in _weekly_status and state in {"ready", "sending", "photo_sent", "done", "skipped", "unknown"}:
+    if kind == "film" and state in {"ready", "sending", "photo_sent", "done", "skipped", "unknown"}:
         # Values are generated from fixed Baku ISO-date slot keys.
         from datetime import date
         try:
