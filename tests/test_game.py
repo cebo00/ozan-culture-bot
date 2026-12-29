@@ -12,6 +12,7 @@ from games.cultural_game.answer_validator import match, normalize
 from games.cultural_game.engine import Engine
 from games.cultural_game.models import (
     CATEGORIES,
+    answer_key,
     PROMPTS,
     QUESTION_CATEGORIES,
     Match,
@@ -44,21 +45,21 @@ def finish_round(app):
 def test_data(data):
     questions, daily = data
     from culture.visual_media import ready as visual_ready
-    assert len(questions) == 1933 and len(daily) == 48
-    assert sum(q["enabled"] and visual_ready(q) for q in questions) == 1365
+    assert len(questions) == 2333 and len(daily) == 48
+    assert sum(q["enabled"] and visual_ready(q) for q in questions) == 1765
     assert sum(i["kind"] == "fakt" for i in daily) == 30
-    assert len({q["text"] for q in questions if q["category"] != "flags"}) == sum(q["category"] != "flags" for q in questions)
-    assert len({q["media"]["file"] for q in questions if q["media"]}) == 545
+    assert len({q["text"] for q in questions if q["category"] not in {"flags", "animals"}}) == sum(q["category"] not in {"flags", "animals"} for q in questions)
+    assert len({q["media"]["file"] for q in questions if q["media"]}) == 795
     assert Counter(q["category"] for q in questions if visual_ready(q)) == {
         "film": 609, "history": 150, "art": 130, "architecture": 130,
-        "music": 130, "philosophy": 130, "book": 117, "poetry": 117, "theatre": 116, "world_culture": 90, "flags": 195
+        "music": 130, "philosophy": 130, "book": 117, "poetry": 117, "theatre": 116, "world_culture": 90, "flags": 195, "aphorisms": 150, "animals": 250
     }
     films = [q for q in questions if q["category"] == "film"]
     assert sum("AZ" not in q["film_tags"]["country"] for q in films if q["film_lookup"].get("media_type", "movie") == "movie") == 299
     assert sum(not q["enabled"] for q in films) == 549
     assert all(q["film_lookup"]["title"] and q["film_lookup"]["year"] for q in films)
     for q in questions:
-        key = "creator" if q["category"] == "philosophy" else "title"
+        key = answer_key(q["category"])
         assert primary(q) == q["answers"][key][0]
         for accepted in q["answers"][key]:
             assert match(accepted, aliases(q)) == Match.CORRECT
@@ -66,7 +67,9 @@ def test_data(data):
             if k != key:
                 assert match(values[0], aliases(q)) != Match.CORRECT
         if q["media"]:
-            assert q["media"]["source"].startswith(("https://commons.wikimedia.org/", "https://github.com/hampusborgos/country-flags/blob/"))
+            assert q["media"]["source"].startswith(("https://commons.wikimedia.org/", "https://github.com/hampusborgos/country-flags/blob/")) or (
+                q["category"] == "animals" and q["media"]["source"].startswith("https://www.inaturalist.org/photos/")
+            )
             with Image.open(media_path(q["media"])) as image:
                 assert image.format == "JPEG"
                 image.verify()
@@ -306,17 +309,18 @@ def test_db_import_export(db, tmp_path, monkeypatch):
     manage_content.main()
     file = tmp_path / "cultural_questions.json"
     rows = json.loads(file.read_text())
-    rows[0]["enabled"] = False
+    from culture.visual_media import ready as visual_ready
+    target = next(q for q in rows if q["enabled"] and q["bonus"] and visual_ready(q))
+    target["enabled"] = False
     file.write_text(json.dumps(rows))
     sys.argv[1] = "import"
     manage_content.main()
-    assert db.cultural_questions.find_one({"_id": rows[0]["_id"]})["enabled"] is False
+    assert db.cultural_questions.find_one({"_id": target["_id"]})["enabled"] is False
     from games.cultural_game.questions import seed, validate
 
     seed(db)
-    from culture.visual_media import ready as visual_ready
-    assert sum(visual_ready(q) for q in db.cultural_questions.find({"enabled": True})) == 1364
-    rows[0]["hints"][0] = next(iter(rows[0]["bonus"].values()))[0]
+    assert sum(visual_ready(q) for q in db.cultural_questions.find({"enabled": True})) == 1764
+    target["hints"][0] = next(iter(target["bonus"].values()))[0]
     with pytest.raises(ValueError):
         validate(rows)
 
@@ -498,8 +502,8 @@ def test_full_rotation_past_90_history_rows(db):
 
     played = defaultdict(set)
     for i in range(100):
-        batch = choose(db, -1, CATEGORIES, 10)
-        assert len(batch) == len({q["_id"] for q in batch}) == 10
+        batch = choose(db, -1, CATEGORIES, len(CATEGORIES))
+        assert len(batch) == len({q["_id"] for q in batch}) == len(CATEGORIES)
         assert {public_category(q["category"]) for q in batch[:len(CATEGORIES)]} == set(CATEGORIES)
         for q in batch:
             key = public_category(q["category"])
@@ -522,7 +526,7 @@ def test_full_category_rotation(app):
 
     for category in CATEGORIES:
         seen = set()
-        size = 350 if category == "literature" else 150 if category == "history" else 60 if category == "film" else 90 if category == "world_culture" else 195 if category == "flags" else 130
+        size = 350 if category == "literature" else 150 if category == "history" else 60 if category == "film" else 90 if category == "world_culture" else 195 if category == "flags" else 250 if category == "animals" else 150 if category == "aphorisms" else 130
         for i in range((size + 9) // 10):
             batch = choose(app.db, -1, [category], min(10, size - i * 10))
             assert not seen.intersection(q["_id"] for q in batch)
@@ -558,7 +562,7 @@ def test_retired_content_is_not_played_after_upgrade(app):
         {"_id": {"$in": list(RETIRED_RIDDLES)}, "enabled": True}
     )
     from culture.visual_media import ready as visual_ready
-    assert sum(visual_ready(q) for q in db.cultural_questions.find({"enabled": True})) == 1365
+    assert sum(visual_ready(q) for q in db.cultural_questions.find({"enabled": True})) == 1765
     assert db.cultural_content.count_documents({"enabled": True}) == 48
     app.game.start(-1, 1, ["history"])
     app.game.lobby(-1, None, P, "join")

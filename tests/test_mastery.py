@@ -139,7 +139,7 @@ def test_card_and_miniapp_show_mastery_not_generic_rosettes(app):
     assert "Kateqoriya ustalığı" in detail and "Film/Serial · Ustad" in detail
     assert "Ustalıq xalı · 725" in detail and "Nailiyyət xalı" not in detail
     profile = miniapp.dashboard(app.db, {"id":1,"first_name":"Ozan"})["profile"]
-    assert len(profile["mastery"]) == 9
+    assert len(profile["mastery"]) == 11
     assert profile["mastery_points"] == 725 and profile["score"] == p["score"]
 
 

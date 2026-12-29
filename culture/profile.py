@@ -68,7 +68,7 @@ Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Ozan kartı:
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Asan rejimdə variantı seç; Klassik rejimdə cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Klassik rejimdə ilk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
 
-Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir. 🌎 Dünya Mədəniyyətində şəkildən milli yeməyi, festivalı, geyimi, sənətkarlığı və ya musiqi alətini tanı. 🏳️ Bayraqlar kateqoriyasında ölkəni bayrağına görə tap.
+Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir. 🌎 Dünya Mədəniyyətində şəkildən milli yeməyi, festivalı, geyimi, sənətkarlığı və ya musiqi alətini tanı. 🏳️ Bayraqlar kateqoriyasında ölkəni bayrağına görə tap. 💬 Aforizmlərdə sözün müəllifini, 🐾 Heyvanlarda şəkildən heyvanın adını tap.
 
 «🎼 Musiqi» mövzusunda səsli sual gələndə 20 saniyəlik parçaya qulaq as: Asan rejimdə uyğun variantı seç, Klassik rejimdə yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
 

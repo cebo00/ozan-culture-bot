@@ -16,8 +16,9 @@ _special_poster = "checking"
 _discussion_permission = "checking"
 _discussion_status = "none"
 _posters = 0
+_aphorisms = 0
 _poster_cache = (0, 0)
-_visuals = {"art": 0, "architecture": 0, "world_culture": 0, "flags": 0}
+_visuals = {"art": 0, "architecture": 0, "world_culture": 0, "flags": 0, "animals": 0}
 _poster_retries = {"rate": 0, "image": 0, "telegram": 0}
 _archive = ("checking", 0, 0, "checking", 0, 0)
 
@@ -92,6 +93,11 @@ def record_posters(count):
     _posters = int(count)
 
 
+def record_aphorisms(count):
+    global _aphorisms
+    _aphorisms = int(count)
+
+
 def record_visuals(counts):
     for category in _visuals:
         _visuals[category] = int(counts.get(category, 0))
@@ -137,6 +143,8 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Architecture-Images", str(_visuals["architecture"]))
             self.send_header("X-Culture-World-Culture-Images", str(_visuals["world_culture"]))
             self.send_header("X-Culture-Flag-Images", str(_visuals["flags"]))
+            self.send_header("X-Culture-Animal-Images", str(_visuals["animals"]))
+            self.send_header("X-Culture-Aphorisms", str(_aphorisms))
             from culture.progression import MAX_LEVEL
             self.send_header("X-Culture-Max-Level", str(MAX_LEVEL))
             self.send_header("X-Culture-Mastery", "1")

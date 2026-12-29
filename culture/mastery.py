@@ -28,11 +28,14 @@ TARGETS = {
     "history": (30, 70, 115),
     "world_culture": (20, 45, 70),
     "flags": (40, 90, 150),
+    "aphorisms": (30, 70, 115),
+    "animals": (40, 100, 190),
 }
 NAMES = {
     "film": "Film/Serial", "literature": "Ədəbiyyat", "art": "Rəsm",
     "music": "Musiqi", "architecture": "Memarlıq", "philosophy": "Fəlsəfə",
     "history": "Tarix", "world_culture": "Dünya Mədəniyyəti", "flags": "Bayraqlar",
+    "aphorisms": "Aforizmlər", "animals": "Heyvanlar",
 }
 
 

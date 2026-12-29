@@ -15,6 +15,8 @@ CATEGORIES = {
     "history": "📜 Tarix",
     "world_culture": "🌎 Dünya Mədəniyyəti",
     "flags": "🏳️ Bayraqlar",
+    "aphorisms": "💬 Aforizmlər",
+    "animals": "🐾 Heyvanlar",
 }
 PROMPTS = {
     "film": "Film/Serialın adı",
@@ -28,6 +30,8 @@ PROMPTS = {
     "history": "Şəxs, hadisə və ya anlayış",
     "world_culture": "Şəkildəki mədəniyyət nümunəsini tap",
     "flags": "Ölkənin adı",
+    "aphorisms": "Aforizmin müəllifi",
+    "animals": "Heyvanın adı",
 }
 
 # Keep the original categories in the question bank and immutable score ledger.
@@ -60,7 +64,7 @@ def media_kind(q: dict) -> str:
 
 
 def answer_key(category: str) -> str:
-    return "creator" if category == "philosophy" else "title"
+    return "creator" if category in {"philosophy", "aphorisms"} else "title"
 
 
 def aliases(q: dict) -> list[str]:
