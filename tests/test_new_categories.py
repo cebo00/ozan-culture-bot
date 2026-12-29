@@ -79,10 +79,10 @@ def test_verified_new_banks_and_mastery_targets():
     for category, rows in (("aphorisms", quotes), ("animals", animals)):
         assert len(rows) >= mastery.TARGETS[category][-1]
 
-def test_category_picker_plain_background():
+def test_mini_app_illustrations_preserved():
     from config import ROOT
     css = (ROOT / "culture/web/style.css").read_text(encoding="utf8")
-    assert "data:image/svg" not in css and "--category-art" not in css
+    assert "data:image/svg" in css and "--category-art" in css
     assert ".categoryChoice[data-category=\"flags\"]" in css
     assert ".categoryChoice[data-category=\"mixed\"]" in css
     html = (ROOT / "culture/web/index.html").read_text(encoding="utf8")
