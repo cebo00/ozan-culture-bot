@@ -9,7 +9,7 @@ from culture.visual_media import VISUAL_CATEGORIES, ready as visual_ready
 from database import insert_missing
 
 from .answer_validator import normalize, one
-from .models import QUESTION_CATEGORIES, PROMPTS, aliases, answer_key, expand_categories, media_kind, primary
+from .models import QUESTION_CATEGORIES, PROMPTS, aliases, answer_key, expand_categories, media_kind, primary, public_category
 
 # Original mythology and epic-character IDs stay reserved so old imports and
 # snapshots cannot restore them or reassign an existing player's score history.
@@ -722,6 +722,42 @@ def choice_options(q, candidates):
     return None
 
 
+def balanced_rounds(pool, count, prepare=lambda q: q, *, rng=random, category_recent=None):
+    """Draw one playable question per public category, then start another cycle.
+
+    The pool is already ordered by that category's freshness/difficulty rules.
+    Invalid choices are skipped within their own category, so a large music
+    archive (or literature's three storage categories) cannot dominate.
+    """
+    buckets = {}
+    for q in pool:
+        buckets.setdefault(public_category(q["category"]), []).append(q)
+    streams = {key: iter(rows) for key, rows in buckets.items()}
+    chosen = []
+    last = None
+    while streams and len(chosen) < count:
+        keys = list(streams)
+        rng.shuffle(keys)
+        # For a partial cycle, prioritize categories this chat has seen least
+        # recently. Full cycles always include every available category.
+        if category_recent is not None and count - len(chosen) < len(keys):
+            keys.sort(key=lambda key: category_recent.get(key, -1))
+        if len(keys) > 1 and keys[0] == last:
+            keys[0], keys[1] = keys[1], keys[0]
+        for key in keys:
+            for q in streams[key]:
+                candidate = prepare(q)
+                if candidate is not None:
+                    chosen.append(candidate)
+                    last = key
+                    break
+            else:
+                del streams[key]
+            if len(chosen) == count:
+                return chosen
+    return chosen
+
+
 def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="classic"):
     categories = expand_categories(categories)
     pool = list(
@@ -773,16 +809,28 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
         }):
             if visual_ready(q):
                 distractors.setdefault(q["category"], []).append(q)
-        chosen = []
-        for q in pool:
+        def prepare(q):
             result = choice_options(q, distractors.get(q["category"], ()))
-            if result is not None:
-                options, correct_choice = result
-                chosen.append(q | {"choices": options, "correct_choice": correct_choice})
-                if len(chosen) == count:
-                    break
+            if result is None:
+                return None
+            options, correct_choice = result
+            return q | {"choices": options, "correct_choice": correct_choice}
     else:
-        chosen = pool[:count]
+        def prepare(q):
+            return q
+    if len({public_category(q["category"]) for q in pool}) > 1:
+        last_seen = {}
+        for q in pool:
+            key = public_category(q["category"])
+            last_seen[key] = max(last_seen.get(key, -1), recent.get(q["_id"], -1))
+        return balanced_rounds(pool, count, prepare, category_recent=last_seen)
+    chosen = []
+    for q in pool:
+        candidate = prepare(q)
+        if candidate is not None:
+            chosen.append(candidate)
+            if len(chosen) == count:
+                break
     # Keep unseen questions first even when only a few are left. Shuffle
     # repeated questions within the batch so full games get a new order.
     unseen = [q for q in chosen if q["_id"] not in recent]

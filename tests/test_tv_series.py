@@ -118,7 +118,10 @@ def test_group_tv_caption_and_mini_app_tv_caption(app, monkeypatch):
     current = app.state()
     q = current["questions"][0]
     assert media_kind(q) == "tv"
-    assert app.bot.pictures[-1][2] == poster_caption(q) == "Bu serial hansıdır?"
+    assert poster_caption(q) == "Bu serial hansıdır?"
+    caption = app.bot.pictures[-1][2]
+    assert caption.startswith("<b>🎬 Film/Serial</b>\n<i>1/")
+    assert caption.endswith("\n\nBu serial hansıdır?")
     assert len(q["choices"]) == 4
     app.game.vote(-1, p, current["sid"], 0, q["correct_choice"], current["last_id"])
     assert app.state()["phase"] == "pause"

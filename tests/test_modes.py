@@ -244,3 +244,65 @@ def test_easy_concurrent_workers_assign_distinct_ranks(app):
     assert sorted(row["points"] for row in rows) == [6, 6, 6, 6, 8, 10]
     assert len({row["user"] for row in rows}) == len(players)
     assert len([caption for _, _, caption in app.bot.pictures if "Düzgün cavab verənlər" in caption]) == 1
+
+
+def test_every_wrong_vote_advances_early(app):
+    click(app, "mode:1:easy", 50)
+    click(app, "go:1:book", 50)
+    for player in (P, Q):
+        app.game.lobby(-1, None, player, "join")
+    app.game.lobby(-1, None, P, "play")
+    first = app.state()
+    wrong = (first["questions"][0]["correct_choice"] + 1) % 4
+    cb = f"vote:{first['sid']}:0:{wrong}"
+    click(app, cb, first["last_id"], P)
+    assert app.state()["phase"] == "question"
+    click(app, cb, first["last_id"], Q)
+    paused = app.state()
+    assert paused["phase"] == "pause" and not paused["awards"]
+    assert paused["due"] == app.clock() + 2
+    assert paused["due"] < first["deadline"]
+    app.clock.advance(2)
+    app.game.tick(-1)
+    assert app.state()["phase"] == "question" and app.state()["index"] == 1
+    assert app.state()["players"] == {}
+
+
+def test_recover_all_easy_answers_with_stale_due(app):
+    app.game.start(-1, 1, ["book"], mode="easy")
+    for player in (P, Q):
+        app.game.lobby(-1, None, player, "join")
+    app.game.lobby(-1, None, P, "play")
+    first = app.state()
+    app.db.cultural_games.update_one({"_id": -1}, {"$set": {
+        "players": {str(p.uid): {"name": p.name, "at": app.clock()} for p in (P, Q)},
+        "due": first["deadline"],
+    }})
+    app.game.recover()
+    assert app.state()["phase"] == "pause"
+    app.clock.advance(2)
+    app.game.tick(-1)
+    assert app.state()["index"] == 1
+
+
+def test_mixed_with_oversized_music_archive(db):
+    from collections import Counter
+    from culture.clips import question
+    from games.cultural_game.models import CATEGORIES, public_category
+    from games.cultural_game.questions import choose
+
+    db.cultural_questions.insert_many([
+        question(i, {"title": f"Sınaq əsəri {i}", "artist": "Sınaq müəllifi"})
+        for i in range(1, 401)
+    ])
+    for mode in ("easy", "classic"):
+        rounds = choose(db, -1, CATEGORIES, 20, mode=mode)
+        cats = [public_category(q["category"]) for q in rounds]
+        n = len(CATEGORIES)
+        assert len(rounds) == len({q["_id"] for q in rounds}) == 20
+        assert set(cats[:n]) == set(cats[n:2*n]) == set(CATEGORIES)
+        assert all(a != b for a, b in zip(cats, cats[1:]))
+        assert max(Counter(cats).values()) - min(Counter(cats).values()) <= 1
+        if mode == "easy":
+            assert all(len(q["choices"]) == 4 for q in rounds)
+    assert all("audio_post" in q for q in choose(db, -1, ["music"], 30, listen=True))

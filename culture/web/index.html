@@ -22,9 +22,9 @@
       <button id="checkMembership" type="button">Üzvlüyü yoxla</button>
     </div>
   </div>
-  <div id="playCategory" class="selectors" hidden>
-    <label for="category">Kateqoriya</label>
-    <select id="category">
+  <div id="playCategory" class="categoryPicker" hidden>
+    <p id="categoryLabel" class="categoryLabel">Kateqoriya</p>
+    <select id="category" aria-labelledby="categoryLabel">
       <option value="mixed">🎲 Qarışıq rejim</option>
       <option value="film">🎬 Film/Serial</option><option value="literature">📚 Ədəbiyyat</option>
       <option value="art">🎨 Rəsm</option><option value="music">🎼 Musiqi</option>
@@ -32,6 +32,7 @@
       <option value="history">📜 Tarix</option><option value="world_culture">🌎 Dünya Mədəniyyəti</option>
       <option value="flags">🏳️ Bayraqlar</option>
     </select>
+    <div id="categoryGrid" class="categoryGrid" role="group" aria-labelledby="categoryLabel" hidden></div>
   </div>
   <div id="playHome" hidden>
     <p>Seçdiyin mövzuda 10 sualı cavablandır. Gündə ilk oyun liqaya xal verir, sonrakılar məşqdir.</p>
@@ -40,6 +41,7 @@
   <div id="roundPanel" hidden>
     <div class="roundMeta"><span id="roundCount"></span><span id="roundScore"></span><span class="timer" id="timer" aria-label="Qalan vaxt"></span></div>
     <progress id="gameProgress" max="10" aria-label="Oyun irəliləyişi"></progress>
+    <div id="roundCategory" class="roundCategory" hidden></div>
     <p class="question" id="question"></p>
     <img id="filmPoster" class="filmPoster" alt="Sualın şəkli" hidden>
     <div class="options" id="options" role="group" aria-label="Cavab variantları"></div>

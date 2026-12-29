@@ -102,6 +102,10 @@ def test_real_bank_all_categories():
         assert all(len(set(q["options"])) == 4 and q["options"][q["correct"]] == q["answer"] for q in quiz)
         if cat != "mixed":
             assert all(public_category(q["category"]) == cat for q in quiz)
+        else:
+            actual = [public_category(q["category"]) for q in quiz]
+            assert set(actual[:len(CATEGORIES)]) == set(CATEGORIES)
+            assert all(a != b for a, b in zip(actual, actual[1:]))
 
 
 def test_midnight_ledger_reconciliation(monkeypatch):
