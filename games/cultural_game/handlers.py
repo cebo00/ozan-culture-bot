@@ -158,27 +158,7 @@ def menu(db, uid, selected=None, mode=DEFAULT_MENU_MODE):
         ((("✓ " if mode == key else "") + label), f"mode:{uid}:{key}")
         for key, label in NEW_MODES.items()
     ])
-    # Telegram Bot API supports only three semantic colors. Use a limited
-    # palette for themed categories, keep unselected custom choices neutral,
-    # and never use an image pretending to be a clickable keyboard.
-    palettes = {"film": "danger", "literature": "success", "architecture": "primary",
-                "music": "primary", "world_culture": "primary", "flags": "primary",
-                "animals": "success", "all": "primary", "custom": "primary",
-                "selected": "success"}
-    keyboard = Keyboard()
-    for row in rows:
-        styled = []
-        for label, callback in row:
-            action, _, key = callback.split(":", 2)
-            if action == "mode":
-                style = "success" if mode == key else None
-            elif action == "pick":
-                style = "success" if key in selected else None
-            else:
-                style = palettes.get(key)
-            styled.append(Button(label, callback_data=callback, style=style))
-        keyboard.row(*styled)
-    return keyboard
+    return buttons(rows)
 
 
 class Handlers:
