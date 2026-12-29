@@ -15,7 +15,8 @@ def test_new_category_shared_group_menu_and_ledger(app, category):
     assert any(b["callback_data"] == f"go:1:{category}" for row in markup for b in row)
     new_row = next(r for r in markup if any(b["callback_data"] == "go:1:aphorisms" for b in r))
     assert [b["callback_data"] for b in new_row] == ["go:1:aphorisms", "go:1:animals"]
-    assert any(b.get("style") == "success" and b["callback_data"] == "mode:1:easy"
+    assert all("style" not in b for row in markup for b in row)
+    assert any(b["callback_data"] == "mode:1:easy" and b["text"].startswith("✓ ")
                for row in markup for b in row)
     app.handlers.handle(update(cb=f"go:1:{category}", uid=4, mid=2))
     p = Player(4, "Ozan")
@@ -77,3 +78,12 @@ def test_verified_new_banks_and_mastery_targets():
     assert all(q["media"].get("license") and q["media"].get("creator") for q in animals)
     for category, rows in (("aphorisms", quotes), ("animals", animals)):
         assert len(rows) >= mastery.TARGETS[category][-1]
+
+def test_category_picker_plain_background():
+    from config import ROOT
+    css = (ROOT / "culture/web/style.css").read_text(encoding="utf8")
+    assert "data:image/svg" not in css and "--category-art" not in css
+    assert ".categoryChoice[data-category=\"flags\"]" in css
+    assert ".categoryChoice[data-category=\"mixed\"]" in css
+    html = (ROOT / "culture/web/index.html").read_text(encoding="utf8")
+    assert all(f'value="{category}"' in html for category in CATEGORIES)
