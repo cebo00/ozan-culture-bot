@@ -13,6 +13,8 @@ _app_channel = "checking"
 _channel_posts = "checking"
 _weekly_status = {"film": "none", "top3": "disabled"}
 _special_poster = "checking"
+_discussion_permission = "checking"
+_discussion_status = "none"
 _posters = 0
 _poster_cache = (0, 0)
 _visuals = {"art": 0, "architecture": 0, "world_culture": 0, "flags": 0}
@@ -50,6 +52,22 @@ def record_automatic(enabled):
 def record_channel_posts(state):
     global _channel_posts
     _channel_posts = state
+
+
+def record_discussion_permission(state):
+    global _discussion_permission
+    if state in {"ready", "disabled", "admin_required", "unavailable"}:
+        _discussion_permission = state
+
+
+def record_discussion_status(day, state):
+    global _discussion_status
+    from datetime import date
+    if state in {"ready", "sending", "done", "unknown"}:
+        try:
+            _discussion_status = f"{date.fromisoformat(day).isoformat()}; {state}"
+        except ValueError:
+            pass
 
 
 def record_special_poster(state):
@@ -130,6 +148,8 @@ class Health(BaseHTTPRequestHandler):
             self.send_header("X-Culture-Special-Poster", _special_poster)
             self.send_header("X-Culture-Weekly-Film", _weekly_status["film"])
             self.send_header("X-Culture-Weekly-Top3", _weekly_status["top3"])
+            self.send_header("X-Culture-Discussion-Posts", _discussion_permission)
+            self.send_header("X-Culture-Discussion-Latest", _discussion_status)
             self.send_header("X-Culture-Poster-Cache", f"{_poster_cache[0]}/{_poster_cache[1]}")
             for kind, count in _poster_retries.items():
                 self.send_header(f"X-Culture-Poster-Retry-{kind.title()}", str(count))

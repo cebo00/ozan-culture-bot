@@ -1,4 +1,4 @@
-"""Durable weekly film editorials; the channel is film-only."""
+"""Durable Tuesday film editorials; discussions are independently scheduled."""
 import json
 import logging
 import os
@@ -24,7 +24,7 @@ SPECIAL = EDITORIAL.parent / "film_special_20261224.json"
 
 
 def enabled(kind):
-    # The channel owner restricted automated channel publication to films.
+    # The owner disallowed league rankings and other automated game results.
     # Ignore even a previously configured CULTURE_TOP3_POSTS=1.
     return kind == "film" and os.getenv("CULTURE_FILM_POSTS", "1").strip().lower() not in {"0", "false", "off", "no"}
 
