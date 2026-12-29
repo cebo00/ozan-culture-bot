@@ -486,20 +486,34 @@ def test_lobby_restart_and_stop(app):
 
 
 def test_full_rotation_past_90_history_rows(db):
-    from games.cultural_game.questions import choose
+    from collections import defaultdict
+    from culture.visual_media import ready as visual_ready
+    from games.cultural_game.models import public_category
+    from games.cultural_game.questions import choose, RETIRED_IDS
 
-    played = []
-    for i in range(137):
-        batch = choose(db, -1, CATEGORIES, min(10, 1365 - i * 10))
-        played.extend(q["_id"] for q in batch)
+    available = defaultdict(set)
+    for q in db.cultural_questions.find({"enabled": True}):
+        if visual_ready(q) and q["_id"] not in RETIRED_IDS:
+            available[public_category(q["category"])].add(q["_id"])
+
+    played = defaultdict(set)
+    for i in range(100):
+        batch = choose(db, -1, CATEGORIES, 10)
+        assert len(batch) == len({q["_id"] for q in batch}) == 10
+        assert {public_category(q["category"]) for q in batch[:len(CATEGORIES)]} == set(CATEGORIES)
+        for q in batch:
+            key = public_category(q["category"])
+            if q["_id"] in played[key]:
+                # Mixed mode may repeat within a smaller category only after
+                # using all its questions; larger pools cannot monopolize it.
+                assert played[key] == available[key]
+            played[key].add(q["_id"])
         db.cultural_history.insert_many(
             [
                 {"chat": -1, "ended": i * 10 + n, "question": q["_id"]}
                 for n, q in enumerate(batch)
             ]
         )
-    assert len(set(played)) == 1365
-    assert {q["_id"] for q in choose(db, -1, CATEGORIES, 10)} == set(played[:10])
     assert len(choose(db, -2, ["book"], 30)) == 30
 
 

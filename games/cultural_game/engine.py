@@ -20,6 +20,7 @@ from .questions import RETIRED_IDS, choose, refresh_clue
 log = logging.getLogger(__name__)
 ACTIVE = ("lobby", "sending", "question", "reveal", "pause")
 SOLVED_PAUSE = 3
+ALL_ANSWERED_PAUSE = 2
 POSTER_ATTEMPTS = 3
 POSTER_COOLDOWN = 30
 
@@ -340,7 +341,12 @@ class Engine:
                         g["invite_refresh"] = now
                     self.refresh_invite(g, now)
                     return
-                if now >= g["due"]:
+                answered = (
+                    g["phase"] == "question"
+                    and g.get("mode", "classic") in NEW_MODES
+                    and self.all_answered(g)
+                )
+                if answered or now >= g["due"]:
                     self._step(g, now)
             except (KeyError, IndexError, ValueError, TypeError) as exc:
                 log.error("Invalid session %s (%s)", chat, type(exc).__name__)
@@ -402,15 +408,18 @@ class Engine:
             g["duration"] = self.cfg.duration
             g["schedule"] = list(self.cfg.hints) if g["schedule"] else []
             refresh_clue(q)
-            title = f"{category_label(q['category'])} · {g['index'] + 1}/{len(g['questions'])} · {g['duration']} san."
+            # Telegram's native buttons use category-specific emoji rather than
+            # arbitrary typefaces or per-category colors. Keep the category name
+            # as its own bold header, separate from the compact round metadata.
+            title = f"<b>{escape(category_label(q['category']))}</b>\n<i>{g['index'] + 1}/{len(g['questions'])} · {g['duration']} san.</i>"
             ask = PROMPTS[q["category"]]
-            prompt = f"<b>{title}</b>\n\n{escape(q['text'])}\n\n✍️ {ask}"
+            prompt = f"{title}\n\n{escape(q['text'])}\n\n✍️ {ask}"
             if g.get("mode") == "easy":
                 # Keep caption under Telegram's media limit, while the options
                 # are available on their respective buttons.
-                prompt = f"<b>{title}</b>\n\n{escape(q['text'][:700])}\n\n👇 Variantı seçin."
+                prompt = f"{title}\n\n{escape(q['text'][:700])}\n\n👇 Variantı seçin."
             if q.get("film_poster"):
-                prompt = poster_caption(q)
+                prompt = f"{title}\n\n{poster_caption(q)}"
             if not self.save(g, due=now + 15):
                 return
             try:
@@ -470,7 +479,13 @@ class Engine:
                 return
         # Archive before advancing. A crash can replay the same immutable award IDs.
         self.archive(g)
-        pause = SOLVED_PAUSE if g["awards"] else 5
+        if (g.get("mode", "classic") in NEW_MODES and self.all_answered(g)
+                and now < g["deadline"]):
+            # Everyone has answered; don't spend the rest of the timer waiting
+            # for impossible additional votes. Allow a brief readable reveal.
+            pause = ALL_ANSWERED_PAUSE
+        else:
+            pause = SOLVED_PAUSE if g["awards"] else 5
         if g.get("levelups") is None:
             from culture.levelup import crossings
             from culture.passport import enabled
@@ -564,6 +579,11 @@ class Engine:
                     complete = self.all_answered(g) if roster_classic else len(g["pending"]) == len(g.get("members", {}))
                     due = min(ends, self.clock()) if complete else ends
                     if not self.save(g, deadline=ends, due=due):
+                        continue
+                if (g["phase"] == "question" and g.get("mode", "classic") in NEW_MODES
+                        and self.all_answered(g) and g["due"] > self.clock()):
+                    # Recover older/stale due values after the final answer.
+                    if not self.save(g, due=self.clock()):
                         continue
                 # A previous release could leave a bonus window open. Keep any
                 # existing awards and finish it without asking for another answer.

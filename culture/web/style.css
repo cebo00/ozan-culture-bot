@@ -50,4 +50,33 @@ summary{cursor:pointer}
 
 .creditLogo{display:block;max-width:110px;max-height:46px;object-fit:contain;margin:8px 0}
 
-#playCategory select{min-width:0;max-width:100%;flex:1}
+/* Nine categories, each with its own ink and background. A shared layout
+   keeps the OzanCulture identity while making every subject recognisable. */
+[data-category="film"]{--category-ink:#ffb497;--category-bg:#4b292b}
+[data-category="literature"]{--category-ink:#f7dc97;--category-bg:#413521}
+[data-category="art"]{--category-ink:#f5b8e8;--category-bg:#462c47}
+[data-category="music"]{--category-ink:#ffadc4;--category-bg:#4e263b}
+[data-category="architecture"]{--category-ink:#9ce5da;--category-bg:#203c3d}
+[data-category="philosophy"]{--category-ink:#c9bbff;--category-bg:#332b50}
+[data-category="history"]{--category-ink:#e7b889;--category-bg:#493124}
+[data-category="world_culture"]{--category-ink:#b9e5a2;--category-bg:#293c2c}
+[data-category="flags"]{--category-ink:#a9d6ff;--category-bg:#26394f}
+[data-category="mixed"]{--category-ink:var(--gold);--category-bg:#49352f}
+.categoryPicker{margin:14px 0}
+.categoryPicker .categoryLabel{font-size:.74rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+#playCategory select{width:100%;max-width:100%}
+.categoryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.categoryChoice{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;justify-content:initial;gap:7px;min-height:58px;padding:9px 10px;background:linear-gradient(145deg,var(--category-bg,#30242e),#201a22);border:1px solid #654a56;border-left:3px solid var(--category-ink,var(--gold));border-radius:11px;text-align:left;color:var(--category-ink,var(--ink));overflow:hidden}
+.categoryIcon{display:grid;place-items:center;width:28px;height:28px;font-size:1.04rem;background:#ffffff0d;border-radius:8px}
+.categoryName{font-size:.83rem;font-weight:750;line-height:1.15;overflow-wrap:normal;word-break:normal}
+.categoryChoice[aria-pressed="true"]{background:var(--category-bg,#49352f);border-color:var(--category-ink,var(--gold));box-shadow:inset 0 0 0 1px var(--category-ink,var(--gold))}
+.categoryChoice[aria-pressed="true"] .categoryIcon{background:#ffffff16}
+.categoryChoice[aria-pressed="true"]::after{content:"✓";position:absolute;top:2px;right:5px;font-size:.62rem;font-weight:900;color:var(--category-ink,var(--gold))}
+.categoryChoice:focus-visible{outline-color:var(--category-ink,var(--gold))}
+.roundCategory{display:inline-flex;align-items:center;padding:5px 10px;margin:0 0 9px;border-left:3px solid var(--category-ink,var(--gold));border-radius:4px 8px 8px 4px;background:var(--category-bg,#49352f);color:var(--category-ink,var(--gold));font-weight:800;font-size:.78rem}
+#roundPanel progress{accent-color:var(--category-ink,var(--gold))}
+#roundPanel progress::-webkit-progress-value{background:var(--category-ink,var(--gold))}
+#roundPanel .options button[aria-pressed="true"]{border-color:var(--category-ink,var(--gold));color:var(--category-ink,var(--gold))}
+.badges li[data-category]{background:var(--category-bg);color:var(--category-ink);border:1px solid var(--category-ink)}
+.scores li[data-category]{padding-left:8px;border-left:2px solid var(--category-ink)}
+@media(max-width:360px){main{padding-inline:9px}.card{padding:12px}.categoryChoice{grid-template-columns:24px minmax(0,1fr);gap:5px;padding:8px 6px}.categoryIcon{width:24px;height:24px}.categoryName{font-size:.8rem}}

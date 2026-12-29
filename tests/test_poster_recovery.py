@@ -62,7 +62,9 @@ def test_group_replaces_failing_poster_and_keeps_scores(app, monkeypatch, mode):
     assert g["deadline"] - g["started"] == app.cfg.duration
     assert g["sid"] == replacement["sid"] and g["members"] == {"1": "Aysel"}
     assert app.db.cultural_scores.count_documents({"points": 10}) == 1
-    assert app.bot.pictures[-1][2] == "Bu film hansıdır?"
+    caption = app.bot.pictures[-1][2]
+    assert caption.startswith("<b>🎬 Film/Serial</b>\n<i>2/")
+    assert caption.endswith("\n\nBu film hansıdır?")
     if mode == "easy":
         assert len(g["questions"][1]["choices"]) == 4
 

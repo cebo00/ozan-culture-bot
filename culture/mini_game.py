@@ -46,18 +46,17 @@ def rounds(db, category, uid):
     by_category = {}
     for q in pool:
         by_category.setdefault(q["category"], []).append(q)
-    out = []
-    for q in pool:
+    def prepare(q):
         usable = questions.choice_options(q, by_category[q["category"]])
         if not usable:
-            continue
+            return None
         opts, correct = usable
         if len(opts) != 4:
-            continue
-        out.append(quiz_round(q, opts, correct))
-        if len(out) == TOTAL:
-            return out
-    return None
+            return None
+        return quiz_round(q, opts, correct)
+
+    out = questions.balanced_rounds(pool, TOTAL, prepare, rng=RNG)
+    return out if len(out) == TOTAL else None
 
 
 def quiz_round(q, opts, correct):

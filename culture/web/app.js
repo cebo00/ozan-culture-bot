@@ -10,6 +10,49 @@ const add = (list, value) => {
   return node;
 };
 
+// Build the visual picker from the existing native select. The option values
+// remain the single request contract, including the default mixed game.
+const categorySelect = el("category");
+const categoryOptions = [...categorySelect.options];
+const categoryLabels = new Map(categoryOptions.map(option => [option.value, option.textContent.trim()]));
+function categoryTheme(node, key) {
+  if (categoryLabels.has(key)) node.dataset.category = key;
+  else delete node.dataset.category;
+}
+function syncCategoryPicker() {
+  for (const button of el("categoryGrid").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === categorySelect.value));
+  }
+}
+function setupCategoryPicker() {
+  const ordered = [...categoryOptions.filter(o => o.value !== "mixed"), ...categoryOptions.filter(o => o.value === "mixed")];
+  for (const option of ordered) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "categoryChoice";
+    categoryTheme(button, option.value);
+    const label = categoryLabels.get(option.value);
+    const split = label.indexOf(" ");
+    const icon = document.createElement("span");
+    icon.className = "categoryIcon";
+    icon.textContent = label.slice(0, split);
+    icon.setAttribute("aria-hidden", "true");
+    const name = document.createElement("span");
+    name.className = "categoryName";
+    name.textContent = label.slice(split + 1);
+    button.append(icon, name);
+    button.addEventListener("click", () => {
+      categorySelect.value = option.value;
+      syncCategoryPicker();
+    });
+    el("categoryGrid").append(button);
+  }
+  syncCategoryPicker();
+  categorySelect.addEventListener("change", syncCategoryPicker);
+  categorySelect.hidden = true;
+  show("categoryGrid", true);
+}
+
 const app = window.Telegram?.WebApp;
 let state;
 let busy = false;
@@ -49,7 +92,7 @@ async function dashboard() {
     const mastery = profile.mastery || [];
     const earned = mastery.filter(b => b.rank > 0);
     el("badges").replaceChildren();
-    for (const badge of earned) add(el("badges"), badge.name + " · " + badge.title);
+    for (const badge of earned) categoryTheme(add(el("badges"), badge.name + " · " + badge.title), badge.category);
     if (!earned.length) add(el("badges"), "Hələ kateqoriya nişanı yoxdur");
     text("masteryPoints", (profile.mastery_points || 0) + " ustalıq xalı");
     el("masteryProgress").replaceChildren();
@@ -58,11 +101,11 @@ async function dashboard() {
         category.distinct_correct + "/" + category.next_correct + " fərqli düzgün · " +
         (category.recent_total >= 30 ? category.accuracy + "%" : category.recent_total + "/30 fərqli cəhd") +
         " (hədəf " + category.next_accuracy + "%)";
-      add(el("masteryProgress"), category.name + " · " + progress);
+      categoryTheme(add(el("masteryProgress"), category.name + " · " + progress), category.category);
     }
     el("categoryStats").replaceChildren();
     for (const category of (profile.categories || [])) {
-      add(el("categoryStats"), category.name + " · " + category.correct + " düzgün · " + category.score + " xal");
+      categoryTheme(add(el("categoryStats"), category.name + " · " + category.correct + " düzgün · " + category.score + " xal"), category.id);
     }
     show("categorySection", Boolean(profile.categories?.length));
     const credits = data.poster_credits;
@@ -89,6 +132,10 @@ function stopClock() {
 
 function renderState(data, elapsed) {
   state = data;
+  const activeCategory = data.status === "question" && data.question?.category;
+  categoryTheme(el("roundPanel"), activeCategory);
+  text("roundCategory", categoryLabels.get(activeCategory) || "");
+  show("roundCategory", categoryLabels.has(activeCategory));
   show("joinGate", false);
   show("playHome", data.status === "idle");
   show("playCategory", data.status === "idle" || data.status === "finished");
@@ -221,6 +268,7 @@ async function play(action, extra = {}) {
   }
 }
 
+setupCategoryPicker();
 el("period").addEventListener("change", renderLeague);
 el("playStart").addEventListener("click", () => void play("start", {category:el("category").value}));
 el("playAgain").addEventListener("click", () => void play("start", {category:el("category").value}));
