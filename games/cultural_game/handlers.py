@@ -250,8 +250,8 @@ class Handlers:
                     self.io.text(chat, "Bu turun vaxtı bitib.")
 
     def private_prompt(self, chat, uid, payload, user=None):
-        if payload == "filmpreview":
-            return self.command(chat, uid, False, "filmpreview")
+        if payload in ("filmpreview", "discussionpreview"):
+            return self.command(chat, uid, False, payload)
         if payload == "passport":
             return self.command(chat, uid, False, "passport", display_name=player_for(user).name if user else None, username=getattr(user,"username",None))
         if payload == "app":
@@ -369,6 +369,13 @@ class Handlers:
                 keyboard.row(Button("📇 Ozan kartı", url=f"https://t.me/{USERNAME}?start=passport"))
                 return send("Ozan kartını botun şəxsi çatında aç.", keyboard)
             return passport.send(self.bot, self.db, chat, uid, display_name, username)
+        if cmd == "discussionpreview":
+            if group:
+                keyboard = Keyboard()
+                keyboard.row(Button("💬 Müzakirə postu nümunəsi", url=f"https://t.me/{USERNAME}?start=discussionpreview"))
+                return send("Nümunəyə botun şəxsi çatında baxa bilərsiniz.", keyboard)
+            from culture.discussion_posts import preview
+            return preview(self.bot, chat)
         if cmd == "filmpreview":
             if group:
                 keyboard = Keyboard()
