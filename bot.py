@@ -25,7 +25,7 @@ from games.cultural_game.engine import Engine
 from games.cultural_game.handlers import Handlers
 from games.cultural_game.questions import seed
 from games.cultural_game.scoring import backfill_completed_wins
-from health import record_app_channel, record_poll, record_posters, record_poster_cache, record_visuals, serve
+from health import record_aphorisms, record_app_channel, record_poll, record_posters, record_poster_cache, record_visuals, serve
 from scheduler import Dispatcher, Scheduler
 
 log = logging.getLogger(__name__)
@@ -75,6 +75,7 @@ def poll(bot, db, cfg, stop):
                     record_visuals({category: sum(visual_ready(q) for q in db.cultural_questions.find(
                         {"category": category, "enabled": True}, {"category": 1, "media": 1}))
                         for category in VISUAL_CATEGORIES})
+                    record_aphorisms(db.cultural_questions.count_documents({"category": "aphorisms", "enabled": True}))
                     backfill_completed_wins(db)
                     record_posters(apply_film_posters(db))
                 except (ValueError, KeyError, TypeError):

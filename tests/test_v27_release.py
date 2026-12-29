@@ -14,9 +14,9 @@ from games.cultural_game.models import CATEGORIES, primary, public_category
 def test_v27_added_records_and_menu():
     rows = json.loads((ROOT / "data/questions_v27.json").read_text())
     counts = Counter(public_category(q["category"]) for q in rows)
-    assert counts == {c: 90 if c == "world_culture" else 40 if c == "flags" else 20 for c in CATEGORIES}
+    assert counts == {c: 90 if c == "world_culture" else 40 if c == "flags" else 20 for c in CATEGORIES if c not in {"aphorisms", "animals"}}
     bank = questions.load()["cultural_questions"]
-    assert len(bank) == len({q["_id"] for q in bank}) == 1933
+    assert len(bank) == len({q["_id"] for q in bank}) == 2333
     visual = [q for q in rows if q["category"] in ("art", "architecture", "world_culture", "flags")]
     assert len(visual) == 170
     for q in visual:
@@ -28,7 +28,7 @@ def test_v27_added_records_and_menu():
     assert [b["text"] for b in pair] == ["📜 Tarix", "🌎 Dünya Mədəniyyəti"]
 
 
-def test_all_1865_playable_questions_have_three_meaningful_choices():
+def test_all_2265_playable_questions_have_three_meaningful_choices():
     db = mongomock.MongoClient().db
     questions.seed(db)
     assert apply(db) == 560
@@ -39,7 +39,7 @@ def test_all_1865_playable_questions_have_three_meaningful_choices():
     for category in CATEGORIES:
         classic = questions.choose(db, -1, [category], 2000)
         easy = questions.choose(db, -1, [category], 2000, mode="easy")
-        target = 560 if category == "film" else 350 if category == "literature" else 150 if category == "history" else 90 if category == "world_culture" else 195 if category == "flags" else 130
+        target = 560 if category == "film" else 350 if category == "literature" else 150 if category == "history" else 90 if category == "world_culture" else 195 if category == "flags" else 250 if category == "animals" else 150 if category == "aphorisms" else 130
         assert len(classic) == len(easy) == target, category
         assert {q["_id"] for q in classic} == {q["_id"] for q in easy}
         for q in easy:
@@ -52,7 +52,7 @@ def test_all_1865_playable_questions_have_three_meaningful_choices():
                 peers = labels[q["category"], label]
                 assert any(questions.relation_tier(q, features, other, questions._related_features(other)) >= 3
                            for other in peers), (q["_id"], label)
-                if category in ("world_culture", "art", "architecture", "flags"):
+                if category in ("world_culture", "art", "architecture", "flags", "animals", "aphorisms"):
                     assert any(questions._related_features(other)[0] == features[0] for other in peers)
 
 

@@ -39,8 +39,12 @@ def rounds(db, category, uid):
     if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):
         pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
     recent = set()
-    for previous in db.mini_quizzes.find({"user": uid}, {"rounds.id": 1}).sort("day", -1).limit(7):
+    category_recent = {}
+    for recency, previous in enumerate(db.mini_quizzes.find({"user": uid}, {"rounds.id": 1, "rounds.category": 1}).sort("day", -1).limit(7)):
         recent.update(r["id"] for r in previous["rounds"])
+        for r in previous["rounds"]:
+            if r.get("category"):
+                category_recent.setdefault(public_category(r["category"]), 100 - recency)
     RNG.shuffle(pool)
     pool.sort(key=lambda q: q["_id"] in recent)
     by_category = {}
@@ -55,7 +59,7 @@ def rounds(db, category, uid):
             return None
         return quiz_round(q, opts, correct)
 
-    out = questions.balanced_rounds(pool, TOTAL, prepare, rng=RNG)
+    out = questions.balanced_rounds(pool, TOTAL, prepare, rng=RNG, category_recent=category_recent)
     return out if len(out) == TOTAL else None
 
 

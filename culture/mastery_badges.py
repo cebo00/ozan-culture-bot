@@ -35,6 +35,15 @@ def medallion(d, cx, cy, category, rank):
             d.rounded_rectangle(box(-16, y, 16, y+7), radius=3, fill=face, outline=gleam, width=2)
         for dy in (-4, 1, 6):
             line([(-7, dy), (7, dy)])
+    elif category == "aphorisms":
+        for x in (-12, 5):
+            d.rounded_rectangle(box(x, -13, x+9, -2), radius=2, fill=gleam)
+            line([(x+7, -2), (x+4, 7), (x, 11)], 3)
+        line([(-14, 16), (14, 16)], 2)
+    elif category == "animals":
+        d.ellipse(box(-12, 0, 12, 18), fill=gleam)
+        for x, y in ((-14, -5), (-5, -13), (5, -13), (14, -5)):
+            d.ellipse(box(x-4, y-6, x+4, y+5), fill=gleam)
     elif category == "flags":
         line([(-12, 18), (-12, -17)], 3)
         line([(-10, -15), (16, -11), (10, -3), (16, 4), (-10, 1), (-10, -15)])

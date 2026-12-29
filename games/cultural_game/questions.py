@@ -81,9 +81,9 @@ def validate(rows, questions=True):
             raise ValueError(key)
         media = q.get("media")
         if q["category"] in VISUAL_CATEGORIES and not media and (
-                q["category"] in {"world_culture", "flags"} or q.get("question_type") != "clue"):
+                q["category"] in {"world_culture", "flags", "animals"} or q.get("question_type") != "clue"):
             raise ValueError(key)
-        if q["category"] in {"world_culture", "flags"} and not _tag_values(q.get("quiz_tags"), "entity"):
+        if q["category"] in {"world_culture", "flags", "animals"} and not _tag_values(q.get("quiz_tags"), "entity"):
             raise ValueError(key)
         if media and (
             not all(
@@ -113,7 +113,7 @@ def question_bank(directory=ROOT / "data"):
     rows = json.loads((directory / FILES["cultural_questions"]).read_text(encoding="utf8"))
     # Preserve the original bank and all historical IDs. Append release records
     # independently so routine updates never rewrite the older content.
-    for name in ("visual_questions.json", "questions_v27.json", "questions_flags.json"):
+    for name in ("visual_questions.json", "questions_v27.json", "questions_flags.json", "questions_aphorisms.json", "questions_animals.json"):
         additions = directory / name
         if additions.exists():
             rows.extend(json.loads(additions.read_text(encoding="utf8")))
@@ -544,6 +544,10 @@ def _related_score(q, q_features, other, features):
         if code in peers:
             return 200 - 10 * peers.index(code)
         return 10
+    if q["category"] == "animals":
+        peers = q.get("animal_peers", ())
+        if other.get("_id") in peers:
+            return 300 - peers.index(other["_id"]) if isinstance(peers, list) else 300
     if (entity == "track") != (kind == "track"):
         return None  # A recording title should never be mixed with an opera or ballet.
     if q["category"] in {"history", "world_culture"} and entity and kind and entity != kind:
@@ -612,6 +616,16 @@ def relation_tier(q, wanted, other, features):
         if not same_entity:
             return 0
         return 6 if other.get("flag_code") in q.get("flag_peers", ()) else 3
+    if q["category"] == "animals":
+        if not same_entity:
+            return 0
+        if other.get("_id") in q.get("animal_peers", ()):
+            return 7
+        return 6 if shared else 5 if overlaps["genre"] else 0
+    if q["category"] == "aphorisms":
+        if not same_entity:
+            return 0
+        return 6 if shared else 5 if overlaps["genre"] or overlaps["period"] else 3
     if q["category"] == "world_culture":
         if not same_entity:
             return 0

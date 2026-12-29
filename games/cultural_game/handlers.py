@@ -129,7 +129,22 @@ def menu(db, uid, selected=None, mode=DEFAULT_MENU_MODE):
         for k, v in labels.items()
         if k in enabled
     ]
-    rows = [opts[i : i + 2] for i in range(0, len(opts), 2)]
+    # Keep the national flags as a full-width row, with the two new topics
+    # together below it. Telegram itself controls the native button artwork.
+    rows, pair = [], []
+    for opt in opts:
+        if opt[1].endswith(":flags"):
+            if pair:
+                rows.append(pair)
+                pair = []
+            rows.append([opt])
+            continue
+        pair.append(opt)
+        if len(pair) == 2:
+            rows.append(pair)
+            pair = []
+    if pair:
+        rows.append(pair)
     if custom:
         rows.append([("Başla", f"go:{uid}:selected"), ("Geri", f"go:{uid}:back")])
     else:
@@ -143,7 +158,27 @@ def menu(db, uid, selected=None, mode=DEFAULT_MENU_MODE):
         ((("✓ " if mode == key else "") + label), f"mode:{uid}:{key}")
         for key, label in NEW_MODES.items()
     ])
-    return buttons(rows)
+    # Telegram Bot API supports only three semantic colors. Use a limited
+    # palette for themed categories, keep unselected custom choices neutral,
+    # and never use an image pretending to be a clickable keyboard.
+    palettes = {"film": "danger", "literature": "success", "architecture": "primary",
+                "music": "primary", "world_culture": "primary", "flags": "primary",
+                "animals": "success", "all": "primary", "custom": "primary",
+                "selected": "success"}
+    keyboard = Keyboard()
+    for row in rows:
+        styled = []
+        for label, callback in row:
+            action, _, key = callback.split(":", 2)
+            if action == "mode":
+                style = "success" if mode == key else None
+            elif action == "pick":
+                style = "success" if key in selected else None
+            else:
+                style = palettes.get(key)
+            styled.append(Button(label, callback_data=callback, style=style))
+        keyboard.row(*styled)
+    return keyboard
 
 
 class Handlers:

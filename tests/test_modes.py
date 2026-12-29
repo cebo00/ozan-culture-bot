@@ -296,10 +296,10 @@ def test_mixed_with_oversized_music_archive(db):
         for i in range(1, 401)
     ])
     for mode in ("easy", "classic"):
-        rounds = choose(db, -1, CATEGORIES, 20, mode=mode)
+        rounds = choose(db, -1, CATEGORIES, 2 * len(CATEGORIES), mode=mode)
         cats = [public_category(q["category"]) for q in rounds]
         n = len(CATEGORIES)
-        assert len(rounds) == len({q["_id"] for q in rounds}) == 20
+        assert len(rounds) == len({q["_id"] for q in rounds}) == 2 * n
         assert set(cats[:n]) == set(cats[n:2*n]) == set(CATEGORIES)
         assert all(a != b for a, b in zip(cats, cats[1:]))
         assert max(Counter(cats).values()) - min(Counter(cats).values()) <= 1

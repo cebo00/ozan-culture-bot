@@ -12,11 +12,11 @@ from games.cultural_game.models import Player, primary
 from games.cultural_game.questions import choose, load, seed
 
 
-@pytest.mark.parametrize("category", ("art", "architecture", "world_culture", "flags"))
+@pytest.mark.parametrize("category", ("art", "architecture", "world_culture", "flags", "animals"))
 def test_all_playable_questions_have_verified_visuals(db, category):
-    classic = choose(db, -9, [category], 200)
-    easy = choose(db, -9, [category], 200, mode="easy")
-    assert len(classic) == len(easy) == (195 if category == "flags" else 90 if category == "world_culture" else 130)
+    classic = choose(db, -9, [category], 300)
+    easy = choose(db, -9, [category], 300, mode="easy")
+    assert len(classic) == len(easy) == (250 if category == "animals" else 195 if category == "flags" else 90 if category == "world_culture" else 130)
     assert {q["_id"] for q in classic} == {q["_id"] for q in easy}
     assert all(ready(q) and q["media"]["clue"] for q in classic)
     for q in classic:
@@ -50,7 +50,7 @@ def test_seed_upgrades_existing_questions_without_changing_local_edits(app):
     assert upgraded["text"] == "Local edit." and not upgraded["enabled"]
 
 
-@pytest.mark.parametrize("category", ("art", "architecture", "world_culture", "flags"))
+@pytest.mark.parametrize("category", ("art", "architecture", "world_culture", "flags", "animals"))
 def test_group_visual_rounds_never_fall_back_to_text(app, category):
     p = Player(1, "Aysel")
     assert not app.game.start(-1, 1, [category], mode="easy")
@@ -82,7 +82,7 @@ def test_saved_visual_question_upgrades_before_send(app):
     assert app.bot.pictures
 
 
-@pytest.mark.parametrize("category", ("art", "architecture", "world_culture", "flags"))
+@pytest.mark.parametrize("category", ("art", "architecture", "world_culture", "flags", "animals"))
 def test_app_shows_actual_image_and_credits_only_after_answer(app, category):
     user={"id":99, "first_name":"Aysel"}
     status, state=mini_game.play(app.db, user, {"action":"start", "category":category}, now=1000)
@@ -104,7 +104,7 @@ def test_bundle_integrity_and_safe_names():
     from culture.visual_media import bundled, materialized, pack_index
 
     entries=pack_index()
-    assert len(entries) == 465
+    assert len(entries) == 715
     for name, item in entries.items():
         assert not (ROOT / "assets" / "media" / name).exists()
         data=read_visual({"file":name, "sha256":item["sha256"]})

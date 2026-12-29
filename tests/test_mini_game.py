@@ -104,7 +104,7 @@ def test_real_bank_all_categories():
             assert all(public_category(q["category"]) == cat for q in quiz)
         else:
             actual = [public_category(q["category"]) for q in quiz]
-            assert set(actual[:len(CATEGORIES)]) == set(CATEGORIES)
+            assert set(actual) <= set(CATEGORIES) and len(set(actual)) == min(len(CATEGORIES), len(actual))
             assert all(a != b for a, b in zip(actual, actual[1:]))
 
 
