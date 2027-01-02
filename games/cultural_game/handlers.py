@@ -154,10 +154,12 @@ def menu(db, uid, selected=None, mode=DEFAULT_MENU_MODE):
                 ("☑️ Bir neçə mövzu", f"go:{uid}:custom"),
             ]
         )
-    rows.append([
-        ((("✓ " if mode == key else "") + label + (f" · {scoring.CLASSIC_POINTS[0]} xal" if key == "classic" else "")), f"mode:{uid}:{key}")
-        for key, label in NEW_MODES.items()
-    ])
+    modes = []
+    for key, label in NEW_MODES.items():
+        if key == "classic":
+            label += f" · {scoring.CLASSIC_POINTS[0]} xaladək"
+        modes.append((("✓ " if mode == key else "") + label, f"mode:{uid}:{key}"))
+    rows.append(modes)
     return buttons(rows)
 
 
