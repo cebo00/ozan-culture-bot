@@ -412,13 +412,13 @@ class Engine:
             # arbitrary typefaces or per-category colors. Keep the category name
             # as its own bold header, separate from the compact round metadata.
             title = f"<b>{escape(category_label(q['category']))}</b>\n<i>{g['index'] + 1}/{len(g['questions'])} · {g['duration']} san.</i>"
-            ask = PROMPTS[q["category"]]
+            ask = escape(q.get("ask") or PROMPTS[q["category"]])
             prompt = f"{title}\n\n{escape(q['text'])}\n\n✍️ {ask}"
             if g.get("mode") == "easy":
                 # Keep caption under Telegram's media limit, while the options
                 # are available on their respective buttons.
                 prompt = f"{title}\n\n{escape(q['text'][:700])}\n\n👇 Variantı seçin."
-            if q.get("film_poster"):
+            if q.get("film_poster") and not q.get("ask"):
                 prompt = f"{title}\n\n{poster_caption(q)}"
             if not self.save(g, due=now + 15):
                 return

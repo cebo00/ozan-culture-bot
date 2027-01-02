@@ -297,7 +297,7 @@ class Telegram:
         # The answer itself links to the image license, rather than adding a
         # separate source block to the result. Film credits remain in /credits.
         if q.get("media") and q.get("_id"):
-            answer = f'<a href="{escape(credit_url(q["_id"]))}">{answer}</a>'
+            answer = f'<a href="{escape(credit_url(q.get("parent", q["_id"])))}">{answer}</a>'
         parts = [heading, f"<b>{answer}</b>"]
         for event in winners[:6]:
             parts.append(f"{escape(event['name'][:28])}  +{event['points']} xal")

@@ -12,7 +12,7 @@ from pymongo.errors import DuplicateKeyError
 from culture.film_posters import poster_caption, read_media
 from culture.visual_media import requires_image, read_visual, ready as visual_ready
 from games.cultural_game.models import CATEGORIES, expand_categories, media_kind, primary, public_category
-from games.cultural_game import questions
+from games.cultural_game import questions, variants
 
 TOTAL = 10
 SECONDS = 30
@@ -38,6 +38,7 @@ def rounds(db, category, uid):
     pool = [q for q in pool if q.get("category") != "film" or media_kind(q) != "tv" or q.get("film_poster")]
     if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):
         pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
+    pool = variants.expand_pool(db, pool)
     recent = set()
     category_recent = {}
     for recency, previous in enumerate(db.mini_quizzes.find({"user": uid}, {"rounds.id": 1, "rounds.category": 1}).sort("day", -1).limit(7)):
@@ -49,7 +50,9 @@ def rounds(db, category, uid):
     pool.sort(key=lambda q: q["_id"] in recent)
     by_category = {}
     for q in pool:
-        by_category.setdefault(q["category"], []).append(q)
+        if "alternatives" not in q:
+            by_category.setdefault(q["category"], []).append(q)
+    @variants.distinct_sources
     def prepare(q):
         usable = questions.choice_options(q, by_category[q["category"]])
         if not usable:
@@ -64,7 +67,7 @@ def rounds(db, category, uid):
 
 
 def quiz_round(q, opts, correct):
-    result = {"id": q["_id"], "text": poster_caption(q) if q.get("film_poster") else q["text"],
+    result = {"id": q["_id"], "text": poster_caption(q) if q.get("film_poster") and not q.get("ask") else q["text"],
               "category": q["category"], "options": opts, "correct": correct,
               "answer": primary(q), "explanation": q["explanation"]}
     if q.get("film_poster"):
@@ -95,7 +98,7 @@ def image_credit(q):
     if not media:
         return None
     from culture.image_credits import credit_path
-    return {"path": credit_path(q["id"]), "label": media["attribution"] + " · " + media["license"],
+    return {"path": credit_path(variants.source_id(q["id"])), "label": media["attribution"] + " · " + media["license"],
             "source": media["source"], "license_url": media.get("license_url", "")}
 
 

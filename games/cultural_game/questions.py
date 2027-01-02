@@ -8,6 +8,7 @@ from config import ROOT
 from culture.visual_media import VISUAL_CATEGORIES, ready as visual_ready
 from database import insert_missing
 
+from . import variants
 from .answer_validator import normalize, one
 from .models import QUESTION_CATEGORIES, PROMPTS, aliases, answer_key, expand_categories, media_kind, primary, public_category
 
@@ -155,8 +156,16 @@ def refresh_clue(q):
         q["text"] = change[1]
 
 
+@lru_cache(maxsize=1)
+def packaged_variants():
+    return variants.load_variants(question_bank())
+
+
 def seed(db, directory=ROOT / "data", replace=False):
     content = load(directory)
+    extra = (packaged_variants() if directory == ROOT / "data" and not replace
+             else variants.load_variants(content["cultural_questions"], directory))
+    variants.seed_variants(db, extra, replace=replace)
     for name, rows in content.items():
         if replace:
             for row in rows:
@@ -690,6 +699,8 @@ def supplemental_bank():
 
 def choice_options(q, candidates):
     """Return one unambiguous correct answer and three related options, or None."""
+    if "alternatives" in q:
+        return variants.choices(q)
     correct = primary(q)
     if not correct or len(correct) > 60 or "\n" in correct:
         return None
@@ -702,7 +713,7 @@ def choice_options(q, candidates):
              or (wanted[0] and wanted[0] == _related_features(item)[0]))
     )
     for other in (*candidates, *curated_choices):
-        if other.get("category") != q.get("category") or other.get("_id") in RETIRED_IDS:
+        if "alternatives" in other or other.get("category") != q.get("category") or other.get("_id") in RETIRED_IDS:
             continue
         if other.get("_id") is not None and other["_id"] == q.get("_id"):
             continue
@@ -774,6 +785,7 @@ def balanced_rounds(pool, count, prepare=lambda q: q, *, rng=random, category_re
 
 def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="classic"):
     categories = expand_categories(categories)
+    exclude = {variants.source_id(key) for key in exclude}
     pool = list(
         db.cultural_questions.find(
             {
@@ -790,6 +802,7 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
     # unreviewed text film, even when an exclusion reduces the pool.
     if db.cultural_questions.find_one({"category": "film", "enabled": True, "film_poster": {"$exists": True}}, {"_id": 1}):
         pool = [q for q in pool if q["category"] != "film" or q.get("film_poster")]
+    pool = variants.expand_pool(db, pool)
     # Last appearance per question, including older sessions in other modes.
     # A fixed history window would forget questions in a larger collection.
     recent = {
@@ -832,6 +845,7 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
     else:
         def prepare(q):
             return q
+    prepare = variants.distinct_sources(prepare)
     if len({public_category(q["category"]) for q in pool}) > 1:
         last_seen = {}
         for q in pool:

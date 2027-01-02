@@ -11,6 +11,7 @@ from config import ROOT, Settings
 from games.cultural_game.visuals import media_path
 from database import connect, prepare
 from games.cultural_game.questions import FILES, load, seed
+from games.cultural_game.variants import load_variants
 
 
 def main():
@@ -21,6 +22,7 @@ def main():
     path = args.directory or ROOT / "data"
     if args.action != "export":
         data = load(path)
+        data["cultural_variants"] = load_variants(data["cultural_questions"], path)
         for q in data["cultural_questions"]:
             if m := q.get("media"):
                 with Image.open(media_path(m)) as img:
@@ -37,7 +39,8 @@ def main():
             seed(db, path, replace=True)
         else:
             path.mkdir(parents=True, exist_ok=True)
-            for name, filename in FILES.items():
+            (path / "variants").mkdir(exist_ok=True)
+            for name, filename in (FILES | {"cultural_variants": "variants/questions.json"}).items():
                 rows = list(db[name].find().sort("_id"))
                 (path / filename).write_text(
                     json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
