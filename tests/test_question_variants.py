@@ -1,4 +1,5 @@
 """Production catalog, source reuse, gameplay and Classic scoring migration."""
+import json
 from collections import Counter
 from html import escape
 
@@ -15,11 +16,11 @@ def test_new_catalog_is_playable_with_reviewed_assets(db):
     base = [q for q in base if q["category"] != "film" or q.get("film_poster")]
     sources = {q["_id"]: q for q in base}
     extra = [q for q in variants.expand_pool(db, base) if "parent" in q]
-    assert len(extra) == len({q["_id"] for q in extra}) == 3000
+    assert len(extra) == len({q["_id"] for q in extra}) == 2700
     assert Counter(public_category(q["category"]) for q in extra) == {
-        key: 300 for key in CATEGORIES if key != "music"
+        key: 300 for key in CATEGORIES if key not in {"music", "flags"}
     }
-    assert len({(q["parent"], normalize(q["text"])) for q in extra}) == 3000
+    assert len({(q["parent"], normalize(q["text"])) for q in extra}) == 2700
     for q in extra:
         source = sources[q["parent"]]
         assert variants.source_id(q["_id"]) == source["_id"]
@@ -35,6 +36,34 @@ def test_new_catalog_is_playable_with_reviewed_assets(db):
         assert mini["text"] == q["text"] and mini["answer"] == primary(q)
 
 
+def test_flags_return_to_country_names_only(db, tmp_path):
+    flags = list(db.cultural_questions.find({"category": "flags", "enabled": True}))
+    names = {q["_id"]: primary(q) for q in flags}
+    assert len(names) == 195
+    assert not db.cultural_variants.count_documents({"category": "flags"})
+    old = [
+        {"_id": f"x_{parent}_{kind}", "parent": parent, "enabled": True, "category": "flags"}
+        for parent, kind in (("world_flag_001", "capital"), ("country_flag_ca", "currency"))
+    ]
+    folder = tmp_path / "variants"
+    folder.mkdir()
+    (folder / "questions.json").write_text(json.dumps(old), encoding="utf-8")
+    assert variants.load_variants(flags, tmp_path) == []
+    db.cultural_variants.insert_many(old)
+    # Mixed games must also ignore stale records before a restart.
+    other = db.cultural_questions.find_one({"category": "book"})
+    mixed = variants.expand_pool(db, [*flags, other])
+    assert {q["_id"] for q in mixed if q["category"] == "flags"} == set(names)
+    questions.seed(db)
+    assert db.cultural_variants.count_documents({"category": "flags", "enabled": False}) == 2
+    for mode in ("classic", "easy"):
+        rounds = questions.choose(db, -1, ["flags"], 10, mode=mode)
+        assert len(rounds) == 10
+        assert all(names[q["_id"]] == primary(q) for q in rounds)
+    mini = mini_game.rounds(db, "flags", 42)
+    assert len(mini) == 10 and all(names[q["id"]] == q["answer"] for q in mini)
+
+
 def test_variant_rotation_and_local_disablement(db):
     row = db.cultural_variants.find_one({"category": "book"})
     parent = row["parent"]
@@ -47,7 +76,7 @@ def test_variant_rotation_and_local_disablement(db):
         assert not questions.choose(db, -1, ["book"], 1, exclude=[row["_id"]], mode=mode)
     db.cultural_variants.update_one({"_id": row["_id"]}, {"$set": {"enabled": False}})
     questions.seed(db)
-    assert db.cultural_variants.count_documents({}) == 3000
+    assert db.cultural_variants.count_documents({}) == 2700
     assert questions.choose(db, -1, ["book"], 1)[0]["_id"] == parent
     db.cultural_questions.update_one({"_id": parent}, {"$set": {"enabled": False}})
     assert not questions.choose(db, -1, ["book"], 1)

@@ -89,7 +89,7 @@ def test_flag_category_upgrade_and_all_countries():
 def test_flag_choices_visual_similarity_and_menu():
     from html.parser import HTMLParser
     db = mongomock.MongoClient().db
-    questions.seed(db, include_variants=False)
+    questions.seed(db)
     flags = {primary(q): q for q in db.cultural_questions.find({"category": "flags"})}
     assert len(flags) == 195
     for q in questions.choose(db, -1, ["flags"], 195, mode="easy"):

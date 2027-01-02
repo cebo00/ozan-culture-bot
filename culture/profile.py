@@ -70,7 +70,7 @@ Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Ozan kartı:
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Asan rejimdə variantı seç; Klassik rejimdə cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Klassik rejimdə ilk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
 
-Hər sualda yalnız soruşulan cavabı yaz. Məsələn, film afişası üçün film adı, rejissor və ya il, bayraq üçün ölkə, paytaxt və ya pul vahidi soruşula bilər. Fəlsəfədə filosofu tap. Aforizmlərdə müəllif, əsər və ya buraxılmış söz istənilə bilər.
+Hər sualda yalnız soruşulan cavabı yaz. Film afişası üçün filmin adı, rejissoru və ya buraxılış ili soruşula bilər. Bayraqlarda yalnız ölkənin adını tap. Fəlsəfədə filosofu tap. Aforizmlərdə müəllif, əsər və ya buraxılmış söz istənilə bilər.
 
 «🎼 Musiqi» mövzusunda səsli sual gələndə 20 saniyəlik parçaya qulaq as: Asan rejimdə uyğun variantı seç, Klassik rejimdə yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
 

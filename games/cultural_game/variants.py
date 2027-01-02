@@ -27,6 +27,8 @@ def load_variants(bank, directory=ROOT / "data"):
     folder = Path(directory) / "variants"
     for path in sorted(folder.glob("*.json")):
         rows.extend(json.loads(path.read_text(encoding="utf-8")))
+    # Older exports may still contain capital and currency questions.
+    rows = [row for row in rows if row.get("category") != "flags"]
     seen = set()
     for row in rows:
         base = parents[row["parent"]]
@@ -52,9 +54,16 @@ def load_variants(bank, directory=ROOT / "data"):
 
 
 def seed_variants(db, rows, *, replace=False):
+    table = db.cultural_variants
+    # Retire previously installed flag follow-ups without changing the original
+    # country questions, past scores or in-progress game snapshots.
+    table.update_many(
+        {"category": "flags", "enabled": True,
+         "_id": {"$regex": r"^x_(world_flag_[0-9]{3}|country_flag_[a-z]{2})_(capital|currency)$"}},
+        {"$set": {"enabled": False}},
+    )
     if not rows:
         return
-    table = db.cultural_variants
     table.create_index([("category", 1), ("enabled", 1)])
     if replace:
         for row in rows:
@@ -70,7 +79,7 @@ def source_id(key):
 
 
 def expand_pool(db, pool):
-    parents = {q["_id"]: q for q in pool if q["category"] != "music"}
+    parents = {q["_id"]: q for q in pool if q["category"] not in {"music", "flags"}}
     if not parents:
         return pool
     cats = sorted({q["category"] for q in parents.values()})
