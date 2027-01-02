@@ -110,6 +110,8 @@ def install_tv(app):
 
 def test_group_tv_caption_and_mini_app_tv_caption(app, monkeypatch):
     install_tv(app)
+    # This case asks for the title itself. Poster follow-ups have their own caption test.
+    app.db.cultural_variants.delete_many({"category": "film"})
     monkeypatch.setattr(transport, "read_remote", lambda *_: b"reviewed bytes")
     p = Player(1, "Aysel")
     assert not app.game.start(-1, 1, ["film"], mode="easy")

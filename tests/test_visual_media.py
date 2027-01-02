@@ -17,7 +17,7 @@ def test_all_playable_questions_have_verified_visuals(db, category):
     classic = choose(db, -9, [category], 300)
     easy = choose(db, -9, [category], 300, mode="easy")
     assert len(classic) == len(easy) == (250 if category == "animals" else 195 if category == "flags" else 90 if category == "world_culture" else 130)
-    assert {q["_id"] for q in classic} == {q["_id"] for q in easy}
+    assert {q.get("parent", q["_id"]) for q in classic} == {q.get("parent", q["_id"]) for q in easy}
     assert all(ready(q) and q["media"]["clue"] for q in classic)
     for q in classic:
         data = read_visual(q["media"])

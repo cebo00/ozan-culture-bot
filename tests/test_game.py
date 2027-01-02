@@ -104,7 +104,7 @@ def test_categories(app, cat):
     assert g["deadline"] - g["started"] == 30
     assert all(public_category(x["category"]) == cat for x in g["questions"])
     prompt = app.bot.pictures[-1][2] if q["media"] else app.bot.messages[-1][1]
-    assert "30 san." in prompt and prompt.endswith("✍️ " + PROMPTS[q["category"]])
+    assert "30 san." in prompt and prompt.endswith("✍️ " + (q.get("ask") or PROMPTS[q["category"]]))
     assert " + " not in prompt
     app.game.answer(-1, P, "uyğun deyil")
     assert not app.state()["awards"]
@@ -281,6 +281,7 @@ def test_all_ten_rounds_no_repeat(app):
 
 
 def test_stale_messages_and_ambiguous_answers(app):
+    app.db.cultural_variants.delete_many({"parent": "book_009"})
     app.db.cultural_questions.update_many(
         {"_id": {"$ne": "book_009"}}, {"$set": {"enabled": False}}
     )
@@ -326,6 +327,7 @@ def test_db_import_export(db, tmp_path, monkeypatch):
 
 
 def test_only_philosopher_is_needed(app):
+    app.db.cultural_variants.delete_many({"parent": "philosophy_004"})
     app.db.cultural_questions.update_many(
         {"_id": {"$ne": "philosophy_004"}}, {"$set": {"enabled": False}}
     )

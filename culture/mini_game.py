@@ -162,9 +162,9 @@ def render(db, doc, clock, feedback=None):
     # Upgrade an unshown text-only visual round saved before this release.
     # Keep its existing options and correct index when the exact image is ready.
     if requires_image(q) and not q.get("media"):
-        current = db.cultural_questions.find_one({"_id": q["id"], "category": q["category"], "enabled": True})
+        current = db.cultural_questions.find_one({"_id": variants.source_id(q["id"]), "category": q["category"], "enabled": True})
         if current and visual_ready(current):
-            replacement = quiz_round(current, q["options"], q["correct"])
+            replacement = dict(q, media=current["media"], question_token=token_urlsafe(12))
             replacement["replaced"] = True
             if db.mini_quizzes.update_one(query | {f"rounds.{index}.media": {"$exists": False}},
                     {"$set": {f"rounds.{index}": replacement}, "$unset": {"poster_ready": ""}}).matched_count:

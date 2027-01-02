@@ -30,7 +30,7 @@ def test_v27_added_records_and_menu():
 
 def test_all_2265_playable_questions_have_three_meaningful_choices():
     db = mongomock.MongoClient().db
-    questions.seed(db)
+    questions.seed(db, include_variants=False)
     assert apply(db) == 560
     candidates = list(db.cultural_questions.find({"enabled": True})) + list(questions.supplemental_bank())
     labels = defaultdict(list)
@@ -89,7 +89,7 @@ def test_flag_category_upgrade_and_all_countries():
 def test_flag_choices_visual_similarity_and_menu():
     from html.parser import HTMLParser
     db = mongomock.MongoClient().db
-    questions.seed(db)
+    questions.seed(db, include_variants=False)
     flags = {primary(q): q for q in db.cultural_questions.find({"category": "flags"})}
     assert len(flags) == 195
     for q in questions.choose(db, -1, ["flags"], 195, mode="easy"):

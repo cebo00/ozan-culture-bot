@@ -161,11 +161,12 @@ def packaged_variants():
     return variants.load_variants(question_bank())
 
 
-def seed(db, directory=ROOT / "data", replace=False):
+def seed(db, directory=ROOT / "data", replace=False, *, include_variants=True):
     content = load(directory)
-    extra = (packaged_variants() if directory == ROOT / "data" and not replace
-             else variants.load_variants(content["cultural_questions"], directory))
-    variants.seed_variants(db, extra, replace=replace)
+    if include_variants:
+        extra = (packaged_variants() if directory == ROOT / "data" and not replace
+                 else variants.load_variants(content["cultural_questions"], directory))
+        variants.seed_variants(db, extra, replace=replace)
     for name, rows in content.items():
         if replace:
             for row in rows:

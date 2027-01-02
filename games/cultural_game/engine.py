@@ -397,7 +397,7 @@ class Engine:
                 q = g["questions"][g["index"]] = replacement[0]
             if requires_image(q) and not visual_ready(q):
                 current = self.db.cultural_questions.find_one(
-                    {"_id": q["_id"], "category": q["category"], "enabled": True}
+                    {"_id": q.get("parent", q["_id"]), "category": q["category"], "enabled": True}
                 )
                 if current and visual_ready(current):
                     q.update(media=current["media"], question_type="image")
