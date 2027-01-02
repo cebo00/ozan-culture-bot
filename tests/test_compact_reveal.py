@@ -3,6 +3,7 @@ from http.client import HTTPConnection
 from culture import mini_game
 from games.cultural_game.models import Player, primary
 from games.cultural_game.questions import question_bank
+from games.cultural_game.variants import source_id
 import health
 
 
@@ -21,7 +22,7 @@ def test_group_reveal_is_compact_and_keeps_awards(app):
         assert q["explanation"] not in caption
         assert "Mənbə" not in caption and "Lisenziya" not in caption
         if category == "art":
-            assert "/app/image-credits#" + q["_id"] in caption
+            assert "/app/image-credits#" + q.get("parent", q["_id"]) in caption
 
 
 def test_visual_credits_and_compact_app_feedback(app):
@@ -34,7 +35,7 @@ def test_visual_credits_and_compact_app_feedback(app):
     assert code == 200
     f = state["feedback"]
     assert f["correct"] and f["points"] == 10 and f["answer"] == q["answer"]
-    assert "explanation" not in f and f["image_credit"]["path"].endswith("#" + q["id"])
+    assert "explanation" not in f and f["image_credit"]["path"].endswith("#" + source_id(q["id"]))
     server = health.serve(0)
     conn = HTTPConnection("127.0.0.1", server.server_port)
     try:
@@ -42,7 +43,7 @@ def test_visual_credits_and_compact_app_feedback(app):
         result = conn.getresponse()
         body = result.read().decode()
         assert result.status == 200
-        assert f'id="{q["id"]}"' in body
+        assert f'id="{source_id(q["id"])}"' in body
         assert all(f'id="{row["_id"]}"' in body for row in question_bank() if row.get("media"))
     finally:
         conn.close()

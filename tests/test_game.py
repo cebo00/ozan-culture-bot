@@ -110,7 +110,7 @@ def test_categories(app, cat):
     assert not app.state()["awards"]
     app.game.answer(-1, P, primary(q))
     finish_round(app)
-    assert app.state()["awards"]["main:1"]["points"] == 10
+    assert app.state()["awards"]["main:1"]["points"] == 15
     assert app.state()["phase"] == "pause"
     caption = app.bot.pictures[-1][2]
     assert "&lt;&amp;&gt;" in caption and primary(q) in caption
@@ -118,7 +118,7 @@ def test_categories(app, cat):
     assert len(app.bot.pictures) + len(app.bot.messages) == 2
 
 
-@pytest.mark.parametrize("elapsed,points", [(0, 10), (10, 7), (18, 5), (25, 3)])
+@pytest.mark.parametrize("elapsed,points", [(0, 15), (10, 12), (18, 9), (25, 6)])
 def test_hint_scoring(app, elapsed, points):
     q = first(app, "film")
     app.clock.advance(elapsed)
@@ -180,7 +180,7 @@ def test_race_and_recovery(app):
     new.answer(-1, Player(22, "Samir"), "rejissor")
     new.answer(-1, Player(23, "A"), "1991")
     new.recover()
-    assert sum(x["score"] for x in scoring.totals(app.db)) == 10
+    assert sum(x["score"] for x in scoring.totals(app.db)) == 15
     assert app.state()["phase"] == "pause"
     assert len(app.bot.pictures) == 1
     assert Image.open(BytesIO(app.bot.pictures[0][1])).size == (1080, 1350)
@@ -198,17 +198,17 @@ def test_scores_replay_and_global(app):
     app.db.cultural_scores.delete_one({"award": "main"})
     app.game.recover()
     scoring.sync(app.db, g)
-    assert scoring.totals(app.db)[0]["score"] == 10
+    assert scoring.totals(app.db)[0]["score"] == 15
     app.game.start(-2, 1, ["book"])
     app.game.lobby(-2, None, P, "join")
     app.game.lobby(-2, None, P, "play")
     app.game.answer(-2, P, primary(app.state(-2)["questions"][0]))
     app.clock.advance(30)
     app.game.tick(-2)
-    assert scoring.totals(app.db)[0]["score"] == 20
-    assert scoring.totals(app.db, chat=-2)[0]["score"] == 10
+    assert scoring.totals(app.db)[0]["score"] == 30
+    assert scoring.totals(app.db, chat=-2)[0]["score"] == 15
     assert "Oyun sayı · 2" in scoring.stats(app.db, 1)
-    assert "2 oyun · 2 cavab · 20 xal" in scoring.stats(app.db, 1)
+    assert "2 oyun · 2 cavab · 30 xal" in scoring.stats(app.db, 1)
 
 
 def test_recovery_deadlines_and_corruption(app):
@@ -276,7 +276,7 @@ def test_all_ten_rounds_no_repeat(app):
         app.game.tick(-1)
     assert app.state()["phase"] == "done"
     assert app.db.cultural_history.count_documents({}) == 10
-    assert scoring.totals(app.db)[0]["score"] == 100
+    assert scoring.totals(app.db)[0]["score"] == 150
     assert "Oyun sayı · 1" in scoring.stats(app.db, P.uid)
 
 
@@ -393,7 +393,7 @@ def test_winner_card_fallback(app):
     finish_round(app)
     assert app.state()["phase"] == "pause"
     assert primary(q) in app.bot.messages[-1][1]
-    assert "+10 xal" in app.bot.messages[-1][1]
+    assert "+15 xal" in app.bot.messages[-1][1]
 
 
 def test_round_settles_all_players_once_and_announces_tie(app):
@@ -426,7 +426,7 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     other.answer(-1, Player(5, "Late"), q)
     other.tick(-1)
     assert not any("İpucu" in m[1] for m in app.bot.messages)
-    assert [v["score"] for v in scoring.totals(app.db)] == [10, 10, 10]
+    assert [v["score"] for v in scoring.totals(app.db)] == [15, 15, 15]
     assert "Düzgün cavab verənlər · 3" in app.bot.pictures[-1][2]
     assert q in app.bot.pictures[-1][2]
     other.recover()
@@ -437,7 +437,7 @@ def test_round_settles_all_players_once_and_announces_tie(app):
     app.clock.advance(3)
     other.tick(-1)
     caption = app.bot.pictures[-1][2]
-    assert caption.count("🥇") == 3 and "C · 10 xal" in caption
+    assert caption.count("🥇") == 3 and "C · 15 xal" in caption
     assert "3 iştirakçı birinciliyi bölüşür" in caption
     assert app.state()["phase"] == "done"
 

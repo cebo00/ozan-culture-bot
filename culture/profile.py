@@ -58,21 +58,23 @@ HELP = (
 
 
 def rules(cfg):
+    from games.cultural_game.scoring import CLASSIC_POINTS
+    full, first, second, last = CLASSIC_POINTS
     return f"""🏆 <b>{BRAND}</b>
 
 İstənilən üzv /culture ilə mövzu seçib yarış aça bilər. İştirak etmək istəyən hər kəs, o cümlədən təşkilatçı, «Qoşul» düyməsinə basmalıdır. Ən azı bir nəfər qoşulduqdan sonra istənilən qrup üzvü «Başlat» düyməsi və ya /culturestart ilə yarışı başlada bilər.
 
 🟢 <b>Asan:</b> Yeni oyun menyusunda standart olaraq seçilib. Dörd mövzuya uyğun variantdan birini seç. İlk düzgün cavab 10, ikinci 8, sonrakılar 6 xal gətirir. Yanlış cavaba xal verilmir. Seçimlər digər iştirakçılara göstərilmir.
-🟡 <b>Klassik:</b> Cavabı özün yaz, ipuclarından istifadə et.
+🟡 <b>Klassik:</b> Cavabı özün yaz. İpucusuz düzgün cavab {full} xal, birinci ipucundan sonra {first}, ikincidən sonra {second}, üçüncüdən sonra {last} xal gətirir.
 Ozan Liqasında bütün rejimlərin xalları birlikdə hesablanır. Ozan kartı: Silver (LVL 1–35), Platinum (LVL 36–75), Gold (LVL 76–100). Maksimum LVL 100-dür; sonra da xallar Liqaya əlavə olunur. Mini App-də təkbaşına da oynamaq mümkündür; bunun üçün Ozanlar kanalına abunə olmaq lazımdır.
 
 <b>Hər tur ən çox {cfg.duration} saniyədir.</b> Asan rejimdə variantı seç; Klassik rejimdə cavabı qrupa yaz və ya «Gizli cavab yaz» düyməsinə basıb botun şəxsi mesajına cavab ver. Klassik rejimdə ilk düzgün cavab gələn kimi ipucları dayanır. Bütün qeydiyyatlı oyunçular cavab verəndə və ya vaxt bitəndə nəticə avtomatik açıqlanır, sonra növbəti sual gəlir.
 
-Əsərin və ya tikilinin adını yaz. Fəlsəfədə filosofun adı və ya soyadı, tarixdə soruşulan şəxs, hadisə və ya anlayış kifayətdir. 🌎 Dünya Mədəniyyətində şəkildən milli yeməyi, festivalı, geyimi, sənətkarlığı və ya musiqi alətini tanı. 🏳️ Bayraqlar kateqoriyasında ölkəni bayrağına görə tap. 💬 Aforizmlərdə sözün müəllifini, 🐾 Heyvanlarda şəkildən heyvanın adını tap.
+Hər sualda yalnız soruşulan cavabı yaz. Məsələn, film afişası üçün film adı, rejissor və ya il, bayraq üçün ölkə, paytaxt və ya pul vahidi soruşula bilər. Fəlsəfədə filosofu tap. Aforizmlərdə müəllif, əsər və ya buraxılmış söz istənilə bilər.
 
 «🎼 Musiqi» mövzusunda səsli sual gələndə 20 saniyəlik parçaya qulaq as: Asan rejimdə uyğun variantı seç, Klassik rejimdə yalnız mahnının adını yaz. Tur bitəndə «Tam musiqini dinlə» düyməsi kanaldakı paylaşımı açır.
 
-Düzgün cavab verən hər kəs turda bir dəfə xal alır. Klassik rejimdə ipucundan əvvəl düzgün cavab 10, ipuclarından sonra 7, 5 və ya 3 xal gətirir. Ən çox xal toplayanlar birinciliyi bölüşür.
+Düzgün cavab verən hər kəs turda bir dəfə xal alır. Ən çox xal toplayanlar birinciliyi bölüşür.
 
 /cultureleave ilə qeydiyyatdan çıx, /culture ilə açıq qeydiyyat panelini yenilə. Təşkilatçı və ya inzibatçı /culturestop ilə yarışı dayandıra bilər."""
 

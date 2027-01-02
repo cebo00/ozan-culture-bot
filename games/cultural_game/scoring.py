@@ -7,8 +7,12 @@ from database import insert_missing
 from .models import LITERATURE_KINDS, category_label, public_category
 
 
-def main_points(hint: int) -> int:
-    return (10, 7, 5, 3)[hint]
+CLASSIC_POINTS = (15, 12, 9, 6)
+LEGACY_POINTS = (10, 7, 5, 3)
+
+
+def main_points(hint: int, *, legacy: bool = False) -> int:
+    return (LEGACY_POINTS if legacy else CLASSIC_POINTS)[hint]
 
 
 def easy_points(previous_correct: int) -> int:

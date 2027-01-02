@@ -44,7 +44,7 @@ class Telegram:
         )
         if g.get("listen"):
             subjects = "🎧 Dinlə və tap"
-        if g.get("mode") in ("easy", "expert"):
+        if g.get("mode") in MODES:
             subjects += " · " + MODES[g["mode"]]
         status = "Qeydiyyat bağlandı" if closed else "Qeydiyyat açıqdır"
         members = g["members"]

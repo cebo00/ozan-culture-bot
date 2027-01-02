@@ -61,10 +61,14 @@ def test_group_replaces_failing_poster_and_keeps_scores(app, monkeypatch, mode):
     assert g["phase"] == "question"
     assert g["deadline"] - g["started"] == app.cfg.duration
     assert g["sid"] == replacement["sid"] and g["members"] == {"1": "Aysel"}
-    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+    assert app.db.cultural_scores.count_documents({"points": 15 if mode == "classic" else 10}) == 1
     caption = app.bot.pictures[-1][2]
     assert caption.startswith("<b>🎬 Film/Serial</b>\n<i>2/")
-    assert caption.endswith("\n\nBu film hansıdır?")
+    if g["questions"][1].get("ask"):
+        from html import escape
+        assert escape(g["questions"][1]["text"]) in caption
+    else:
+        assert caption.endswith("\n\nBu film hansıdır?")
     if mode == "easy":
         assert len(g["questions"][1]["choices"]) == 4
 
@@ -89,7 +93,7 @@ def test_total_cdn_outage_pauses_then_resumes_preserving_score(app, monkeypatch)
     assert paused["phase"] == "sending"
     assert paused["index"] == 1
     assert paused["due"] - app.clock() == 30
-    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+    assert app.db.cultural_scores.count_documents({"points": 15}) == 1
     assert sum("avtomatik davam edəcək" in text for _, text, _ in app.bot.messages) == 1
     app.game.recover()
     assert app.state()["due"] == paused["due"]
@@ -104,7 +108,7 @@ def test_total_cdn_outage_pauses_then_resumes_preserving_score(app, monkeypatch)
     assert g["phase"] == "question" and g["index"] == 1
     assert g["deadline"] - g["started"] == app.cfg.duration
     assert g["sid"] == paused["sid"]
-    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+    assert app.db.cultural_scores.count_documents({"points": 15}) == 1
 
 
 def test_cached_telegram_poster_survives_cdn_outage(app, monkeypatch):
@@ -232,7 +236,7 @@ def test_telegram_exact_retry_after_is_not_bad_poster(app, monkeypatch, mode):
     assert resumed["phase"] == "question"
     assert resumed["index"] == 1 and resumed["sid"] == deferred["sid"]
     assert resumed["deadline"] - resumed["started"] == app.cfg.duration
-    assert app.db.cultural_scores.count_documents({"points": 10}) == 1
+    assert app.db.cultural_scores.count_documents({"points": 15 if mode == "classic" else 10}) == 1
 
 
 def test_telegram_reveal_flood_wait_preserves_ledger_and_retries_result(app, monkeypatch):

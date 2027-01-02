@@ -8,6 +8,13 @@ from games.cultural_game.questions import choose
 from test_telegram import update
 
 
+def expected_labels(db, category, key):
+    sources = db.cultural_questions.find({"category": category, "enabled": True})
+    if key.startswith("x_"):
+        return {x["answers"]["creator"][0] for x in sources if x["answers"].get("creator")}
+    return {primary(x) for x in sources}
+
+
 def test_new_menu_and_legacy_callbacks(app):
     buttons = menu(app.db, 1).to_dict()["inline_keyboard"]
     visible = {b["callback_data"].split(":")[-1]: b["text"] for row in buttons for b in row}
@@ -31,7 +38,7 @@ def test_old_callback_easy_keeps_original_question_kind(app):
     questions = app.state()["questions"]
     assert all(q["category"] in LITERATURE_KINDS for q in questions)
     for q in questions:
-        originals = {primary(x) for x in app.db.cultural_questions.find({"category": q["category"], "enabled": True})}
+        originals = expected_labels(app.db, q["category"], q["_id"])
         assert set(q["choices"]) <= originals
         assert q["choices"][q["correct_choice"]] == primary(q)
     p = Player(1, "Aysel")
@@ -90,7 +97,7 @@ def test_mini_app_new_and_old_category_entrypoints(app):
         assert len(doc["rounds"]) == 10
         for q in doc["rounds"]:
             assert q["category"] in LITERATURE_KINDS
-            assert set(q["options"]) <= {primary(x) for x in app.db.cultural_questions.find({"category": q["category"]})}
+            assert set(q["options"]) <= expected_labels(app.db, q["category"], q["id"])
         status, result = mini_game.play(app.db, {"id": uid}, {"action": "answer", "session": visible["session"],
                               "round": 0, "choice": doc["rounds"][0]["correct"]}, now=1001)
         assert status == 200 and result["score"] == 10

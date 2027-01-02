@@ -155,7 +155,7 @@ def menu(db, uid, selected=None, mode=DEFAULT_MENU_MODE):
             ]
         )
     rows.append([
-        ((("✓ " if mode == key else "") + label), f"mode:{uid}:{key}")
+        ((("✓ " if mode == key else "") + label + (f" · {scoring.CLASSIC_POINTS[0]} xal" if key == "classic" else "")), f"mode:{uid}:{key}")
         for key, label in NEW_MODES.items()
     ])
     return buttons(rows)

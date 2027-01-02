@@ -169,7 +169,7 @@ def test_admin_link_and_audio_round(app, audio):
     assert "Sarı gəlin" not in str(opts) and URL not in opts["reply_markup"].to_json()
     assert app.state()["deadline"] - app.state()["started"] == 30
     app.game.answer(-1, Player(10, "A"), "sari gelin")
-    assert app.state()["awards"]["main:10"]["points"] == 10
+    assert app.state()["awards"]["main:10"]["points"] == 15
     assert "Sarı gəlin" in app.bot.pictures[-1][2]
     assert "&lt;A&gt;" not in app.bot.pictures[-1][2]
     assert app.bot.photo_keys[-1].to_dict()["inline_keyboard"][0][0]["url"] == URL

@@ -62,6 +62,7 @@ class Engine:
                 "categories": list(categories),
                 "listen": listen,
                 "mode": mode,
+                "scoring_version": 2,
                 "questions": questions,
                 "index": 0,
                 "duration": self.cfg.duration,
@@ -312,7 +313,9 @@ class Engine:
                 changes[f"pending.{uid}"] = {
                     "user": player.uid,
                     "name": player.name,
-                    "points": scoring.main_points(g["hint"]),
+                    "points": scoring.main_points(
+                        g["hint"], legacy=g.get("mode") != "classic" or g.get("scoring_version") != 2
+                    ),
                     "at": now,
                 }
             if changes:
