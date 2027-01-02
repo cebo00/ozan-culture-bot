@@ -498,8 +498,13 @@ def test_full_rotation_past_90_history_rows(db):
     from games.cultural_game.questions import choose, RETIRED_IDS
 
     available = defaultdict(set)
+    parents = set()
     for q in db.cultural_questions.find({"enabled": True}):
         if visual_ready(q) and q["_id"] not in RETIRED_IDS:
+            available[public_category(q["category"])].add(q["_id"])
+            parents.add(q["_id"])
+    for q in db.cultural_variants.find({"enabled": True}):
+        if q["parent"] in parents:
             available[public_category(q["category"])].add(q["_id"])
 
     played = defaultdict(set)

@@ -47,7 +47,8 @@ def rounds(db, category, uid):
             if r.get("category"):
                 category_recent.setdefault(public_category(r["category"]), 100 - recency)
     RNG.shuffle(pool)
-    pool.sort(key=lambda q: q["_id"] in recent)
+    sources = {variants.source_id(key) for key in recent}
+    pool.sort(key=lambda q: (q["_id"] in recent, q.get("parent", q["_id"]) in sources))
     by_category = {}
     for q in pool:
         if "alternatives" not in q:

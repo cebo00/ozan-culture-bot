@@ -828,7 +828,13 @@ def choose(db, chat, categories, count, *, exclude=(), listen=False, mode="class
         pool.sort(key=lambda q: q.get("difficulty") not in ("easy", "medium"))
     elif mode == "expert":
         pool.sort(key=lambda q: q.get("difficulty") != "hard")
-    pool.sort(key=lambda q: recent.get(q["_id"], -1))
+    # Among unseen prompts rotate away from a recently shown image or text.
+    source_recent = {}
+    for key, last in recent.items():
+        source = variants.source_id(key)
+        source_recent[source] = max(last, source_recent.get(source, -1))
+    pool.sort(key=lambda q: (recent.get(q["_id"], -1),
+                             source_recent.get(q.get("parent", q["_id"]), -1)))
     if mode == "easy":
         distractors = {}
         for q in db.cultural_questions.find({
